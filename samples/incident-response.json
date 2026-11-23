@@ -1,0 +1,211 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "zoom": 0.8,
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Alert",
+      "notes": "It starts with an alert firing. Somebody's phone is about to ring.",
+      "elements": [
+        "n:alert_fired"
+      ],
+      "label": "Alert",
+      "labelOffset": {
+        "dx": -159.3,
+        "dy": -0.4
+      },
+      "color": "#2563eb"
+    },
+    {
+      "id": "g2",
+      "name": "Triage",
+      "notes": "The on-call engineer looks at it first. The job right now is to understand, not to fix.",
+      "elements": [
+        "e:L_alert_fired_triage_0",
+        "n:triage"
+      ],
+      "label": "First look",
+      "labelOffset": {
+        "dx": -145.9,
+        "dy": 2.5
+      },
+      "color": "#d97706"
+    },
+    {
+      "id": "g3",
+      "name": "Assess impact",
+      "notes": "The key question: are customers affected, and how badly? The answer picks the path.",
+      "elements": [
+        "e:L_triage_sev_0",
+        "n:sev"
+      ],
+      "label": "How bad is it?",
+      "labelOffset": {
+        "dx": -179.3,
+        "dy": 4
+      },
+      "color": "#059669"
+    },
+    {
+      "id": "gmvzmeqfg0",
+      "name": "File a ticket",
+      "notes": "",
+      "elements": [
+        "e:L_sev_ticket_0",
+        "n:ticket"
+      ],
+      "color": "#db2777"
+    },
+    {
+      "id": "g10",
+      "name": "Review",
+      "notes": "Every incident, and every ticket, ends in a written review. That is how we stop it happening twice.",
+      "elements": [
+        "e:L_ticket_review_0",
+        "n:review"
+      ],
+      "label": "Review",
+      "color": "#475569"
+    },
+    {
+      "id": "g5",
+      "name": "Outage: page the commander",
+      "notes": "For an outage, we page the incident commander straight away, so one person coordinates and everyone else can work.",
+      "elements": [
+        "e:L_sev_page_0",
+        "n:page"
+      ],
+      "label": "Outage",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "g6",
+      "name": "Mitigate",
+      "notes": "Degraded or outage, the next step is to mitigate: stop the pain first, find the root cause later.",
+      "elements": [
+        "e:L_sev_mitigate_0",
+        "e:L_page_mitigate_0",
+        "n:mitigate"
+      ],
+      "label": "Stop the pain first",
+      "color": "#0891b2"
+    },
+    {
+      "id": "g7",
+      "name": "Did it recover?",
+      "notes": "Then we check whether the service has recovered.",
+      "elements": [
+        "e:L_mitigate_recovered_0",
+        "n:recovered"
+      ],
+      "label": "Recovered yet?",
+      "labelOffset": {
+        "dx": 207.4,
+        "dy": 2.4
+      },
+      "color": "#dc2626"
+    },
+    {
+      "id": "g8",
+      "name": "Not yet: escalate",
+      "notes": "If it has not, we escalate to the team that owns the service, and keep mitigating.",
+      "elements": [
+        "e:L_recovered_escalate_0",
+        "n:escalate",
+        "e:L_escalate_mitigate_0"
+      ],
+      "label": "Escalate and keep going",
+      "color": "#65a30d"
+    },
+    {
+      "id": "g9",
+      "name": "Recovered",
+      "notes": "Once it has recovered, we post an all-clear so everyone stops wondering.",
+      "elements": [
+        "e:L_recovered_comms_0",
+        "n:comms",
+        "e:L_comms_review_0"
+      ],
+      "label": "All clear",
+      "labelOffset": {
+        "dx": -145.1,
+        "dy": 1.8
+      },
+      "color": "#9333ea"
+    },
+    {
+      "id": "g11",
+      "name": "Close",
+      "notes": "And then the incident is closed.",
+      "elements": [
+        "e:L_review_done_0",
+        "n:done"
+      ],
+      "label": "Closed",
+      "labelOffset": {
+        "dx": 148.4,
+        "dy": 7.7
+      },
+      "color": "#2563eb"
+    }
+  ],
+  "references": [
+    {
+      "id": "r1",
+      "label": "Incident runbook",
+      "url": "https://example.com/runbooks/incident"
+    },
+    {
+      "id": "r2",
+      "label": "Review template",
+      "url": "https://example.com/templates/post-incident-review"
+    }
+  ],
+  "positions": {
+    "layout": "written",
+    "offsets": {
+      "n:sev": {
+        "dx": 8.2,
+        "dy": 174.4
+      },
+      "n:ticket": {
+        "dx": -129.2,
+        "dy": -144.3
+      },
+      "n:review": {
+        "dx": -179.9,
+        "dy": -400.6
+      },
+      "n:page": {
+        "dx": 283.2,
+        "dy": -43
+      },
+      "n:triage": {
+        "dx": -0.3,
+        "dy": 72.5
+      },
+      "n:mitigate": {
+        "dx": 100.3,
+        "dy": 110.4
+      },
+      "n:recovered": {
+        "dx": 166.8,
+        "dy": 301.8
+      },
+      "n:escalate": {
+        "dx": -287,
+        "dy": -150
+      },
+      "n:comms": {
+        "dx": -250,
+        "dy": 69.1
+      },
+      "n:done": {
+        "dx": -411.2,
+        "dy": -499.4
+      }
+    }
+  }
+}

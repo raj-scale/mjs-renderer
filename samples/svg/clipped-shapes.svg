@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <!-- Built like a Cairo or Illustrator export: every shape sits in a group clipped to its own outline, the
+       background is a gradient path (not a rect) in a clipped group, and nothing has an id. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#dcfce7"/></linearGradient>
+    <clipPath id="clip-0"><path clip-rule="nonzero" d="M 800 400 L 0 400 L 0 0 L 800 0 Z"/></clipPath>
+    <clipPath id="clip-1"><path clip-rule="nonzero" d="M 120 100 L 320 100 L 320 220 L 120 220 Z"/></clipPath>
+    <clipPath id="clip-2"><path clip-rule="nonzero" d="M 480 100 L 680 100 L 680 220 L 480 220 Z"/></clipPath>
+    <clipPath id="clip-3"><path clip-rule="nonzero" d="M 300 280 L 500 280 L 500 340 L 300 340 Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-0)"><path fill="url(#bg)" d="M 0 0 L 800 0 L 800 400 L 0 400 Z"/></g>
+  <!-- this shape's geometry is much bigger than its clip, like a shadow or gradient cropped to a pill -->
+  <g clip-path="url(#clip-1)"><path fill="#fb923c" d="M 40 40 L 400 40 L 400 300 L 40 300 Z"/></g>
+  <g clip-path="url(#clip-2)"><path fill="#60a5fa" d="M 480 100 L 680 100 L 680 220 L 480 220 Z"/></g>
+  <g clip-path="url(#clip-3)"><path fill="#34d399" d="M 300 280 L 500 280 L 500 340 L 300 340 Z"/></g>
+</svg>

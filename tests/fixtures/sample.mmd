@@ -1,0 +1,11 @@
+flowchart TD
+    A([A: Start]) --> B[B: Receive request]
+    B --> C{C: Valid input?}
+    C -- Yes --> D[D: Process request]
+    C -- No --> E[E: Show error]
+    E --> B
+    D --> F{F: Success?}
+    F -- Yes --> G[G: Return result]
+    F -- No --> H[H: Log failure]
+    H --> E
+    G --> I([I: End])

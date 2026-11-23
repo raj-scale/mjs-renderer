@@ -1,0 +1,110 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { applyVisibility, type RevealMode } from "../diagram/apply";
+import type { DiagramIndex } from "../diagram/elements";
+import type { Rendered } from "../diagram/render";
+import type { ElementKey } from "../model/presentation";
+import type { FlowStyle } from "../sync/channel";
+import { applyOffsets, type Offsets } from "../diagram/reposition";
+
+interface Props {
+  rendered: Rendered;
+  /** Elements to show, or null for everything. */
+  visible: ReadonlySet<ElementKey> | null;
+  mode: RevealMode;
+  /** Draw at the diagram's natural size instead of shrinking to fit the container. */
+  natural?: boolean;
+  /** Multiplies the natural size (only with `natural`). */
+  scale?: number;
+  /** Elements drawn with a shadow (`data-highlight`). */
+  highlighted?: ReadonlySet<ElementKey>;
+  /** Arrows to animate: `dashed` turns the arrow into running dashes, `dots` runs dots along it. Both go toward the arrowhead. */
+  flows?: Readonly<Record<ElementKey, FlowStyle>>;
+  /** Nodes moved from where the layout put them (E5-S13); arrows and labels follow. */
+  offsets?: Offsets;
+  onIndex?(index: DiagramIndex): void;
+}
+
+/** A read-only diagram that shows the elements revealed so far. Used by the player screens. */
+export function StaticDiagram({ rendered, visible, mode, natural = false, scale = 1, highlighted, flows, offsets, onIndex }: Props) {
+  const host = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState<DiagramIndex | null>(null);
+  const onIndexRef = useRef(onIndex);
+  onIndexRef.current = onIndex;
+
+  useLayoutEffect(() => {
+    const el = host.current!;
+    el.innerHTML = rendered.svg;
+    const svg = el.querySelector("svg") as unknown as SVGSVGElement;
+    if (natural) {
+      svg.style.maxWidth = "none";
+      svg.style.height = "auto";
+    }
+    svg.style.overflow = "visible"; // a node dragged past the layout's own box (E5-S13) must not be clipped
+    const idx = rendered.buildIndex(svg);
+    for (const [key, { els }] of idx.elements) for (const e of els) e.dataset.dpKey = key;
+    setIndex(idx);
+    onIndexRef.current?.(idx);
+  }, [rendered, natural]);
+
+  // Natural size times zoom. Done separately from the render so zooming does not rebuild the diagram.
+  useLayoutEffect(() => {
+    const svg = host.current?.querySelector("svg");
+    if (natural && svg) svg.style.width = `${svg.viewBox.baseVal.width * scale}px`;
+  }, [natural, scale, rendered]);
+
+  useEffect(() => {
+    if (index) applyVisibility(index, visible ?? new Set(), mode, visible === null);
+  }, [index, visible, mode]);
+
+  useEffect(() => {
+    if (!index) return;
+    for (const [key, { els }] of index.elements) for (const e of els) e.toggleAttribute("data-highlight", !!highlighted?.has(key));
+  }, [index, highlighted]);
+
+  useLayoutEffect(() => {
+    if (index) applyOffsets(index, offsets ?? {});
+  }, [index, offsets]);
+
+  // Animated arrows. The dots are a copy of the arrow's path drawn on top (so the arrow stays), removed when no longer wanted.
+  useEffect(() => {
+    if (!index) return;
+    const added: SVGElement[] = [];
+    for (const [key, { kind, els }] of index.elements) {
+      if (kind !== "edge") continue;
+      const path = flowTarget(els);
+      if (!path) continue;
+      const flow = flows?.[key];
+      if (flow === "dashed") path.setAttribute("data-flow", "dashed");
+      else path.removeAttribute("data-flow");
+      if (flow === "dots" && (visible === null || visible.has(key))) {
+        const dots = path.cloneNode(false) as SVGElement;
+        for (const a of ["id", "data-dp-id", "data-dp-key", "data-hit-for", "data-flow", "style", "class"]) dots.removeAttribute(a);
+        // an arrowhead inherited from a parent group would be drawn on the copy too, at the dots' stroke width
+        for (const m of ["marker-start", "marker-mid", "marker-end"]) dots.setAttribute(m, "none");
+        dots.setAttribute("class", "dp-flow-dots");
+        dots.setAttribute("aria-hidden", "true");
+        path.after(dots);
+        added.push(dots);
+      }
+    }
+    return () => added.forEach((d) => d.remove());
+  }, [index, flows, visible, offsets]);
+
+  return <div ref={host} className="static-diagram" />;
+}
+
+const FLOW_TAGS = new Set(["path", "line", "polyline"]);
+
+/**
+ * The stroke an animation runs along. A Mermaid edge has one path (its label is not a stroke). An SVG arrow may be a
+ * shaft plus short head strokes; the longest stroke is the shaft, so the head stays still.
+ */
+function flowTarget(els: SVGElement[]): SVGElement | undefined {
+  const strokes = els.filter((e) => FLOW_TAGS.has(e.tagName.toLowerCase()));
+  if (strokes.length <= 1) return strokes[0];
+  const size = (e: SVGElement) => {
+    const b = (e as unknown as SVGGraphicsElement).getBBox?.();
+    return b ? Math.hypot(b.width, b.height) : 0;
+  };
+  return strokes.reduce((best, e) => (size(e) > size(best) ? e : best));
+}

@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "base": [
+    "p:1"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "The client",
+      "notes": "A request starts with the client.",
+      "label": "Client",
+      "elements": [
+        "p:2",
+        "p:3"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g2",
+      "name": "Request to the server",
+      "notes": "The client sends the request to the server.",
+      "elements": [
+        "p:8",
+        "p:9",
+        "p:4",
+        "p:5"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "g3",
+      "name": "Server to database",
+      "notes": "The server asks the database for what it needs.",
+      "elements": [
+        "p:10",
+        "p:11",
+        "p:6",
+        "p:7"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "g4",
+      "name": "The response",
+      "notes": "The answer travels all the way back, and the dashed line is that return trip.",
+      "label": "Response",
+      "elements": [
+        "p:12",
+        "p:13"
+      ],
+      "color": "#db2777"
+    }
+  ],
+  "references": []
+}

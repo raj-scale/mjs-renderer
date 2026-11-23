@@ -1,0 +1,14 @@
+flowchart TD
+    alert_fired([Alert fires]) --> triage[On-call triages]
+    triage --> sev{Customer impact?}
+    sev -- None --> ticket[File a ticket]
+    sev -- Degraded --> mitigate[Mitigate]
+    sev -- Outage --> page[Page the incident commander]
+    page --> mitigate
+    mitigate --> recovered{Service recovered?}
+    recovered -- No --> escalate[Escalate to the owning team]
+    escalate --> mitigate
+    recovered -- Yes --> comms[Post an all-clear]
+    comms --> review[Write the post-incident review]
+    ticket --> review
+    review --> done([Close incident])

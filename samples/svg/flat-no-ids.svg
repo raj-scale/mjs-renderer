@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="260" font-family="sans-serif" font-size="16">
+  <rect width="560" height="260" fill="#fff"/>
+  <text x="280" y="30" text-anchor="middle" font-size="20">Request lifecycle</text>
+  <rect x="30" y="80" width="140" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="100" y="116" text-anchor="middle">Client</text>
+  <rect x="210" y="80" width="140" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="280" y="116" text-anchor="middle">Server</text>
+  <rect x="390" y="80" width="140" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="460" y="116" text-anchor="middle">Database</text>
+  <line x1="170" y1="100" x2="210" y2="100" stroke="#111" stroke-width="2"/>
+  <polyline points="202,94 210,100 202,106" fill="none" stroke="#111" stroke-width="2"/>
+  <line x1="350" y1="100" x2="390" y2="100" stroke="#111" stroke-width="2"/>
+  <polyline points="382,94 390,100 382,106" fill="none" stroke="#111" stroke-width="2"/>
+  <path d="M460,140 C460,200 100,200 100,142" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="280" y="226" text-anchor="middle" fill="#b91c1c">response</text>
+</svg>

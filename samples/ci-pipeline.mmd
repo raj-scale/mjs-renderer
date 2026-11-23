@@ -1,0 +1,24 @@
+flowchart TD
+    Push([Push to main]) --> Lint
+
+    subgraph Build
+        Lint[Lint and type check] --> Compile[Compile]
+        Compile --> Package[Build container image]
+    end
+
+    subgraph Test
+        Unit[Unit tests]
+        Integration[Integration tests]
+        Unit --> Integration
+    end
+
+    subgraph Release
+        Staging[Deploy to staging] --> Smoke{Smoke tests pass?}
+        Smoke -- Yes --> Prod[Deploy to production]
+        Smoke -- No --> Rollback[Roll back staging]
+    end
+
+    Package --> Unit
+    Integration --> Staging
+    Prod --> Done([Done])
+    Rollback --> Notify[Notify the team]

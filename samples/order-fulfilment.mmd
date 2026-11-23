@@ -1,0 +1,13 @@
+flowchart LR
+    Order([Order placed]) --> Pay{Payment authorised?}
+    Pay -- No --> Retry[Ask for another card]
+    Retry --> Pay
+    Pay -- Yes --> Stock{All items in stock?}
+    Stock -- Yes --> Pack[Pick and pack]
+    Stock -- No --> Split[Split the order]
+    Split --> Pack
+    Split --> Backorder[Create backorder]
+    Backorder --> Pack
+    Pack --> Ship[Hand to carrier]
+    Ship --> Track[Send tracking email]
+    Track --> Delivered([Delivered])

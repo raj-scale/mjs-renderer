@@ -1,0 +1,10 @@
+flowchart LR
+    Visit([Visit site]) --> Form[Fill in sign-up form]
+    Form --> Check{Email already used?}
+    Check -- Yes --> Login[Offer sign in]
+    Check -- No --> Verify[Send verification email]
+    Verify --> Click{Link clicked within 24h?}
+    Click -- Yes --> Active([Account active])
+    Click -- No --> Expire[Expire the sign-up]
+    Expire --> Form
+    Login --> Active

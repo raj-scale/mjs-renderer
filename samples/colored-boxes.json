@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "gmv6yiltv0",
+      "name": "Group 1",
+      "notes": "Everything starts as an idea. Yellow is for ideas.",
+      "elements": [
+        "n:Idea"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "gmv6yiq761",
+      "name": "Group 2",
+      "notes": "The idea moves into Build. Blue marks the stages where work is happening.",
+      "elements": [
+        "e:L_Idea_Build_0",
+        "n:Build"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "gmv6yitwa2",
+      "name": "Group 3",
+      "notes": "Test is blue too: still work in progress until it passes.",
+      "elements": [
+        "e:L_Build_Test_0",
+        "n:Test"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "gmv6yiwmu3",
+      "name": "Group 4",
+      "notes": "Ship is green: finished, and in people's hands.",
+      "elements": [
+        "e:L_Test_Ship_0",
+        "n:Ship"
+      ],
+      "color": "#db2777"
+    }
+  ],
+  "references": []
+}

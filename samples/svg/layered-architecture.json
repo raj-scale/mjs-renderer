@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "base": [
+    "g:title"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "The cloud region",
+      "notes": "Everything we are about to describe runs inside one cloud region. The dashed boundary is the edge of what we operate.",
+      "label": "Cloud",
+      "elements": [
+        "g:cloud"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g2",
+      "name": "Presentation layer",
+      "notes": "The top layer is what users touch: a web browser and a mobile app. Neither talks to data directly.",
+      "label": "Presentation",
+      "elements": [
+        "g:layer-presentation",
+        "g:browser",
+        "g:mobile-app"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "g3",
+      "name": "Service layer",
+      "notes": "Below it sits the service layer. The API gateway is the single front door, and the orders service holds the business rules.",
+      "label": "Services",
+      "elements": [
+        "g:layer-service",
+        "g:api-gateway",
+        "g:orders-service"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "g4",
+      "name": "Requests come in",
+      "notes": "Both clients send their requests down into the service layer. The browser goes through the gateway, the mobile app straight to orders.",
+      "label": "Requests",
+      "elements": [
+        "g:a-browser-gateway",
+        "g:a-mobile-orders"
+      ],
+      "color": "#db2777"
+    },
+    {
+      "id": "g5",
+      "name": "Services cooperate",
+      "notes": "The gateway hands work to the orders service, which is where a request turns into a decision.",
+      "elements": [
+        "g:a-gateway-orders"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "g6",
+      "name": "Data layer",
+      "notes": "The bottom layer stores things: a cache for quick reads and a database for the record of truth.",
+      "label": "Data",
+      "elements": [
+        "g:layer-data",
+        "g:database",
+        "g:cache"
+      ],
+      "color": "#0891b2"
+    },
+    {
+      "id": "g7",
+      "name": "Reading and writing",
+      "notes": "The gateway reads from the cache, and the orders service writes to the database. That is the full path of a request.",
+      "label": "Persistence",
+      "elements": [
+        "g:a-gateway-cache",
+        "g:a-orders-database"
+      ],
+      "color": "#dc2626"
+    }
+  ],
+  "references": [
+    {
+      "id": "r1",
+      "label": "Three-tier architecture (overview)",
+      "url": "https://en.wikipedia.org/wiki/Multitier_architecture"
+    }
+  ]
+}

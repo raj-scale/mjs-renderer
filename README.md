@@ -1,0 +1,185 @@
+# Diagram Player
+
+Present a Mermaid flowchart one group at a time. You group the diagram's elements, put the groups in order, add narration, and then present from a control screen while a second window shows the audience only what has been revealed so far. The audience window is meant to be screen-recorded.
+
+Everything runs locally in the browser. Nothing is sent over the network.
+
+## Requirements
+
+- A recent Node.js (developed and tested on Node 26)
+- A Chromium-based browser (Chrome or Edge). Presentations are saved as files in a folder you choose, which needs the File System Access API. Firefox and Safari are not supported.
+
+## Launching the app
+
+Run these from the project folder.
+
+**1. Install dependencies (once)**
+
+```bash
+npm install
+```
+
+**2. Start the app**
+
+For everyday use, build it once and serve the build:
+
+```bash
+npm run build
+npm run preview
+```
+
+The app is then at <http://localhost:4173>.
+
+For development, with live reload:
+
+```bash
+npm run dev
+```
+
+The app is then at <http://localhost:5173>.
+
+Leave the terminal running while you use the app. Stop it with `Ctrl+C`. The build prints a warning about chunks larger than 500 kB; that is expected (Mermaid's diagram engines are large) and harmless.
+
+**3. Open it in Chrome or Edge**
+
+Go to the address printed in the terminal. Use the same address every time: the app remembers your library folder per address, so `localhost:4173` and `localhost:5173` each ask for a folder once.
+
+**4. First run**
+
+1. Press **Choose library folder…** and pick (or create) a folder to keep your presentations in. The files inside look grayed out in the chooser; that is normal for a folder picker. Select the folder itself and press Open or Select.
+2. Press **New presentation**, give it a name, and you land in the setup screen.
+3. Paste a Mermaid flowchart (the files in `samples/` are good to start with), group its elements, and save. Then use **Present** in the library to start.
+
+When you return after restarting the browser, the library shows **Reconnect to folder**. Press it and allow access.
+
+**Troubleshooting**
+
+| Symptom | Fix |
+|---|---|
+| "This app needs a Chromium-based browser" | Open the address in Chrome or Edge. |
+| `Port 4173 is already in use` (or 5173) | Another copy is running. Stop it with `Ctrl+C` in its terminal, or find it with `lsof -i :4173`. The ports are fixed on purpose so the browser's saved folder permission keeps working. |
+| The presentation window does not open | Allow pop-ups for the app's address in the browser, then press **Open presentation window** again. |
+| The presentation window stays blank | It must be in the same browser (and profile) as the control screen. Press **Reopen presentation window** from the control screen. |
+| Presenting is disabled | Every element must be in a group. The control screen lists what is missing and links to the setup screen. |
+
+## How it works
+
+1. **Library**: create a presentation, or open one. Each presentation is two plain files in the library folder, with the same base name:
+
+   ```
+   <library folder>/
+     checkout-flow.mmd     the Mermaid source, exactly as pasted
+     checkout-flow.json    groups, order, narration, references, reveal style
+   ```
+
+   An SVG presentation has the same shape, with the picture in place of the Mermaid text (see *SVG diagrams* below):
+
+   ```
+     architecture.svg      the SVG file, exactly as imported
+     architecture.json     the same kind of file, with "source": "svg"
+   ```
+
+   Any `.mmd` or `.svg` file you drop into the folder shows up as a presentation with no groups yet (a `.mmd` and an `.svg` with the same name are reported and neither opens). To back up or move a presentation, copy the two files. Deleting from the library deletes both files permanently (no trash).
+
+2. **Setup** (Edit):
+   - The left side holds two panels, both collapsed by default into a narrow rail with two buttons: **Mermaid source** and **JSON**. Open one at a time; each has a « hide button and a shortcut to the other. **JSON** is a read-only, colour-coded, pretty-printed view of the presentation's `.json` file exactly as Save would write it, so it updates as you edit and says *Includes unsaved changes* until you save (keys, strings, numbers, and true/false each have their own colour; long lines wrap).
+   - The **Mermaid source** is on the left, collapsed by default into a narrow rail so the diagram and the group editor get the room: press the rail (or "Show Mermaid source") to open it and « to hide it again. What you type is kept while it is collapsed. The group and ungrouped counts, the playback note, and any error in the source are shown above the diagram, so nothing is hidden when the panel is collapsed; an error offers an *Edit source* button that opens the panel. Paste or type a flowchart there. `# group-1` style annotations are ignored when rendering and kept in the file.
+   - **Groups tab**: click nodes, edges, or subgraphs in the diagram (shift/cmd-click to add, drag a box to select several) and press *Create group from selection*. Drag a card by its ⠿ handle to move the group to a new position (keyboard: focus the handle, Space, arrow keys, Space); the order is the order of the reveal, and each group keeps its color. Click a group's card, or any element of a group, to make it the active group: its elements get a lighter shade of the group's color as their background, and no other group is tinted, so you can see exactly what belongs to it. Every element must end up in a group before you can present. Ungrouped elements are shown dashed orange.
+   - **Group editor** (under the diagram), laid out in clear parts: a header with the group's colour, "Group N of M", its name as a large editable title, and its actions (the *Show full diagram* switch, *Select elements*, *Add selection*, *Delete*); then three titled sections: **Narration** (the big text box), **Label on the diagram** (the field with a character count, *Show in presentation*, how it is placed, *Reset to auto*, and a warning if it covers something), and **Elements** (a tidy list, each removable). In a narrow window the sections stack and the panel scrolls. Details: select a group by clicking its card or any of its elements, and it opens in a large panel with its name, a big narration box, its elements, and buttons to select them, add the current selection, or delete the group, and a **Show full diagram** checkbox. Cards in the list show a mark for groups that have narration, and warnings for missing elements or ordering problems.
+   - **Name and label**: both are optional. The *name* is how the group appears in the list (empty shows "Group N"). The *label* is one line of text (up to 60 characters) shown on the diagram next to the group while it is the active group: bold, larger than the diagram's own text, in the group's color, with no box. It appears on the presentation window and the control screen's audience view, and here in the editor. Only one label is ever shown; it goes when another group becomes active. Under the label field: **Show in presentation** switches it off for the presentation (it stays, dimmed, in the editor); it is placed automatically in the nearest free space where it covers no node, edge, edge label, or subgraph border or title (or just outside the diagram if there is no room), and you can **drag it in the editor's diagram** (or focus it and use the arrow keys) to place it yourself; it then keeps that place relative to its group. **Reset to auto** undoes that. If a label you placed covers part of the diagram, the editor warns you, but your placement is kept. It grows and shrinks with zoom.
+   - **Build-up**: selecting a group shows the diagram up to that group's step, just as the audience will see it, with later groups hidden. The **Show full diagram** checkbox in the editor switches between that build-up (unchecked) and the whole diagram (checked), which you need when picking elements that are not grouped yet. Creating a group keeps the full diagram. Prev and Next at the top of the Groups tab step through the build-up, and **Reveal style** (animated or instant) is the default for playback.
+   - **Empty groups**: *New empty group…* (next to *Create group from selection*) asks for a name and creates a group with no elements, ready to fill later with *Add selection*. An empty group's card has a **×** to delete it, and *Delete empty groups (N)* removes all of them.
+   - **Ungrouped elements** are drawn with an amber dashed outline in the diagram (they are hidden while a step preview is on; tick *Show full diagram* to see them).
+   - **Resizing and zooming**: drag the grip between the diagram and the group editor to give either more room (arrow keys on it work too; double-click or Home resets; the height is remembered). The diagram has **− 100% +** buttons in its corner, and Ctrl/Cmd + wheel zooms it (25% to 400%; the percentage resets to fit).
+   - **Present ▶** (header): opens the control screen and the presentation window in one click. It is disabled until there are groups and every element is in one (hover it to see why). If you have unsaved changes it asks first, because the control screen shows what is saved on disk: **Save and present**, **Discard changes and present** (the unsaved edits are lost), or **Cancel**. If the presentation window is already open it is brought forward, not reloaded.
+   - **References tab**: external links shown to the presenter, never on the diagram.
+   - If you edit the source so that a group points at something that no longer exists, that group is highlighted and you can **Remap** each missing element to an ungrouped one.
+   - Keyboard: Tab to a diagram element, Enter selects it, Space adds or removes it from the selection. A selected element is outlined in solid blue (over its group color or the dashed ungrouped marker) with a soft glow.
+
+3. **Present** (from the library, or the **Present ▶** button in the editor's header):
+   - Press *Open presentation window* and drag that window to your second monitor. The window is chrome-free. Press **F** or double-click in it for fullscreen. The *Send to other display* button tries to move it for you (needs a permission prompt).
+   - Step with the buttons or the keyboard: **→ / Space / PageDown** next, **← / PageUp** previous.
+   - The **Layout** menu on the control screen flips the diagram between vertical (top to bottom) and horizontal (left to right), on the control screen and in the presentation window, without changing your groups or your place. It lasts for the session; your source and saved presentation are untouched.
+- **Drawing:** the control screen has a Drawing section. Choose the **Pen** (key `P`), then drag in the presentation window to draw in the color and point width you picked (six colors plus a custom one, 1 to 40 pt). The **Eraser** (`E`) removes any stroke you drag over. **Hand** (`H`, or Escape) goes back to panning. Hold **Alt** while dragging to pan with the pen on. **Clear all drawings** removes everything after a confirmation. Drawings stay on the diagram as you zoom, pan and step, survive a reload of the presentation window, and are not saved in your presentation files; closing the presentation window ends them. They appear only in the presentation window, so they are what you record.
+- The **narration window** on the control screen floats: drag its title bar to move it anywhere (or focus the title bar and use the arrow keys), drag its corner to resize it, and press ⤺ to put it back in the side panel. It remembers where you left it. **End presentation** (top right) closes the presentation window for you and returns to the library, after asking.
+- The control screen's header is grouped into zones: the presentation (back link, name, *Edit*), display settings (*Reveal style* and *Layout*, as labelled dropdowns), the presentation window (a status pill: grey for none, green with a dot when open, amber when closed, plus *Send to other display* and the main *Open / Focus / Reopen presentation window* button), and *End presentation* set apart at the end. On a narrower screen the zones wrap onto a second row.
+- The control screen shows what the audience sees, with the narration for the current step beside it, large, appearing the moment a group is revealed. The full diagram is hidden to keep the screen clear: press the expand icon next to "Audience sees" to blow it up, and Escape or Close to put it away. It also shows the sequence and your reference links.
+- **Audience view mirrors the presentation window.** While the presentation window is open, the control screen's audience view is drawn at the same zoom and position. Spin the mouse wheel over it to zoom the presentation window around the pointer (no scrolling; hold Shift to scroll), drag it to pan, or press `+` / `-` / `0` on the control screen. The presentation window's own wheel zoom also pulls the point under the pointer toward the middle when zooming in.
+- **Highlight and animate:** click an element in the control screen's audience view for a menu. *Highlight* gives it an amber shadow on both screens; *Remove highlight* takes it off. For an arrow, *Animate ▸* offers **Dots** (dots flow along the arrow toward its head) or **Dashed** (the arrow becomes running dashes), and *Stop animation* ends it. The *Highlighted* and *Animated arrows* lists in the side panel remove each one individually. In the *Emphasis* section, **Auto highlight** and **Arrow animation** do this for each new group automatically and remove the previous group's when the next appears (marks you made by hand stay). None of this is saved.
+- **Move elements:** drag a node in the control screen's audience view to reposition it; arrows and their labels follow, and the presentation window shows the same. Dragging empty space pans. *Reset positions* puts everything back, and *Save positions* keeps the arrangement in the presentation's JSON for the layout you are in (*Clear saved positions* removes it). Another layout starts with nothing moved.
+   - The diagram is centred in the presentation window (a diagram bigger than the window starts with its middle in view). The control screen's **Audience view** shows the presentation window's current zoom between the − and + buttons. **Save zoom** stores that zoom in the presentation's `.json` (field `zoom`, 25% to 400%), and the next time the presentation window opens for that presentation, from the library, the editor, or the control screen, it starts at that zoom, centered. A zoom you set afterwards only lasts for the session; the saved one stays until you save again. **Reset view** (and the `0` key) return to the saved zoom, or to 100% when none is saved, and **Clear** removes the saved zoom. In the presentation window, drag with the mouse to pan, spin the mouse wheel (or pinch) or press `+` / `-` to zoom (hold Shift while scrolling to scroll the page instead), and `0` to reset the view (back to the centred view). The control screen has Zoom in, Zoom out, and Reset view buttons for the same. Scrollbars are hidden so recordings stay clean. When a new group is revealed outside the visible part of the window, the view shifts to it by itself (as an eased glide of about half a second; the reveal style only changes how elements fade in); grabbing the window with the mouse stops the shift. Close or reload the presentation window at any time. Reopening it resumes at the current step.
+   - Record the presentation window with OBS, QuickTime, or similar.
+
+## SVG diagrams
+
+Besides Mermaid flowcharts you can present any diagram saved as a standard `.svg` (from Excalidraw, draw.io, Figma, Inkscape, or written by hand). Choose **New presentation**, pick **SVG file**, and either choose the file or paste its text. Then group, narrate and present exactly as with a flowchart.
+
+- **What you can click.** The importer works from the file's structure: a group (`<g>`) is one element; a group made of several groups that have ids is split into its parts (a layer and the boxes inside it); a bundle of connectors becomes one element per connector; a full-size background rectangle is left alone. A box and its label that the file draws separately are two elements: select both (drag a box around them, or shift-click) and put them in one group. Keys are the element's id when the file has a unique one, otherwise its position in the file, so ids you set in your drawing tool make the presentation more robust.
+- **Selection.** In an SVG a selected element is boxed in blue above the diagram, measured on what actually shows (a shape cropped by a `clip-path`, as in Cairo and Illustrator exports, is boxed as cropped). A background that is a gradient or other full-canvas shape is left alone like a plain background rectangle. Files from stock sites often turn text into outlines and cut every piece out with a clip, so they have hundreds or thousands of tiny elements: drag a box around a region to select the pieces inside it.
+- **Ungrouped elements.** The status bar shows how many elements are not in a group. **Select** next to the count selects all of them, so you can add them to a group in one move. In an SVG each ungrouped element also gets a dashed amber box above the diagram; untick **Highlight** to hide the boxes (the setting is not remembered). Mermaid diagrams keep their dashed amber outline.
+- **Dragging a selection.** Press on the border of a selected element's blue box and drag it onto a group card to move it there, the same as dragging the element itself. If the element is part of a multi-selection, all of them move.
+- **Select inside and Draft groups.** For an SVG, **Select inside** adds everything that lies within the selected shapes (a box's label, nested shapes, arrows drawn inside it). **Draft groups from ungrouped** makes one group per top-level shape in reading order (top to bottom, then left to right), each holding what is inside it; an arrow joins the later of the two shapes it most likely connects, and ids like `step-1` or `group-2` lead groups in number order. Drafts are only a starting point: rename, reorder and fix them. Tick **Create draft groups when importing** in the New presentation dialog to do it automatically on import (off by default). A file with 1,193 pieces becomes about 34 groups instead of 1,193.
+- **Replace diagram.** After editing the drawing in your tool, use **Replace diagram…** in the setup header and choose the re-exported SVG. Groups follow their elements: by id when the file has ids, otherwise by text, shape and position (an element that moved a little keeps its group). The dialog first shows how many matched, how many were not found (they show as missing in their group, to fix by hand) and how many are new (ungrouped), and nothing changes until you press Apply. A renamed label counts as not found, since its text is what identifies it. Save writes the new SVG next to the unchanged groups file.
+- **Always visible.** Select elements (a title, say) and press *Mark selection always visible*. They show from step 0, are in no group, and do not block playback.
+- **Safety.** An SVG is treated as untrusted. Scripts, event handlers, animation, `foreignObject` (HTML text) and anything that points at a file outside the SVG are removed, and the diagram's own style rules apply only inside the diagram. A list above the diagram says what was removed. draw.io labels that exist only as HTML are lost; export with HTML labels off, or keep the plain-text fallback it writes.
+- **Arrows.** A connector drawn as strokes only (a line, a polyline, a path with no fill, or an arrow made of a shaft and head strokes) is treated as an arrow: click it on the control screen for *Animate ▸* (dots or dashes run along its shaft; the arrowhead stays still), and the **Arrow animation** switch animates each new group's arrows. The outline of a box with no fill is not an arrow.
+- **Not available for SVG:** the Layout flip and dragging nodes (they need Mermaid's structure). Everything else (labels, pen, zoom, highlight, saved zoom, arrow animation) works.
+- Sample SVG presentations are in `samples/svg/` (with a deliberately unsafe `hostile.svg` for testing the cleaning; never open that file directly in a browser tab).
+
+## Recording without the address bar
+
+The presentation window is a browser popup, and Chrome always shows a small address bar (with `localhost:…`) on popups. A web page cannot hide it; that is a browser security rule. What removes it is fullscreen:
+
+1. In the presentation window, press the blue **Go fullscreen to hide the address bar** button at the top (or press `F`, or double-click with the Hand chosen). The button only exists while the window is not fullscreen, so it is never in a fullscreen recording.
+2. On a Mac the window moves into its own Space on that monitor, and Chrome shows a short "Press Esc to exit full screen" notice. **Wait a few seconds for it to disappear before you start recording.**
+3. Start recording. Press `Esc` or `F` to leave fullscreen.
+
+Fullscreen has to be started from inside that window, because browsers only allow it from a click or key press there; the control screen cannot do it for you. The window asks every time it is opened. The **×** next to the button hides the hint for that window.
+
+Alternatives, if you would rather not use fullscreen:
+
+- **Crop the capture.** In OBS use *Window Capture* and add a *Crop/Pad* filter that removes the top edge, or capture a *Display* region that starts below the address bar.
+- **A window with no address bar (Chrome app mode).** This opens the presentation page as a bare app window; the control screen then finds it through the same browser profile. It has not been tried by the author, so treat it as a starting point:
+
+  ```bash
+  open -na "Google Chrome" --args --app="http://localhost:4173/#/present"
+  ```
+
+  Open the control screen in your normal Chrome window first, then run this; the new window shows "Waiting for the control screen…" and fills in as soon as the control screen is open, because it asks for the current step.
+
+## Limits
+
+- Mermaid: flowcharts only for now; other Mermaid diagram types are rejected with a message. SVG: any standard SVG up to 5 MB, but elements are found from its structure only (no automatic gluing of labels to boxes yet).
+- One presentation session at a time: two control screens open together would fight over the presentation window.
+- Mermaid is configured with `securityLevel: "strict"` (no click handlers or HTML in labels) and a limit of 2000 edges.
+- The presentation window and control screen must be in the same browser profile (they talk over `BroadcastChannel`).
+
+## Development
+
+Unit tests (Vitest, jsdom), end-to-end tests (Playwright, starts the dev server itself), type check, production build (type-checks, then writes `dist/`), and serving the build on port 4173:
+
+```bash
+npm test
+npm run test:e2e
+npm run typecheck
+npm run build
+npm run preview
+```
+
+First run of the end-to-end tests needs the browser: `npx playwright install chromium`.
+
+The native folder picker cannot be driven by a test, so the e2e tests replace it with a browser-private (OPFS) directory. Everything after the picker is the real code path.
+
+### Upgrading Mermaid
+
+Mermaid is pinned to an exact version because the app depends on parts of its SVG output and internal diagram database that are not a documented API (node ids, `data-id` on edges, edge labels, cluster ids, `db.getEdges()`, `db.getSubGraphs()`). To upgrade:
+
+1. Change the version in `package.json` (keep it exact, no `^`) and `npm install`.
+2. `npm run gen:fixture` re-renders `tests/fixtures/*.mmd` with the new version in a real browser and stamps `tests/fixtures/MERMAID_VERSION`. A test fails until you do this.
+3. `npm test` and `npm run test:e2e`. If `tests/elements.test.ts` fails, the element identification in `src/diagram/elements.ts` needs updating before anything else.
+
+### Where things are
+
+- `samples/`: example flowcharts to try the app with (see `samples/README.md`).
+- `USER_STORIES.md`: requirements. `DESIGN.md`: technical design. `TODOS.md`: rollout plan and status. `Thoughts.md`: the original brief.
+- `CLAUDE.md`: architecture notes for working in this repo.

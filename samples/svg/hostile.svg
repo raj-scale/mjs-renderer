@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 240" width="400" height="240" onload="window.__dpPwned = 'onload'">
+  <!-- UNSAFE ON PURPOSE: every item below must be removed or neutralised by the importer. -->
+  <script>window.__dpPwned = 'script';</script>
+  <rect id="ok-box" x="20" y="20" width="120" height="60" fill="#dbeafe" stroke="#2563eb" onclick="window.__dpPwned = 'onclick'"/>
+  <text id="ok-text" x="80" y="56" text-anchor="middle">Safe box</text>
+  <a xlink:href="javascript:window.__dpPwned='link'"><rect x="160" y="20" width="120" height="60" fill="#fee2e2"/></a>
+  <image id="remote-image" x="300" y="20" width="80" height="60" href="https://example.invalid/track.png"/>
+  <use id="remote-use" href="https://example.invalid/sprite.svg#icon"/>
+  <rect x="20" y="100" width="120" height="60" fill="url(https://example.invalid/pattern.svg#p)"/>
+  <foreignObject id="html" x="160" y="100" width="220" height="80">
+    <div xmlns="http://www.w3.org/1999/xhtml" onmouseover="window.__dpPwned = 'foreign'">Text in HTML <img src="https://example.invalid/pixel.gif" onerror="window.__dpPwned = 'img'"/><script>window.__dpPwned = 'foreign-script'</script></div>
+  </foreignObject>
+  <style>@import url(https://example.invalid/evil.css); rect { fill: red; }</style>
+  <animate attributeName="href" values="javascript:window.__dpPwned='animate'"/>
+  <set attributeName="onclick" to="window.__dpPwned='set'"/>
+</svg>

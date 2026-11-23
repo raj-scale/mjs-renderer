@@ -1,0 +1,427 @@
+import { ReplaceDiagram } from "./ReplaceDiagram";
+import { draftGroups } from "../diagram/svg/glue";
+import { measureItems } from "../diagram/svg/measure";
+import { draftFlag } from "./settings";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useBlocker, useNavigate, useParams } from "react-router-dom";
+import { renderDiagram, type Rendered } from "../diagram/render";
+import { sourceKind } from "../model/presentation";
+import type { DiagramIndex } from "../diagram/elements";
+import { reconcile } from "../model/reconcile";
+import { orderWarnings, visibleKeys } from "../model/reveal";
+import { useLibrary } from "../storage/library";
+import { DiagramView, type Decoration } from "./DiagramView";
+import { GroupPanel } from "./GroupPanel";
+import { GroupEditor } from "./GroupEditor";
+import { EditorSplitter, useEditorHeight } from "./EditorSplitter";
+import { GroupLabelLayer } from "./GroupLabelLayer";
+import { JsonPanel } from "./JsonPanel";
+import { ReferencesPanel } from "./ReferencesPanel";
+import { Modal } from "./Modal";
+import { closePresentationWindow, currentPresentationWindow, openPresentationWindow } from "./presentationWindow";
+import { colorOf } from "./colors";
+import { describeKey } from "./describe";
+import { useSetup } from "./useSetup";
+
+const RENDER_DELAY_MS = 300;
+const BASE_COLOR = "#64748b";
+
+export function SetupPage() {
+  const name = decodeURIComponent(useParams().name ?? "");
+  const phase = useLibrary((l) => l.phase);
+  const s = useSetup();
+  const [editorHeight, setEditorHeight] = useEditorHeight();
+  const [badgeMenu, setBadgeMenu] = useState<{ key: string; x: number; y: number } | null>(null);
+  const [rendered, setRendered] = useState<Rendered | null>(null);
+  const [renderError, setRenderError] = useState<string | null>(null);
+  const [index, setIndex] = useState<DiagramIndex | null>(null);
+  const [tab, setTab] = useState<"groups" | "references">("groups");
+  const [labelCovers, setLabelCovers] = useState(false);
+  // The Mermaid source and the JSON view are out of the way until asked for, every time this screen opens. One at a time.
+  const [leftPanel, setLeftPanel] = useState<"none" | "source" | "json">("none");
+  const sourceOpen = leftPanel === "source";
+  const sourceBox = useRef<HTMLTextAreaElement>(null);
+  const openSource = () => {
+    setLeftPanel("source");
+    setTimeout(() => sourceBox.current?.focus(), 0); // after it is shown
+  };
+
+  useEffect(() => {
+    if (useLibrary.getState().phase === "loading") void useLibrary.getState().init();
+  }, []);
+  useEffect(() => {
+    if (phase === "ready") void useSetup.getState().load(name);
+    return () => useSetup.getState().reset();
+  }, [phase, name]);
+
+  // Debounced render. The last good render stays on screen while the source is invalid.
+  const source = s.source;
+  const kind = s.meta ? sourceKind(s.meta) : "mermaid";
+  useEffect(() => {
+    if (s.status !== "ready") return;
+    let stale = false;
+    const t = setTimeout(
+      () => {
+        renderDiagram(source, "written", kind).then(
+          (r) => !stale && (setRendered(r), setRenderError(null)),
+          (e) => !stale && setRenderError(e instanceof Error ? e.message : String(e)),
+        );
+      },
+      rendered ? RENDER_DELAY_MS : 0,
+    );
+    return () => {
+      stale = true;
+      clearTimeout(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [source, s.status, kind]);
+
+  // The badge menu closes on Escape or on any press outside it.
+  useEffect(() => {
+    if (!badgeMenu) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setBadgeMenu(null);
+    const down = (e: MouseEvent) => !(e.target as Element).closest?.(".badge-menu") && setBadgeMenu(null);
+    window.addEventListener("keydown", key);
+    window.addEventListener("mousedown", down, true);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("mousedown", down, true);
+    };
+  }, [badgeMenu]);
+
+  const [showUngrouped, setShowUngrouped] = useState(true);
+  const [replacing, setReplacing] = useState(false);
+  const meta = s.meta;
+  const labelAt = meta ? meta.groups.findIndex((g) => g.id === s.activeGroupId) : -1;
+  const labelGroup = meta && labelAt >= 0 ? meta.groups[labelAt] : undefined;
+  const labelColor = labelGroup ? colorOf(labelGroup, labelAt) : "#2563eb";
+  const recon = useMemo(() => (meta && index ? reconcile(meta, new Set(index.elements.keys())) : null), [meta, index]);
+  const warnings = useMemo(() => (meta && index ? orderWarnings(meta, index.structure) : []), [meta, index]);
+  const decoration: Decoration = useMemo(() => {
+    const colors = new Map<string, string>();
+    const numbers = new Map<string, number>();
+    meta?.groups.forEach((g, i) => g.elements.forEach((k) => { colors.set(k, colorOf(g, i)); numbers.set(k, i + 1); }));
+    meta?.base?.forEach((k) => colors.set(k, BASE_COLOR)); // always visible: a neutral outline, no step number
+    // The tint shows the group being edited, in the full diagram and in step view alike, but only on the Groups tab.
+    const group = tab === "groups" ? meta?.groups.find((g) => g.id === s.activeGroupId) : undefined;
+    return { colors, numbers, selected: s.selection, ungrouped: new Set(recon?.ungrouped ?? []), showUngrouped, active: new Set(group?.elements ?? []) };
+  }, [meta, s.selection, recon, tab, s.activeGroupId, showUngrouped]);
+
+  // A just-imported SVG with "draft groups on import" on: draft once, as soon as the diagram is laid out and still empty.
+  useEffect(() => {
+    if (!meta || !index || !recon || sourceKind(meta) !== "svg" || meta.groups.length > 0) return;
+    let flagged = false;
+    try { flagged = sessionStorage.getItem(draftFlag(s.name)) === "1"; sessionStorage.removeItem(draftFlag(s.name)); } catch { /* no flag */ }
+    if (flagged) s.addGroups(draftGroups(measureItems(index, recon.ungrouped), index.labels ?? new Map()));
+  }, [meta, index, recon, s]);
+
+  // Preview shows the cumulative reveal up to a step. It belongs to the Groups tab, so leave it when going elsewhere.
+  const previewStep = s.previewStep;
+  const visible = useMemo(
+    () => (meta && previewStep !== null ? visibleKeys(meta, Math.min(previewStep, meta.groups.length)) : null),
+    [meta, previewStep],
+  );
+  useEffect(() => {
+    if (tab !== "groups") useSetup.getState().setPreview(null);
+  }, [tab]);
+
+  // Unsaved-change guards: tab close and in-app navigation.
+  const dirty = s.isDirty();
+  useEffect(() => {
+    if (!dirty) return;
+    const h = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, [dirty]);
+  // Presenting leaves this page on purpose, with its own prompt, so the generic "unsaved changes" prompt must stand aside.
+  const leavingToPresent = useRef(false);
+  const blocker = useBlocker(() => !leavingToPresent.current && useSetup.getState().isDirty());
+  const navigate = useNavigate();
+  const [asking, setAsking] = useState(false);
+
+  // Presenting needs groups, and every element in one (the control screen would only say it cannot play it).
+  const presentWhyNot = !meta ? "Nothing is open" : meta.groups.length === 0 ? "Create groups first" : recon && !recon.playable ? "Not ready: every element must be in a group, and no group may have missing elements" : null;
+  const canPresent = presentWhyNot === null && !!meta;
+
+  /** Opens the control screen, and the presentation window with it, for the version saved on disk. */
+  const goPresent = (alreadyOpened?: Window | null) => {
+    if (alreadyOpened === undefined) openPresentationWindow(); // from the click that asked for it; null means the browser blocked it
+    leavingToPresent.current = true;
+    setAsking(false);
+    navigate(`/control/${encodeURIComponent(name)}`);
+  };
+  const onPresent = () => {
+    if (useSetup.getState().isDirty()) setAsking(true);
+    else goPresent();
+  };
+  const saveAndPresent = async () => {
+    setAsking(false); // one dialog at a time: if the save needs an answer (files changed on disk), that dialog is the only one
+    const winWasOpen = !!currentPresentationWindow();
+    const win = openPresentationWindow(); // opened now, from the click, because a pop-up needs a user gesture
+    const opened = !!win;
+    const ok = await useSetup.getState().save();
+    if (!ok) {
+      // nothing is presented: close the window we just opened, unless it was open already before this click
+      if (opened && !winWasOpen) closePresentationWindow();
+      return;
+    }
+    goPresent(win);
+  };
+
+  if (phase !== "ready") {
+    return (
+      <div className="page">
+        <div className="notice">
+          The library folder is not connected. <Link to="/library">Go to the library</Link> to choose or reconnect it.
+        </div>
+      </div>
+    );
+  }
+  if (s.status === "loading" || s.status === "idle") return <div className="page">Loading…</div>;
+  if (s.status === "error" || !meta) {
+    return (
+      <div className="page">
+        <div className="error" role="alert">{s.loadError}</div>
+        <Link to="/library">Back to library</Link>
+      </div>
+    );
+  }
+
+  const isSvg = kind === "svg";
+  const ungroupedCount = recon?.ungrouped.length ?? 0;
+  const impactedCount = recon?.impacted.length ?? 0;
+
+  return (
+    <div className={`setup${leftPanel === "none" ? " src-collapsed" : leftPanel === "json" ? " json-open" : ""}`}>
+      <header>
+        <Link to="/library">← Library</Link>
+        <h1>{s.name}{dirty && <span className="dirty"> • unsaved changes</span>}</h1>
+        {s.saveError && <span className="error" role="alert">{s.saveError}</span>}
+        {isSvg && <button onClick={() => setReplacing(true)} data-testid="replace-diagram" title="Swap in a re-exported SVG and keep the groups">Replace diagram…</button>}
+        <button className="primary" disabled={!dirty} onClick={() => void s.save()}>Save</button>
+        <button
+          className="present-btn"
+          disabled={!canPresent}
+          title={presentWhyNot ?? "Open the control screen and the presentation window"}
+          onClick={onPresent}
+        >
+          Present ▶
+        </button>
+      </header>
+      {replacing && isSvg && (
+        <ReplaceDiagram
+          oldSource={s.source}
+          meta={meta}
+          onClose={() => setReplacing(false)}
+          onApply={(source, map) => { s.replaceDiagram(source, map); setReplacing(false); }}
+        />
+      )}
+
+      <aside className={`col src${leftPanel === "none" ? " collapsed" : ""}`}>
+        {leftPanel === "none" ? (
+          <>
+            {!isSvg && <button
+              className="src-toggle"
+              aria-expanded="false"
+              aria-controls="mermaid-source"
+              aria-label="Show Mermaid source"
+              title="Show the Mermaid source"
+              onClick={openSource}
+            >
+              <span aria-hidden="true">»</span>
+              <span className="src-toggle-text" aria-hidden="true">Mermaid source</span>
+              {renderError && <span className="src-dot" aria-hidden="true" title="The source has an error" />}
+            </button>}
+            <button
+              className="src-toggle"
+              aria-expanded="false"
+              aria-controls="json-view"
+              aria-label="Show JSON"
+              title="Show the presentation's JSON"
+              onClick={() => setLeftPanel("json")}
+            >
+              <span aria-hidden="true">»</span>
+              <span className="src-toggle-text" aria-hidden="true">JSON</span>
+            </button>
+          </>
+        ) : (
+          <div className="src-head">
+            <button
+              className="src-toggle"
+              aria-expanded="true"
+              aria-controls={sourceOpen ? "mermaid-source" : "json-view"}
+              aria-label={sourceOpen ? "Hide Mermaid source" : "Hide JSON"}
+              title={sourceOpen ? "Hide the Mermaid source" : "Hide the JSON"}
+              onClick={() => setLeftPanel("none")}
+            >
+              <span aria-hidden="true">«</span>
+              <span className="src-toggle-text" aria-hidden="true"> {sourceOpen ? "Hide source" : "Hide JSON"}</span>
+            </button>
+            {/* switch to the other panel without collapsing first */}
+            {!isSvg && <button
+              className="src-switch"
+              aria-label={sourceOpen ? "Show JSON" : "Show Mermaid source"}
+              onClick={() => (sourceOpen ? setLeftPanel("json") : openSource())}
+            >
+              {sourceOpen ? "JSON" : "Mermaid source"}
+              {!sourceOpen && renderError && <span className="src-dot inline" aria-hidden="true" title="The source has an error" />}
+            </button>}
+          </div>
+        )}
+        {!isSvg && <textarea
+          id="mermaid-source"
+          ref={sourceBox}
+          hidden={!sourceOpen}
+          aria-label="Mermaid source"
+          spellCheck={false}
+          value={s.source}
+          onChange={(e) => s.setSource(e.target.value)}
+        />}
+        {leftPanel === "json" && <JsonPanel meta={meta} name={s.name} dirty={dirty} />}
+      </aside>
+
+      <div className="col center" style={editorHeight ? { ["--editor-h" as string]: `${editorHeight}px` } : undefined}>
+        <div className="statusbar">
+          <div className="counts">
+            {meta.groups.length} group{meta.groups.length === 1 ? "" : "s"} ·{" "}
+            <span className={ungroupedCount ? "bad" : ""} data-testid="ungrouped-count">{ungroupedCount} ungrouped</span>
+            {ungroupedCount > 0 && recon && <>
+              {" "}<button className="small" data-testid="select-ungrouped" title="Select every element that is not in a group" onClick={() => s.select(recon.ungrouped)}>Select</button>
+              {isSvg && <label className="inline-check" title="Draw an amber box around every element that is not in a group"> <input type="checkbox" data-testid="show-ungrouped" checked={showUngrouped} onChange={(e) => setShowUngrouped(e.target.checked)} /> Highlight</label>}
+            </>}
+            {impactedCount > 0 && <> · <span className="bad">{impactedCount} group{impactedCount > 1 ? "s" : ""} need fixing</span></>}
+            {recon && !recon.playable && meta.groups.length > 0 && (
+              <span className="blocked-note"> · Playback is blocked until every element is in a group and no group has missing elements.</span>
+            )}
+          </div>
+          {renderError && (
+            <div className="render-error" role="alert">
+              <span>{renderError}</span>
+              {!sourceOpen && !isSvg && <button className="small" onClick={openSource}>Edit source</button>}
+            </div>
+          )}
+        </div>
+        {rendered?.warnings?.length ? (
+          <ul className="import-notes" data-testid="import-notes" aria-label="Notes about this SVG">
+            {rendered.warnings.map((w) => <li key={w}>{w}</li>)}
+          </ul>
+        ) : null}
+        {rendered ? (
+          <DiagramView
+            rendered={rendered}
+            visible={visible}
+            mode={meta.defaultRevealMode}
+            decoration={decoration}
+            onIndex={setIndex}
+            onClickElement={(key, additive) => {
+              if (additive) return s.toggle(key); // building up a multi-selection must not change the step on screen
+              s.select([key]);
+              // Clicking an element of a group makes that group active. While previewing a step the diagram follows to that step;
+              // with the full diagram on screen it stays full, so a click does not collapse it to a build-up with dangling edges.
+              s.setActive(meta.groups.find((g) => g.elements.includes(key))?.id ?? null, s.previewStep === null);
+            }}
+            onClickEmpty={() => s.select([])}
+            onDropOnGroup={(keys, groupId) => s.addToGroup(groupId, keys)}
+            onBadgeClick={(key, at) => setBadgeMenu({ key, ...at })}
+            onMarquee={(keys, additive) => s.select(additive ? [...s.selection, ...keys] : keys)}
+            overlay={
+              <GroupLabelLayer
+                index={index}
+                group={tab === "groups" ? labelGroup : undefined}
+                color={labelColor}
+                editable
+                onMove={(offset) => labelGroup && s.editGroup(labelGroup.id, { labelOffset: offset })}
+                onCovers={setLabelCovers}
+              />
+            }
+          />
+        ) : (
+          !renderError && <div className="empty">Rendering…</div>
+        )}
+        {badgeMenu && index && (() => {
+          const gi = meta.groups.findIndex((g) => g.elements.includes(badgeMenu.key));
+          if (gi < 0) return null;
+          const g = meta.groups[gi];
+          return (
+            <div className="badge-menu" role="menu" style={{ left: badgeMenu.x, top: badgeMenu.y }}>
+              <div className="badge-menu-title">Group {gi + 1}: {g.name}</div>
+              <button
+                role="menuitem"
+                autoFocus
+                onClick={() => { s.removeFromGroup(g.id, [badgeMenu.key]); setBadgeMenu(null); }}
+              >
+                Remove {describeKey(badgeMenu.key, index)} from group
+              </button>
+            </div>
+          );
+        })()}
+        <EditorSplitter height={editorHeight} onChange={setEditorHeight} />
+        <GroupEditor meta={meta} index={index} recon={recon} warnings={warnings} labelCovers={labelCovers} />
+      </div>
+
+      <div className="col">
+        <div className="tabs" role="tablist">
+          {(["groups", "references"] as const).map((t) => (
+            <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
+              {t === "groups" ? "Groups" : `References${meta.references.length ? ` (${meta.references.length})` : ""}`}
+            </button>
+          ))}
+        </div>
+        {tab === "groups" && <GroupPanel meta={meta} index={index} recon={recon} warnings={warnings} />}
+        {tab === "references" && <ReferencesPanel meta={meta} />}
+      </div>
+
+      {asking && (
+        <Modal title="Save your changes before presenting?" onClose={() => setAsking(false)}>
+          <p>
+            The control screen shows the version saved on disk. You have unsaved changes, so presenting now without saving would show the
+            older version.
+          </p>
+          <div className="buttons">
+            <button onClick={() => setAsking(false)}>Cancel</button>
+            <button
+              className="danger"
+              title="Present the version on disk. Your unsaved changes are lost."
+              onClick={() => goPresent()} // the unsaved edits are dropped when this page closes
+            >
+              Discard changes and present
+            </button>
+            <button className="primary" onClick={() => void saveAndPresent()}>Save and present</button>
+          </div>
+        </Modal>
+      )}
+
+      {blocker.state === "blocked" && (
+        <Modal title="Unsaved changes" onClose={() => blocker.reset()}>
+          <p>Leave without saving your changes to "{s.name}"?</p>
+          <div className="buttons">
+            <button onClick={() => blocker.reset()}>Stay</button>
+            <button className="danger" onClick={() => blocker.proceed()}>Discard changes</button>
+            <button className="primary" onClick={() => void s.save().then((ok) => ok && blocker.proceed())}>Save and leave</button>
+          </div>
+        </Modal>
+      )}
+
+      {s.missing && (
+        <Modal title="Files deleted outside the app" onClose={() => useSetup.setState({ missing: false })}>
+          <p>The files for "{s.name}" are no longer in the library folder. Write them again from what is on screen, or keep editing without saving?</p>
+          <div className="buttons">
+            <button onClick={() => useSetup.setState({ missing: false })}>Keep editing</button>
+            <button className="primary" onClick={() => void s.recreate()}>Recreate files</button>
+          </div>
+        </Modal>
+      )}
+
+      {s.conflict && (
+        <Modal title="Files changed on disk" onClose={() => useSetup.setState({ conflict: false })}>
+          <p>"{s.name}" was changed outside the app since you opened it. Overwrite those changes, or reload and lose your edits?</p>
+          <div className="buttons">
+            <button onClick={() => useSetup.setState({ conflict: false })}>Cancel</button>
+            <button onClick={() => void s.load(s.name)}>Reload from disk</button>
+            <button className="danger" onClick={() => void s.save({ overwrite: true })}>Overwrite</button>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}

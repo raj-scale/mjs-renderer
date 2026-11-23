@@ -1,0 +1,103 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Arrive",
+      "notes": "A visitor arrives at the site, ready to sign up.",
+      "label": "Visitor",
+      "elements": [
+        "n:Visit"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g2",
+      "name": "Fill in the form",
+      "notes": "They fill in the sign-up form. We keep it short on purpose: every extra field loses people.",
+      "label": "Sign-up form",
+      "elements": [
+        "e:L_Visit_Form_0",
+        "n:Form"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "g3",
+      "name": "Check the email",
+      "notes": "We check whether the email address is already in use. This decides which path they take.",
+      "label": "Duplicate check",
+      "elements": [
+        "e:L_Form_Check_0",
+        "n:Check"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "g4",
+      "name": "Existing account",
+      "notes": "If the address is already registered, we do not create a second account. We offer to sign them in instead.",
+      "label": "Already registered",
+      "elements": [
+        "e:L_Check_Login_0",
+        "n:Login"
+      ],
+      "color": "#db2777"
+    },
+    {
+      "id": "g5",
+      "name": "New account",
+      "notes": "If the address is new, we send a verification email.",
+      "label": "New account",
+      "elements": [
+        "e:L_Check_Verify_0",
+        "n:Verify"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "g6",
+      "name": "Wait for the link",
+      "notes": "Then we wait to see whether they click the link within 24 hours.",
+      "label": "24-hour window",
+      "elements": [
+        "e:L_Verify_Click_0",
+        "n:Click"
+      ],
+      "color": "#0891b2"
+    },
+    {
+      "id": "g7",
+      "name": "Link expired",
+      "notes": "If they do not, the sign-up expires and they go back to the form, with nothing half-created left behind.",
+      "label": "Expired",
+      "elements": [
+        "e:L_Click_Expire_0",
+        "n:Expire",
+        "e:L_Expire_Form_0"
+      ],
+      "color": "#dc2626"
+    },
+    {
+      "id": "g8",
+      "name": "Account active",
+      "notes": "If they click in time, or sign in, the account is active. Both paths end in the same place.",
+      "label": "Active",
+      "elements": [
+        "e:L_Click_Active_0",
+        "e:L_Login_Active_0",
+        "n:Active"
+      ],
+      "color": "#65a30d"
+    }
+  ],
+  "references": [
+    {
+      "id": "r1",
+      "label": "Sign-up funnel dashboard",
+      "url": "https://example.com/dashboards/signup"
+    }
+  ]
+}

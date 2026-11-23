@@ -1,0 +1,12 @@
+flowchart LR
+    Idea[Idea] --> Build[Build]
+    Build --> Test[Test]
+    Test --> Ship[Ship]
+
+    classDef yellow fill:#fef08a,stroke:#a16207,color:#422006
+    classDef blue fill:#bfdbfe,stroke:#1d4ed8,color:#172554
+    classDef green fill:#bbf7d0,stroke:#15803d,color:#052e16
+
+    class Idea yellow
+    class Build,Test blue
+    class Ship green

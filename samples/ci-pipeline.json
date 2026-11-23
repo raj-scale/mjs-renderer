@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "gmv6y7q5z8",
+      "name": "Group 1",
+      "notes": "A push to main starts everything. Nothing has run yet: this is just the trigger.",
+      "elements": [
+        "n:Push"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "gmv6y86689",
+      "name": "Group 2",
+      "notes": "First stop is the Build stage, starting with lint and type checks. We fail fast here because it is the cheapest place to catch a mistake.",
+      "elements": [
+        "n:Lint",
+        "s:Build",
+        "e:L_Push_Lint_0"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "gmv6y8bxba",
+      "name": "Group 3",
+      "notes": "If the checks pass, the code is compiled.",
+      "elements": [
+        "e:L_Lint_Compile_0",
+        "n:Compile"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "gmv6y8fzub",
+      "name": "Group 4",
+      "notes": "The result is packaged into a container image. That one image is what every later stage tests and ships, so it is only built once.",
+      "elements": [
+        "e:L_Compile_Package_0",
+        "n:Package"
+      ],
+      "color": "#db2777"
+    },
+    {
+      "id": "gmv6y8vncc",
+      "name": "Group 5",
+      "notes": "Now the Test stage begins. Unit tests run first, against the image we just built.",
+      "elements": [
+        "s:Test",
+        "n:Unit",
+        "e:L_Package_Unit_0"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "gmv6y8yx8d",
+      "name": "Group 6",
+      "notes": "Integration tests follow. They check that the pieces work together, which unit tests cannot show.",
+      "elements": [
+        "e:L_Unit_Integration_0",
+        "n:Integration"
+      ],
+      "color": "#0891b2"
+    },
+    {
+      "id": "gmv6y9cyge",
+      "name": "Group 7",
+      "notes": "With the tests green we move into the Release stage and deploy to staging, a copy of production.",
+      "elements": [
+        "n:Staging",
+        "s:Release",
+        "e:L_Integration_Staging_0"
+      ],
+      "color": "#dc2626"
+    },
+    {
+      "id": "gmv6y9lt1f",
+      "name": "Group 8",
+      "notes": "Smoke tests run against staging. Notice the question this step raises: do they pass?",
+      "elements": [
+        "n:Smoke",
+        "e:L_Staging_Smoke_0"
+      ],
+      "color": "#65a30d"
+    },
+    {
+      "id": "gmv6y9ztsg",
+      "name": "Group 9",
+      "notes": "If the smoke tests fail, staging is rolled back. Nothing reaches users.",
+      "elements": [
+        "e:L_Smoke_Rollback_0",
+        "n:Rollback"
+      ],
+      "color": "#9333ea"
+    },
+    {
+      "id": "gmv6ya33qh",
+      "name": "Group 10",
+      "notes": "After the rollback the team is notified, so somebody can look into the failure straight away.",
+      "elements": [
+        "e:L_Rollback_Notify_0",
+        "n:Notify"
+      ],
+      "color": "#475569"
+    },
+    {
+      "id": "gmv6ya6dfi",
+      "name": "Group 11",
+      "notes": "If the smoke tests pass, the change is deployed to production.",
+      "elements": [
+        "e:L_Smoke_Prod_0",
+        "n:Prod"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "gmv6ya9r3j",
+      "name": "Group 12",
+      "notes": "And the pipeline is done. A change goes from push to production without anyone clicking a button.",
+      "elements": [
+        "e:L_Prod_Done_0",
+        "n:Done"
+      ],
+      "color": "#d97706"
+    }
+  ],
+  "references": []
+}

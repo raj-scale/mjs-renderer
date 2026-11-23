@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "base": [
+    "g:title"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Commit",
+      "notes": "A developer commits a change. Everything starts here.",
+      "elements": [
+        "g:step-1"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g2",
+      "name": "Build and test",
+      "notes": "The pipeline builds the change and runs the tests. A failure stops it here.",
+      "elements": [
+        "g:step-2"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "g3",
+      "name": "Deploy",
+      "notes": "If everything passes, the change is deployed.",
+      "elements": [
+        "g:step-3"
+      ],
+      "color": "#059669"
+    }
+  ],
+  "references": []
+}

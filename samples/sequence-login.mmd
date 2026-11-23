@@ -1,0 +1,26 @@
+flowchart TB
+    %% A sequence-diagram style sample: one lane per participant, numbered messages between lanes.
+    %% (The app renders flowcharts only, so this imitates a UML sequence diagram.)
+    subgraph Browser["Browser"]
+        B1[Submit login form]
+        B2[Store token, show dashboard]
+    end
+    subgraph API["API Gateway"]
+        A1[Receive POST /login]
+        A2[Return 200 with token]
+    end
+    subgraph Auth["Auth Service"]
+        S1[Validate credentials]
+        S2[Issue JWT]
+    end
+    subgraph DB["User DB"]
+        D1[(Look up user row)]
+    end
+
+    B1 -->|"1: POST /login"| A1
+    A1 -->|"2: verify(user, password)"| S1
+    S1 -->|"3: SELECT user"| D1
+    D1 -.->|"4: user record"| S1
+    S1 --> S2
+    S2 -.->|"5: signed JWT"| A2
+    A2 -.->|"6: 200 + token"| B2

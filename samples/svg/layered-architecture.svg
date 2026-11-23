@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="Helvetica, Arial, sans-serif" font-size="16">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect id="background" width="800" height="520" fill="#ffffff"/>
+  <text id="title" x="400" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Three-tier web application</text>
+
+  <g id="cloud">
+    <rect x="30" y="60" width="740" height="440" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="48" y="86" fill="#475569" font-weight="bold">Cloud region</text>
+  </g>
+
+  <g id="layer-presentation">
+    <rect x="60" y="100" width="680" height="100" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="76" y="124" fill="#1e40af" font-weight="bold">Presentation</text>
+    <g id="browser">
+      <rect x="120" y="136" width="160" height="48" rx="6" fill="#ffffff" stroke="#2563eb"/>
+      <text x="200" y="165" text-anchor="middle">Browser</text>
+    </g>
+    <g id="mobile-app">
+      <rect x="520" y="136" width="160" height="48" rx="6" fill="#ffffff" stroke="#2563eb"/>
+      <text x="600" y="165" text-anchor="middle">Mobile app</text>
+    </g>
+  </g>
+
+  <g id="layer-service">
+    <rect x="60" y="250" width="680" height="100" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="76" y="274" fill="#166534" font-weight="bold">Service</text>
+    <g id="api-gateway">
+      <rect x="120" y="286" width="160" height="48" rx="6" fill="#ffffff" stroke="#16a34a"/>
+      <text x="200" y="315" text-anchor="middle">API gateway</text>
+    </g>
+    <g id="orders-service">
+      <rect x="520" y="286" width="160" height="48" rx="6" fill="#ffffff" stroke="#16a34a"/>
+      <text x="600" y="315" text-anchor="middle">Orders service</text>
+    </g>
+  </g>
+
+  <g id="layer-data">
+    <rect x="60" y="400" width="680" height="80" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="76" y="424" fill="#92400e" font-weight="bold">Data</text>
+    <g id="database">
+      <ellipse cx="600" cy="452" rx="70" ry="20" fill="#ffffff" stroke="#d97706"/>
+      <text x="600" y="458" text-anchor="middle">Database</text>
+    </g>
+    <g id="cache">
+      <ellipse cx="200" cy="452" rx="70" ry="20" fill="#ffffff" stroke="#d97706"/>
+      <text x="200" y="458" text-anchor="middle">Cache</text>
+    </g>
+  </g>
+
+  <g id="arrows" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+    <path id="a-browser-gateway" d="M200,184 L200,286"/>
+    <path id="a-mobile-orders" d="M600,184 L600,286"/>
+    <path id="a-gateway-orders" d="M280,310 L520,310"/>
+    <path id="a-gateway-cache" d="M200,334 L200,432"/>
+    <path id="a-orders-database" d="M600,334 L600,432"/>
+  </g>
+</svg>

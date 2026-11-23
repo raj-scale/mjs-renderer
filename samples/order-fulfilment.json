@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "gmv6vbana3",
+      "name": "Group 1",
+      "notes": "An order comes in. Everything that follows starts from this moment.",
+      "elements": [
+        "n:Order"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "gmv6vbdcc4",
+      "name": "Group 2",
+      "notes": "First we check that payment is authorised. No money, no order.",
+      "elements": [
+        "e:L_Order_Pay_0",
+        "n:Pay"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "gmv6vbgch5",
+      "name": "Group 3",
+      "notes": "If the payment is declined, we ask the customer for another card...",
+      "elements": [
+        "e:L_Pay_Retry_0",
+        "n:Retry"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "gmv6vc0v26",
+      "name": "Group 4",
+      "notes": "...and send them back to the payment check. This loop repeats until a payment works.",
+      "elements": [
+        "e:L_Retry_Pay_0"
+      ],
+      "color": "#db2777"
+    },
+    {
+      "id": "gmv6w3mvb0",
+      "name": "Group 5",
+      "notes": "Once payment is authorised we check the stock.",
+      "elements": [
+        "e:L_Pay_Stock_0",
+        "n:Stock"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "gmv6w3yep1",
+      "name": "Group 6",
+      "notes": "If every item is in stock, we go straight to picking and packing.",
+      "elements": [
+        "e:L_Stock_Pack_0",
+        "n:Pack"
+      ],
+      "color": "#0891b2"
+    },
+    {
+      "id": "gmv6w4emf2",
+      "name": "Group 7",
+      "notes": "If something is missing we split the order, so what is available can still move.",
+      "elements": [
+        "e:L_Stock_Split_0",
+        "n:Split"
+      ],
+      "color": "#dc2626"
+    },
+    {
+      "id": "gmv6w4jue3",
+      "name": "Group 8",
+      "notes": "The part we have goes on to be packed.",
+      "elements": [
+        "e:L_Split_Pack_0"
+      ],
+      "color": "#65a30d"
+    },
+    {
+      "id": "gmv6w4nwe4",
+      "name": "Group 9",
+      "notes": "The missing part becomes a backorder, and it joins the packing step once stock arrives.",
+      "elements": [
+        "e:L_Split_Backorder_0",
+        "n:Backorder",
+        "e:L_Backorder_Pack_0"
+      ],
+      "color": "#9333ea"
+    },
+    {
+      "id": "gmv6w4t825",
+      "name": "Group 10",
+      "notes": "Everything that is packed is handed to the carrier.",
+      "elements": [
+        "e:L_Pack_Ship_0",
+        "n:Ship"
+      ],
+      "color": "#475569"
+    },
+    {
+      "id": "gmv6w4wgq6",
+      "name": "Group 11",
+      "notes": "The customer gets a tracking email, so they know it is on its way.",
+      "elements": [
+        "e:L_Ship_Track_0",
+        "n:Track"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "gmv6w4zad7",
+      "name": "Group 12",
+      "notes": "And the order is delivered.",
+      "elements": [
+        "e:L_Track_Delivered_0",
+        "n:Delivered"
+      ],
+      "color": "#d97706"
+    }
+  ],
+  "references": []
+}

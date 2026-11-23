@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "gmv6v3ple0",
+      "name": "Group 1",
+      "notes": "This is the start",
+      "elements": [
+        "n:A"
+      ]
+    },
+    {
+      "id": "gmv6v3ufc1",
+      "name": "Group 2",
+      "notes": "This is step 1",
+      "elements": [
+        "e:L_A_B_0",
+        "n:B"
+      ]
+    },
+    {
+      "id": "gmv6v439h2",
+      "name": "Group 3",
+      "notes": "And it ends here",
+      "elements": [
+        "e:L_B_C_0",
+        "n:C"
+      ]
+    }
+  ],
+  "references": []
+}

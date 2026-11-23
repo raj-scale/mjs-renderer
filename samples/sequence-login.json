@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "seq1",
+      "name": "Meet the participants",
+      "notes": "The four players in this exchange: the browser, the API gateway, the auth service and the user database. Each one gets its own lane.",
+      "elements": [
+        "s:Browser",
+        "s:API",
+        "s:Auth",
+        "s:DB"
+      ]
+    },
+    {
+      "id": "seq2",
+      "name": "1. The browser sends the login",
+      "notes": "The user submits the form and the browser POSTs the credentials to the API gateway.",
+      "elements": [
+        "n:B1",
+        "e:L_B1_A1_0",
+        "n:A1"
+      ]
+    },
+    {
+      "id": "seq3",
+      "name": "2. The gateway asks Auth to verify",
+      "notes": "The gateway does no checking itself. It hands the username and password to the auth service.",
+      "elements": [
+        "e:L_A1_S1_0",
+        "n:S1"
+      ]
+    },
+    {
+      "id": "seq4",
+      "name": "3. Auth looks the user up",
+      "notes": "The auth service queries the user database and gets the stored record back (a dashed arrow is a reply).",
+      "elements": [
+        "e:L_S1_D1_0",
+        "n:D1",
+        "e:L_D1_S1_0"
+      ]
+    },
+    {
+      "id": "seq5",
+      "name": "4. Auth issues a token",
+      "notes": "With the record matched, the auth service signs a JWT and returns it to the gateway.",
+      "elements": [
+        "e:L_S1_S2_0",
+        "n:S2",
+        "e:L_S2_A2_0",
+        "n:A2"
+      ]
+    },
+    {
+      "id": "seq6",
+      "name": "5. The browser gets its token",
+      "notes": "The gateway answers 200 with the token; the browser stores it and shows the dashboard.",
+      "elements": [
+        "e:L_A2_B2_0",
+        "n:B2"
+      ]
+    }
+  ],
+  "references": []
+}

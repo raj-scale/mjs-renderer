@@ -1,0 +1,12 @@
+node_modules
+dist
+.vitest
+test-results
+playwright-report
+spike/node_modules
+spike/excalidraw/bundle.js
+playwright.tmp.config.ts
+# A third-party stock-site file whose licence has not been confirmed; keep it out of the public repo
+samples/svg/vecteezy_*
+.DS_Store
+.env*

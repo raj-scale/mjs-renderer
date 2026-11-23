@@ -1,0 +1,17 @@
+flowchart TD
+    A --> B
+    B -- Yes --> C
+    C --> D
+    C --> D
+    D -.-> A
+    subgraph S1[Sub]
+      X --> Y
+    end
+    subgraph S2
+      Z
+      subgraph S3
+        W
+      end
+    end
+    A --> X
+    node-1 --> my_node

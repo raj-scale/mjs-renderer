@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Start and receive",
+      "notes": "Every request begins here. The service starts up and receives the request.",
+      "label": "Entry point",
+      "elements": [
+        "n:A",
+        "n:B",
+        "e:L_A_B_0"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g2",
+      "name": "Validate",
+      "notes": "The first thing we do with it is check the input. Everything after this depends on the answer.",
+      "label": "Is the input valid?",
+      "elements": [
+        "n:C",
+        "e:L_B_C_0"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "g3",
+      "name": "Process the request",
+      "notes": "If the input is valid, the request is processed, and then we ask whether that succeeded.",
+      "label": "Happy path",
+      "elements": [
+        "n:D",
+        "n:F",
+        "e:L_C_D_0",
+        "e:L_D_F_0"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "g4",
+      "name": "Invalid input",
+      "notes": "If the input is not valid, we show the user an error rather than guessing.",
+      "label": "Bad input",
+      "elements": [
+        "n:E",
+        "e:L_C_E_0"
+      ],
+      "color": "#db2777"
+    },
+    {
+      "id": "g5",
+      "name": "Try again",
+      "notes": "The error sends the user back to the start, so they can correct the request and send it again.",
+      "label": "Back to the start",
+      "elements": [
+        "e:L_E_B_0"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "g6",
+      "name": "Success",
+      "notes": "When processing succeeds, the result goes back to the caller.",
+      "label": "Success",
+      "elements": [
+        "n:G",
+        "e:L_F_G_0"
+      ],
+      "color": "#0891b2"
+    },
+    {
+      "id": "g7",
+      "name": "Failure",
+      "notes": "When processing fails, we log the failure for the team and show the same error screen, so the user is never left without an answer.",
+      "label": "Failure is logged",
+      "elements": [
+        "n:H",
+        "e:L_F_H_0",
+        "e:L_H_E_0"
+      ],
+      "color": "#dc2626"
+    },
+    {
+      "id": "g8",
+      "name": "End",
+      "notes": "Either way, the request ends here: with a result, or with a clear error to act on.",
+      "label": "Done",
+      "elements": [
+        "n:I",
+        "e:L_G_I_0"
+      ],
+      "color": "#65a30d"
+    }
+  ],
+  "references": [
+    {
+      "id": "r1",
+      "label": "Request handling guidelines",
+      "url": "https://example.com/guidelines"
+    },
+    {
+      "id": "r2",
+      "label": "Error catalogue",
+      "url": "https://example.com/errors"
+    }
+  ]
+}

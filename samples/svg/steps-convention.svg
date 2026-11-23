@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" font-family="sans-serif" font-size="16">
+  <rect id="background" width="600" height="220" fill="#fff"/>
+  <text id="title" x="300" y="30" text-anchor="middle" font-size="20">CI pipeline</text>
+  <g id="step-1">
+    <rect x="30" y="80" width="140" height="60" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="100" y="116" text-anchor="middle">Commit</text>
+  </g>
+  <g id="step-2">
+    <path d="M170,110 L230,110" stroke="#111" stroke-width="2" fill="none"/>
+    <rect x="230" y="80" width="140" height="60" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+    <text x="300" y="116" text-anchor="middle">Build and test</text>
+  </g>
+  <g id="step-3">
+    <path d="M370,110 L430,110" stroke="#111" stroke-width="2" fill="none"/>
+    <rect x="430" y="80" width="140" height="60" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="500" y="116" text-anchor="middle">Deploy</text>
+  </g>
+</svg>
