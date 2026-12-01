@@ -2,9 +2,11 @@ import { create } from "zustand";
 import { useLibrary } from "../storage/library";
 import { LibraryError } from "../storage/repository";
 import {
-  createGroup, deleteGroup, addToBase, removeFromBase, ensureColors, newId, addReference, updateReference, removeReference, setRevealMode, moveElementsToGroup, removeElementsFromGroup, updateGroup, reorderGroups,
+  createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, addReference, updateReference, removeReference, setRevealMode, removeElementsFromGroup, updateGroup, reorderGroups,
   validateUrl, type ElementKey, type GroupPatch, type Meta, type Presentation,
 } from "../model/presentation";
+import type { Effect, Prop } from "../model/effects";
+import { addSubgroup, deleteNode, findNode, moveItem, moveNode, moveSubtree, renameNode, setNodeTiming, type NodeKind, type Ref } from "../model/tree";
 import { remapKey, remapKeys } from "../model/reconcile";
 
 const signature = (source: string, meta: Meta) => JSON.stringify([source, meta]);
@@ -20,6 +22,8 @@ interface SetupState {
   selection: Set<ElementKey>;
   /** The group being edited. Its elements get a tinted background in the diagram. */
   activeGroupId: string | null;
+  /** The group or subgroup being edited (Phase 29); its group is `activeGroupId`. */
+  activeNodeId: string | null;
   saveError: string | null;
   /** Set when the files changed on disk since they were loaded; the page offers overwrite or reload. */
   conflict: boolean;
@@ -27,15 +31,36 @@ interface SetupState {
   missing: boolean;
   /** Step shown by the preview, or null when editing (everything visible). */
   previewStep: number | null;
+  /** The prop selected on the canvas (Phase 25). */
+  selectedProp: string | null;
 
   load(name: string): Promise<void>;
   isDirty(): boolean;
   setSource(s: string): void;
+  selectProp(id: string | null): void;
+  /** Adds a prop and selects it. */
+  addProp(prop: Prop): void;
+  patchProp(id: string, patch: Record<string, unknown>): void;
+  /** Removes a prop and the effects that targeted it. */
+  deleteProp(id: string): void;
+  addEffect(groupId: string, effect: Effect): void;
+  patchEffect(groupId: string, effectId: string, patch: Partial<Omit<Effect, "id">>): void;
+  deleteEffect(groupId: string, effectId: string): void;
+  moveEffect(groupId: string, from: number, to: number): void;
   /** Swaps in a new SVG and renames the groups' elements by `map` (old key to new key). Unmapped keys stay and become orphans. */
   replaceDiagram(source: string, map: ReadonlyMap<ElementKey, ElementKey>): void;
   select(keys: Iterable<ElementKey>): void;
   /** `keepPreview` changes the active group without changing the step on screen. */
   setActive(groupId: string | null, keepPreview?: boolean): void;
+  /** Edits a group or a subgroup: the diagram follows to its group's step. */
+  setActiveNode(nodeId: string | null, keepPreview?: boolean): void;
+  addSubgroup(parentId: string, kind: NodeKind): void;
+  renameNode(id: string, name: string): void;
+  deleteNode(id: string): void;
+  moveNode(id: string, dir: -1 | 1): void;
+  moveItem(ref: Ref, toId: string, index?: number): void;
+  moveSubtree(id: string, toId: string): void;
+  setNodeTiming(id: string, patch: { timing?: "with" | "after"; delay?: number }): void;
   toggle(key: ElementKey): void;
   addGroup(name: string, keys: ElementKey[]): void;
   /** Adds several groups at once (draft groups); the last one becomes active. */
@@ -63,7 +88,7 @@ interface SetupState {
 
 const initial = {
   status: "idle" as const, loadError: null, name: "", source: "", meta: null, lastModified: 0, saved: "",
-  selection: new Set<ElementKey>(), activeGroupId: null as string | null, saveError: null, conflict: false, missing: false, previewStep: null as number | null,
+  selection: new Set<ElementKey>(), activeGroupId: null as string | null, activeNodeId: null as string | null, saveError: null, conflict: false, missing: false, previewStep: null as number | null, selectedProp: null as string | null,
 };
 
 export const useSetup = create<SetupState>((set, get) => {
@@ -96,6 +121,25 @@ export const useSetup = create<SetupState>((set, get) => {
     },
 
     setSource: (source) => set({ source }),
+    selectProp: (id) => set({ selectedProp: id }),
+    addProp(prop) {
+      // a new prop belongs to the group or effect subgroup being edited, so it appears with it; with none, it is always visible
+      const at = get().activeNodeId;
+      edit((m) => {
+        const added = addProp(m, prop);
+        return at ? moveItem(added, { t: "prop", id: prop.id }, at) : added;
+      });
+      set({ selectedProp: prop.id });
+    },
+    patchProp: (id, patch) => edit((m) => updateProp(m, id, patch)),
+    deleteProp(id) {
+      edit((m) => removeProp(m, id));
+      if (get().selectedProp === id) set({ selectedProp: null });
+    },
+    addEffect: (groupId, effect) => edit((m) => addEffect(m, groupId, effect)),
+    patchEffect: (groupId, effectId, patch) => edit((m) => updateEffect(m, groupId, effectId, patch)),
+    deleteEffect: (groupId, effectId) => edit((m) => removeEffect(m, groupId, effectId)),
+    moveEffect: (groupId, from, to) => edit((m) => moveEffect(m, groupId, from, to)),
     replaceDiagram(source, map) {
       const { meta } = get();
       if (meta) set({ source, meta: remapKeys(meta, map), selection: new Set(), previewStep: null });
@@ -103,10 +147,35 @@ export const useSetup = create<SetupState>((set, get) => {
     select: (keys) => set({ selection: new Set(keys) }),
     // Choosing a group to edit shows the diagram built up to that group's step. Choosing nothing shows it all.
     setActive(groupId, keepPreview = false) {
-      if (keepPreview) return set({ activeGroupId: groupId });
+      if (keepPreview) return set({ activeGroupId: groupId, activeNodeId: groupId });
       const at = get().meta?.groups.findIndex((g) => g.id === groupId) ?? -1;
-      set({ activeGroupId: groupId, previewStep: at >= 0 ? at + 1 : null });
+      set({ activeGroupId: groupId, activeNodeId: groupId, previewStep: at >= 0 ? at + 1 : null });
     },
+    setActiveNode(nodeId, keepPreview = false) {
+      const { meta } = get();
+      const f = meta && nodeId ? findNode(meta, nodeId) : null;
+      if (!f) return get().setActive(null, keepPreview);
+      get().setActive(f.path[0], keepPreview);
+      set({ activeNodeId: nodeId });
+    },
+    addSubgroup(parentId, kind) {
+      const { meta } = get();
+      if (!meta) return;
+      const id = newNodeId();
+      const count = (findNode(meta, parentId)?.node.children ?? []).filter((c) => c.kind === kind).length;
+      edit((m) => addSubgroup(m, parentId, { id, name: kind === "effects" ? `Props ${count + 1}` : `Subgroup ${count + 1}`, kind }));
+      if (get().meta && findNode(get().meta!, id)) set({ activeNodeId: id, activeGroupId: findNode(get().meta!, id)!.path[0] });
+    },
+    renameNode: (id, name) => edit((m) => renameNode(m, id, name.slice(0, 80))),
+    deleteNode(id) {
+      const parent = get().meta ? findNode(get().meta!, id)?.parent?.id ?? null : null;
+      edit((m) => deleteNode(m, id));
+      if (get().activeNodeId === id) set({ activeNodeId: parent });
+    },
+    moveNode: (id, dir) => edit((m) => moveNode(m, id, dir)),
+    moveItem: (ref, toId, index) => edit((m) => moveItem(m, ref, toId, index)),
+    moveSubtree: (id, toId) => edit((m) => moveSubtree(m, id, toId)),
+    setNodeTiming: (id, patch) => edit((m) => setNodeTiming(m, id, patch)),
     toggle: (key) => {
       const next = new Set(get().selection);
       if (!next.delete(key)) next.add(key);
@@ -125,7 +194,7 @@ export const useSetup = create<SetupState>((set, get) => {
       set({ selection: new Set(), previewStep: null });
     },
     addToGroup(groupId, keys) {
-      edit((m) => moveElementsToGroup(m, groupId, keys));
+      edit((m) => moveElementsToNode(m, groupId, keys)); // a group or a subgroup
       set({ selection: new Set() });
     },
     removeFromGroup: (groupId, keys) => edit((m) => removeElementsFromGroup(m, groupId, keys)),

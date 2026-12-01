@@ -4,6 +4,9 @@ import { clampStep } from "../model/playback";
 import { revealScrollTarget, unionRects } from "../model/view";
 import type { DiagramIndex } from "../diagram/elements";
 import { PlaybackChannel, type Snapshot } from "../sync/channel";
+import { allElements } from "../model/tree";
+import { useEffectView } from "./useEffectView";
+import { withoutHidden } from "../model/effects";
 import { StaticDiagram } from "./StaticDiagram";
 import { useRendered } from "./useRendered";
 import { useViewport } from "./useViewport";
@@ -55,7 +58,7 @@ export function PresentationPage() {
           view.setZoomNow(m.presentation.meta.zoom ?? 1);
         }
         setSnapshots((n) => n + 1);
-        setSnap({ presentation: m.presentation, step: m.step, mode: m.mode, layout: m.layout, pen: sanitizePen(m.pen), highlights: m.highlights, flows: m.flows, positions: m.positions });
+        setSnap({ presentation: m.presentation, step: m.step, mode: m.mode, layout: m.layout, pen: sanitizePen(m.pen), highlights: m.highlights, flows: m.flows, positions: m.positions, assets: m.assets, fired: m.fired });
       }
       else if (m.type === "step") setSnap((s) => s && { ...s, step: m.step });
       else if (m.type === "mode") setSnap((s) => s && { ...s, mode: m.mode });
@@ -64,6 +67,8 @@ export function PresentationPage() {
       else if (m.type === "flows") setSnap((s) => s && { ...s, flows: m.flows });
       else if (m.type === "positions") setSnap((s) => s && { ...s, positions: m.positions });
       else if (m.type === "highlight") setSnap((s) => s && { ...s, highlights: m.keys });
+      else if (m.type === "fired") setSnap((s) => s && { ...s, fired: m.fired });
+      else if (m.type === "fxReplay") setFxReplay({ n: m.n, kind: m.kind });
       else if (m.type === "clearDrawings") setClearToken((n) => n + 1);
       else if (m.type === "end") window.close(); // the control screen ended the presentation (works because this window was opened by a script)
       else if (m.type === "view") view.command(m.action);
@@ -110,7 +115,7 @@ export function PresentationPage() {
     const group = snap.presentation.meta.groups[step - 1];
     const all: DOMRect[] = [];
     const nodes: DOMRect[] = [];
-    for (const key of group?.elements ?? []) {
+    for (const key of group ? allElements(group) : []) {
       const entry = idx.elements.get(key);
       for (const el of entry?.els ?? []) {
         const r = el.getBoundingClientRect();
@@ -169,7 +174,14 @@ export function PresentationPage() {
   useEffect(() => {
     const onChange = () => setFullscreen(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", onChange);
-    const key = (e: KeyboardEvent) => (e.key === "f" || e.key === "F") && toggleFullscreen();
+    const key = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "f" || e.key === "F") toggleFullscreen();
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); // the arrows would otherwise scroll the canvas
+        channel.current?.send({ type: "nav", delta: e.key === "ArrowRight" ? 1 : -1 });
+      }
+    };
     const dbl = () => penRef.current.tool === "hand" && toggleFullscreen(); // a double-click while drawing is not a request for fullscreen
     let timer: ReturnType<typeof setTimeout>;
     const move = () => {
@@ -191,10 +203,13 @@ export function PresentationPage() {
   }, []);
 
   const source = snap?.presentation.source ?? null;
-  const { rendered, error } = useRendered(source, 1, snap?.layout ?? "written", snap ? sourceKind(snap.presentation.meta) : "mermaid");
+  const { rendered, error } = useRendered(source, 1, snap?.layout ?? "written", snap ? sourceKind(snap.presentation.meta) : "mermaid", snap?.presentation.meta.props);
+  const [fxReplay, setFxReplay] = useState<{ n: number; kind: "play" | "skip" }>({ n: 0, kind: "play" });
+  const shownStep = snap ? clampStep(snap.step, snap.presentation.meta) : 0;
+  const fxState = useEffectView(snap?.presentation.meta, shownStep, snap?.assets, snap?.mode === "instant", fxReplay, snap?.fired?.[shownStep] ?? NO_FIRED);
   const visible = useMemo(
-    () => (snap ? visibleKeys(snap.presentation.meta, clampStep(snap.step, snap.presentation.meta)) : null),
-    [snap],
+    () => (snap ? withoutHidden(visibleKeys(snap.presentation.meta, shownStep), fxState.hidden) : null),
+    [snap, shownStep, fxState.hidden],
   );
 
   return (
@@ -224,6 +239,7 @@ export function PresentationPage() {
             <StaticDiagram
               rendered={rendered[0]}
               visible={visible}
+              fx={fxState.view}
               mode={snap.mode}
               natural
               scale={view.zoom}
@@ -253,3 +269,5 @@ export function PresentationPage() {
     </div>
   );
 }
+
+const NO_FIRED: string[] = [];

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { allElements, allProps, locate, type Container } from "../model/tree";
+import { GroupTree, NO_HIGHLIGHT, type Highlight } from "./GroupTree";
 import { descendants, draftGroups, parents } from "../diagram/svg/glue";
 import { measureItems } from "../diagram/svg/measure";
 import { useSortable } from "@dnd-kit/sortable";
@@ -14,6 +16,8 @@ import { GroupSortContext } from "./groupSort";
 import { useSetup } from "./useSetup";
 
 interface Props {
+  /** Image prop asset name to a URL for its thumbnail. */
+  thumbs?: Readonly<Record<string, string>>;
   meta: Meta;
   index: DiagramIndex | null;
   recon: Reconciliation | null;
@@ -21,7 +25,7 @@ interface Props {
 }
 
 /** The list of groups in reveal order, with the step preview and reveal style above it. */
-export function GroupPanel({ meta, index, recon, warnings }: Props) {
+export function GroupPanel({ meta, index, recon, warnings, thumbs = {} }: Props) {
   const s = useSetup();
   const selection = [...s.selection];
   const [naming, setNaming] = useState(false);
@@ -42,7 +46,14 @@ export function GroupPanel({ meta, index, recon, warnings }: Props) {
     if (!index || !recon) return;
     s.addGroups(draftGroups(measureItems(index, recon.ungrouped), index.labels ?? new Map()));
   };
-  const emptyIds = meta.groups.filter((g) => g.elements.length === 0).map((g) => g.id);
+  const hl = useMemo(() => highlightFor(meta, s.selection, s.selectedProp), [meta, s.selection, s.selectedProp]);
+  const open = useOpenState(s.name);
+  // Selecting something brings the first row that owns or refers to it into view
+  useEffect(() => {
+    if (hl.owner.size + hl.refs.size === 0) return;
+    document.querySelector<HTMLElement>(".gtree .hl-owner, .gtree .hl-ref")?.scrollIntoView({ block: "nearest" });
+  }, [hl]);
+  const emptyIds = meta.groups.filter((g) => allElements(g).length === 0).map((g) => g.id);
   const impacted = new Map(recon?.impacted.map((i) => [i.groupId, i.missing.length]));
 
   return (
@@ -112,7 +123,10 @@ export function GroupPanel({ meta, index, recon, warnings }: Props) {
 
       <GroupSortContext meta={meta}>
         {meta.groups.map((g, i) => (
-          <GroupCard key={g.id} group={g} index={i} missing={impacted.get(g.id) ?? 0} orderWarnings={warnings.filter((w) => w.groupId === g.id).length} />
+          <div key={g.id} className="group-block">
+            <GroupCard group={g} index={i} missing={impacted.get(g.id) ?? 0} orderWarnings={warnings.filter((w) => w.groupId === g.id).length} open={hasTree(g) ? open.isOpen(g.id, true) : null} onToggle={() => open.toggle(g.id, true)} hl={hl} />
+            {hasTree(g) && open.isOpen(g.id, true) && <GroupTree meta={meta} group={g} groupIndex={i} index={index} thumbs={thumbs} hl={hl} openState={open} />}
+          </div>
         ))}
       </GroupSortContext>
     </div>
@@ -151,10 +165,14 @@ interface CardProps {
   index: number;
   missing: number;
   orderWarnings: number;
+  /** Whether the group's tree is shown, or null when the group has no subgroups or props (nothing to open). */
+  open: boolean | null;
+  onToggle(): void;
+  hl: Highlight;
 }
 
 /** One group in the list. Drag the handle to move it; click it to edit it in the group editor. */
-function GroupCard({ group: g, index: i, missing, orderWarnings }: CardProps) {
+function GroupCard({ group: g, index: i, missing, orderWarnings, open, onToggle, hl }: CardProps) {
   const s = useSetup();
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: g.id });
   const color = colorOf(g, i);
@@ -162,7 +180,7 @@ function GroupCard({ group: g, index: i, missing, orderWarnings }: CardProps) {
   return (
     <div
       ref={setNodeRef}
-      className={`group compact${missing ? " impacted" : ""}${active ? " active" : ""}`}
+      className={`group compact${missing ? " impacted" : ""}${active ? " active" : ""}${hl.owner.has(g.id) ? " hl-owner" : ""}${hl.refs.has(g.id) ? " hl-ref" : ""}`}
       style={{
         borderLeftColor: color,
         ["--gc" as string]: color,
@@ -174,6 +192,7 @@ function GroupCard({ group: g, index: i, missing, orderWarnings }: CardProps) {
       }}
       data-testid={`group-${i}`}
       data-group-id={g.id}
+      data-node-id={g.id}
       aria-current={active ? "true" : undefined}
       onClick={() => s.setActive(g.id)}
     >
@@ -185,6 +204,7 @@ function GroupCard({ group: g, index: i, missing, orderWarnings }: CardProps) {
         {...attributes}
         {...listeners}
       >⠿</button>
+      {open !== null && <button className="disc" aria-label={`${open ? "Collapse" : "Expand"} the contents of group ${i + 1}`} aria-expanded={open} onClick={(e) => { e.stopPropagation(); onToggle(); }}>{open ? "▾" : "▸"}</button>}
       <span className="num">{i + 1}.</span>
       <button className="gname" aria-label={`Edit group ${i + 1}: ${displayName(g, i)}`} onClick={() => s.setActive(g.id)}>{displayName(g, i)}</button>
       <span className="badges">
@@ -192,8 +212,9 @@ function GroupCard({ group: g, index: i, missing, orderWarnings }: CardProps) {
         {g.notes.trim() && <span className="badge" title="Has narration" aria-label="Has narration">✎</span>}
         {missing > 0 && <span className="badge bad" title={`${missing} missing element${missing > 1 ? "s" : ""}`}>⚠ {missing} missing</span>}
         {orderWarnings > 0 && <span className="badge warn" title="An edge or child appears before what it connects to">⚠ order</span>}
-        <span className="count" title="Elements in this group">{g.elements.length}</span>
-        {g.elements.length === 0 && (
+        {(g.children?.length || g.props?.length) ? <span className="count sub" title="Subgroups and props in this group">{countNodesBelow(g)} sub · {allProps(g).length} props</span> : null}
+        <span className="count" title="Elements in this group">{allElements(g).length}</span>
+        {allElements(g).length === 0 && (
           <button
             className="small"
             aria-label={`Delete empty group ${i + 1}`}
@@ -204,4 +225,43 @@ function GroupCard({ group: g, index: i, missing, orderWarnings }: CardProps) {
       </span>
     </div>
   );
+}
+
+/** A group has something to open when it has subgroups or props (its plain element list is in the editor). */
+const hasTree = (g: Group) => !!(g.children?.length || g.props?.length);
+const countNodesBelow = (n: Container): number => (n.children ?? []).reduce((c, k) => c + 1 + countNodesBelow(k), 0);
+
+/** The nodes and leaves that own or refer to what is selected, so their rows can be marked. */
+export function highlightFor(meta: Meta, selection: ReadonlySet<string>, selectedProp: string | null): Highlight {
+  const owner = new Set<string>(), refs = new Set<string>(), anc = new Set<string>();
+  if (selection.size === 0 && !selectedProp) return NO_HIGHLIGHT;
+  const add = (ref: Parameters<typeof locate>[1], leaf: string) => {
+    const loc = locate(meta, ref);
+    if (loc.owner) { owner.add(loc.owner[loc.owner.length - 1]); owner.add(leaf); }
+    loc.refs.forEach((r) => refs.add(r.nodeId));
+    loc.ancestors.forEach((a) => anc.add(a));
+  };
+  selection.forEach((key) => add({ t: "element", key }, `el:${key}`));
+  if (selectedProp) add({ t: "prop", id: selectedProp }, `prop:${selectedProp}`);
+  return { owner, refs, anc };
+}
+
+/** Which tree nodes are open, remembered for this presentation in this browser. A node not mentioned is open. */
+function useOpenState(name: string) {
+  const key = `dp.treeClosed:${name}`;
+  const read = (): Set<string> => {
+    try { return new Set(JSON.parse(localStorage.getItem(key) ?? "[]") as string[]); } catch { return new Set(); }
+  };
+  const [closed, setClosed] = useState<Set<string>>(read);
+  useEffect(() => setClosed(read()), [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return {
+    isOpen: (id: string, def: boolean) => (closed.has(id) ? false : def),
+    toggle: (id: string, def: boolean) => {
+      const next = new Set(closed);
+      if (next.has(id)) next.delete(id);
+      else if (def) next.add(id);
+      setClosed(next);
+      try { localStorage.setItem(key, JSON.stringify([...next])); } catch { /* not remembered */ }
+    },
+  };
 }

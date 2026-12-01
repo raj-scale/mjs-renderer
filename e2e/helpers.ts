@@ -81,7 +81,7 @@ export async function diskFiles(page: Page) {
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle("e2e-library");
     const out: Record<string, string> = {};
     for await (const [name, h] of (dir as unknown as { entries(): AsyncIterable<[string, FileSystemFileHandle]> }).entries()) {
-      out[name] = await (await h.getFile()).text();
+      if (h.kind === "file") out[name] = await (await h.getFile()).text(); // an assets folder is not a file
     }
     return out;
   });

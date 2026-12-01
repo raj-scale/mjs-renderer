@@ -1,3 +1,4 @@
+import { drawProps, reducedMotion, type EffectView } from "./propLayer";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { applyVisibility, type RevealMode } from "../diagram/apply";
 import type { DiagramIndex } from "../diagram/elements";
@@ -21,11 +22,13 @@ interface Props {
   flows?: Readonly<Record<ElementKey, FlowStyle>>;
   /** Nodes moved from where the layout put them (E5-S13); arrows and labels follow. */
   offsets?: Offsets;
+  /** Props (text and images) and the effects arriving with this step, drawn into the diagram (Phase 24). */
+  fx?: EffectView;
   onIndex?(index: DiagramIndex): void;
 }
 
 /** A read-only diagram that shows the elements revealed so far. Used by the player screens. */
-export function StaticDiagram({ rendered, visible, mode, natural = false, scale = 1, highlighted, flows, offsets, onIndex }: Props) {
+export function StaticDiagram({ rendered, visible, mode, natural = false, scale = 1, highlighted, flows, offsets, fx, onIndex }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const onIndexRef = useRef(onIndex);
@@ -89,6 +92,13 @@ export function StaticDiagram({ rendered, visible, mode, natural = false, scale 
     }
     return () => added.forEach((d) => d.remove());
   }, [index, flows, visible, offsets]);
+
+  // Props and their effects. Redrawn when the step changes; an animation plays only for a forward step (`fx.arriving`).
+  useEffect(() => {
+    const svg = host.current?.querySelector("svg") as SVGSVGElement | null;
+    if (!index || !svg || !fx) return;
+    return drawProps(svg, fx, !reducedMotion() && mode === "animated");
+  }, [index, fx, mode]);
 
   return <div ref={host} className="static-diagram" />;
 }

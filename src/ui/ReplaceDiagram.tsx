@@ -4,6 +4,7 @@ import { sanitizeSvg } from "../diagram/svg/sanitize";
 import { fingerprints } from "../diagram/svg/fingerprint";
 import { matchUnits, type MatchResult } from "../diagram/svg/match";
 import type { Meta } from "../model/presentation";
+import { allElements } from "../model/tree";
 import { Modal } from "./Modal";
 
 interface Report extends MatchResult {
@@ -48,7 +49,7 @@ export function ReplaceDiagram({ oldSource, meta, onApply, onClose }: {
       const before = measure(oldSource), after = measure(source);
       const result = matchUnits(before.fps, after.fps);
       const groupOf = new Map<string, string>();
-      meta.groups.forEach((g, i) => g.elements.forEach((k) => groupOf.set(k, g.name || `Group ${i + 1}`)));
+      meta.groups.forEach((g, i) => allElements(g).forEach((k) => groupOf.set(k, g.name || `Group ${i + 1}`)));
       meta.base?.forEach((k) => groupOf.set(k, "always visible"));
       // Only elements that a group (or the base) uses matter to the author; an unused lost element changes nothing.
       const lostNames = result.lost.filter((k) => groupOf.has(k)).map((k) => `${before.labels.get(k) ?? k} (${groupOf.get(k)})`);

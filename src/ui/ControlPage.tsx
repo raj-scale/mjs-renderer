@@ -9,6 +9,10 @@ import { activeGroup, clampStep, groupStates } from "../model/playback";
 import { displayName, roundZoom, setSavedPositions, setSavedZoom, sourceKind, type Meta, type Presentation } from "../model/presentation";
 import { BASE_ID, reconcile } from "../model/reconcile";
 import { visibleKeys } from "../model/reveal";
+import { allEffects, allElements } from "../model/tree";
+import { useAssetBlobs } from "./useAssetBlobs";
+import { useEffectView } from "./useEffectView";
+import { effectProblems, isElementTarget, withoutHidden } from "../model/effects";
 import { useLibrary } from "../storage/library";
 import { PlaybackChannel } from "../sync/channel";
 import { colorOf } from "./colors";
@@ -73,7 +77,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   };
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const [audienceIndex, setAudienceIndex] = useState<DiagramIndex | null>(null);
-  const { rendered, error } = useRendered(presentation.source, 2, layout, sourceKind(presentation.meta));
+  const { rendered, error } = useRendered(presentation.source, 2, layout, sourceKind(presentation.meta), presentation.meta.props);
   const caps = rendered?.[0].capabilities ?? DEFAULT_CAPABILITIES; // what this kind of diagram supports
   const canRepositionRef = useRef(caps.reposition);
   canRepositionRef.current = caps.reposition;
@@ -85,7 +89,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   // follow the step, so the earlier group's are gone as soon as the next group appears. Hand-made ones are kept as they are.
   const [autoHighlight, setAutoHighlight] = useState(false);
   const [autoArrows, setAutoArrows] = useState(false);
-  const newest = activeGroup(meta, step)?.elements ?? [];
+  const activeNow = activeGroup(meta, step);
+  const newest = activeNow ? allElements(activeNow) : [];
   const effectiveHighlights = useMemo(
     () => [...new Set([...highlights, ...(autoHighlight ? newest : [])])],
     [highlights, autoHighlight, newest.join("\n")], // eslint-disable-line react-hooks/exhaustive-deps
@@ -101,8 +106,12 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   const [positions, setPositions] = useState<Record<string, { dx: number; dy: number }>>({});
   const positionsRef = useRef(positions);
   positionsRef.current = positions;
-  const state = useRef({ presentation, step, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions });
-  state.current = { presentation, step, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions };
+  const { blobs: assets, missing: missingAssets } = useAssetBlobs(presentation.name, meta.props);
+  // Click-triggered effects the presenter has fired, remembered per step so that going back shows what was already done
+  const [firedAt, setFiredAt] = useState<Record<number, string[]>>({});
+  const fired = useMemo(() => firedAt[step] ?? [], [firedAt, step]);
+  const state = useRef({ presentation, step, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions, assets, fired: firedAt });
+  state.current = { presentation, step, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions, assets, fired: firedAt };
   useEffect(() => {
     channel.current?.send({ type: "positions", positions });
   }, [positions]);
@@ -140,6 +149,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     channel.current = ch;
     ch.listen((m) => {
       if (m.type === "hello") snapshot();
+      else if (m.type === "nav") navRef.current(m.delta);
       else if (m.type === "zoom") setAudienceZoom(m.zoom);
       else if (m.type === "viewport") setAudienceView({ zoom: m.zoom, w: m.w, h: m.h, cx: m.cx, cy: m.cy });
     });
@@ -164,6 +174,9 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   );
   const stepRef = useRef(step);
   stepRef.current = step;
+  // an arrow key pressed in the presentation window moves the step, as on this screen (only once the presentation is playable)
+  const navRef = useRef<(d: 1 | -1) => void>(() => undefined);
+  navRef.current = (d) => ready && go(stepRef.current + d);
   const next = () => go(stepRef.current + 1);
   const prev = () => go(stepRef.current - 1);
 
@@ -362,7 +375,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     return norm(positions) === norm(savedHere);
   })();
   // a window that reloads later asks for a snapshot, which must carry the zoom just saved
-  useEffect(() => snapshot(), [presentation, snapshot]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => snapshot(), [presentation, assets, snapshot]); // eslint-disable-line react-hooks/exhaustive-deps
   const percent = (z: number) => `${Math.round(z * 100)}%`;
   const canSaveZoom = windowOpen && audienceZoom !== null && roundZoom(audienceZoom) !== (savedZoom ?? 1);
 
@@ -380,7 +393,22 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     }
   };
 
-  const visibleNow = useMemo(() => visibleKeys(meta, step), [meta, step]);
+  const fxProblems = useMemo(() => (index ? effectProblems(meta, new Set(index.elements.keys())) : []), [meta, index]);
+  const [fxReplay, setFxReplay] = useState<{ n: number; kind: "play" | "skip" }>({ n: 0, kind: "play" });
+  const replayEffects = (kind: "play" | "skip") => {
+    const next = { n: fxReplay.n + 1, kind };
+    setFxReplay(next);
+    channel.current?.send({ type: "fxReplay", ...next });
+  };
+  const fire = (id: string) => {
+    if (fired.includes(id)) return;
+    const next = { ...firedAt, [step]: [...fired, id] };
+    setFiredAt(next);
+    channel.current?.send({ type: "fired", fired: next });
+  };
+  const stepEffects = activeNow ? allEffects(activeNow) : [];
+  const fxState = useEffectView(meta, step, assets, mode === "instant", fxReplay, fired);
+  const visibleNow = useMemo(() => withoutHidden(visibleKeys(meta, step), fxState.hidden), [meta, step, fxState.hidden]);
   const states = groupStates(meta, step);
   const active = activeGroup(meta, step);
 
@@ -442,6 +470,12 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
 
       {error && <div className="error" role="alert">{error}</div>}
 
+      {(missingAssets.length > 0 || fxProblems.length > 0) && (
+        <div className="fx-warning" role="status" data-testid="fx-warning">
+          {missingAssets.length > 0 && <p>These images are not in the presentation's assets folder, so they are not shown: {missingAssets.join(", ")}.</p>}
+          {fxProblems.map((p) => <p key={p.effectId}>An effect of "{meta.groups.find((g) => g.id === p.groupId)?.name}": {p.message}</p>)}
+        </div>
+      )}
       {recon && !ready && (
         <div className="blocked" role="alert" data-testid="blocked">
           <strong>This presentation can't be played yet.</strong>
@@ -476,7 +510,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
                 const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-dp-key]"); // not e.target: panning captures the pointer
                 setElementMenu(hit ? { key: hit.getAttribute("data-dp-key")!, x: e.clientX, y: e.clientY } : null);
               }} tabIndex={0} role="region" aria-label="What the audience sees (scrollable)">
-              {rendered && <StaticDiagram rendered={rendered[1]} visible={visibleNow} mode={mode} natural={matching} scale={scale} highlighted={highlightSet} flows={effectiveFlows} offsets={positions} onIndex={setAudienceIndex} />}
+              {rendered && <StaticDiagram rendered={rendered[1]} visible={visibleNow} fx={fxState.view} mode={mode} natural={matching} scale={scale} highlighted={highlightSet} flows={effectiveFlows} offsets={positions} onIndex={setAudienceIndex} />}
               <GroupLabelLayer index={audienceIndex} group={active} color={active ? colorOf(active, step - 1) : "#2563eb"} />
             </div>
           </div>
@@ -633,6 +667,18 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
         </Modal>
       )}
 
+      {stepEffects.length > 0 && (
+        <div className="fx-strip" data-testid="fx-strip">
+          <span>Effects at this step: {stepEffects.filter((e) => e.trigger !== "click").map((e) => `${EFFECT_WORDS[e.type]} ${targetName(e.target, meta, audienceIndex)}`).join(", ") || "none that start by themselves"}.</span>
+          {stepEffects.filter((e) => e.trigger === "click").map((e) => (
+            <button key={e.id} className="small primary" disabled={fired.includes(e.id)} onClick={() => fire(e.id)} data-testid="fx-fire" title="Waits for your click">
+              {fired.includes(e.id) ? "✓" : "▶"} {EFFECT_WORDS[e.type]} {targetName(e.target, meta, audienceIndex)}
+            </button>
+          ))}
+          <button className="small" onClick={() => replayEffects("play")} data-testid="fx-replay">Replay effects</button>
+          <button className="small" onClick={() => replayEffects("skip")} data-testid="fx-skip" title="Finish any effect that is still running">Skip animation</button>
+        </div>
+      )}
       <footer>
         <button disabled={!ready || step === 0} onClick={prev}>◀ Previous</button>
         <span data-testid="step-label">{step === 0 ? "Not started" : `Step ${step} of ${meta.groups.length}`}</span>
@@ -640,4 +686,14 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
       </footer>
     </div>
   );
+}
+
+
+const EFFECT_WORDS = { type: "type out", pop: "pop up", show: "fade in", hide: "fade out" } as const;
+
+/** A readable name for what an effect acts on: a prop's text or file, or the diagram element's label. */
+function targetName(target: string, meta: Meta, index: DiagramIndex | null): string {
+  if (isElementTarget(target)) return index ? describeKey(target, index) : target;
+  const p = meta.props?.find((x) => x.id === target);
+  return p ? (p.kind === "text" ? `"${p.text.split("\n")[0].slice(0, 24)}"` : p.asset) : target;
 }

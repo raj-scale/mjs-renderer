@@ -1,3 +1,4 @@
+import { allElements, renameElements } from "./tree";
 import type { ElementKey, Meta } from "./presentation";
 
 export interface Reconciliation {
@@ -16,9 +17,9 @@ export function reconcile(meta: Meta, current: ReadonlySet<ElementKey>): Reconci
   const grouped = new Set<ElementKey>(meta.base); // the always-visible base needs no group
   const impacted: Reconciliation["impacted"] = [];
   for (const g of meta.groups) {
-    const missing = g.elements.filter((k) => !current.has(k));
+    const missing = allElements(g).filter((k) => !current.has(k));
     if (missing.length) impacted.push({ groupId: g.id, missing });
-    g.elements.forEach((k) => grouped.add(k));
+    allElements(g).forEach((k) => grouped.add(k));
   }
   const baseMissing = (meta.base ?? []).filter((k) => !current.has(k));
   if (baseMissing.length) impacted.push({ groupId: BASE_ID, missing: baseMissing });
@@ -29,10 +30,9 @@ export function reconcile(meta: Meta, current: ReadonlySet<ElementKey>): Reconci
 
 /** Replaces a missing key with an ungrouped one, keeping group membership and position. */
 export function remapKey(meta: Meta, oldKey: ElementKey, newKey: ElementKey): Meta {
-  return {
-    ...meta,
-    groups: meta.groups.map((g) => ({ ...g, elements: g.elements.map((k) => (k === oldKey ? newKey : k)) })),
-  };
+  const renamed = renameElements(meta, new Map([[oldKey, newKey]]));
+  // a single rename keeps duplicates out the same way remapKeys does; the always-visible list is not touched here
+  return { ...renamed, base: meta.base } as Meta;
 }
 
 /**
@@ -41,10 +41,10 @@ export function remapKey(meta: Meta, oldKey: ElementKey, newKey: ElementKey): Me
  * if they did, the duplicate is dropped so a key still belongs to one group at most.
  */
 export function remapKeys(meta: Meta, map: ReadonlyMap<ElementKey, ElementKey>): Meta {
-  const seen = new Set<ElementKey>();
-  const rename = (keys: readonly ElementKey[]) => keys.map((k) => map.get(k) ?? k).filter((k) => !seen.has(k) && !!seen.add(k));
-  const groups = meta.groups.map((g) => ({ ...g, elements: rename(g.elements) }));
-  const next: Meta = { ...meta, groups };
-  if (meta.base) next.base = rename(meta.base);
+  const next: Meta = renameElements(meta, map);
+  if (meta.base) {
+    const seen = new Set(next.groups.flatMap(allElements)); // a key still belongs to one place: a group wins over the base
+    next.base = meta.base.map((k) => map.get(k) ?? k).filter((k) => !seen.has(k) && !!seen.add(k));
+  }
   return next;
 }

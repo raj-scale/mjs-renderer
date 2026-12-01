@@ -7,9 +7,10 @@ test("elements show their group number and badges follow the preview", async ({ 
   await seedPresentation(page, "badges", SAMPLE, SAMPLE_GROUPS);
   await page.goto("/#/setup/badges");
   const badge =(key: string) => page.locator(`[data-badge-for="${key}"] text`);
-  await expect(badge("n:A")).toHaveText("1");
-  await expect(badge("n:C")).toHaveText("2");
-  await expect(badge("e:L_G_I_0")).toHaveText("8");
+  // a badge shows the item's number path: the group, then its place in the group (Phase 29)
+  await expect(badge("n:A")).toHaveText(/^1\.\d+$/);
+  await expect(badge("n:C")).toHaveText(/^2\.\d+$/);
+  await expect(badge("e:L_G_I_0")).toHaveText(/^8\.\d+$/);
   await expect(page.locator("[data-badge-for]")).toHaveCount(SAMPLE_GROUPS.flat().length);
 });
 
@@ -50,10 +51,10 @@ test("dragging an element or its badge onto a group card moves it to that group"
   const num = (key: string) => page.locator(`[data-badge-for="${key}"] text`);
 
   await drag(page.locator('.diagram [data-dp-key="n:B"] rect, .diagram [data-dp-key="n:B"] polygon').first(), "group-4"); // the element
-  await expect(num("n:B")).toHaveText("5");
+  await expect(num("n:B")).toHaveText(/^5\.\d+$/);
   await expect(page.getByRole("menu")).toHaveCount(0);
 
   await drag(page.locator('[data-badge-for="n:E"]'), "group-0"); // its badge
-  await expect(num("n:E")).toHaveText("1");
+  await expect(num("n:E")).toHaveText(/^1\.\d+$/);
   await expect(page.getByRole("menu")).toHaveCount(0);
 });

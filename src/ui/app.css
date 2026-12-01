@@ -237,7 +237,7 @@ html:has(.present) { scrollbar-width: none; }
 .ed-tools .check input { width: 15px; height: 15px; margin: 0; }
 .ed-sep { width: 1px; height: 22px; background: #dde1e7; margin: 0 2px; }
 
-.ed-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 14px; flex: 1; min-height: 0; align-items: stretch; }
+.ed-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); grid-template-rows: minmax(210px, 1fr) auto auto; gap: 14px; flex: 1 0 auto; min-height: 0; align-items: stretch; } /* the panel scrolls when the structure and effects rows need room; the narration row keeps its height */
 .ed-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
 .ed-card { background: #f8fafc; border: 1px solid #e3e8ef; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; min-height: 0; }
 .ed-labelcard { flex: none; } /* never squeezed: the column scrolls instead */
@@ -388,3 +388,93 @@ body.dragging-elements { cursor: grabbing; user-select: none; }
 .svg-import textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 12px; }
 fieldset.kind { border: 0; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; }
 fieldset.kind legend { padding: 0; font-weight: 600; }
+.control .fx-warning { background: #fffbeb; border: 1px solid #f3d27a; color: #6b4a00; margin: 8px 16px 0; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+.control .fx-warning p { margin: 4px 0; }
+
+/* Props and effects (Phase 25) */
+.props-panel { display: flex; flex-direction: column; gap: 8px; }
+.props-panel .prop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.props-panel .prop-list button { width: 100%; text-align: left; }
+.props-panel .prop-list button.on { border-color: #2563eb; background: #eff6ff; }
+.props-panel .prop-form { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #dde1e7; padding-top: 8px; }
+.props-panel .prop-form textarea, .props-panel .prop-form input[type="text"], .props-panel .prop-form label > input:not([type]) { width: 100%; box-sizing: border-box; }
+.props-panel .prop-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.props-panel .prop-num { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #4b5563; }
+.props-panel .prop-num input[type="number"] { width: 72px; }
+.effects { grid-column: 1 / -1; border: 1px solid #dde1e7; border-radius: 8px; padding: 8px 10px; background: #fafbfc; }
+.effects .fx-head { display: flex; align-items: center; gap: 10px; }
+.effects .fx-head h3 { margin: 0; font-size: 14px; }
+.effects .fx-head .hint { flex: 1; font-size: 12px; color: #6b7280; }
+.effects .fx-list { margin: 6px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.effects .fx-list li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.effects .fx-num { font-size: 12px; color: #4b5563; display: inline-flex; align-items: center; gap: 4px; }
+.effects .fx-num input { width: 60px; }
+.effects .fx-click { font-size: 12px; color: #374151; }
+.effects .fx-buttons { display: inline-flex; gap: 2px; }
+.effects .fx-problem { flex-basis: 100%; font-size: 12px; color: #8a4b00; }
+.effects .fx-add { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.control .fx-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 16px 6px; padding: 6px 10px; border: 1px solid #dde1e7; border-radius: 6px; background: #f8fafc; font-size: 13px; color: #374151; }
+.control .fx-strip span { flex: 1; min-width: 200px; }
+
+/* The group tree (Phase 29). Element subgroups are flat rows in the group's colour; prop groups are rounded violet cards with a strip of previews. */
+.group-block { margin-bottom: 8px; }
+.group-block > .group { margin-bottom: 0; }
+.group .disc, .gtree .disc { border: 0; background: none; width: 20px; height: 20px; padding: 0; cursor: pointer; font-size: 12px; color: #475569; flex: none; }
+.group.hl-owner, .group.hl-ref { outline: 2px solid #db2777; outline-offset: 1px; }
+.group.hl-ref { outline-style: dashed; }
+.group .count.sub { background: #f5f3ff; color: #5b21b6; border-radius: 10px; padding: 0 6px; }
+.gtree { list-style: none; margin: 4px 0 0 18px; padding: 0 0 0 8px; border-left: 2px solid #e5e7eb; font-size: 12px; }
+.gtree ul.kids { list-style: none; margin: 2px 0 0 14px; padding: 0 0 0 6px; border-left: 2px solid #eef0f3; }
+.gtree .lnum { font-variant-numeric: tabular-nums; color: #475569; font-size: 11px; min-width: 2.2em; flex: none; }
+.gtree li:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+/* leaves */
+.gtree .leaf { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 4px; cursor: pointer; margin: 1px 0; }
+.gtree .leaf.el:hover { background: #f1f5f9; }
+.gtree .leaf .icon { color: var(--gc, #475569); width: 1.2em; text-align: center; flex: none; }
+.gtree .leaf .lname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gtree .leaf.sel { background: #eff6ff; }
+.gtree .leaf.prop { border: 1px solid #ddd6fe; border-radius: 10px; background: #faf5ff; padding: 3px 8px 3px 6px; margin: 3px 0; }
+.gtree .leaf.prop.sel { border-color: #7c3aed; background: #f3e8ff; }
+.gtree .leaf .effs { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; justify-content: flex-end; }
+.gtree .thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd6fe; background: #fff; flex: none; }
+.gtree .thumb.big { width: 34px; height: 34px; }
+.gtree .thumb.none { display: inline-flex; align-items: center; justify-content: center; color: #7c3aed; }
+.gtree .tbox { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #ddd6fe; border-radius: 6px; background: #fff; padding: 1px 6px 1px 3px; max-width: 150px; font-size: 11px; min-height: 22px; box-sizing: border-box; }
+.gtree .tbox b { color: #fff; background: #7c3aed; border-radius: 3px; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex: none; }
+.gtree .tbox span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gtree .tbox.big { min-height: 28px; max-width: 170px; }
+.gtree .chip { display: inline-block; font-size: 11px; border: 1px solid #c4b5fd; border-radius: 999px; padding: 0 7px; background: #fff; color: #4c1d95; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.gtree .chip i { color: #6d28d9; font-style: normal; }
+.gtree .chip.when { color: #475569; border-color: #cbd5e1; }
+/* element subgroup: a flat row with a straight edge */
+.gtree .node { margin: 3px 0; }
+.gtree .node.elements { border-left: 3px solid var(--gc, #2563eb); padding: 2px 0 2px 6px; background: transparent; }
+.gtree .node .nhead { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.gtree .node .marker { flex: none; }
+.gtree .node .marker.sq { width: 10px; height: 10px; background: var(--gc, #2563eb); }
+.gtree .node .nname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gtree .node .count { margin-left: auto; color: #475569; }
+.gtree .node.elements.active > .nhead .nname { text-decoration: underline; text-decoration-color: var(--gc, #2563eb); text-underline-offset: 3px; }
+/* prop group: a rounded violet card with a dashed border, a bolt and a strip of previews */
+.gtree .node.fx { border: 1.5px dashed #a78bfa; border-radius: 16px; background: #f5f3ff; padding: 5px 10px 6px; }
+.gtree .node.fx .marker.bolt { color: #7c3aed; font-size: 13px; line-height: 1; }
+.gtree .node.fx.active { border-style: solid; border-color: #7c3aed; box-shadow: 0 0 0 2px #ddd6fe; }
+.gtree .node .strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 5px 0 0 26px; min-height: 0; }
+.gtree .node.fx ul.kids { border-left-color: #ddd6fe; }
+/* highlighting: an owner is solid, a node that refers to the selection is dashed, the path to them is soft */
+.gtree .hl-owner { outline: 2px solid #db2777; outline-offset: 1px; }
+.gtree .hl-ref { outline: 2px dashed #db2777; outline-offset: 1px; }
+.gtree .hl-anc > .nhead { background: #fdf2f8; }
+.gtree [data-drop-target] { outline: 2px solid #2563eb; outline-offset: 1px; background-color: #eff6ff; }
+/* the subgroup controls in the group editor */
+.nodebar { grid-column: 1 / -1; border: 1px solid #dde1e7; border-radius: 8px; padding: 6px 10px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.nodebar .nb-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nodebar h3 { margin: 0; font-size: 14px; }
+.nodebar .nb-path { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 12px; }
+.nodebar .nb-path button.on { border-color: #2563eb; background: #eff6ff; }
+.nodebar .nb-name { display: flex; align-items: center; gap: 6px; font-size: 12px; flex: 1 1 200px; }
+.nodebar .nb-name input { flex: 1; min-width: 120px; }
+.nodebar .nb-timing { font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+.nodebar .nb-timing input { width: 60px; }
+.nodebar .nb-move { display: inline-flex; gap: 4px; margin-left: auto; }
+.gtree { user-select: none; }

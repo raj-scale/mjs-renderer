@@ -24,7 +24,7 @@ export interface Loaded {
   lastModified: number;
 }
 
-export type LibraryErrorCode = "name-invalid" | "name-taken" | "not-found" | "missing-source" | "unreadable" | "conflict";
+export type LibraryErrorCode = "name-invalid" | "name-taken" | "not-found" | "missing-source" | "unreadable" | "conflict" | "asset-invalid";
 
 export class LibraryError extends Error {
   constructor(public code: LibraryErrorCode, message: string) {
@@ -44,6 +44,13 @@ export interface LibraryRepository {
   create(p: Presentation): Promise<number>;
   /** Overwrites an existing presentation. Throws "conflict" if the files changed since `expectedLastModified`. */
   save(p: Presentation, expectedLastModified: number): Promise<number>;
-  /** Removes both files. Deleting something that does not exist is not an error. */
+  /** Removes the presentation's files and its assets folder. Deleting something that does not exist is not an error. */
   delete(name: string): Promise<void>;
+  /** The image files a presentation holds for its props (Phase 24); empty when there are none. */
+  listAssets(name: string): Promise<string[]>;
+  /** Throws "not-found" when the presentation or the file does not exist. */
+  readAsset(name: string, file: string): Promise<Blob>;
+  /** Stores an image, replacing one of the same name. Throws "asset-invalid" for a bad name, size or content, "not-found" for no such presentation. */
+  writeAsset(name: string, file: string, data: Blob): Promise<void>;
+  deleteAsset(name: string, file: string): Promise<void>;
 }

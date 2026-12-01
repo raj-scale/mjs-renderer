@@ -49,8 +49,10 @@ for (const size of [{ width: 1800, height: 1000 }, { width: 1500, height: 900 },
       expect(Math.round((await e.getByRole("button", { name: b }).boundingBox())!.height), b).toBe(34);
     }
 
-    // everything can be reached: scroll to the bottom and the elements are there
+    // everything can be reached: scroll to the bottom and the effects are there, and scrolling to the elements shows them
     await e.evaluate((el) => el.scrollTo(0, 99999));
+    await expect(e.getByTestId("effects-editor")).toBeInViewport();
+    await e.getByTestId("editor-elements").scrollIntoViewIfNeeded();
     await expect(e.getByTestId("editor-elements")).toBeVisible();
     await expect(e.getByRole("button", { name: /^Remove .* from group$/ }).first()).toBeInViewport();
   });

@@ -7,12 +7,15 @@ import { describeKey } from "./describe";
 import { paintElement } from "./paint";
 import { isStrokeOnly } from "../diagram/svg/units";
 import { unionRect } from "../diagram/geometry";
+import type { Prop } from "../model/effects";
+import { drawProps, type EffectView } from "./propLayer";
+import { drawPropEditor } from "./propEditor";
 
 export interface Decoration {
   /** Group color per element. */
   colors: ReadonlyMap<ElementKey, string>;
   /** Group step number per element, drawn as a badge on the element. */
-  numbers?: ReadonlyMap<ElementKey, number>;
+  numbers?: ReadonlyMap<ElementKey, number | string>;
   selected: ReadonlySet<ElementKey>;
   ungrouped: ReadonlySet<ElementKey>;
   /** Draw the amber boxes around ungrouped elements (SVG). The dashed amber outline is always on. */
@@ -39,6 +42,26 @@ interface Props {
   onDropOnGroup?(keys: ElementKey[], groupId: string): void;
   /** Drawn on top of the diagram inside the scrolling area, such as the active group's label. */
   overlay?: React.ReactNode;
+  /** Props (text and images) on the canvas, with their editing: move, resize, select, nudge, delete, and files dropped on the diagram. */
+  propEdit?: PropEdit;
+}
+
+export interface PropEdit {
+  props: readonly Prop[];
+  /** What to draw (which props are on screen at the previewed step, and any effects to play). */
+  fx: EffectView;
+  animate: boolean;
+  selectedId: string | null;
+  onSelect(id: string | null): void;
+  onChange(id: string, patch: Record<string, unknown>): void;
+  onDelete(id: string): void;
+  onEditText(id: string): void;
+  /** Number path of each prop (`2.4.1`), drawn as a violet badge on it. */
+  numbers?: ReadonlyMap<string, string>;
+  /** Props to mark with a violet dashed outline: those of the selected prop group. */
+  highlightIds?: ReadonlySet<string>;
+  /** Image files dropped on the diagram, with the drop point in diagram units. */
+  onDropFiles(files: File[], at: { x: number; y: number }): void;
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -46,7 +69,7 @@ const HIT_WIDTH = 14;
 const MIN_ZOOM = 0.25, MAX_ZOOM = 4, ZOOM_STEP = 1.25;
 
 /** Renders a Mermaid SVG and makes its elements clickable and decorated. */
-export function DiagramView({ rendered, visible = null, mode = "instant", decoration, onIndex, onClickElement, onClickEmpty, onMarquee, onBadgeClick, onDropOnGroup, overlay }: Props) {
+export function DiagramView({ rendered, visible = null, mode = "instant", decoration, onIndex, onClickElement, onClickEmpty, onMarquee, onBadgeClick, onDropOnGroup, overlay, propEdit }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -152,6 +175,30 @@ export function DiagramView({ rendered, visible = null, mode = "instant", decora
     return drawSelection(host.current!.querySelector("svg") as unknown as SVGSVGElement, index, decoration.ungrouped, visible, "ungrouped");
   }, [index, decoration.ungrouped, decoration.showUngrouped, visible]);
 
+  // Props and their editing layer. The callbacks go through a ref so a new closure does not redraw the layer.
+  const edit = useRef(propEdit);
+  edit.current = propEdit;
+  useEffect(() => {
+    const svg = host.current?.querySelector("svg") as SVGSVGElement | null;
+    const pe = edit.current;
+    if (!index || !svg || !pe) return;
+    const offProps = drawProps(svg, pe.fx, pe.animate);
+    const offEdit = drawPropEditor(svg, {
+      props: pe.props,
+      numbers: pe.numbers,
+      highlight: pe.highlightIds,
+      selectedId: pe.selectedId,
+      onSelect: (id) => edit.current?.onSelect(id),
+      onChange: (id, patch) => edit.current?.onChange(id, patch),
+      onEditText: (id) => edit.current?.onEditText(id),
+      onGrab: () => box.current?.focus({ preventScroll: true }),
+    });
+    return () => {
+      offEdit();
+      offProps();
+    };
+  }, [index, propEdit?.fx, propEdit?.props, propEdit?.selectedId, propEdit?.animate, propEdit?.numbers, propEdit?.highlightIds, zoom]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Dragging an element, or a badge, onto a group card moves it (with the rest of the selection, if it is part of it) to that group.
   const startDrag = (key: ElementKey, ev: MouseEvent, onPlainClick?: () => void) => {
     if (ev.button !== 0 || !cb.current.onDropOnGroup) return;
@@ -240,6 +287,22 @@ export function DiagramView({ rendered, visible = null, mode = "instant", decora
 
   // Keyboard: Tab to an element, Enter selects it alone, Space adds or removes it from the selection.
   const onKeyDown = (ev: React.KeyboardEvent) => {
+    // A selected prop: the arrow keys nudge it (Shift for ten times as far) and Delete removes it.
+    const pe = propEdit;
+    const typing = ev.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName);
+    const prop = pe?.selectedId && !typing ? pe.props.find((p) => p.id === pe.selectedId) : undefined;
+    if (pe && prop) {
+      const step = ev.shiftKey ? 10 : 1;
+      const move: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (move[ev.key]) {
+        ev.preventDefault();
+        return pe.onChange(prop.id, { x: prop.x + move[ev.key][0], y: prop.y + move[ev.key][1] });
+      }
+      if (ev.key === "Delete" || ev.key === "Backspace") {
+        ev.preventDefault();
+        return pe.onDelete(prop.id);
+      }
+    }
     if (ev.key !== "Enter" && ev.key !== " ") return;
     const key = (ev.target as SVGElement).dataset?.dpKey;
     if (!key) return;
@@ -252,8 +315,22 @@ export function DiagramView({ rendered, visible = null, mode = "instant", decora
     if (key) cb.current.onClickElement(key, ev.shiftKey || ev.metaKey || ev.ctrlKey);
   };
 
+  // Image files dropped from the file system onto the diagram.
+  const onDragOver = (ev: React.DragEvent) => {
+    if (propEdit && ev.dataTransfer.types.includes("Files")) ev.preventDefault();
+  };
+  const onDrop = (ev: React.DragEvent) => {
+    const files = [...ev.dataTransfer.files];
+    const svg = host.current?.querySelector("svg") as SVGSVGElement | null;
+    const inv = svg?.getScreenCTM()?.inverse();
+    if (!propEdit || !files.length || !inv) return;
+    ev.preventDefault();
+    const at = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(inv);
+    propEdit.onDropFiles(files, { x: at.x, y: at.y });
+  };
+
   return (
-    <div ref={box} className="diagram" onMouseDown={onMouseDown} onClick={onClick} onKeyDown={onKeyDown} style={{ position: "relative" }}>
+    <div ref={box} className="diagram" tabIndex={propEdit ? -1 : undefined} onMouseDown={onMouseDown} onClick={onClick} onKeyDown={onKeyDown} onDragOver={onDragOver} onDrop={onDrop} style={{ position: "relative", outline: "none" }}>
       <div className="zoom-bar" data-testid="diagram-zoom" onMouseDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
         <button className="small" aria-label="Zoom out" title="Zoom out (Ctrl/Cmd + wheel)" disabled={zoom <= MIN_ZOOM} onClick={() => zoomBy(1 / ZOOM_STEP)}>−</button>
         <button className="small" aria-label="Reset zoom" title="Back to fit" onClick={() => setZoom(1)} data-testid="diagram-zoom-level">{Math.round(zoom * 100)}%</button>
@@ -323,7 +400,7 @@ function badgeAnchor(els: SVGElement[], kind: string): DOMPoint | null {
 function drawBadges(
   svg: SVGSVGElement,
   index: DiagramIndex,
-  numbers: ReadonlyMap<ElementKey, number> | undefined,
+  numbers: ReadonlyMap<ElementKey, number | string> | undefined,
   colors: ReadonlyMap<ElementKey, string>,
   visible: ReadonlySet<ElementKey> | null,
   onClick: (key: ElementKey, at: { x: number; y: number }) => void,
@@ -361,8 +438,10 @@ function drawBadges(
         open();
       });
       if (visible && !visible.has(key)) g.setAttribute("opacity", "0");
-      const c = document.createElementNS(SVG_NS, "circle");
-      c.setAttribute("cx", String(p.x)); c.setAttribute("cy", String(p.y)); c.setAttribute("r", String(r));
+      // a number path such as 2.4.1 is longer than a group number, so the badge widens into a pill
+      const w = Math.max(2 * r, (String(n).length * 6.6 + 8) * inv.a);
+      const c = document.createElementNS(SVG_NS, "rect");
+      c.setAttribute("x", String(p.x - w / 2)); c.setAttribute("y", String(p.y - r)); c.setAttribute("width", String(w)); c.setAttribute("height", String(2 * r)); c.setAttribute("rx", String(r));
       c.setAttribute("fill", colors.get(key) ?? "#475569");
       c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", String(1.5 * inv.a));
       const t = document.createElementNS(SVG_NS, "text");

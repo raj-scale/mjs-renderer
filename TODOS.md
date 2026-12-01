@@ -666,6 +666,135 @@ Reported with `vecteezy_basic-circle-infographic-template-with-8-steps-process-o
 
 ---
 
+## Phase 24: Effects and props, the model and playback (proposed, design in DESIGN.md section 24)
+
+Goal: make a presentation richer by adding **props** (text and images the author puts on the canvas) and **effects** (what happens when a step is reached: typed text, an image popping up, hiding a part of the diagram, and more). Works for Mermaid and SVG presentations. Decisions settled before it started are listed at the end of this phase.
+
+- [x] Model (pure, `src/model/effects.ts`): `Meta.props` (text: content, style, size; image: asset name, size) each with a canvas position; `Group.effects` (type, target prop or element key, `with` or `after` the group, delay, duration, easing); optional fields only, so old files load unchanged; zod schemas with caps (counts, text length, numbers in range)
+- [x] `effectState(meta, step)`: what is visible and hidden at step N is a pure fold over effects 1..N (like `visibleKeys`), so going back, jumping and reloading always show the right state; the animations are only for a forward step. Unit tests including back and jump
+- [x] Assets (`src/storage/assets.ts`, repositories, contract tests; images are also sniffed by their first bytes so the name is not trusted): images are copied into `<name>.assets/` in the library folder (not embedded in the JSON), referenced by file name; repository support for add, read, delete and rename (`FsRepository`, `MemoryRepository`, contract tests); accepted types png, jpeg, gif, webp (no SVG props at first, since an SVG image is a second sanitiser to get right), size cap, a clear error otherwise; unused assets are reported, not silently deleted
+- [x] Effects that point at nothing (a missing prop, an element not in the diagram, typing on an image) are reported by `effectProblems` as a warning on the control screen and block nothing (decided: warn only); an image that is missing from the assets folder is reported the same way
+- [x] Props layer (`src/ui/propLayer.ts`, `useEffectView.ts`; drawn into the diagram's own SVG so it follows pan and zoom): draws props and runs effects, used by `StaticDiagram` in the presentation window and the control screen's audience view, so both show the same thing; steps arrive as they do today, no new sync message needed for state (the snapshot has the step); effects respect `prefers-reduced-motion`
+- [x] First effects: typewriter text, image pop (scale and fade), show and hide a prop, hide or show a diagram element (by key). Delay and duration apply to props; a diagram element fades with the normal reveal (400 ms), so its delay and duration are not used yet
+- [x] Tests (typecheck clean; 276 unit; full e2e 283 passed, the same 8 known failures): unit (12 effects/schema, 5 extent, 4 asset contract cases x2 repositories), e2e `effects.spec.ts` (7: both windows, back and jump, reload at a later step, grown canvas, missing image, dangling effect, invalid file, instant mode); sample `samples/effects-demo.*` with an assets folder
+
+- [x] Added during the work: the canvas grows to hold props placed outside the diagram (`src/diagram/extent.ts`: the viewBox only ever grows), because the window would otherwise cut them off; text size is an estimate, so a very long line may be slightly clipped until Phase 25 measures it
+
+**Checkpoint (awaiting your review):** open the `effects-demo` sample (copy `samples/effects-demo.*` and the `effects-demo.assets` folder into your library) and step through it; then hand-edit its JSON to add your own text and image.
+
+---
+
+## Phase 25: Effects and props, authoring
+
+Design notes (decided while planning): props live on the setup canvas in diagram units and are drawn by the same `drawProps` as playback, with an editing overlay (hit boxes, a selection box with corner handles) above them; a prop that is not on screen at the previewed step is drawn faint so it can still be placed; while a drag or resize is in progress the prop is moved in the DOM and committed on release, so the diagram is not rebuilt mid-drag; "edit text inline" is a Props panel field that a double-click on the prop jumps to; a diagram element becomes an effect's target through "Use selected element".
+
+- [x] Setup screen: an Effects section in the group editor (`EffectsEditor.tsx`) listing the active group's effects in order, with add (one button per type, aimed at the selected prop or, for fade in/out, the selected diagram element), edit (type, target, "Use selected element", timing, delay, duration), reorder, remove, and the problems of each effect
+- [x] Props tab (`PropsPanel.tsx`): Add text, Add image… (file picker, several files), and an image file dropped on the diagram lands where it was dropped; each image is copied into the assets folder under a safe, unique name (`addImages.ts`), max 10 files at once, bad files are reported by name and the rest still go in
+- [x] Place props on the canvas (`propEditor.ts`): drag to move (snaps to the diagram's edges and centre lines, Alt turns snapping off, guides are drawn), corner handles resize in proportion (text scales its font size), arrow keys nudge (Shift for 10), Delete removes (and removes the effects that used it), text and numbers are edited in the Props panel (a double-click on a text prop jumps to its field)
+- [x] Preview: stepping the step preview forward by one runs the effects; "Play effects" shows the group's step and plays them; a prop that is not on screen at the previewed step is drawn faint (30%) so it can still be placed; the full diagram shows every prop
+- [x] Control screen: a strip lists the step's effects with "Replay effects" and "Skip animation" (new `fxReplay` message, so both windows follow)
+- [x] Tests: unit (7 prop and effect operations and snapping, 6 image adding), e2e `effectsEditor.spec.ts` (11: canvas and panel, add/edit/delete text, drag/nudge/delete, resize, add image and bad file, drop, effects panel, flagged effects, play and faint props, save round trip, control replay and skip). Two existing tests were updated for the new Props tab and the Effects row. Typecheck clean; 289 unit; full e2e: the same 8 known failures
+
+- [x] Known limits: an image added to a presentation is written to its assets folder at once, even if you never save the presentation (an unused file is left, not deleted); a prop dragged outside the canvas makes it grow only after release; a diagram element's effect timing is still the normal reveal fade
+
+**Checkpoint (awaiting your review):** build a rich presentation from scratch with a few props and effects.
+
+---
+
+## Phase 26: More effects (proposed, each effect is independently shippable and tested)
+
+- [ ] Spotlight: dim everything except a group or prop for the step
+- [ ] Camera focus: pan and zoom the presentation window to an element or group, then back (builds on the saved zoom and `useViewport`)
+- [ ] Pulse and shake: draw attention to an element
+- [ ] Draw-on: an arrow or outline draws itself along its path (SVG strokes and Mermaid edges)
+- [ ] Callout: a text bubble with a pointer to an element
+- [ ] Counter: a number that counts up to a value
+- [ ] Reveal styles for groups: wipe, slide, blur-in (today only fade)
+- [ ] Decide from use which of these to keep; none is needed for Phase 24 or 25 to be useful
+
+---
+
+## Phase 27: Effects polish (proposed)
+
+- [ ] Performance with many props and large images (decode off the main thread, cap pixel size, lazy load)
+- [ ] Recording friendliness: effects timing is deterministic, no flicker on fullscreen change
+- [ ] Docs, USER_STORIES (new epic), accessibility pass (alt text for images, reduced motion), final review
+
+---
+
+## Decisions for Phase 24 (settled: the recommendations were accepted)
+
+- [x] Where a prop is anchored: **diagram space** (moves and zooms with the diagram; my recommendation, since the presentation window can pan and zoom) or **screen space** (fixed on the window). Could be a per-prop option later
+- [x] Whether effects run **automatically with their group** (my recommendation, no new clicks) or can also be their **own step** that needs a Next press ("between groups" read literally)
+- [x] Whether images live in an `<name>.assets/` folder next to the presentation (my recommendation; the JSON stays small and readable) or are embedded as data in the JSON (one file to move, but large)
+- [x] Whether a missing effect target should block playback like an ungrouped element (my recommendation: warn only)
+
+---
+
+## Phase 28: Group tree, the model (proposed, design in DESIGN.md section 25)
+
+Props become members of the group structure: groups contain subgroups (plain, or effect subgroups holding props and effects) to a depth of four numbers, numbered `1`, `1.x`, `1.x.y`, `1.x.y.a`. The four decisions in section 25 were settled as recommended: subgroups do not add presenter steps; a prop with no owner is always visible; items are numbered elements, then props, then subgroups; four numbers deep.
+
+- [x] Schema (`src/model/tree.ts`): `Group.props`, `Group.children`, and a recursive `SubNode` (`id`, `name`, `kind`, `timing`, `delay`, `elements`, `props`, `effects`, `children`) with caps on depth and counts; optional fields only, so old files load unchanged
+- [x] Pure operations with tests: `addSubgroup`, `renameNode`, `setNodeTiming`, `deleteNode` (what it held moves to the parent, or to the nearest ancestor that can hold it), `moveNode`, `moveItem` (an item belongs to one place; a plain subgroup takes elements, an effect subgroup props, a group both), `moveSubtree`, `removeItem`; the Phase 25 and older group operations (`moveElementsToGroup`, `removeElementsFromGroup`, remap) now search the whole tree
+- [x] `numbering(meta)`: the derived number of every group, subgroup, element and prop (`2.4.2.1`), unit-tested through reorder, nesting and deletion
+- [x] `locate(meta, ref)`: every path where an element or prop is owned or referred to (owner, effect references, ancestors), unit-tested
+- [x] `effectState` as a fold over the tree (plus `scheduleEffects`, the start time of every effect with node timing and delay, for Phase 30) (depth first, a node's `timing` and `delay` offset its subtree); a prop with no owner is always visible; back and jump still give the same state as arriving
+- [x] `reconcile` and `visibleKeys`: elements in subgroups count as grouped; an effect pointing at nothing is a warning on its node; props without an owner are fine
+- [x] Older files: no migration is needed. A group's own `effects` and `props` are the group node's own, so a Phase 24/25 file is already a tree with no subgroups; tests prove the effects demo and every older sample behave and parse as before. Screens that read a group's elements (colours, badges, label placement, scroll, the control strip) now read the whole subtree
+
+- [x] Tests: `tests/tree.test.ts` (29): numbering, structure rules, ownership moves, delete, move subtree, locate, tree-order effects, owned-prop state and back/jump, timing, schema limits, older files, the demo. Typecheck clean, 314 unit, full e2e: the same 8 known failures
+- [x] Sample `samples/group-tree-demo.*` (with its assets folder), a tree with a plain subgroup and two effect subgroups; its notes say each item's number
+- [x] Known limits until Phase 29: the setup screen does not show subgroups yet (the group list and the editor's element list show a group's direct elements only, a badge shows the group number), and the Effects section still edits only a group's own effects; playback already uses the whole tree except subgroup timing, which waits for Phase 30
+
+**Checkpoint (awaiting your review):** unit tests, and the `group-tree-demo` sample (copied into `samples/svg`): present it and check that the Start box and the typed caption come with step 1, the arrow, the box and (a second later) the badge with step 2, and that step 3 hides the badge and the Start box.
+
+---
+
+## Phase 29: Group tree, the editor (proposed)
+
+- [x] The groups list becomes a tree (`GroupTree.tsx`, in `GroupPanel`): top-level cards stay draggable, a group with subgroups or props gets a disclosure triangle and its contents below it (subgroups indented, leaves below), `role="tree"` with `aria-level`, `aria-expanded`, arrow keys, Home/End, Enter; closed rows are remembered per presentation in this browser (a group with nothing but elements has nothing to open)
+- [x] Subgroup controls (`NodeBar.tsx` in the group editor): where you are as a clickable path, Add subgroup, Add prop group (disabled at four numbers deep), and for a subgroup its name, start (with its parent or after the ones before it), delay, up/down and Delete (what it held moves up); drag a leaf or a subgroup onto another row to move it (an element into a prop group is refused); an element dragged from the canvas onto a subgroup row goes into it; "Add selection" and "Select elements" work on the selected subgroup; a prop added while a group or prop group is being edited belongs to it
+- [x] Numbers in front of every row and on the canvas badges (full path, e.g. 2.2.1; the badge widens into a pill); a prop has a violet rounded-square badge with its own path
+- [x] Highlighting both ways with `locate`: selecting an element or prop highlights the rows that own or refer to it (strong and dashed) and scrolls to the first; selecting a row tints its items on the canvas
+- [x] Effect subgroups look and feel different from element subgroups, with no "Effects" label (see the end of DESIGN.md section 25): a rounded card with a soft violet fill and a dashed border versus a flat row; a bolt marker versus a square; a film strip of previews along its lower edge (image thumbnails, a boxed T with the first words for text) that stays visible when collapsed, then the effect chips; expanded, each prop is a mini rounded card with its effects as chips, element leaves stay plain rows with a shape icon; the same difference on the canvas (violet dashed outline for props, a violet rounded-square badge); not by colour alone, with `aria-label`s "Effect group" and "Element group" that are not shown
+- [x] Effect subgroup rows: chips for each effect (name, `with`/`after`, delay, target) and a warning chip for a problem; image members show a thumbnail (lazy, from the asset), text members the start of their text
+- [x] The Effects section of the group editor edits the selected group or prop group (an element group says what to do instead); effect operations take any node id
+- [x] e2e `groupTree.spec.ts` (15): numbers, the two looks, highlighting, auto-open, canvas marks, badge paths, add/rename/depth/delete, order and timing, drag moves and refusals, keyboard, remembered open state, effects on a node, owned new props, save round trip and axe, canvas drop onto a row. Updated: the badge test (number paths) and the editor-layout row sizes. Typecheck clean; 318 unit; full e2e: the same 8 known failures
+
+- [x] Fixed on the way: pressing on an image thumbnail started the browser's own image drag and swallowed the mouse events, so thumbnails are not draggable; the editor panel now scrolls when the structure and effects rows need room instead of squeezing the narration box
+- [x] Known limits (Phase 30): playback does not use subgroup start and delay yet (an effect still starts by its own `after` and `delay`); the control screen's strip is still a flat list; the Props tab's "Add text" puts a prop into the node being edited, with no way to choose another at that moment other than dragging it in the tree
+
+**Checkpoint (awaiting your review):** open `group-tree-demo` in the setup screen (it is in `samples/svg`), click around the tree, build a subgroup and a prop group from scratch, and drag things between them.
+
+---
+
+## Phase 24.1: Effects that wait for a click
+
+- [x] `Effect.trigger` (`"click"`, optional, never written for the default automatic effects); `effectState(meta, step, fired?)`: on the current step a click effect waits until its id is in `fired`, on any earlier step it has happened, and with no `fired` set (the editor preview) everything has happened; an owned prop that a waiting effect makes appear stays away until the click; `autoEffectsAt`
+- [x] Effects editor: a "wait for a click" checkbox on each effect
+- [x] Control screen: the effects strip lists the automatic effects and gets a button for each click effect (disabled once pressed); the presenter's clicks are kept per step, sent to the presentation window (`fired` message and snapshot field); the clicked effect plays with its own animation, Replay includes the clicked ones
+- [x] Tests: unit (4) and e2e (the badge waits, plays on the button, is remembered going back)
+- Known limits: a subgroup's own timing is still Phase 30; there is no keyboard shortcut for the button yet
+
+---
+
+## Phase 24.2: Arrow keys in the presentation window
+
+- [x] → and ← in the presentation window send a `nav` message; the control screen (which owns the step) moves one group, only when the presentation is playable; the arrows no longer scroll the canvas there; e2e test in `effects.spec.ts`
+- Known limit: the arrows move groups only; they do not fire a pending click effect (use the button on the control screen)
+
+---
+
+## Phase 30: Group tree, playback and polish (proposed)
+
+- [ ] Presentation and control screens use the tree: the control strip shows the step's tree with chips and thumbnails; Replay and Skip as now
+- [ ] Nested timing in the presentation: a subgroup's `timing` and `delay` stagger its effects
+- [ ] Sample presentation with a tree; README and DESIGN; the demo files migrated by hand to the tree form
+- [ ] Revisit later: an option to make subgroups steppable (each its own Next press)
+
+---
+
 ## Phase 6: Later (not scheduled)
 
 - [ ] Highlight the newest group on the presentation screen (E6-S6), decision TBD

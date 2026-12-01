@@ -1,9 +1,11 @@
 import { sameName, sourceKind, validateName, type Presentation } from "../model/presentation";
+import { checkAsset, mimeOf } from "./assets";
 import { LibraryError, type LibraryEntry, type LibraryRepository, type Loaded } from "./repository";
 
 /** In-memory repository for tests and UI development. */
 export class MemoryRepository implements LibraryRepository {
   private items = new Map<string, { p: Presentation; modified: number }>();
+  private assets = new Map<string, Map<string, Blob>>();
   private clock = 0;
 
   private find(name: string) {
@@ -47,6 +49,38 @@ export class MemoryRepository implements LibraryRepository {
 
   async delete(name: string) {
     const f = this.find(name);
-    if (f) this.items.delete(f[0]);
+    if (f) {
+      this.items.delete(f[0]);
+      this.assets.delete(f[0]);
+    }
+  }
+
+  private folder(name: string, create = false) {
+    const f = this.find(name);
+    if (!f) throw new LibraryError("not-found", `No presentation named "${name}".`);
+    let m = this.assets.get(f[0]);
+    if (!m && create) this.assets.set(f[0], (m = new Map()));
+    return m;
+  }
+
+  async listAssets(name: string) {
+    return [...(this.folder(name)?.keys() ?? [])].sort();
+  }
+
+  async readAsset(name: string, file: string) {
+    const b = this.folder(name)?.get(file);
+    if (!b) throw new LibraryError("not-found", `"${file}" is not in the assets of "${name}".`);
+    return b;
+  }
+
+  async writeAsset(name: string, file: string, data: Blob) {
+    const bytes = new Uint8Array(await data.arrayBuffer());
+    const bad = checkAsset(file, bytes);
+    if (bad) throw new LibraryError("asset-invalid", bad);
+    this.folder(name, true)!.set(file, new Blob([bytes], { type: mimeOf(file) }));
+  }
+
+  async deleteAsset(name: string, file: string) {
+    this.folder(name)?.delete(file);
   }
 }

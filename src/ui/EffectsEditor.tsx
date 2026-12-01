@@ -1,0 +1,107 @@
+import type { DiagramIndex } from "../diagram/elements";
+import { EFFECT_TYPES, MAX_EFFECTS_PER_GROUP, MAX_SECONDS, effectProblems, isElementTarget, type Effect, type EffectType, type Prop } from "../model/effects";
+import { newEffectId, type Meta } from "../model/presentation";
+import { carriesEffects, type Container } from "../model/tree";
+import { describeKey } from "./describe";
+import { useSetup } from "./useSetup";
+
+const TYPE_LABEL: Record<EffectType, string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out" };
+const propLabel = (p: Prop) => (p.kind === "text" ? `Text: ${p.text.split("\n")[0].slice(0, 24) || "(empty)"}` : `Image: ${p.asset}`);
+
+interface Props {
+  meta: Meta;
+  /** The group or effect subgroup whose effects are edited. */
+  node: Container;
+  index: DiagramIndex | null;
+  /** Plays this group's effects on the canvas. */
+  onPlay(): void;
+}
+
+/**
+ * The effects of the selected group, in the order they apply: what each one does (type out, pop up, fade in, fade out), to which
+ * prop or diagram element, when it starts (with the group or after its own fade), after what delay, and for how long.
+ */
+export function EffectsEditor({ meta, node: group, index, onPlay }: Props) {
+  const s = useSetup();
+  if (!carriesEffects(group)) {
+    return <div className="effects" data-testid="effects-editor"><p className="hint">Effects belong to a group or a prop group. Select the group, or a prop group, in the list.</p></div>;
+  }
+  const effects = group.effects ?? [];
+  const props = meta.props ?? [];
+  const selectedEl = s.selection.size === 1 ? [...s.selection][0] : null;
+  const problems = index ? effectProblems(meta, new Set(index.elements.keys())) : [];
+  const targetLabel = (t: string) => (isElementTarget(t) ? `Diagram: ${index ? describeKey(t, index) : t}` : propLabel(props.find((p) => p.id === t) ?? { id: t, kind: "text", text: `missing ${t}`, x: 0, y: 0, fontSize: 1, color: "#000000" }));
+
+  // The target a new effect gets: the selected prop when it suits the type, else the first prop that does, else the selected element.
+  const defaultTarget = (type: EffectType): string | null => {
+    const fits = (p: Prop) => type !== "type" || p.kind === "text";
+    const chosen = props.find((p) => p.id === s.selectedProp && fits(p)) ?? props.find(fits);
+    if (chosen && (type !== "hide" || s.selectedProp === chosen.id || !selectedEl)) return chosen.id;
+    return type === "hide" || type === "show" ? selectedEl : null;
+  };
+  const add = (type: EffectType) => {
+    const target = defaultTarget(type);
+    if (!target) return;
+    s.addEffect(group.id, { id: newEffectId(), type, target, timing: "with", delay: 0, duration: type === "type" ? 1.2 : 0.8 });
+  };
+  const canAdd = (type: EffectType) => effects.length < MAX_EFFECTS_PER_GROUP && !!defaultTarget(type);
+  const setNum = (e: Effect, field: "delay" | "duration", raw: string) => {
+    if (raw === "") return;
+    const v = Math.min(MAX_SECONDS, Math.max(field === "duration" ? 0.05 : 0, Number(raw)));
+    s.patchEffect(group.id, e.id, { [field]: v });
+  };
+
+  return (
+    <div className="effects" data-testid="effects-editor">
+      <div className="fx-head">
+        <h3>Effects</h3>
+        <span className="hint">Run in this order when the group appears.</span>
+        <button className="small" onClick={onPlay} disabled={effects.length === 0} data-testid="play-effects" title="Show this group's step and play its effects">▶ Play effects</button>
+      </div>
+
+      {effects.length === 0 && <p className="hint">None. Add a text or an image in the Props tab, then add an effect here.</p>}
+      <ol className="fx-list">
+        {effects.map((e, i) => {
+          const bad = problems.filter((p) => p.nodeId === group.id && p.effectId === e.id);
+          return (
+            <li key={e.id} data-testid={`effect-${i}`}>
+              <select aria-label={`Effect ${i + 1} type`} value={e.type} onChange={(ev) => s.patchEffect(group.id, e.id, { type: ev.target.value as EffectType })}>
+                {EFFECT_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
+              </select>
+              <select aria-label={`Effect ${i + 1} target`} value={e.target} onChange={(ev) => s.patchEffect(group.id, e.id, { target: ev.target.value })}>
+                {!props.some((p) => p.id === e.target) && <option value={e.target}>{targetLabel(e.target)}</option>}
+                {props.map((p) => <option key={p.id} value={p.id}>{propLabel(p)}</option>)}
+              </select>
+              <button className="small" disabled={!selectedEl} title="Use the diagram element that is selected on the canvas" aria-label={`Effect ${i + 1} use selected element`} onClick={() => selectedEl && s.patchEffect(group.id, e.id, { target: selectedEl })}>Use selected element</button>
+              <select aria-label={`Effect ${i + 1} timing`} value={e.timing} onChange={(ev) => s.patchEffect(group.id, e.id, { timing: ev.target.value as Effect["timing"] })}>
+                <option value="with">with the group</option>
+                <option value="after">after the group</option>
+              </select>
+              <label className="fx-num">delay <input type="number" min={0} max={MAX_SECONDS} step={0.1} value={e.delay} aria-label={`Effect ${i + 1} delay in seconds`} onChange={(ev) => setNum(e, "delay", ev.target.value)} /> s</label>
+              <label className="fx-num">takes <input type="number" min={0.05} max={MAX_SECONDS} step={0.1} value={e.duration} aria-label={`Effect ${i + 1} duration in seconds`} onChange={(ev) => setNum(e, "duration", ev.target.value)} /> s</label>
+              <label className="check plain fx-click" title="Off: runs by itself when the group appears. On: waits until you click it on the control screen.">
+                <input type="checkbox" checked={e.trigger === "click"} aria-label={`Effect ${i + 1} waits for a click`} onChange={(ev) => s.patchEffect(group.id, e.id, { trigger: ev.target.checked ? "click" : undefined })} />
+                wait for a click
+              </label>
+              <span className="fx-buttons">
+                <button className="small" disabled={i === 0} aria-label={`Move effect ${i + 1} up`} onClick={() => s.moveEffect(group.id, i, i - 1)}>↑</button>
+                <button className="small" disabled={i === effects.length - 1} aria-label={`Move effect ${i + 1} down`} onClick={() => s.moveEffect(group.id, i, i + 1)}>↓</button>
+                <button className="small" aria-label={`Remove effect ${i + 1}`} onClick={() => s.deleteEffect(group.id, e.id)}>×</button>
+              </span>
+              {bad.map((p) => <div key={p.message} className="fx-problem" role="status">{p.message}</div>)}
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="fx-add">
+        <span>Add:</span>
+        {EFFECT_TYPES.map((t) => (
+          <button key={t} className="small" disabled={!canAdd(t)} data-testid={`add-effect-${t}`} onClick={() => add(t)} title={canAdd(t) ? undefined : t === "type" ? "Select a text prop first" : "Select a prop (or, for fade in and out, a diagram element) first"}>
+            {TYPE_LABEL[t]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

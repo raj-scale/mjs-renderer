@@ -15,6 +15,10 @@ export interface Snapshot {
   flows?: Record<string, FlowStyle>;
   /** Nodes the presenter moved, by element key, in diagram units. */
   positions?: Record<string, { dx: number; dy: number }>;
+  /** The images of the presentation's image props, by asset name (Phase 24); the presentation window has no access to the folder. */
+  assets?: Record<string, Blob>;
+  /** The click-triggered effects the presenter has fired on the current step. */
+  fired?: Record<number, string[]>;
 }
 
 /** How an animated arrow looks: dots running along it, or the arrow itself turned into running dashes. */
@@ -29,6 +33,8 @@ export type Message =
   | { type: "hello" }
   | ({ type: "snapshot" } & Snapshot)
   | { type: "step"; step: number }
+  /** Presentation window -> control screen: the presenter pressed an arrow key there; move one group (the control screen owns the step). */
+  | { type: "nav"; delta: 1 | -1 }
   | { type: "mode"; mode: RevealMode }
   | { type: "layout"; layout: Layout }
   | { type: "pen"; pen: PenSettings }
@@ -37,6 +43,10 @@ export type Message =
   | { type: "highlight"; keys: string[] }
   /** The full set of animated arrows (absolute). */
   | { type: "flows"; flows: Record<string, FlowStyle> }
+  /** Play the current step's effects again (`play`) or finish them at once (`skip`); `n` counts the requests (Phase 25). */
+  | { type: "fxReplay"; n: number; kind: "play" | "skip" }
+  /** The click-triggered effects fired so far, by step (absolute; a lost message is repaired by the next). */
+  | { type: "fired"; fired: Record<number, string[]> }
   /** The full set of moved nodes (absolute). */
   | { type: "positions"; positions: Record<string, { dx: number; dy: number }> }
   | { type: "end" }

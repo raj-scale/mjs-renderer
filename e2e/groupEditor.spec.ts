@@ -26,9 +26,9 @@ const narration = (page: Page) => page.getByRole("textbox", { name: /^Narration 
 const expectOpacity = (page: Page, key: string, value: "0" | "1") =>
   expect.poll(() => page.evaluate((k) => getComputedStyle(document.querySelector(`.diagram [data-dp-key="${k}"]`)!).opacity, key)).toBe(value);
 
-test("there is no Sequence tab: just Groups and References", async ({ page }) => {
+test("there is no Sequence tab: just Groups, Props and References", async ({ page }) => {
   await threeGroups(page);
-  await expect(page.getByRole("tab")).toHaveText([/^Groups$/, /^References/]);
+  await expect(page.getByRole("tab")).toHaveText([/^Groups$/, /^Props/, /^References/]);
   await expect(page.getByRole("tab", { name: "Sequence" })).toHaveCount(0);
 });
 

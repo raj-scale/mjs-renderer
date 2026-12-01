@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { MAX_ZOOM, MIN_ZOOM } from "./view";
+import { SubNodeSchema, addNodeEffect, allElements, findNode, moveItem, moveNodeEffect, removeEffectsTargeting, removeItem, removeNodeEffect, treeProblem, updateNodeEffect } from "./tree";
+import { EffectSchema, MAX_EFFECTS_PER_GROUP, MAX_PROPS, PropSchema, type Effect, type Prop } from "./effects";
 
 /** "n:A" node, "e:L_A_B_0" edge (Mermaid data-id), "s:S1" subgraph. */
 export type ElementKey = string;
@@ -20,6 +22,12 @@ export const GroupSchema = z.object({
   labelOffset: z.object({ dx: z.number().finite().min(-5000).max(5000), dy: z.number().finite().min(-5000).max(5000) }).optional(),
   /** Display color (#rrggbb), stable when groups are reordered. Absent in files written before it existed. */
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  /** What happens when this group's step is reached (Phase 24): typed text, a popping image, hiding something. Absent means none. */
+  effects: z.array(EffectSchema).max(MAX_EFFECTS_PER_GROUP).optional(),
+  /** Ids of the props this group owns: they appear with the group (Phase 28). A prop that nothing owns is always visible. */
+  props: z.array(z.string()).optional(),
+  /** Subgroups (Phase 28), a tree up to four numbers deep. Absent means none. */
+  children: z.array(SubNodeSchema).optional(),
 });
 
 /** Colors offered to groups, in the order they are handed out. */
@@ -56,8 +64,13 @@ export const MetaSchema = z.object({
       offsets: z.record(z.string(), z.object({ dx: z.number().min(-1e5).max(1e5), dy: z.number().min(-1e5).max(1e5) })),
     })
     .optional(),
+  /** Text and images the author put on the canvas (Phase 24). Absent means none. */
+  props: z.array(PropSchema).max(MAX_PROPS).optional(),
   groups: z.array(GroupSchema),
   references: z.array(ReferenceSchema),
+}).superRefine((m, ctx) => {
+  const problem = treeProblem(m.groups);
+  if (problem) ctx.addIssue({ code: "custom", path: ["groups"], message: problem });
 });
 
 export type Group = z.infer<typeof GroupSchema>;
@@ -153,14 +166,26 @@ export function moveElementsToGroup(meta: Meta, groupId: string, elements: Eleme
   return withBase({ ...meta, groups }, without(meta.base, elements));
 }
 
+/** Moves elements into a group or a subgroup (a plain subgroup, or a group; an effect subgroup refuses elements). */
+export function moveElementsToNode(meta: Meta, nodeId: string, elements: ElementKey[]): Meta {
+  const f = findNode(meta, nodeId);
+  if (!f) return meta;
+  if (!f.parent) return moveElementsToGroup(meta, nodeId, elements);
+  if (f.node.kind === "effects") return meta;
+  let next = meta;
+  for (const key of new Set(elements)) next = moveItem(next, { t: "element", key }, nodeId);
+  return withBase(next, without(meta.base, elements));
+}
+
+/** Takes elements out of a group, wherever in its subgroups they are. */
 export function removeElementsFromGroup(meta: Meta, groupId: string, elements: ElementKey[]): Meta {
-  const rm = new Set(elements);
-  return {
-    ...meta,
-    groups: meta.groups.map((g) =>
-      g.id === groupId ? { ...g, elements: g.elements.filter((e) => !rm.has(e)) } : g,
-    ),
-  };
+  const target = meta.groups.find((g) => g.id === groupId);
+  if (!target) return meta;
+  const mine = new Set(allElements(target));
+  let next = meta;
+  for (const key of elements) if (mine.has(key)) next = removeItem(next, { t: "element", key });
+  // removeItem strips every group; only the named group held them, so nothing else changes
+  return next;
 }
 
 export const deleteGroup = (meta: Meta, groupId: string): Meta => ({
@@ -223,7 +248,9 @@ export function reorderGroups(meta: Meta, from: number, to: number): Meta {
 }
 
 function removeFromGroups(groups: Group[], keys: Set<ElementKey>): Group[] {
-  return groups.map((g) => ({ ...g, elements: g.elements.filter((e) => !keys.has(e)) }));
+  let meta = { groups } as { groups: Group[] };
+  for (const key of keys) meta = removeItem(meta, { t: "element", key });
+  return meta.groups;
 }
 
 // ---- references and settings ----
@@ -275,3 +302,50 @@ export function setSavedPositions(meta: Meta, positions: Meta["positions"] | und
   }
   return next;
 }
+
+
+// ---- props and effects (Phase 25; pure, immutable) ----
+
+export const newPropId = () => `pr${Date.now().toString(36)}${(counter++).toString(36)}`;
+export const newEffectId = () => `fx${Date.now().toString(36)}${(counter++).toString(36)}`;
+
+/** Keeps the file tidy: an empty `props` or `effects` is removed rather than stored. */
+function tidy(meta: Meta): Meta {
+  const next: Meta = { ...meta, groups: meta.groups.map((g) => (g.effects && g.effects.length === 0 ? omitEffects(g) : g)) };
+  if (next.props && next.props.length === 0) delete next.props;
+  return next;
+}
+const omitEffects = (g: Group): Group => {
+  const { effects: _drop, ...rest } = g;
+  void _drop;
+  return rest;
+};
+
+/** Adds a prop. Past the cap it is not added. */
+export function addProp(meta: Meta, prop: Prop): Meta {
+  const props = meta.props ?? [];
+  if (props.length >= MAX_PROPS || props.some((p) => p.id === prop.id)) return meta;
+  return { ...meta, props: [...props, prop] };
+}
+
+/** Changes fields of a prop (never its id or kind). */
+export function updateProp(meta: Meta, id: string, patch: Record<string, unknown>): Meta {
+  const { id: _i, kind: _k, ...fields } = patch;
+  void _i; void _k;
+  return { ...meta, props: (meta.props ?? []).map((p) => (p.id === id ? ({ ...p, ...fields } as Prop) : p)) };
+}
+
+/** Removes a prop, wherever it is owned, and every effect that targeted it, so nothing is left pointing at it. */
+export function removeProp(meta: Meta, id: string): Meta {
+  return tidy(removeEffectsTargeting(removeItem({ ...meta, props: (meta.props ?? []).filter((p) => p.id !== id) }, { t: "prop", id }), id));
+}
+
+/** Effect operations take the id of the node that holds the effects: a group or an effect subgroup (Phase 29). */
+export const addEffect = (meta: Meta, nodeId: string, effect: Effect): Meta => addNodeEffect(meta, nodeId, effect);
+export const updateEffect = (meta: Meta, nodeId: string, effectId: string, patch: Partial<Omit<Effect, "id">>): Meta => updateNodeEffect(meta, nodeId, effectId, patch);
+export const removeEffect = (meta: Meta, nodeId: string, effectId: string): Meta => tidy(removeNodeEffect(meta, nodeId, effectId));
+
+/** Moves an effect within its node; effects apply in list order, so this changes what the node does. */
+export const moveEffect = (meta: Meta, nodeId: string, from: number, to: number): Meta => moveNodeEffect(meta, nodeId, from, to);
+
+/** Deleting a group also takes its effects with it (they are part of it), and nothing else needs changing. */

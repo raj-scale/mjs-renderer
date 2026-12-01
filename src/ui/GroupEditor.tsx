@@ -5,6 +5,9 @@ import type { OrderWarning } from "../model/reveal";
 import { colorOf } from "./colors";
 import { describeKey } from "./describe";
 import { RemapSelect } from "./RemapSelect";
+import { EffectsEditor } from "./EffectsEditor";
+import { NodeBar } from "./NodeBar";
+import { allElements, findNode, type Container } from "../model/tree";
 import { useSetup } from "./useSetup";
 
 interface Props {
@@ -14,13 +17,15 @@ interface Props {
   warnings: OrderWarning[];
   /** True when the label as placed covers part of the diagram. */
   labelCovers?: boolean;
+  /** Plays the group's effects on the canvas (Phase 25). */
+  onPlayEffects?(): void;
 }
 
 /**
  * The selected group's details in a large panel: its name, its narration in a big text area, and its
  * elements. Select a group by clicking its card in the list or any of its elements in the diagram.
  */
-export function GroupEditor({ meta, index, recon, warnings, labelCovers = false }: Props) {
+export function GroupEditor({ meta, index, recon, warnings, labelCovers = false, onPlayEffects }: Props) {
   const s = useSetup();
   const i = meta.groups.findIndex((g) => g.id === s.activeGroupId);
   const g = meta.groups[i];
@@ -37,6 +42,9 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false 
     );
   }
 
+  // The node being edited: the group itself, or one of its subgroups (Phase 29)
+  const nodeFound = s.activeNodeId ? findNode(meta, s.activeNodeId) : null;
+  const node: Container = nodeFound && nodeFound.path[0] === g.id ? nodeFound.node : g;
   const missing = recon?.impacted.find((m) => m.groupId === g.id)?.missing ?? [];
   const selection = [...s.selection];
   const gWarnings = warnings.filter((w) => w.groupId === g.id);
@@ -66,8 +74,8 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false 
             Show full diagram
           </label>
           <span className="ed-sep" aria-hidden="true" />
-          <button title="Select this group's elements in the diagram" onClick={() => s.select(g.elements.filter((k) => !missing.includes(k)))}>Select elements</button>
-          <button disabled={selection.length === 0} title="Move the selected elements into this group" onClick={() => s.addToGroup(g.id, selection)}>Add selection</button>
+          <button title="Select this group's elements in the diagram" onClick={() => s.select(allElements(node).filter((k) => !missing.includes(k)))}>Select elements</button>
+          <button disabled={selection.length === 0} title={node === g ? "Move the selected elements into this group" : "Move the selected elements into the selected subgroup"} onClick={() => s.addToGroup(node.id, selection)}>Add selection</button>
           <button className="danger" aria-label={`Delete group ${i + 1}`} onClick={() => s.removeGroup(g.id)}>Delete</button>
         </div>
       </header>
@@ -119,14 +127,14 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false 
           </section>
 
           <section className="ed-card ed-elements" data-testid="editor-elements">
-            <h2 className="ed-h">Elements ({g.elements.length})</h2>
+            <h2 className="ed-h">Elements ({(node.elements ?? []).length})</h2>
             {missing.length > 0 && (
               <p className="ed-alert bad">
                 {missing.length} element{missing.length > 1 ? "s" : ""} no longer in the diagram. Remap to an ungrouped element, or remove.
               </p>
             )}
             <ul className="ed-list">
-              {g.elements.map((k: ElementKey) => {
+              {(node.elements ?? []).map((k: ElementKey) => {
                 const isMissing = missing.includes(k);
                 return (
                   <li key={k} className={isMissing ? "missing" : ""}>
@@ -138,7 +146,7 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false 
                   </li>
                 );
               })}
-              {g.elements.length === 0 && <li className="none">Empty group</li>}
+              {(node.elements ?? []).length === 0 && <li className="none">{node === g ? "Empty group" : "No elements here"}</li>}
             </ul>
             {gWarnings.map((w) => (
               <p key={w.element + w.dependsOn} className="ed-alert">
@@ -147,6 +155,8 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false 
             ))}
           </section>
         </div>
+        <NodeBar meta={meta} nodeId={node.id} />
+        <EffectsEditor meta={meta} node={node} index={index} onPlay={() => onPlayEffects?.()} />
       </div>
     </section>
   );

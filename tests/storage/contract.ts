@@ -125,5 +125,49 @@ export function libraryContract(label: string, make: () => LibraryRepository) {
       await repo.create(pres("flow"));
       expect(await repo.exists("flow")).toBe(true);
     });
+
+    describe("assets (images for props)", () => {
+      const png = (extra = 0) => new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...new Array(8 + extra).fill(1)])], { type: "image/png" });
+      const bytesOf = async (b: Blob) => [...new Uint8Array(await b.arrayBuffer())];
+
+      it("stores, lists, reads, replaces and deletes an image", async () => {
+        await repo.create(pres("flow"));
+        expect(await repo.listAssets("flow")).toEqual([]);
+        await repo.writeAsset("flow", "logo.png", png());
+        await repo.writeAsset("FLOW", "b.png", png(1));
+        expect(await repo.listAssets("flow")).toEqual(["b.png", "logo.png"]);
+        expect(await bytesOf(await repo.readAsset("flow", "logo.png"))).toEqual(await bytesOf(png()));
+        await repo.writeAsset("flow", "logo.png", png(2));
+        expect((await bytesOf(await repo.readAsset("flow", "logo.png"))).length).toBe(8 + 8 + 2);
+        await repo.deleteAsset("flow", "b.png");
+        await repo.deleteAsset("flow", "never-there.png"); // harmless
+        expect(await repo.listAssets("flow")).toEqual(["logo.png"]);
+      });
+
+      it("reading a missing image or one of a missing presentation is not-found", async () => {
+        await repo.create(pres("flow"));
+        expect(await code(repo.readAsset("flow", "nope.png"))).toBe("not-found");
+        expect(await code(repo.readAsset("ghost", "nope.png"))).toBe("not-found");
+        expect(await code(repo.writeAsset("ghost", "a.png", png()))).toBe("not-found");
+      });
+
+      it("refuses bad names, content that is not an image, a mismatched type, and empty or oversized files", async () => {
+        await repo.create(pres("flow"));
+        for (const file of ["../x.png", "a/b.png", "x.svg", "x.html", "noext"]) expect(await code(repo.writeAsset("flow", file, png())), file).toBe("asset-invalid");
+        expect(await code(repo.writeAsset("flow", "a.png", new Blob(["<svg onload=alert(1)>"])))).toBe("asset-invalid");
+        expect(await code(repo.writeAsset("flow", "a.jpg", png()))).toBe("asset-invalid"); // a png named .jpg
+        expect(await code(repo.writeAsset("flow", "a.png", new Blob([])))).toBe("asset-invalid");
+        expect(await code(repo.writeAsset("flow", "a.png", new Blob([new Uint8Array(8 * 1024 * 1024 + 1)])))).toBe("asset-invalid");
+        expect(await repo.listAssets("flow")).toEqual([]);
+      });
+
+      it("deleting a presentation deletes its images, and a new one of the same name starts empty", async () => {
+        await repo.create(pres("flow"));
+        await repo.writeAsset("flow", "logo.png", png());
+        await repo.delete("flow");
+        await repo.create(pres("flow"));
+        expect(await repo.listAssets("flow")).toEqual([]);
+      });
+    });
   });
 }

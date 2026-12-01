@@ -3,6 +3,7 @@ import { collectObstacles, groupAnchor, viewBoxOfSvg, type ViewBox } from "../di
 import type { DiagramIndex } from "../diagram/elements";
 import { LABEL_FONT_PX, LABEL_PAD, lineBox, offsetFor, offsetPlacement, overlapsObstacles, placeLabel, type Obstacles, type Rect } from "../model/labelPlacement";
 import { labelVisible, type Group } from "../model/presentation";
+import { allElements } from "../model/tree";
 import { readableOnWhite } from "./colors";
 
 const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -72,10 +73,10 @@ export function GroupLabelLayer({ index, group, color, version = 0, editable = f
     const svg = findSvg();
     if (!group || !wanted || !index || !svg) return setGeo(null);
     const obstacles = collectObstacles(svg, index);
-    const anchor = groupAnchor(svg, index, group.elements);
+    const anchor = groupAnchor(svg, index, allElements(group));
     setGeo(obstacles && anchor ? { obstacles, anchor, groupId: group.id } : null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, version, group?.id, wanted, group?.elements.join("|")]);
+  }, [index, version, group?.id, wanted, group && allElements(group).join("|")]);
 
   // Where the label is, in diagram units: by hand if the group has an offset, otherwise the nearest free space.
   const placed = useMemo(() => {

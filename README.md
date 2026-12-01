@@ -98,7 +98,7 @@ When you return after restarting the browser, the library shows **Reconnect to f
 
 3. **Present** (from the library, or the **Present ▶** button in the editor's header):
    - Press *Open presentation window* and drag that window to your second monitor. The window is chrome-free. Press **F** or double-click in it for fullscreen. The *Send to other display* button tries to move it for you (needs a permission prompt).
-   - Step with the buttons or the keyboard: **→ / Space / PageDown** next, **← / PageUp** previous.
+   - Step with the buttons or the keyboard: **→ / Space / PageDown** next, **← / PageUp** previous. **→ and ←** also work when the presentation window has the focus.
    - The **Layout** menu on the control screen flips the diagram between vertical (top to bottom) and horizontal (left to right), on the control screen and in the presentation window, without changing your groups or your place. It lasts for the session; your source and saved presentation are untouched.
 - **Drawing:** the control screen has a Drawing section. Choose the **Pen** (key `P`), then drag in the presentation window to draw in the color and point width you picked (six colors plus a custom one, 1 to 40 pt). The **Eraser** (`E`) removes any stroke you drag over. **Hand** (`H`, or Escape) goes back to panning. Hold **Alt** while dragging to pan with the pen on. **Clear all drawings** removes everything after a confirmation. Drawings stay on the diagram as you zoom, pan and step, survive a reload of the presentation window, and are not saved in your presentation files; closing the presentation window ends them. They appear only in the presentation window, so they are what you record.
 - The **narration window** on the control screen floats: drag its title bar to move it anywhere (or focus the title bar and use the arrow keys), drag its corner to resize it, and press ⤺ to put it back in the side panel. It remembers where you left it. **End presentation** (top right) closes the presentation window for you and returns to the library, after asking.
@@ -125,6 +125,48 @@ Besides Mermaid flowcharts you can present any diagram saved as a standard `.svg
 - **Arrows.** A connector drawn as strokes only (a line, a polyline, a path with no fill, or an arrow made of a shaft and head strokes) is treated as an arrow: click it on the control screen for *Animate ▸* (dots or dashes run along its shaft; the arrowhead stays still), and the **Arrow animation** switch animates each new group's arrows. The outline of a box with no fill is not an arrow.
 - **Not available for SVG:** the Layout flip and dragging nodes (they need Mermaid's structure). Everything else (labels, pen, zoom, highlight, saved zoom, arrow animation) works.
 - Sample SVG presentations are in `samples/svg/` (with a deliberately unsafe `hostile.svg` for testing the cleaning; never open that file directly in a browser tab).
+
+## Props and effects
+
+A presentation can carry **props** (text and images laid over the diagram) and **effects** (what happens when a step is reached). You build them in the setup screen; the `effects-demo` sample (`samples/effects-demo.json` with its `effects-demo.assets` folder) shows all of it, and the file format is below.
+
+**Waiting for a click.** An effect normally runs by itself when its group appears. Tick **wait for a click** on an effect and it stays pending instead: the control screen's effects strip shows a button for it, and pressing it plays the effect (on the presentation window too). Going back to a step shows the clicks you already made. In `effects.json` this is `"trigger": "click"`; leave it out for the automatic default.
+
+**The group tree.** A group can hold subgroups, up to four numbers deep (`1`, `1.2`, `1.2.1`, `1.2.1.1`). There are two kinds, and they look different: an **element group** is a flat row with a square marker in the group's colour and holds diagram elements; a **prop group** is a rounded violet card with a dashed border and a bolt, shows a strip of small previews of its props (an image's thumbnail, a boxed T with a text's first words) and tags for the effects it carries (what it does, to what, `after`, delay), and holds props and effects. Every row has a number, and the same number is on the canvas: an element's badge is a pill in its group's colour, a prop's a violet rounded square. Inside a group the items are numbered elements first, then props, then subgroups.
+
+- Select a group in the list, then use **＋ Subgroup** or **＋ Prop group** under *Subgroups* in the editor. For a subgroup you can rename it, choose whether it starts with its parent or after the ones before it, add a delay, move it up or down, or delete it (what it held moves up).
+- Drag a row onto another row to move it there: an element into a group or element group, a prop into a prop group, a subgroup under another. You can also drag an element from the canvas onto a row. An element is never in two places; a prop group refuses elements and an element group refuses props.
+- A prop that belongs to a group or prop group appears when that group's step is reached. A prop that belongs to nothing is always visible. A new prop belongs to the group or prop group being edited.
+- Select something on the canvas, or a prop, and every row that owns it is outlined, and every row with an effect that refers to it is outlined dashed; the way to it opens by itself. Select a row and its elements (or, for a prop group, its props in violet) are marked on the canvas.
+- Arrow keys move through the tree, left and right close and open a row, Enter chooses. Which rows are closed is remembered for the presentation. A subgroup does not add a step: the presenter still presses Next once per group.
+- The `group-tree-demo` sample shows a tree; its notes say each item's number.
+
+**In the setup screen**
+1. **Props tab → Add text** puts a text on the diagram; **Add image…** picks image files, or drop image files straight onto the diagram. Images are copied into the presentation's `.assets` folder as soon as they are added.
+2. Drag a prop to move it (it snaps to the diagram's edges and centre lines; hold Alt to turn that off), drag a corner of the selected one to resize it, use the arrow keys (Shift for bigger steps) to nudge it, Delete to remove it. Text, size, colour and exact numbers are fields in the Props tab; double-click a text on the diagram to jump to its text field.
+3. Select a group, and in the **Effects** section under its details choose **Type out**, **Pop up**, **Fade in** or **Fade out** to add an effect for the selected prop (for fade in and out you can also select a diagram element and use *Use selected element*). Set when it starts (with the group or after its own fade), the delay and how long it takes; reorder with ↑ ↓.
+4. **▶ Play effects** shows that group's step and plays its effects. Stepping the step preview forward by one plays them too. A prop that is not on screen yet at the previewed step is drawn faint so you can still place it.
+5. On the control screen a strip lists the step's effects, with **Replay effects** and **Skip animation**; both windows follow.
+
+
+```json
+"props": [
+  { "id": "caption", "kind": "text", "text": "Hello", "x": 230, "y": 30, "fontSize": 18, "color": "#1d4ed8", "bold": true },
+  { "id": "badge", "kind": "image", "asset": "badge.png", "alt": "A badge", "x": 240, "y": 100, "w": 60, "h": 60 }
+],
+"groups": [
+  { "id": "g2", "name": "The work", "notes": "", "elements": ["n:B"],
+    "effects": [
+      { "id": "e1", "type": "type", "target": "caption", "timing": "after", "delay": 0, "duration": 1.2 },
+      { "id": "e2", "type": "pop", "target": "badge", "timing": "after", "delay": 0.4, "duration": 0.6 }
+    ] }
+]
+```
+
+- **Props.** Positions are in the diagram's own units (the diagram's `viewBox`), so a prop follows pan and zoom. A prop outside the diagram makes the canvas grow to hold it. A prop with no effect that makes it appear is on screen from the start. Text is plain text (a newline starts a new line). Images are png, jpeg, gif or webp files, up to 8 MB, kept in a folder named `<name>.assets` next to the presentation; the name must not contain a folder, and the file's real content must match its extension. Deleting a presentation deletes that folder.
+- **Effects** belong to a group and run when its step is reached. Types: `type` (a text prop is typed out), `pop` (a prop scales up and fades in), `show` (fades in a prop, or brings back a diagram element that was hidden), `hide` (fades out a prop or a diagram element). `target` is a prop id, or a diagram element key such as `n:A` to act on the diagram itself. `timing` is `with` (as the group appears) or `after` (when the group's own fade has finished); `delay` and `duration` are seconds.
+- **Going back and jumping.** What is on screen at a step depends only on the step: going back, jumping, and opening or reloading the presentation window all show the right state at once. Animations play only when moving forward one step, never in instant mode, and never when the system asks for reduced motion.
+- **Problems** are warnings on the control screen and never block playback: an effect that points at a prop or element that does not exist, `type` on an image, or an image missing from the assets folder.
 
 ## Recording without the address bar
 

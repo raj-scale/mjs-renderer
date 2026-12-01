@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    { "id": "caption", "kind": "text", "text": "Props live inside\nthe group tree", "x": 230, "y": 30, "fontSize": 18, "color": "#1d4ed8", "bold": true },
+    { "id": "badge", "kind": "image", "asset": "badge.png", "alt": "A blue badge", "x": 240, "y": 100, "w": 60, "h": 60 },
+    { "id": "note", "kind": "text", "text": "Always visible: nothing owns this note", "x": 230, "y": 190, "fontSize": 12, "color": "#475569" }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "The start",
+      "notes": "Group 1 (1) holds the Start box (1.1) and an effects subgroup (1.2) that owns the caption (1.2.1). The caption is typed out.",
+      "elements": ["n:A"],
+      "color": "#2563eb",
+      "children": [
+        {
+          "id": "g1-caption",
+          "name": "Caption",
+          "kind": "effects",
+          "props": ["caption"],
+          "effects": [{ "id": "t1", "type": "type", "target": "caption", "timing": "after", "delay": 0, "duration": 1.2 }]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "The work",
+      "notes": "Group 2 holds the arrow (2.1), a plain subgroup (2.2) with the Do the work box (2.2.1), and an effects subgroup (2.3) whose badge (2.3.1) pops up one second after the box.",
+      "elements": ["e:L_A_B_0"],
+      "color": "#d97706",
+      "children": [
+        { "id": "g2-box", "name": "The box", "kind": "elements", "elements": ["n:B"] },
+        {
+          "id": "g2-badge",
+          "name": "Badge",
+          "kind": "effects",
+          "timing": "after",
+          "delay": 1,
+          "props": ["badge"],
+          "effects": [{ "id": "p1", "type": "pop", "target": "badge", "timing": "with", "delay": 0, "duration": 0.6 }]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Done",
+      "notes": "Group 3 holds the last arrow and the Done box, and its own effects hide the badge and the Start box.",
+      "elements": ["e:L_B_C_0", "n:C"],
+      "color": "#059669",
+      "effects": [
+        { "id": "h1", "type": "hide", "target": "badge", "timing": "with", "delay": 0, "duration": 0.5 },
+        { "id": "h2", "type": "hide", "target": "n:A", "timing": "with", "delay": 0, "duration": 0.5 }
+      ]
+    }
+  ],
+  "references": []
+}

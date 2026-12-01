@@ -1,3 +1,14 @@
+import { allElements, allProps, findNode, numbering } from "../model/tree";
+import { useObjectUrls } from "./useObjectUrls";
+import { PropsPanel } from "./PropsPanel";
+import { addImageFiles } from "./addImages";
+import { useAssetBlobs } from "./useAssetBlobs";
+import { useEffectView } from "./useEffectView";
+import { useGrownCanvas } from "./useRendered";
+import { reducedMotion, type EffectView } from "./propLayer";
+import { withoutHidden } from "../model/effects";
+import { viewBoxOfText } from "../diagram/extent";
+import type { PropEdit } from "./DiagramView";
 import { ReplaceDiagram } from "./ReplaceDiagram";
 import { draftGroups } from "../diagram/svg/glue";
 import { measureItems } from "../diagram/svg/measure";
@@ -32,10 +43,15 @@ export function SetupPage() {
   const s = useSetup();
   const [editorHeight, setEditorHeight] = useEditorHeight();
   const [badgeMenu, setBadgeMenu] = useState<{ key: string; x: number; y: number } | null>(null);
-  const [rendered, setRendered] = useState<Rendered | null>(null);
+  const [renderedBase, setRendered] = useState<Rendered | null>(null);
+  const baseList = useMemo(() => (renderedBase ? [renderedBase] : null), [renderedBase]);
+  const rendered = useGrownCanvas(baseList, s.meta?.props)?.[0] ?? null; // the canvas grows to hold props placed outside the diagram
   const [renderError, setRenderError] = useState<string | null>(null);
   const [index, setIndex] = useState<DiagramIndex | null>(null);
-  const [tab, setTab] = useState<"groups" | "references">("groups");
+  const [tab, setTab] = useState<"groups" | "props" | "references">("groups");
+  const [focusText, setFocusText] = useState(0);
+  const [propMsg, setPropMsg] = useState<string | null>(null);
+  const [replay, setReplay] = useState(0);
   const [labelCovers, setLabelCovers] = useState(false);
   // The Mermaid source and the JSON view are out of the way until asked for, every time this screen opens. One at a time.
   const [leftPanel, setLeftPanel] = useState<"none" | "source" | "json">("none");
@@ -67,7 +83,7 @@ export function SetupPage() {
           (e) => !stale && setRenderError(e instanceof Error ? e.message : String(e)),
         );
       },
-      rendered ? RENDER_DELAY_MS : 0,
+      renderedBase ? RENDER_DELAY_MS : 0,
     );
     return () => {
       stale = true;
@@ -99,13 +115,16 @@ export function SetupPage() {
   const warnings = useMemo(() => (meta && index ? orderWarnings(meta, index.structure) : []), [meta, index]);
   const decoration: Decoration = useMemo(() => {
     const colors = new Map<string, string>();
-    const numbers = new Map<string, number>();
-    meta?.groups.forEach((g, i) => g.elements.forEach((k) => { colors.set(k, colorOf(g, i)); numbers.set(k, i + 1); }));
+    const numbers = new Map<string, number | string>();
+    const nums = meta ? numbering(meta) : null;
+    meta?.groups.forEach((g, i) => allElements(g).forEach((k) => { colors.set(k, colorOf(g, i)); numbers.set(k, nums?.elements.get(k) ?? String(i + 1)); }));
     meta?.base?.forEach((k) => colors.set(k, BASE_COLOR)); // always visible: a neutral outline, no step number
     // The tint shows the group being edited, in the full diagram and in step view alike, but only on the Groups tab.
     const group = tab === "groups" ? meta?.groups.find((g) => g.id === s.activeGroupId) : undefined;
-    return { colors, numbers, selected: s.selection, ungrouped: new Set(recon?.ungrouped ?? []), showUngrouped, active: new Set(group?.elements ?? []) };
-  }, [meta, s.selection, recon, tab, s.activeGroupId, showUngrouped]);
+    const activeFound = group && meta && s.activeNodeId ? findNode(meta, s.activeNodeId) : null;
+    const activeNode = activeFound && activeFound.path[0] === group?.id ? activeFound.node : undefined;
+    return { colors, numbers, selected: s.selection, ungrouped: new Set(recon?.ungrouped ?? []), showUngrouped, active: new Set(activeNode ? allElements(activeNode) : group ? allElements(group) : []) };
+  }, [meta, s.selection, recon, tab, s.activeGroupId, s.activeNodeId, showUngrouped]);
 
   // A just-imported SVG with "draft groups on import" on: draft once, as soon as the diagram is laid out and still empty.
   useEffect(() => {
@@ -117,9 +136,25 @@ export function SetupPage() {
 
   // Preview shows the cumulative reveal up to a step. It belongs to the Groups tab, so leave it when going elsewhere.
   const previewStep = s.previewStep;
+  // Props and effects at the previewed step. With the whole diagram on screen every prop is shown so it can be placed; at a step the
+  // props that are not on screen yet are drawn faint. Stepping forward by one, or Play, runs the effects.
+  const { blobs: assets } = useAssetBlobs(s.name, meta?.props);
+  const thumbs = useObjectUrls(assets);
+  // The props of the prop group being edited are marked on the canvas (hooks stay above the early returns below)
+  const activeNodeFound = meta && tab === "groups" && s.activeNodeId ? findNode(meta, s.activeNodeId) : null;
+  const activeNodeProps = useMemo(() => new Set(activeNodeFound && activeNodeFound.node.kind === "effects" ? allProps(activeNodeFound.node) : []), [activeNodeFound?.node]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [replayKind, setReplayKind] = useState<"play" | "skip">("play");
+  const fxState = useEffectView(meta ?? undefined, previewStep ?? meta?.groups.length ?? 0, assets, false, { n: replay, kind: replayKind });
+  const editFx = useMemo<EffectView | undefined>(() => {
+    // Without props there is still an (empty) layer, so an image can be dropped on the diagram to add the first one.
+    if (!meta?.props?.length || !fxState.view) return { props: [], urls: {}, shown: new Set(), arriving: null, token: 0, revealMs: 0 };
+    return previewStep === null
+      ? { ...fxState.view, shown: new Set(meta.props.map((p) => p.id)), arriving: null, ghost: 0.3 }
+      : { ...fxState.view, ghost: 0.3 };
+  }, [meta?.props, fxState.view, previewStep]);
   const visible = useMemo(
-    () => (meta && previewStep !== null ? visibleKeys(meta, Math.min(previewStep, meta.groups.length)) : null),
-    [meta, previewStep],
+    () => (meta && previewStep !== null ? withoutHidden(visibleKeys(meta, Math.min(previewStep, meta.groups.length)), fxState.hidden) : null),
+    [meta, previewStep, fxState.hidden],
   );
   useEffect(() => {
     if (tab !== "groups") useSetup.getState().setPreview(null);
@@ -188,6 +223,30 @@ export function SetupPage() {
   }
 
   const isSvg = kind === "svg";
+  const canvasBox = rendered ? viewBoxOfText(rendered.svg) : null;
+  const addImages = async (files: File[], at?: { x: number; y: number }) => {
+    const repo = useLibrary.getState().repo;
+    if (!repo) return setPropMsg("The library folder is not connected.");
+    const box = canvasBox ?? { x: 0, y: 0, w: 400, h: 300 };
+    const r = await addImageFiles(repo, s.name, files, at ?? { x: box.x + box.w / 2, y: box.y + box.h / 2 }, box.w);
+    r.props.forEach((p) => useSetup.getState().addProp(p));
+    setPropMsg(r.errors.length ? r.errors.join(" ") : null);
+  };
+  const propEdit: PropEdit | undefined = editFx
+    ? {
+        props: meta.props ?? [],
+        fx: editFx,
+        animate: !reducedMotion(),
+        selectedId: s.selectedProp,
+        numbers: numbering(meta).props,
+        highlightIds: activeNodeProps,
+        onSelect: (id) => { s.selectProp(id); s.select([]); },
+        onChange: (id, patch) => s.patchProp(id, patch),
+        onDelete: (id) => s.deleteProp(id),
+        onEditText: (id) => { s.selectProp(id); setTab("props"); setFocusText((n) => n + 1); },
+        onDropFiles: (files, at) => void addImages(files, at),
+      }
+    : undefined;
   const ungroupedCount = recon?.ungrouped.length ?? 0;
   const impactedCount = recon?.impacted.length ?? 0;
 
@@ -314,13 +373,15 @@ export function SetupPage() {
             decoration={decoration}
             onIndex={setIndex}
             onClickElement={(key, additive) => {
+              s.selectProp(null);
               if (additive) return s.toggle(key); // building up a multi-selection must not change the step on screen
               s.select([key]);
               // Clicking an element of a group makes that group active. While previewing a step the diagram follows to that step;
               // with the full diagram on screen it stays full, so a click does not collapse it to a build-up with dangling edges.
-              s.setActive(meta.groups.find((g) => g.elements.includes(key))?.id ?? null, s.previewStep === null);
+              s.setActive(meta.groups.find((g) => allElements(g).includes(key))?.id ?? null, s.previewStep === null);
             }}
-            onClickEmpty={() => s.select([])}
+            onClickEmpty={() => { s.select([]); s.selectProp(null); }}
+            propEdit={propEdit}
             onDropOnGroup={(keys, groupId) => s.addToGroup(groupId, keys)}
             onBadgeClick={(key, at) => setBadgeMenu({ key, ...at })}
             onMarquee={(keys, additive) => s.select(additive ? [...s.selection, ...keys] : keys)}
@@ -339,7 +400,7 @@ export function SetupPage() {
           !renderError && <div className="empty">Rendering…</div>
         )}
         {badgeMenu && index && (() => {
-          const gi = meta.groups.findIndex((g) => g.elements.includes(badgeMenu.key));
+          const gi = meta.groups.findIndex((g) => allElements(g).includes(badgeMenu.key));
           if (gi < 0) return null;
           const g = meta.groups[gi];
           return (
@@ -356,18 +417,32 @@ export function SetupPage() {
           );
         })()}
         <EditorSplitter height={editorHeight} onChange={setEditorHeight} />
-        <GroupEditor meta={meta} index={index} recon={recon} warnings={warnings} labelCovers={labelCovers} />
+        <GroupEditor
+          meta={meta}
+          index={index}
+          recon={recon}
+          warnings={warnings}
+          labelCovers={labelCovers}
+          onPlayEffects={() => {
+            const at = meta.groups.findIndex((g) => g.id === s.activeGroupId);
+            if (at < 0) return;
+            useSetup.getState().setPreview(at + 1);
+            setReplayKind("play");
+            setReplay((n) => n + 1);
+          }}
+        />
       </div>
 
       <div className="col">
         <div className="tabs" role="tablist">
-          {(["groups", "references"] as const).map((t) => (
+          {(["groups", "props", "references"] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
-              {t === "groups" ? "Groups" : `References${meta.references.length ? ` (${meta.references.length})` : ""}`}
+              {t === "groups" ? "Groups" : t === "props" ? `Props${meta.props?.length ? ` (${meta.props.length})` : ""}` : `References${meta.references.length ? ` (${meta.references.length})` : ""}`}
             </button>
           ))}
         </div>
-        {tab === "groups" && <GroupPanel meta={meta} index={index} recon={recon} warnings={warnings} />}
+        {tab === "groups" && <GroupPanel meta={meta} index={index} recon={recon} warnings={warnings} thumbs={thumbs} />}
+        {tab === "props" && <PropsPanel meta={meta} box={canvasBox} onAddImages={(f, at) => void addImages(f, at)} message={propMsg} focusText={focusText} />}
         {tab === "references" && <ReferencesPanel meta={meta} />}
       </div>
 

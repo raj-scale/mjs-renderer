@@ -1,15 +1,18 @@
 import { MetaSchema, sameName, validateName, emptyMeta, emptySvgMeta, sourceKind, type Meta, type Presentation, type SourceKind } from "../model/presentation";
+import { assetsFolder, checkAsset, mimeOf } from "./assets";
 import { LibraryError, type LibraryEntry, type LibraryRepository, type Loaded } from "./repository";
 
 /** The subset of FileSystemDirectoryHandle the repository needs (also implemented by test fakes). */
 export interface DirLike {
   values(): AsyncIterable<{ kind: "file" | "directory"; name: string }>;
   getFileHandle(name: string, opts?: { create?: boolean }): Promise<FileLike>;
-  removeEntry(name: string): Promise<void>;
+  removeEntry(name: string, opts?: { recursive?: boolean }): Promise<void>;
+  /** The assets folder of a presentation lives in a sub-folder. */
+  getDirectoryHandle(name: string, opts?: { create?: boolean }): Promise<DirLike>;
 }
 export interface FileLike {
-  getFile(): Promise<{ text(): Promise<string>; lastModified: number }>;
-  createWritable(): Promise<{ write(data: string): Promise<void>; close(): Promise<void> }>;
+  getFile(): Promise<{ text(): Promise<string>; arrayBuffer(): Promise<ArrayBuffer>; lastModified: number }>;
+  createWritable(): Promise<{ write(data: string | Uint8Array): Promise<void>; close(): Promise<void> }>;
 }
 
 const MMD = ".mmd";
@@ -164,8 +167,62 @@ export class FsRepository implements LibraryRepository {
       try {
         await this.dir.removeEntry(file);
       } catch (err) {
-        if (!(err instanceof DOMException && err.name === "NotFoundError") && !(err as Error).message?.includes("NotFound")) throw err;
+        if (!isNotFound(err)) throw err;
       }
+    }
+    try {
+      await this.dir.removeEntry(assetsFolder(f.name), { recursive: true }); // its images go with it
+    } catch (err) {
+      if (!isNotFound(err)) throw err;
+    }
+  }
+
+  private async assetDir(name: string, create = false): Promise<DirLike | null> {
+    const f = (await this.scan()).get(name.toLowerCase());
+    if (!f) throw new LibraryError("not-found", `No presentation named "${name}".`);
+    try {
+      return await this.dir.getDirectoryHandle(assetsFolder(f.name), { create });
+    } catch (err) {
+      if (!create && isNotFound(err)) return null;
+      throw err;
+    }
+  }
+
+  async listAssets(name: string) {
+    const d = await this.assetDir(name);
+    const out: string[] = [];
+    if (d) for await (const e of d.values()) if (e.kind === "file") out.push(e.name);
+    return out.sort();
+  }
+
+  async readAsset(name: string, file: string) {
+    const d = await this.assetDir(name);
+    try {
+      if (!d) throw new DOMException("not found", "NotFoundError");
+      const f = await (await d.getFileHandle(file)).getFile();
+      return new Blob([await f.arrayBuffer()], { type: mimeOf(file) });
+    } catch (err) {
+      if (isNotFound(err)) throw new LibraryError("not-found", `"${file}" is not in the assets of "${name}".`);
+      throw err;
+    }
+  }
+
+  async writeAsset(name: string, file: string, data: Blob) {
+    const bytes = new Uint8Array(await data.arrayBuffer());
+    const bad = checkAsset(file, bytes);
+    if (bad) throw new LibraryError("asset-invalid", bad);
+    const d = (await this.assetDir(name, true))!;
+    const w = await (await d.getFileHandle(file, { create: true })).createWritable();
+    await w.write(bytes);
+    await w.close();
+  }
+
+  async deleteAsset(name: string, file: string) {
+    const d = await this.assetDir(name);
+    try {
+      await d?.removeEntry(file);
+    } catch (err) {
+      if (!isNotFound(err)) throw err;
     }
   }
 
@@ -189,6 +246,8 @@ export class FsRepository implements LibraryRepository {
     await w.close();
   }
 }
+
+const isNotFound = (err: unknown) => (err instanceof DOMException && err.name === "NotFoundError") || !!(err as Error)?.message?.includes("NotFound");
 
 function formatMismatch(jsonFile: string, diagram: { file: string; kind: SourceKind }): string {
   return diagram.kind === "svg"
