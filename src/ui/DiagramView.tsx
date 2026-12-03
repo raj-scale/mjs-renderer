@@ -10,6 +10,8 @@ import { unionRect } from "../diagram/geometry";
 import type { Prop } from "../model/effects";
 import { drawProps, type EffectView } from "./propLayer";
 import { drawPropEditor } from "./propEditor";
+import { drawSketch } from "./sketchLayer";
+import type { Point } from "../model/drawing";
 
 export interface Decoration {
   /** Group color per element. */
@@ -44,6 +46,15 @@ interface Props {
   overlay?: React.ReactNode;
   /** Props (text and images) on the canvas, with their editing: move, resize, select, nudge, delete, and files dropped on the diagram. */
   propEdit?: PropEdit;
+  /** Drawing on the canvas (Phase 32): while present, the mouse draws instead of selecting, and the props are not editable. */
+  sketch?: SketchEdit;
+}
+
+export interface SketchEdit {
+  strokes: readonly { color: string; width: number; points: readonly Point[] }[];
+  color: string;
+  width: number;
+  onStroke(points: Point[]): void;
 }
 
 export interface PropEdit {
@@ -56,6 +67,8 @@ export interface PropEdit {
   onChange(id: string, patch: Record<string, unknown>): void;
   onDelete(id: string): void;
   onEditText(id: string): void;
+  /** A prop was dragged off the canvas onto a row of the group panel. */
+  onDropOnNode?(id: string, nodeId: string): void;
   /** Number path of each prop (`2.4.1`), drawn as a violet badge on it. */
   numbers?: ReadonlyMap<string, string>;
   /** Props to mark with a violet dashed outline: those of the selected prop group. */
@@ -69,7 +82,7 @@ const HIT_WIDTH = 14;
 const MIN_ZOOM = 0.25, MAX_ZOOM = 4, ZOOM_STEP = 1.25;
 
 /** Renders a Mermaid SVG and makes its elements clickable and decorated. */
-export function DiagramView({ rendered, visible = null, mode = "instant", decoration, onIndex, onClickElement, onClickEmpty, onMarquee, onBadgeClick, onDropOnGroup, overlay, propEdit }: Props) {
+export function DiagramView({ rendered, visible = null, mode = "instant", decoration, onIndex, onClickElement, onClickEmpty, onMarquee, onBadgeClick, onDropOnGroup, overlay, propEdit, sketch }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -178,12 +191,18 @@ export function DiagramView({ rendered, visible = null, mode = "instant", decora
   // Props and their editing layer. The callbacks go through a ref so a new closure does not redraw the layer.
   const edit = useRef(propEdit);
   edit.current = propEdit;
+  const sketchRef = useRef(sketch);
+  sketchRef.current = sketch;
   useEffect(() => {
     const svg = host.current?.querySelector("svg") as SVGSVGElement | null;
     const pe = edit.current;
     if (!index || !svg || !pe) return;
     const offProps = drawProps(svg, pe.fx, pe.animate);
-    const offEdit = drawPropEditor(svg, {
+    const sk = sketchRef.current;
+    // while drawing, the props stay as a backdrop but cannot be picked up; the sketch sheet is on top of everything
+    const offEdit = sk
+      ? drawSketch(svg, { strokes: sk.strokes, color: sk.color, width: sk.width, onStroke: (pts) => sketchRef.current?.onStroke(pts) })
+      : drawPropEditor(svg, {
       props: pe.props,
       numbers: pe.numbers,
       highlight: pe.highlightIds,
@@ -191,13 +210,14 @@ export function DiagramView({ rendered, visible = null, mode = "instant", decora
       onSelect: (id) => edit.current?.onSelect(id),
       onChange: (id, patch) => edit.current?.onChange(id, patch),
       onEditText: (id) => edit.current?.onEditText(id),
+      onDropOnNode: (id, nodeId) => edit.current?.onDropOnNode?.(id, nodeId),
       onGrab: () => box.current?.focus({ preventScroll: true }),
     });
     return () => {
       offEdit();
       offProps();
     };
-  }, [index, propEdit?.fx, propEdit?.props, propEdit?.selectedId, propEdit?.animate, propEdit?.numbers, propEdit?.highlightIds, zoom]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [index, !!sketch, sketch?.strokes, sketch?.color, sketch?.width, propEdit?.fx, propEdit?.props, propEdit?.selectedId, propEdit?.animate, propEdit?.numbers, propEdit?.highlightIds, zoom]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Dragging an element, or a badge, onto a group card moves it (with the rest of the selection, if it is part of it) to that group.
   const startDrag = (key: ElementKey, ev: MouseEvent, onPlainClick?: () => void) => {

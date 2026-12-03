@@ -113,6 +113,9 @@ export type Effect = z.infer<typeof EffectSchema>;
 /** The effect kinds that make a prop appear. */
 const APPEARS = new Set<EffectType>(["type", "pop", "show", "draw"]);
 
+/** True for an effect that makes a prop appear (type, pop, show or draw on a prop, not on a diagram element). */
+export const makesPropAppear = (e: Effect) => APPEARS.has(e.type) && !isElementTarget(e.target);
+
 /** What the traversals need of a group or a subgroup (Phase 28): its effects, the props it owns, and its subgroups. */
 export interface NodeLike {
   id?: string;

@@ -815,15 +815,19 @@ Props become members of the group structure: groups contain subgroups (plain, or
 
 ---
 
-## Phase 32: Drawn props, authoring (proposed)
+## Phase 32: Drawn props, authoring (built, awaiting review)
 
-- [ ] Draw tool in the Props tab: pointer capture on the canvas, colour and width, Undo (Ctrl/Cmd+Z), Clear, Done (Esc/Enter), Add strokes to a selected drawing
-- [ ] The finished drawing joins the node being edited (like text and images) and is selected; move, resize, nudge and delete through the existing prop editor
-- [ ] Tree and chips: a stroke thumbnail in the film strip, a pen marker on the chip; canvas badge as for props
-- [ ] Effects editor: *Pen drawing* in Add effect, the *Show pen* checkbox, Play effects
-- [ ] Tests: e2e (draw, undo, done, move, resize, effect, reload), accessibility check, README and DESIGN
+- [x] **Draw** in the Props tab: a transparent sheet over the canvas takes the mouse (nothing is selected or panned while drawing; the props stay as a backdrop but cannot be picked up), strokes follow zoom (diagram units); a toolbar over the canvas (`SketchBar`) with pen colour (palette and a colour picker), width (1 to 20 diagram units), **Undo** (also Ctrl/Cmd+Z), **Clear**, **Done** (also Enter or Escape) and **Discard**; **Add strokes** on a selected drawing adds to it (the old strokes go back through their box, then the box is rebuilt)
+- [x] A finished sketch is one drawing prop, selected, in the group or prop group being edited (like text and images); a sketch with no strokes makes nothing; at most 100 strokes; too many points are simplified harder
+- [x] Move (drag, arrow keys) and resize (corner handles) through the existing prop editor; the Props tab names it "Drawing: ..." with a description field, x, y, w and h
+- [x] Effects editor: **Pen drawing** takes the selected drawing and gets a duration that suits the length of the line; a **show pen** checkbox per effect; Play effects draws it on the canvas
+- [x] Tests: `e2e/drawTool.spec.ts` (3: draw, undo, clear, done, owned by the group, save; escape, discard, enter, add strokes; colour, width, keyboard move, pen effect, accessibility of the toolbar); README and DESIGN
+- [x] Follow-up (requested after review): a drawing, or any prop, can be put into a group or prop group by drag and drop. The Groups tab gets **Props with no group** (`UnassignedProps.tsx`): a tray listing the props that belong to no group (they were nowhere in the tree before), each a drag source onto a group, a subgroup or a prop group (an element group refuses it); the tray is also a drop target that takes a prop out of its group (`unassignProp`). The Props tab form has **Shows with**, a select of the groups and prop groups that take props, as the keyboard way. Test: `e2e/drawTool.spec.ts` (drag in, drag back, select)
+- [x] Fix (reported after review): moving a prop into another group lost its pen effect. Effects live on the group, not on the prop, so the effect stayed behind and the drawing just appeared with its new group. `moveItem` now takes a prop's appearing effects (type, pop, show, draw) with it: the ones on the node it leaves, or for a prop with no group the first node that has some; a later `hide` and effects on other props stay. Tests: `tests/tree.test.ts` (5), `e2e/drawTool.spec.ts`
+- [x] Follow-up (reported after review: dragging a prop did not work, and a drawing had no pen effect): a drawing made with Draw now gets its **Pen drawing** effect at once, on the group or prop group being edited (delete it for a drawing that just appears; `Add strokes` adds none); a prop can be dragged to a group from every place it is shown: the tree, the "Props with no group" tray, the **Props list** (new **drop targets** under the list: every group and prop group, and "No group"), and the **canvas** (drag it out of the diagram onto a group card or any row of the group panel; it joins that group and is not also moved on the canvas); the effect goes along each time. Tests: `e2e/drawTool.spec.ts` (8)
+- Known limits (Phase 33): no per-stroke delete after Done (use Add strokes, or delete and redraw); mouse only (no pressure); straight lines with Shift, arrows and a highlighter pen are not there yet
 
-**Checkpoint:** draw in the setup screen, give the drawing a pen effect, present it.
+**Checkpoint (awaiting your review):** open any presentation in the setup screen, select a group, Props tab, **Draw**, sketch something, **Done**; then in the Effects section **Pen drawing**, **Play effects**, and present it.
 
 ---
 
@@ -832,6 +836,19 @@ Props become members of the group structure: groups contain subgroups (plain, or
 - [ ] Keep my pace: record point times and replay at the author's speed, scaled to the duration
 - [ ] Delete single strokes of a drawing; straight lines with Shift; arrow and highlighter pens; tablet pressure
 - [ ] Save a presenter's live annotations as a drawing; duplicate a drawing
+
+---
+
+## Phase 34: Reveal style on the prop (proposed, design in DESIGN.md section 27)
+
+- [ ] `Prop.reveal` (style instant, fade, pop, pen, type by kind; starts, delay, duration, wait for a click, show pen), schema and limits; older files unchanged
+- [ ] `withReveals(meta)`: each prop's reveal becomes the effect it stands for, first in its owner node's effects; `useEffectView`, the control strip and the tree read the resolved tree; no effect entry is written for a reveal
+- [ ] Props tab: **Reveal style** select with the settings that apply and a **Preview** button; a hint for a prop with no group
+- [ ] A finished drawing gets `reveal: { style: "pen" }` instead of an effect entry; Add strokes changes nothing
+- [ ] Older files: the form shows an explicit appearing effect as the style; editing converts it to `reveal` and removes the effect entry; the Effects section keeps fade in and fade out for elements and later hiding
+- [ ] Chips in the tree and the control strip for a reveal; tests (unit for `withReveals`, moving a prop keeps its reveal, e2e for the form and playback), README and DESIGN
+
+**Checkpoint:** draw something, choose Reveal style Pen drawing in the Props tab, move it to another group, present it.
 
 ---
 

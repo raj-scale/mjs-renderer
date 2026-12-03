@@ -3,6 +3,7 @@ import { EFFECT_TYPES, MAX_EFFECTS_PER_GROUP, MAX_SECONDS, effectProblems, isEle
 import { newEffectId, type Meta } from "../model/presentation";
 import { carriesEffects, type Container } from "../model/tree";
 import { describeKey } from "./describe";
+import { penSeconds } from "../model/drawingProp";
 import { propKindWord, propName } from "./propText";
 import { useSetup } from "./useSetup";
 
@@ -43,7 +44,10 @@ export function EffectsEditor({ meta, node: group, index, onPlay }: Props) {
   const add = (type: EffectType) => {
     const target = defaultTarget(type);
     if (!target) return;
-    s.addEffect(group.id, { id: newEffectId(), type, target, timing: "with", delay: 0, duration: type === "type" ? 1.2 : 0.8 });
+    const drawn = props.find((p) => p.id === target);
+    // a pen takes about as long as the line is long: a short line a second, a long scribble several
+    const penLength = drawn?.kind === "drawing" ? penSeconds(drawn) : 1.5;
+    s.addEffect(group.id, { id: newEffectId(), type, target, timing: "with", delay: 0, duration: type === "type" ? 1.2 : type === "draw" ? penLength : 0.8 });
   };
   const canAdd = (type: EffectType) => effects.length < MAX_EFFECTS_PER_GROUP && !!defaultTarget(type);
   const setNum = (e: Effect, field: "delay" | "duration", raw: string) => {
@@ -84,6 +88,12 @@ export function EffectsEditor({ meta, node: group, index, onPlay }: Props) {
                 <input type="checkbox" checked={e.trigger === "click"} aria-label={`Effect ${i + 1} waits for a click`} onChange={(ev) => s.patchEffect(group.id, e.id, { trigger: ev.target.checked ? "click" : undefined })} />
                 wait for a click
               </label>
+              {e.type === "draw" && (
+                <label className="check plain fx-click" title="Show a small pen following the line as it is drawn">
+                  <input type="checkbox" checked={e.showPen !== false} aria-label={`Effect ${i + 1} shows a pen`} onChange={(ev) => s.patchEffect(group.id, e.id, { showPen: ev.target.checked ? undefined : false })} />
+                  show pen
+                </label>
+              )}
               <span className="fx-buttons">
                 <button className="small" disabled={i === 0} aria-label={`Move effect ${i + 1} up`} onClick={() => s.moveEffect(group.id, i, i - 1)}>↑</button>
                 <button className="small" disabled={i === effects.length - 1} aria-label={`Move effect ${i + 1} down`} onClick={() => s.moveEffect(group.id, i, i + 1)}>↓</button>

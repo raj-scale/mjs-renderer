@@ -18,6 +18,8 @@ export interface Highlight {
   /** Nodes on the way to either. */
   anc: ReadonlySet<string>;
 }
+/** The drop target id of the tray of props that belong to no group. */
+export const UNASSIGNED = "__unassigned";
 export const NO_HIGHLIGHT: Highlight = { owner: new Set(), refs: new Set(), anc: new Set() };
 
 const TYPE_WORD: Record<Effect["type"], string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing" };
@@ -36,7 +38,7 @@ interface Ctx {
   setFocus(id: string): void;
   drag(item: DragItem, ev: React.MouseEvent): void;
 }
-type DragItem = { t: "el"; key: string } | { t: "prop"; id: string } | { t: "node"; id: string };
+export type DragItem = { t: "el"; key: string } | { t: "prop"; id: string } | { t: "node"; id: string };
 
 /** The label of what an effect acts on: a prop's text or file name, or a diagram element's label. */
 function targetName(target: string, meta: Meta, index: DiagramIndex | null): string {
@@ -56,6 +58,9 @@ function Chip({ e, ctx }: { e: Effect; ctx: Ctx }) {
 }
 
 /** A prop as a small preview: an image as its thumbnail, a text as a boxed T with its first words. */
+export function PropPreview({ p, thumbs, big = false }: { p: Prop; thumbs: Readonly<Record<string, string>>; big?: boolean }) {
+  return <Preview p={p} ctx={{ thumbs } as Ctx} big={big} />;
+}
 function Preview({ p, ctx, big = false }: { p: Prop; ctx: Ctx; big?: boolean }) {
   if (p.kind === "drawing") return <DrawingThumb p={p} className={`thumb draw${big ? " big" : ""}`} size={big ? 34 : 28} />;
   return p.kind === "image" ? (
@@ -238,8 +243,8 @@ function NodeRow({ node, level, ctx }: { node: SubNode; level: number; ctx: Ctx 
 }
 
 /** Press and drag a row onto another node to move it there (an element or prop into a node that takes it, a subgroup under a node). */
-function startDrag(item: DragItem, ev: React.MouseEvent, s: ReturnType<typeof useSetup.getState>) {
-  if (ev.button !== 0 || (ev.target as HTMLElement).closest("button, input, select, textarea")) return;
+export function startDrag(item: DragItem, ev: React.MouseEvent, s: ReturnType<typeof useSetup.getState>, fromButton = false) {
+  if (ev.button !== 0 || (!fromButton && (ev.target as HTMLElement).closest("button, input, select, textarea"))) return;
   const sx = ev.clientX, sy = ev.clientY;
   const label = (ev.currentTarget as HTMLElement).textContent?.trim().slice(0, 40) || "Item"; // read now: the event's currentTarget is gone later
   let ghost: HTMLDivElement | null = null;
@@ -275,6 +280,7 @@ function startDrag(item: DragItem, ev: React.MouseEvent, s: ReturnType<typeof us
     window.addEventListener("click", swallow, { capture: true, once: true });
     setTimeout(() => window.removeEventListener("click", swallow, true), 0);
     if (!to) return;
+    if (to === UNASSIGNED) return void (item.t === "prop" && s.unassignProp(item.id)); // dropped on "Props with no group"
     if (item.t === "el") s.moveItem({ t: "element", key: item.key }, to);
     else if (item.t === "prop") s.moveItem({ t: "prop", id: item.id }, to);
     else s.moveSubtree(item.id, to);

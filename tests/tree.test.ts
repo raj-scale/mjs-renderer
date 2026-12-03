@@ -278,7 +278,7 @@ describe("older files keep working unchanged (Phase 24 and 25 shapes)", () => {
     expect(numbering(demo).elements.get("n:B")).toBe("2.2");
   });
   it("every older sample presentation still parses and has no tree", () => {
-    for (const f of fs.readdirSync("samples").filter((x) => x.endsWith(".json") && x !== "group-tree-demo.json")) {
+    for (const f of fs.readdirSync("samples").filter((x) => x.endsWith(".json") && !["group-tree-demo.json", "drawing-demo.json"].includes(x))) {
       const m = parseMeta(fs.readFileSync(`samples/${f}`, "utf8"));
       expect(m.groups.every((g) => !g.children), f).toBe(true);
     }
@@ -313,5 +313,50 @@ describe("the group tree demo sample", () => {
   });
   it("has no effect that points at nothing", () => {
     expect(effectProblems(demo, new Set(["n:A", "n:B", "n:C", "e:L_A_B_0", "e:L_B_C_0"]))).toEqual([]);
+  });
+});
+
+describe("moving a prop takes its appearing effects with it", () => {
+  const fx = (id: string, type: "draw" | "pop" | "hide", target = "d") => ({ id, type, target, timing: "with" as const, delay: 0, duration: 1 });
+  const at = (m: any, id: string) => findNode(m, id)!.node;
+
+  it("the pen drawing follows the drawing from its group to another", () => {
+    const m: any = { props: [], groups: [{ id: "a", props: ["d"], effects: [fx("e1", "draw")] }, { id: "b" }] };
+    const moved = moveItem(m, { t: "prop", id: "d" }, "b");
+    expect(at(moved, "b").props).toEqual(["d"]);
+    expect(at(moved, "b").effects?.map((e) => e.id)).toEqual(["e1"]);
+    expect(at(moved, "a").effects).toBeUndefined();
+    expect(at(moved, "a").props ?? []).toEqual([]);
+  });
+
+  it("it also follows a prop that belonged to no group, from wherever its effect was", () => {
+    const m: any = { props: [], groups: [{ id: "a", effects: [fx("e1", "pop")] }, { id: "b" }, { id: "c" }] };
+    const moved = moveItem(m, { t: "prop", id: "d" }, "c");
+    expect(at(moved, "c").effects?.map((e) => e.id)).toEqual(["e1"]);
+    expect(at(moved, "a").effects).toBeUndefined();
+  });
+
+  it("a later effect that hides it stays where it is, and so do effects on other props", () => {
+    const m: any = { props: [], groups: [{ id: "a", props: ["d", "x"], effects: [fx("e1", "draw"), fx("e2", "pop", "x")] }, { id: "b" }, { id: "c", effects: [fx("e3", "hide")] }] };
+    const moved = moveItem(m, { t: "prop", id: "d" }, "b");
+    expect(at(moved, "b").effects?.map((e) => e.id)).toEqual(["e1"]);
+    expect(at(moved, "a").effects?.map((e) => e.id)).toEqual(["e2"]);
+    expect(at(moved, "c").effects?.map((e) => e.id)).toEqual(["e3"]);
+  });
+
+  it("moving it into a prop group inside the same group, or reordering within a node, keeps the effect where it can run", () => {
+    const m: any = { props: [], groups: [{ id: "a", props: ["d"], effects: [fx("e1", "draw")], children: [{ id: "a1", name: "P", kind: "effects" }] }] };
+    const into = moveItem(m, { t: "prop", id: "d" }, "a1");
+    expect(at(into, "a1").effects?.map((e) => e.id)).toEqual(["e1"]);
+    const same = moveItem(m, { t: "prop", id: "d" }, "a", 0);
+    expect(at(same, "a").effects?.map((e) => e.id)).toEqual(["e1"]);
+  });
+
+  it("elements are not affected, and the result still plays at the new group's step", () => {
+    const m: any = { props: [], groups: [{ id: "a", props: ["d"], effects: [fx("e1", "draw")] }, { id: "b" }] };
+    expect(effectsAt(m, 1)).toHaveLength(1);
+    const moved = moveItem(m, { t: "prop", id: "d" }, "b");
+    expect(effectsAt(moved, 1)).toHaveLength(0);
+    expect(effectsAt(moved, 2).map((e) => e.id)).toEqual(["e1"]);
   });
 });

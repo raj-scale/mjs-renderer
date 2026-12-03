@@ -2,14 +2,24 @@ import { create } from "zustand";
 import { useLibrary } from "../storage/library";
 import { LibraryError } from "../storage/repository";
 import {
-  createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, addReference, updateReference, removeReference, setRevealMode, removeElementsFromGroup, updateGroup, reorderGroups,
+  createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, newPropId, newEffectId, addReference, updateReference, removeReference, setRevealMode, removeElementsFromGroup, updateGroup, reorderGroups,
   validateUrl, type ElementKey, type GroupPatch, type Meta, type Presentation,
 } from "../model/presentation";
-import type { Effect, Prop } from "../model/effects";
-import { addSubgroup, deleteNode, findNode, moveItem, moveNode, moveSubtree, renameNode, setNodeTiming, type NodeKind, type Ref } from "../model/tree";
+import { MAX_STROKES, type Effect, type Prop } from "../model/effects";
+import { makeDrawing, penSeconds, type RawStroke } from "../model/drawingProp";
+import { PEN_COLORS, type Point } from "../model/drawing";
+import { addSubgroup, carriesEffects, deleteNode, findNode, moveItem, removeItem, moveNode, moveSubtree, renameNode, setNodeTiming, type NodeKind, type Ref } from "../model/tree";
 import { remapKey, remapKeys } from "../model/reconcile";
 
 const signature = (source: string, meta: Meta) => JSON.stringify([source, meta]);
+
+export interface Sketch {
+  color: string;
+  /** In diagram units. */
+  width: number;
+  strokes: RawStroke[];
+  appendTo: string | null;
+}
 
 interface SetupState {
   status: "idle" | "loading" | "ready" | "error";
@@ -33,11 +43,23 @@ interface SetupState {
   previewStep: number | null;
   /** The prop selected on the canvas (Phase 25). */
   selectedProp: string | null;
+  /** The drawing being made on the canvas (Phase 32), or null. `appendTo` is a drawing that the new strokes are added to. */
+  sketch: Sketch | null;
 
   load(name: string): Promise<void>;
   isDirty(): boolean;
   setSource(s: string): void;
   selectProp(id: string | null): void;
+  /** Starts drawing on the canvas; with `appendTo` the strokes are added to that drawing when finished. */
+  startSketch(appendTo?: string): void;
+  setSketchPen(pen: Partial<{ color: string; width: number }>): void;
+  addSketchStroke(points: Point[]): void;
+  undoSketch(): void;
+  clearSketch(): void;
+  /** Turns the sketch into a drawing prop (or adds it to the drawing it was started on). A sketch with no strokes makes nothing. */
+  finishSketch(): void;
+  /** Throws the sketch away. */
+  cancelSketch(): void;
   /** Adds a prop and selects it. */
   addProp(prop: Prop): void;
   patchProp(id: string, patch: Record<string, unknown>): void;
@@ -59,6 +81,8 @@ interface SetupState {
   deleteNode(id: string): void;
   moveNode(id: string, dir: -1 | 1): void;
   moveItem(ref: Ref, toId: string, index?: number): void;
+  /** Takes a prop out of its group or prop group; it is then on screen from the start (or when an effect shows it). */
+  unassignProp(id: string): void;
   moveSubtree(id: string, toId: string): void;
   setNodeTiming(id: string, patch: { timing?: "with" | "after"; delay?: number }): void;
   toggle(key: ElementKey): void;
@@ -88,7 +112,7 @@ interface SetupState {
 
 const initial = {
   status: "idle" as const, loadError: null, name: "", source: "", meta: null, lastModified: 0, saved: "",
-  selection: new Set<ElementKey>(), activeGroupId: null as string | null, activeNodeId: null as string | null, saveError: null, conflict: false, missing: false, previewStep: null as number | null, selectedProp: null as string | null,
+  selection: new Set<ElementKey>(), activeGroupId: null as string | null, activeNodeId: null as string | null, saveError: null, conflict: false, missing: false, previewStep: null as number | null, selectedProp: null as string | null, sketch: null as Sketch | null,
 };
 
 export const useSetup = create<SetupState>((set, get) => {
@@ -122,6 +146,41 @@ export const useSetup = create<SetupState>((set, get) => {
 
     setSource: (source) => set({ source }),
     selectProp: (id) => set({ selectedProp: id }),
+    startSketch: (appendTo) => set((st) => ({ sketch: { color: st.sketch?.color ?? PEN_COLORS[0], width: st.sketch?.width ?? 3, strokes: [], appendTo: appendTo ?? null } })),
+    setSketchPen: (pen) => set((st) => (st.sketch ? { sketch: { ...st.sketch, ...(pen.color ? { color: pen.color } : {}), ...(pen.width ? { width: Math.min(20, Math.max(1, pen.width)) } : {}) } } : {})),
+    addSketchStroke(points) {
+      const sk = get().sketch;
+      if (!sk || points.length === 0) return;
+      const existing = sk.appendTo ? (get().meta?.props?.find((p) => p.id === sk.appendTo && p.kind === "drawing") as { strokes: unknown[] } | undefined)?.strokes.length ?? 0 : 0;
+      if (sk.strokes.length + existing >= MAX_STROKES) return;
+      set({ sketch: { ...sk, strokes: [...sk.strokes, { color: sk.color, width: sk.width, points }] } });
+    },
+    undoSketch: () => set((st) => (st.sketch ? { sketch: { ...st.sketch, strokes: st.sketch.strokes.slice(0, -1) } } : {})),
+    clearSketch: () => set((st) => (st.sketch ? { sketch: { ...st.sketch, strokes: [] } } : {})),
+    cancelSketch: () => set({ sketch: null }),
+    finishSketch() {
+      const sk = get().sketch;
+      if (!sk) return;
+      set({ sketch: null });
+      if (sk.strokes.length === 0) return;
+      const old = sk.appendTo ? get().meta?.props?.find((p) => p.id === sk.appendTo) : undefined;
+      if (old && old.kind === "drawing") {
+        // the old strokes go back to diagram units (through the box they were shown in), the new ones join them, and the box is rebuilt
+        const sx = old.w / old.vw, sy = old.h / old.vh;
+        const before: RawStroke[] = old.strokes.map((s) => ({ color: s.color, width: s.width * sx, points: s.points.map(([x, y]) => [old.x + x * sx, old.y + y * sy] as Point) }));
+        const d = makeDrawing(old.id, [...before, ...sk.strokes], old.alt);
+        if (d) get().patchProp(old.id, { x: d.x, y: d.y, w: d.w, h: d.h, vw: d.vw, vh: d.vh, strokes: d.strokes });
+        return;
+      }
+      const d = makeDrawing(newPropId(), sk.strokes);
+      if (!d) return;
+      get().addProp(d);
+      // A new drawing is drawn by a pen where it appears: the effect is added to the group or prop group being edited. Delete it for a
+      // drawing that just appears, or untick "show pen" for a line that draws itself.
+      const at = get().activeNodeId, meta = get().meta;
+      const home = at && meta ? findNode(meta, at) : null;
+      if (at && home && carriesEffects(home.node)) get().addEffect(at, { id: newEffectId(), type: "draw", target: d.id, timing: "with", delay: 0, duration: penSeconds(d) });
+    },
     addProp(prop) {
       // a new prop belongs to the group or effect subgroup being edited, so it appears with it; with none, it is always visible
       const at = get().activeNodeId;
@@ -174,6 +233,7 @@ export const useSetup = create<SetupState>((set, get) => {
     },
     moveNode: (id, dir) => edit((m) => moveNode(m, id, dir)),
     moveItem: (ref, toId, index) => edit((m) => moveItem(m, ref, toId, index)),
+    unassignProp: (id) => edit((m) => removeItem(m, { t: "prop", id })),
     moveSubtree: (id, toId) => edit((m) => moveSubtree(m, id, toId)),
     setNodeTiming: (id, patch) => edit((m) => setNodeTiming(m, id, patch)),
     toggle: (key) => {

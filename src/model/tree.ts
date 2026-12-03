@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EffectSchema, MAX_EFFECTS_PER_GROUP, flattenEffects, flattenProps, type Effect } from "./effects";
+import { EffectSchema, MAX_EFFECTS_PER_GROUP, flattenEffects, flattenProps, makesPropAppear, type Effect } from "./effects";
 
 /**
  * The group tree (Phase 28). A group may hold subgroups, which may hold subgroups, four numbers deep (`1`, `1.x`, `1.x.y`, `1.x.y.a`).
@@ -292,13 +292,51 @@ export function moveNode<M extends TreeMeta>(meta: M, id: string, dir: -1 | 1): 
   return updateNode(meta, f.parent.id, (p) => ({ ...p, children }));
 }
 
-/** Moves an element or a prop to another node (at `index` among that node's items of its kind, else the end). It leaves wherever it was. */
+/**
+ * The effects that make a prop appear (a pen drawing, a pop up, ...) belong to the prop's place in the tree, not to the prop, so
+ * they have to travel with it: the ones on the node it leaves, or, for a prop that belonged to nothing, the first node that has
+ * some. Effects elsewhere that act on the prop (a later fade out) stay where they are.
+ */
+function appearingEffectsOf(meta: TreeMeta, id: string): { from: string; effects: Effect[] } | null {
+  const owner = locate(meta, { t: "prop", id }).owner;
+  const pick = (n: Container) => (n.effects ?? []).filter((e) => e.target === id && makesPropAppear(e));
+  if (owner) {
+    const node = findNode(meta, owner[owner.length - 1])!.node;
+    const own = pick(node);
+    return own.length ? { from: node.id, effects: own } : null;
+  }
+  let found: { from: string; effects: Effect[] } | null = null;
+  const walk = (n: Container) => {
+    if (found) return;
+    const e = pick(n);
+    if (e.length) found = { from: n.id, effects: e };
+    else n.children?.forEach(walk);
+  };
+  meta.groups.forEach(walk);
+  return found;
+}
+
+/** Moves an element or a prop to another node (at `index` among that node's items of its kind, else the end). It leaves wherever it was. A prop takes its appearing effects with it (see `appearingEffectsOf`). */
 export function moveItem<M extends TreeMeta>(meta: M, ref: Ref, toId: string, index?: number): M {
   const target = findNode(meta, toId);
   if (!target || !accepts(target.node, ref)) return meta;
   const list = (ref.t === "element" ? target.node.elements : target.node.props) ?? [];
   const id = ref.t === "element" ? ref.key : ref.id;
-  const without = removeItem(meta, ref);
+  let base: M = meta;
+  if (ref.t === "prop") {
+    const carried = appearingEffectsOf(meta, id);
+    if (carried && carried.from !== toId) {
+      const gone = new Set(carried.effects.map((e) => e.id));
+      base = updateNode(meta, carried.from, (n) => {
+        const rest = (n.effects ?? []).filter((e) => !gone.has(e.id));
+        const next: Container = { ...n, effects: rest };
+        if (rest.length === 0) delete next.effects;
+        return next;
+      });
+      base = updateNode(base, toId, (n) => ({ ...n, effects: [...(n.effects ?? []), ...carried.effects] }));
+    }
+  }
+  const without = removeItem(base, ref);
   return updateNode(without, toId, (n) => {
     const cur = [...((ref.t === "element" ? n.elements : n.props) ?? [])];
     cur.splice(Math.min(Math.max(0, index ?? list.length), cur.length), 0, id);

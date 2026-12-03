@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { allElements, allProps, locate, type Container } from "../model/tree";
 import { GroupTree, NO_HIGHLIGHT, type Highlight } from "./GroupTree";
+import { UnassignedProps } from "./UnassignedProps";
 import { descendants, draftGroups, parents } from "../diagram/svg/glue";
 import { measureItems } from "../diagram/svg/measure";
 import { useSortable } from "@dnd-kit/sortable";
@@ -129,6 +130,7 @@ export function GroupPanel({ meta, index, recon, warnings, thumbs = {} }: Props)
           </div>
         ))}
       </GroupSortContext>
+      <UnassignedProps meta={meta} thumbs={thumbs} />
     </div>
   );
 }

@@ -21,6 +21,8 @@ export interface EditorHooks {
   /** The final values after a move or resize (x, y, and w and h or fontSize). */
   onChange(id: string, patch: Patch): void;
   onEditText(id: string): void;
+  /** A prop was dragged off the canvas and dropped on a row of the group panel (an element with `data-node-id`). */
+  onDropOnNode?(id: string, nodeId: string): void;
   /** Focus goes back to the diagram so the arrow keys and Delete reach it. */
   onGrab(): void;
 }
@@ -121,7 +123,19 @@ export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => vo
       // Selecting redraws this layer, which would end the drag: it is done on release instead.
       const start = toUnits(ev);
       let moved = false, dx = 0, dy = 0;
+      // dragged out of the canvas and over a group row: dropping there moves the prop into that group instead of moving it on the canvas
+      let dropTarget: Element | null = null;
+      const setDrop = (t: Element | null) => {
+        if (t === dropTarget) return;
+        dropTarget?.removeAttribute("data-drop-target");
+        dropTarget = t;
+        dropTarget?.setAttribute("data-drop-target", "");
+        document.body.classList.toggle("dragging-elements", !!t);
+      };
       const move = (m: MouseEvent) => {
+        const sr = svg.getBoundingClientRect();
+        const outside = m.clientX < sr.left || m.clientX > sr.right || m.clientY < sr.top || m.clientY > sr.bottom;
+        setDrop(outside && hooks.onDropOnNode ? document.elementFromPoint(m.clientX, m.clientY)?.closest("[data-node-id]") ?? null : null);
         const now = toUnits(m);
         if (!moved && Math.hypot(m.clientX - ev.clientX, m.clientY - ev.clientY) < 3) return;
         moved = true;
@@ -137,6 +151,9 @@ export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => vo
         window.removeEventListener("mouseup", up);
         cancelDrag = null;
         guides();
+        const to = dropTarget?.getAttribute("data-node-id");
+        setDrop(null);
+        if (to && moved) return void hooks.onDropOnNode?.(p.id, to);
         hooks.onSelect(p.id);
         if (moved) hooks.onChange(p.id, { x: round(p.x + dx), y: round(p.y + dy) });
       };

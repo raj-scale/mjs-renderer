@@ -491,3 +491,24 @@ fieldset.kind legend { padding: 0; font-weight: 600; }
 .fx-chip small { color: #6b7280; }
 button.fx-chip.primary { color: #fff; background: #4c1d95; border-color: #4c1d95; }
 button.fx-chip.primary:disabled { opacity: 0.6; }
+.sketch-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; margin: 0 0 6px; border: 1px solid #c4b5fd; border-radius: 8px; background: #f5f3ff; font-size: 13px; }
+.sketch-bar .hint { color: #475569; }
+.sketch-colors { display: inline-flex; align-items: center; gap: 4px; }
+.sketch-colors .swatch { width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #94a3b8; cursor: pointer; }
+.sketch-colors .swatch.on { box-shadow: 0 0 0 2px #4c1d95; }
+.sketch-colors input[type="color"] { width: 26px; height: 22px; padding: 0; border: none; background: none; }
+.sketch-width { display: inline-flex; align-items: center; gap: 6px; }
+.sketch-width input { width: 90px; }
+.unassigned { margin-top: 12px; padding: 8px; border: 1px dashed #c4b5fd; border-radius: 10px; background: #faf5ff; }
+.unassigned h2 { margin: 0 0 4px; font-size: 13px; }
+.unassigned[data-drop-target] { outline: 2px solid #7c3aed; background: #ede9fe; }
+.unassigned-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.unassigned-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid #ddd6fe; border-radius: 10px; background: #fff; cursor: grab; user-select: none; font-size: 13px; }
+.unassigned-row.on { outline: 2px solid #7c3aed; }
+.unassigned-row .thumb { flex: none; }
+.unassigned-list .none { font-size: 12px; color: #475569; }
+.prop-homes { margin: 8px 0; padding: 8px; border: 1px dashed #c4b5fd; border-radius: 10px; background: #faf5ff; }
+.prop-homes ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.prop-home { padding: 4px 8px; border: 1px solid #ddd6fe; border-radius: 8px; background: #fff; font-size: 13px; color: #1f2937; }
+.prop-home[data-drop-target] { outline: 2px solid #7c3aed; background: #ede9fe; }
+.prop-list li { cursor: grab; }

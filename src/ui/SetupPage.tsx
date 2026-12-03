@@ -1,6 +1,8 @@
 import { allElements, allProps, findNode, numbering } from "../model/tree";
 import { useObjectUrls } from "./useObjectUrls";
 import { PropsPanel } from "./PropsPanel";
+import { SketchBar } from "./SketchBar";
+import { UNASSIGNED } from "./GroupTree";
 import { addImageFiles } from "./addImages";
 import { useAssetBlobs } from "./useAssetBlobs";
 import { useEffectView } from "./useEffectView";
@@ -244,6 +246,7 @@ export function SetupPage() {
         onChange: (id, patch) => s.patchProp(id, patch),
         onDelete: (id) => s.deleteProp(id),
         onEditText: (id) => { s.selectProp(id); setTab("props"); setFocusText((n) => n + 1); },
+        onDropOnNode: (id, nodeId) => (nodeId === UNASSIGNED ? s.unassignProp(id) : s.moveItem({ t: "prop", id }, nodeId)),
         onDropFiles: (files, at) => void addImages(files, at),
       }
     : undefined;
@@ -365,6 +368,7 @@ export function SetupPage() {
             {rendered.warnings.map((w) => <li key={w}>{w}</li>)}
           </ul>
         ) : null}
+        <SketchBar />
         {rendered ? (
           <DiagramView
             rendered={rendered}
@@ -382,6 +386,7 @@ export function SetupPage() {
             }}
             onClickEmpty={() => { s.select([]); s.selectProp(null); }}
             propEdit={propEdit}
+            sketch={s.sketch ? { strokes: s.sketch.strokes, color: s.sketch.color, width: s.sketch.width, onStroke: (pts) => s.addSketchStroke(pts) } : undefined}
             onDropOnGroup={(keys, groupId) => s.addToGroup(groupId, keys)}
             onBadgeClick={(key, at) => setBadgeMenu({ key, ...at })}
             onMarquee={(keys, additive) => s.select(additive ? [...s.selection, ...keys] : keys)}

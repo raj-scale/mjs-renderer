@@ -533,3 +533,49 @@ Playback (`propLayer`):
 ### As built in Phase 31
 
 `DrawingPropSchema` and `makeDrawing` follow the model above. Two details that differ from the plan: a drawing is drawn as a plain `<g transform="translate scale">` instead of a nested `<svg>`, because code and tests that look for "the svg" would otherwise find several; and the pen cursor is a group marked `data-dp-pen` that is parked at the first point, follows `getPointAtLength` in a `requestAnimationFrame` loop, and removes itself when the effect is over. Stroke time shares use the polyline length of the stored points. A related fix in `useEffectView`: a window gets its first snapshot after it has started at step 0, which looked like a step forward and replayed the animation of step 1 on a reload; the first presentation it sees is now taken as the state found, not as a step taken.
+
+
+### As built in Phase 32
+
+The sketch lives in the setup store (`sketch`: colour, width in diagram units, the strokes so far, and `appendTo`), so the toolbar and the canvas share it whichever tab is open. `sketchLayer.ts` draws a huge transparent rectangle with the strokes under it; its `mousedown` stops propagation (so the marquee and element drags never start) and the stroke is kept in the DOM until the mouse is released, then handed over once. `DiagramView` swaps the prop editing layer for the sketch layer while a sketch exists. `finishSketch` builds the prop with `makeDrawing` (simplify, bounds, rounding) and adds it with the usual `addProp`, so it belongs to the node being edited; appending turns the old strokes back into diagram units through the box they were shown in (`w / vw`) and rebuilds the whole drawing. Width is in diagram units, not screen pixels, so a drawing looks the same at any zoom.
+
+
+Moving a prop (Phase 32 follow-up): the effects that make a prop appear are stored on tree nodes, so `moveItem` carries them with the prop (from the node it leaves, or from the first node that has one when the prop had no group) to the node it joins. Effects that act on the prop later (a fade out) and effects of other props stay. A presentation saved before this fix may have an effect and its prop in different groups; move the prop out and back, or move the effect by hand, to join them again.
+
+
+## 27. Reveal style: how a prop appears, set on the prop (proposed, Phase 34)
+
+**Problem.** Today a prop appears with its group, and anything fancier (a pen drawing, a pop up, typing) is an effect entry on the group's Effects list that points at the prop. The prop and its effect can drift apart (moving a prop used to leave its effect behind) and the author has to go to a second section to say how a drawing appears.
+
+**Idea.** The prop carries its own **Reveal style**, chosen in the Props tab next to the prop's other fields. The Effects section stays for what is not "how a prop appears": hiding or showing diagram elements, hiding a prop later.
+
+### Model
+
+```
+Prop.reveal?: { style, timing?, delay?, duration?, trigger?, showPen? }
+style: "instant" | "fade" | "pop" | "pen" | "type"
+```
+
+- Absent means `instant`: the prop appears with its group, exactly as now. Older files are unchanged.
+- Styles by kind: a drawing has instant, fade, pop and **pen**; a text has instant, fade, pop and type; an image has instant, fade and pop.
+- `timing` (with the group or after its own fade), `delay`, `duration` (the pen's default is the line length, `penSeconds`), `trigger: "click"` (wait for a click) and `showPen` are the same settings an effect has.
+- A prop with no group has no moment to appear at, so its style is not used (it is always on screen); the form says so.
+
+### Playback without a second mechanism
+
+A pure function `withReveals(meta)` turns every prop's reveal into the effect it stands for (`{ id: "reveal-<propId>", type: pen to draw, pop to pop, fade to show, type to type, ... }`) and puts it first in the effects of the node that owns the prop. `useEffectView` and the screens that list effects use the resolved tree, so `effectState`, `effectsAt`, nested timing, click-to-fire, replay, the control strip chips and the tree chips all work unchanged. Because the reveal belongs to the prop and the node is the prop's owner, moving a prop moves its reveal. No effect entry is written to the file.
+
+### Authoring
+
+- **Props tab, selected prop:** a **Reveal style** select (the styles its kind allows), and below it the settings that apply: *starts* (with the group, after it), *delay*, *takes* (seconds), *wait for a click*, and for the pen *show pen*. A **Preview** button plays it on the canvas.
+- **A new drawing** gets `reveal: { style: "pen" }` when it is finished (replacing the effect entry that is added today), and a new image or text gets none.
+- **Older files:** a prop with an explicit appearing effect on its owner shows that effect's style in the form. Changing it in the form stores `reveal` on the prop and removes that explicit effect, so one prop never has two ways of appearing.
+- The Effects section no longer offers Type out, Pop up and Pen drawing as separate effects, and keeps Fade in and Fade out for diagram elements and later hiding. Existing effect entries keep working and are listed there as before.
+- The tree and the control strip show the reveal as a chip on the prop (for example "Pen drawing", "Pop up · +1s", "on click").
+
+### Decisions I recommend (to confirm)
+
+1. **The reveal is stored on the prop**, not as a form that edits an effect entry. It travels with the prop, there is nothing to get out of step, and the file is smaller.
+2. **The Effects section stays**, for diagram elements and for hiding a prop later; only the "make a prop appear" effects move to the Props tab.
+3. **Older files are converted when you edit them**, not on load, so opening a file never changes it.
+4. **A prop with no group ignores its style** (it is always on screen), with a hint in the form.
