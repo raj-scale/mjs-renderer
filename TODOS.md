@@ -849,9 +849,37 @@ Props become members of the group structure: groups contain subgroups (plain, or
 - [x] The Effects list now adds **Fade in** and **Fade out** (diagram elements, and hiding a prop later); Type out, Pop up and Pen drawing are Reveal styles. Existing entries of every type keep working and stay editable there
 - [x] Sample `pen-demo` now uses reveal styles (`drawing-demo` keeps explicit effects, so both ways stay tested)
 - [x] Tests: `tests/reveal.test.ts` (10), `e2e/reveal.spec.ts` (5); effects editor, tree and draw-tool specs updated; README and DESIGN
+- [x] Follow-up (requested after review): the Reveal style can be changed from the Groups side too: the group editor's Effects section gets **How props appear** (`RevealList.tsx`), one form for each prop of the selected group or prop group (plus the prop selected in the tree), the same form as in the Props tab and editing the same value. The pen gets a **speed slider** (slow to fast, 10 levels) instead of a duration: `reveal.speed` is in diagram units per second, the time is the length of the line over the speed (shown as "about N s"), so more strokes or a bigger drawing take longer at the same speed; speed wins over an older `duration`; new drawings start at level 5; other styles keep their "takes" seconds. Tests: `tests/reveal.test.ts` (15), `e2e/drawTool.spec.ts`
 - Known limits: the control strip lists a reveal as an effect chip ("pen draw"), not by its own name
 
 **Checkpoint (awaiting your review):** draw something, set Reveal style in the Props tab, move the drawing to another group, present it; open `drawing-demo` (explicit effects) and see its drawings' styles in the form.
+
+---
+
+## Phase 35: PowerPoint look and feel (requested after review)
+
+Goal: the app looks and is laid out like current Windows PowerPoint, with no change in behavior. Decisions agreed with you: restyle and restructure; Office light theme with a red-orange accent (#B7472A), Segoe UI / Aptos / system-ui font stack, Fluent-style open icons (no Microsoft assets), dark Presenter View; keep every test id and behavior.
+
+- [x] 35.1 Theme layer: design tokens (colors, fonts, radii, shadows) in `src/ui/theme.css`, loaded after `app.css`; restyle buttons, inputs, tabs, tables, modals, scrollbars; dark tokens for the player
+- [~] 35.2 Setup screen shell (title bar and ribbon built, awaiting review; status bar along the bottom still to do): title bar (name, unsaved dot, Save, Present), ribbon tab strip (Home, Insert, Animations, View) with a command ribbon of grouped icon buttons; panels restyled (slide-sorter group list on the left, canvas in the middle, notes/editor pane below, side panels as task panes)
+- [x] 35.3 Icons (`src/ui/icons.tsx`, `src/ui/Ribbon.tsx`): small inline Fluent-style icon set (`src/ui/icons.tsx`) used by the ribbon and panels
+- [ ] 35.4 Control screen as Presenter View: dark chrome, current and next step, notes, timer, controls
+- [ ] 35.5 Library as a Home/Open page: left nav, recent presentations as a list, New presentation tile
+- [ ] 35.6 Run typecheck, unit tests, and e2e (including axe) and fix regressions; update README and DESIGN
+
+**Checkpoint (after each of 35.2, 35.4, 35.5):** review the screen before the next starts.
+
+---
+
+## Phase 36: Handwritten text prop (requested after review)
+
+- [x] `DrawingProp.hand` (`text`, `size`, `font`: cursive or print): a drawing made from typed text, so the pen reveal, Reveal style, effects, moving and resizing are the drawing's own; limits raised to 400 strokes and 100 characters
+- [x] `src/model/handFont.ts` (single-stroke Hershey "Script 1-stroke" and "Sans 1-stroke" shapes, MIT via hersheytext, credited in the file) and `src/model/handwriting.ts` (`layoutHandwriting`, `makeHandwriting`, `restyleHandwriting`: steady per-letter wobble, corner smoothing, several lines, point budget)
+- [x] Props tab: **Add handwriting** (and Insert > Handwriting in the ribbon); the form for the selected one has the text, size, style and color; a change writes the strokes again in the same place; a new one is drawn by the pen; no Add strokes for it
+- [x] Tests: `tests/handwriting.test.ts` (6), `e2e/handwriting.spec.ts` (2)
+- Known limits: ASCII letters only (other characters leave a gap); resizing the box and then editing the text goes back to the natural size
+
+**Checkpoint (awaiting your review):** add handwriting, change its text and style, put it in a group, present and watch the pen write it.
 
 ---
 

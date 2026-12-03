@@ -38,6 +38,8 @@ export const RevealSchema = z.object({
   duration: z.number().finite().min(0.05).max(MAX_SECONDS).optional(),
   trigger: z.enum(["auto", "click"]).optional(),
   showPen: z.boolean().optional(),
+  /** Pen only: how fast the pen draws, in diagram units per second. The time then follows the length of the line (more strokes, longer). It wins over `duration`. */
+  speed: z.number().finite().min(5).max(5000).optional(),
 });
 
 export const TextPropSchema = z.object({
@@ -67,7 +69,10 @@ export const ImagePropSchema = z.object({
   reveal: RevealSchema.optional(),
 });
 
-export const MAX_STROKES = 100;
+export const MAX_STROKES = 400;
+export const MAX_HAND_TEXT = 100;
+export const HAND_FONT_NAMES = ["cursive", "print"] as const;
+export type HandFontName = (typeof HAND_FONT_NAMES)[number];
 export const MAX_DRAWING_POINTS = 4000;
 const local = z.number().finite().min(-1e5).max(1e5);
 
@@ -95,6 +100,8 @@ export const DrawingPropSchema = z
     strokes: z.array(StrokeSchema).min(1).max(MAX_STROKES),
     alt: z.string().max(200).default(""),
     reveal: RevealSchema.optional(),
+    /** Handwritten text (Phase 36): the strokes were made from this text, so changing the text or the style makes them again. */
+    hand: z.object({ text: z.string().max(MAX_HAND_TEXT), size: z.number().finite().min(4).max(500), font: z.enum(HAND_FONT_NAMES) }).optional(),
   })
   .refine((d) => d.strokes.reduce((n, s) => n + s.points.length, 0) <= MAX_DRAWING_POINTS, { message: `A drawing has at most ${MAX_DRAWING_POINTS} points in all.` });
 
@@ -137,6 +144,21 @@ const APPEARS = new Set<EffectType>(["type", "pop", "show", "draw"]);
 /** True for an effect that makes a prop appear (type, pop, show or draw on a prop, not on a diagram element). */
 export const makesPropAppear = (e: Effect) => APPEARS.has(e.type) && !isElementTarget(e.target);
 
+/** The length of a stroke's polyline in the drawing's own units. */
+export const strokeLength = (s: Stroke) => s.points.reduce((n, p, i) => (i === 0 ? 0 : n + Math.hypot(p[0] - s.points[i - 1][0], p[1] - s.points[i - 1][1])), 0);
+
+/** The total length of a drawing's lines in diagram units (through the box it is shown in). */
+export const drawingLength = (d: DrawingProp): number => d.strokes.reduce((n, s) => n + strokeLength(s), 0) * Math.sqrt((d.w / d.vw) * (d.h / d.vh));
+
+/** The pen speeds the slider offers: level 1 (slow) to 10 (fast), in diagram units per second. */
+export const PEN_LEVELS = 10;
+export const penSpeedOf = (level: number) => Math.round(30 * 1.55 ** (Math.min(PEN_LEVELS, Math.max(1, level)) - 1));
+export const penLevelOf = (speed: number) => Math.min(PEN_LEVELS, Math.max(1, Math.round(1 + Math.log(speed / 30) / Math.log(1.55))));
+export const DEFAULT_PEN_SPEED = penSpeedOf(5);
+
+/** How long a pen takes for a drawing at a speed, between a fifth of a second and the longest effect. */
+export const penTime = (d: DrawingProp, speed: number): number => Math.min(MAX_SECONDS, Math.max(0.2, Math.round((drawingLength(d) / speed) * 10) / 10));
+
 /** The reveal styles a kind of prop can have (Phase 34). */
 export const stylesFor = (kind: Prop["kind"]): readonly RevealStyle[] => (kind === "drawing" ? ["instant", "fade", "pop", "pen"] : kind === "text" ? ["instant", "fade", "pop", "type"] : ["instant", "fade", "pop"]);
 
@@ -153,7 +175,7 @@ export function revealEffect(p: Prop): Effect | null {
     target: p.id,
     timing: r.timing ?? "with",
     delay: r.delay ?? 0,
-    duration: r.duration ?? REVEAL_SECONDS[r.style],
+    duration: r.style === "pen" && p.kind === "drawing" ? (r.speed ? penTime(p, r.speed) : r.duration ?? penTime(p, DEFAULT_PEN_SPEED)) : r.duration ?? REVEAL_SECONDS[r.style],
     ...(r.trigger === "click" ? { trigger: "click" as const } : {}),
     ...(r.style === "pen" && r.showPen === false ? { showPen: false } : {}),
   };

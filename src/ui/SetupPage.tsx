@@ -8,7 +8,7 @@ import { useAssetBlobs } from "./useAssetBlobs";
 import { useEffectView } from "./useEffectView";
 import { useGrownCanvas } from "./useRendered";
 import { reducedMotion, type EffectView } from "./propLayer";
-import { withoutHidden } from "../model/effects";
+import { MAX_PROPS, withoutHidden } from "../model/effects";
 import { viewBoxOfText } from "../diagram/extent";
 import type { PropEdit } from "./DiagramView";
 import { ReplaceDiagram } from "./ReplaceDiagram";
@@ -16,9 +16,10 @@ import { draftGroups } from "../diagram/svg/glue";
 import { measureItems } from "../diagram/svg/measure";
 import { draftFlag } from "./settings";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Ribbon, RibbonButton, RibbonGroup } from "./Ribbon";
 import { Link, useBlocker, useNavigate, useParams } from "react-router-dom";
 import { renderDiagram, type Rendered } from "../diagram/render";
-import { sourceKind } from "../model/presentation";
+import { newPropId, sourceKind } from "../model/presentation";
 import type { DiagramIndex } from "../diagram/elements";
 import { reconcile } from "../model/reconcile";
 import { orderWarnings, visibleKeys } from "../model/reveal";
@@ -109,6 +110,7 @@ export function SetupPage() {
 
   const [showUngrouped, setShowUngrouped] = useState(true);
   const [replacing, setReplacing] = useState(false);
+  const ribbonImages = useRef<HTMLInputElement>(null);
   const meta = s.meta;
   const labelAt = meta ? meta.groups.findIndex((g) => g.id === s.activeGroupId) : -1;
   const labelGroup = meta && labelAt >= 0 ? meta.groups[labelAt] : undefined;
@@ -259,16 +261,19 @@ export function SetupPage() {
         onDropFiles: (files, at) => void addImages(files, at),
       }
     : undefined;
+  const addTextProp = () => {
+    const w = canvasBox?.w ?? 400, h = canvasBox?.h ?? 300;
+    s.addProp({ id: newPropId(), kind: "text", text: "New text", x: Math.round((canvasBox?.x ?? 0) + w * 0.1), y: Math.round((canvasBox?.y ?? 0) + h * 0.1), fontSize: Math.max(12, Math.round(w / 18)), color: "#111827" });
+  };
   const ungroupedCount = recon?.ungrouped.length ?? 0;
   const impactedCount = recon?.impacted.length ?? 0;
 
   return (
     <div className={`setup${leftPanel === "none" ? " src-collapsed" : leftPanel === "json" ? " json-open" : ""}`}>
-      <header>
+      <header className="titlebar">
         <Link to="/library">← Library</Link>
         <h1>{s.name}{dirty && <span className="dirty"> • unsaved changes</span>}</h1>
         {s.saveError && <span className="error" role="alert">{s.saveError}</span>}
-        {isSvg && <button onClick={() => setReplacing(true)} data-testid="replace-diagram" title="Swap in a re-exported SVG and keep the groups">Replace diagram…</button>}
         <button className="primary" disabled={!dirty} onClick={() => void s.save()}>Save</button>
         <button
           className="present-btn"
@@ -279,6 +284,63 @@ export function SetupPage() {
           Present ▶
         </button>
       </header>
+      <Ribbon
+        render={(rt) => (
+          <>
+            {rt === "home" && (
+              <>
+                <RibbonGroup label="Groups">
+                  <RibbonButton icon="newGroup" label="New group" title="Make a group from the selected elements" disabled={s.selection.size === 0} onClick={() => s.addGroup(`Group ${meta.groups.length + 1}`, [...s.selection])} />
+                  <RibbonButton icon="group" label="Groups" pressed={tab === "groups"} onClick={() => setTab("groups")} />
+                  <RibbonButton icon="props" label="Props" pressed={tab === "props"} onClick={() => setTab("props")} />
+                  <RibbonButton icon="link" label="References" pressed={tab === "references"} onClick={() => setTab("references")} />
+                </RibbonGroup>
+                <RibbonGroup label="Selecting">
+                  <RibbonButton icon="select" label="Select ungrouped" disabled={!ungroupedCount || !recon} onClick={() => recon && s.select(recon.ungrouped)} />
+                </RibbonGroup>
+                {isSvg && (
+                  <RibbonGroup label="Diagram">
+                    <RibbonButton icon="swap" label="Replace…" testId="replace-diagram" title="Swap in a re-exported SVG and keep the groups" onClick={() => setReplacing(true)} />
+                  </RibbonGroup>
+                )}
+              </>
+            )}
+            {rt === "insert" && (
+              <RibbonGroup label="Props">
+                <RibbonButton icon="text" label="Text" disabled={(meta.props?.length ?? 0) >= MAX_PROPS} onClick={() => { addTextProp(); setTab("props"); }} />
+                <RibbonButton icon="handwriting" label="Handwriting" title="Type text and have it written out by hand" disabled={(meta.props?.length ?? 0) >= MAX_PROPS} onClick={() => { const w = canvasBox?.w ?? 400, h = canvasBox?.h ?? 300; s.addHandwriting({ x: Math.round((canvasBox?.x ?? 0) + w * 0.1), y: Math.round((canvasBox?.y ?? 0) + h * 0.1) }, Math.max(8, Math.round(w / 30))); setTab("props"); }} />
+                <RibbonButton icon="pen" label="Draw" title="Draw on the diagram with the mouse; the drawing becomes a prop" disabled={(meta.props?.length ?? 0) >= MAX_PROPS || !!s.sketch} onClick={() => s.startSketch()} />
+                <RibbonButton icon="image" label="Image" disabled={(meta.props?.length ?? 0) >= MAX_PROPS} onClick={() => ribbonImages.current?.click()} />
+                <input ref={ribbonImages} type="file" hidden multiple accept="image/png,image/jpeg,image/gif,image/webp,.png,.jpg,.jpeg,.gif,.webp" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; if (f.length) void addImages(f); }} />
+              </RibbonGroup>
+            )}
+            {rt === "animations" && (
+              <RibbonGroup label="Reveal">
+                <label className="rb-check">
+                  Default reveal
+                  <select value={meta.defaultRevealMode} onChange={(e) => s.setMode(e.target.value as typeof meta.defaultRevealMode)}>
+                    <option value="animated">Animated</option>
+                    <option value="instant">Instant</option>
+                  </select>
+                </label>
+              </RibbonGroup>
+            )}
+            {rt === "view" && (
+              <>
+                <RibbonGroup label="Show">
+                  {!isSvg && <RibbonButton icon="code" label="Source" pressed={sourceOpen} onClick={() => (sourceOpen ? setLeftPanel("none") : openSource())} />}
+                  <RibbonButton icon="braces" label="JSON" pressed={leftPanel === "json"} onClick={() => setLeftPanel(leftPanel === "json" ? "none" : "json")} />
+                </RibbonGroup>
+                {isSvg && (
+                  <RibbonGroup label="Check">
+                    <RibbonButton icon="warn" label="Ungrouped" pressed={showUngrouped} title="Draw an amber box around every element that is not in a group" onClick={() => setShowUngrouped(!showUngrouped)} />
+                  </RibbonGroup>
+                )}
+              </>
+            )}
+          </>
+        )}
+      />
       {replacing && isSvg && (
         <ReplaceDiagram
           oldSource={s.source}
@@ -437,6 +499,7 @@ export function SetupPage() {
           recon={recon}
           warnings={warnings}
           labelCovers={labelCovers}
+          onPreviewProp={previewProp}
           onPlayEffects={() => {
             const at = meta.groups.findIndex((g) => g.id === s.activeGroupId);
             if (at < 0) return;

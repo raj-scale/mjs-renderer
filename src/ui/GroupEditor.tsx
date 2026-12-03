@@ -19,13 +19,15 @@ interface Props {
   labelCovers?: boolean;
   /** Plays the group's effects on the canvas (Phase 25). */
   onPlayEffects?(): void;
+  /** Plays how a prop appears (its group's step is shown). */
+  onPreviewProp?(id: string): void;
 }
 
 /**
  * The selected group's details in a large panel: its name, its narration in a big text area, and its
  * elements. Select a group by clicking its card in the list or any of its elements in the diagram.
  */
-export function GroupEditor({ meta, index, recon, warnings, labelCovers = false, onPlayEffects }: Props) {
+export function GroupEditor({ meta, index, recon, warnings, labelCovers = false, onPlayEffects, onPreviewProp }: Props) {
   const s = useSetup();
   const i = meta.groups.findIndex((g) => g.id === s.activeGroupId);
   const g = meta.groups[i];
@@ -156,7 +158,7 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false,
           </section>
         </div>
         <NodeBar meta={meta} nodeId={node.id} />
-        <EffectsEditor meta={meta} node={node} index={index} onPlay={() => onPlayEffects?.()} />
+        <EffectsEditor meta={meta} node={node} index={index} onPlay={() => onPlayEffects?.()} onPreviewProp={(id) => onPreviewProp?.(id)} />
       </div>
     </section>
   );

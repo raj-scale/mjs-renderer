@@ -120,13 +120,18 @@ function penDraw(g: SVGGElement, prop: Extract<Prop, { kind: "drawing" }>, o: { 
   pen.style.opacity = "0";
   pen.style.pointerEvents = "none";
   const size = Math.max(10, Math.min(36, Math.max(prop.w, prop.h) * 0.08));
-  const body = document.createElementNS(NS, "path");
-  body.setAttribute("d", "M0 0 L-0.28 -0.9 L0.1 -1.0 L0.62 -0.4 Z");
-  body.setAttribute("transform", `scale(${size * 1.5})`);
-  body.setAttribute("stroke", "#111827");
-  body.setAttribute("stroke-width", String(0.05));
-  body.setAttribute("stroke-linejoin", "round");
-  pen.append(body);
+  // the pen picture (public/pen.png, 512px, tip at its bottom-left corner), sized so its tip sits exactly on the origin
+  const px = size * 2;
+  const body = document.createElementNS(NS, "image");
+  body.setAttribute("href", "/pen.png");
+  body.setAttribute("width", String(px));
+  body.setAttribute("height", String(px));
+  body.setAttribute("x", String(-px * 0.016));
+  body.setAttribute("y", String(-px * 0.984));
+  // the tip (the white triangle in the picture) takes the colour of the stroke being drawn
+  const tip = document.createElementNS(NS, "polygon");
+  tip.setAttribute("points", [[70, 398], [110, 433], [15, 498]].map(([x, y]) => `${(x / 512 - 0.016) * px},${(y / 512 - 0.984) * px}`).join(" "));
+  pen.append(body, tip);
   g.append(pen);
   const toBox = (p: DOMPoint) => [prop.x + (p.x * prop.w) / prop.vw, prop.y + (p.y * prop.h) / prop.vh] as const;
   const at01 = (i: number, f: number) => toBox(paths[i].getPointAtLength(lengthOf(paths[i]) * f));
@@ -150,7 +155,7 @@ function penDraw(g: SVGGElement, prop: Extract<Prop, { kind: "drawing" }>, o: { 
       let pos: readonly [number, number];
       if (t <= s.start + s.ms) {
         pos = at01(i, Math.min(1, Math.max(0, (t - s.start) / s.ms)));
-        body.setAttribute("fill", prop.strokes[i].color);
+        tip.setAttribute("fill", prop.strokes[i].color);
       } else {
         const a = at01(i, 1), b = at01(i + 1, 0), f = (t - s.start - s.ms) / Math.max(1, pause);
         pos = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];

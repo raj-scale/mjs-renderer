@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PropSchema, effectState, effectsAt, revealEffect, stylesFor, withReveals, type Prop, type Reveal } from "../src/model/effects";
+import { DEFAULT_PEN_SPEED, PEN_LEVELS, PropSchema, drawingLength, effectState, effectsAt, penLevelOf, penSpeedOf, penTime, revealEffect, stylesFor, withReveals, type DrawingProp, type Prop, type Reveal } from "../src/model/effects";
 import { MetaSchema, emptyMeta } from "../src/model/presentation";
 import { moveItem } from "../src/model/tree";
 
@@ -8,7 +8,7 @@ const text = (id: string, reveal?: Reveal): Prop => ({ id, kind: "text", text: "
 
 describe("revealEffect", () => {
   it("maps each style to the effect it stands for, with defaults", () => {
-    expect(revealEffect(drawing("d", { style: "pen" }))).toMatchObject({ id: "reveal-d", type: "draw", target: "d", timing: "with", delay: 0, duration: 1.5 });
+    expect(revealEffect(drawing("d", { style: "pen" }))).toMatchObject({ id: "reveal-d", type: "draw", target: "d", timing: "with", delay: 0, duration: 0.2 }); // a very short line at the default speed
     expect(revealEffect(drawing("d", { style: "pop" }))?.type).toBe("pop");
     expect(revealEffect(drawing("d", { style: "fade" }))?.type).toBe("show");
     expect(revealEffect(text("t", { style: "type" }))).toMatchObject({ type: "type", duration: 1.2 });
@@ -79,5 +79,39 @@ describe("the file", () => {
     expect(MetaSchema.safeParse(emptyMeta()).success).toBe(true);
     const round = MetaSchema.parse(JSON.parse(JSON.stringify({ ...emptyMeta(), props: [drawing("d", { style: "pen", showPen: false })] })));
     expect((round.props?.[0] as any).reveal).toEqual({ style: "pen", showPen: false });
+  });
+});
+
+describe("the pen's speed", () => {
+  const long = (reveal: Reveal, w = 400): DrawingProp => ({ ...(drawing("d", reveal) as DrawingProp), w, h: 100, vw: 400, vh: 100, strokes: [{ color: "#111827", width: 2, points: [[0, 0], [400, 0]] }, { color: "#111827", width: 2, points: [[0, 50], [200, 50]] }] });
+  it("measures the line in diagram units, through the box it is shown in", () => {
+    expect(drawingLength(long({ style: "pen" }))).toBeCloseTo(600 * Math.sqrt(1), 5);
+    expect(drawingLength(long({ style: "pen" }, 800))).toBeCloseTo(600 * Math.sqrt(2), 5); // shown twice as wide: longer
+  });
+  it("the time is the length over the speed, so a faster pen takes less time and a longer line more", () => {
+    const d = long({ style: "pen", speed: 100 });
+    expect(revealEffect(d)!.duration).toBe(6);
+    expect(revealEffect({ ...d, reveal: { style: "pen", speed: 300 } })!.duration).toBe(2);
+    expect(revealEffect({ ...d, strokes: [d.strokes[0]], reveal: { style: "pen", speed: 100 } })!.duration).toBe(4); // one stroke less
+  });
+  it("speed wins over a duration, a duration still works without a speed, and the default is the default speed", () => {
+    const d = long({ style: "pen", speed: 100, duration: 9 });
+    expect(revealEffect(d)!.duration).toBe(6);
+    expect(revealEffect({ ...d, reveal: { style: "pen", duration: 9 } })!.duration).toBe(9);
+    expect(revealEffect({ ...d, reveal: { style: "pen" } })!.duration).toBe(penTime(d, DEFAULT_PEN_SPEED));
+  });
+  it("the slider levels run from slow to fast, the default is level 5, and a speed maps back to its level", () => {
+    const speeds = Array.from({ length: PEN_LEVELS }, (_, i) => penSpeedOf(i + 1));
+    expect(speeds).toEqual([...speeds].sort((a, b) => a - b));
+    expect(new Set(speeds).size).toBe(PEN_LEVELS);
+    expect(penLevelOf(DEFAULT_PEN_SPEED)).toBe(5);
+    for (let l = 1; l <= PEN_LEVELS; l++) expect(penLevelOf(penSpeedOf(l))).toBe(l);
+    expect(penLevelOf(1)).toBe(1);
+    expect(penLevelOf(1e6)).toBe(PEN_LEVELS);
+  });
+  it("the file accepts a speed within range and refuses one outside it", () => {
+    expect(PropSchema.safeParse(drawing("d", { style: "pen", speed: 150 })).success).toBe(true);
+    expect(PropSchema.safeParse(drawing("d", { style: "pen", speed: 1 })).success).toBe(false);
+    expect(PropSchema.safeParse(drawing("d", { style: "pen", speed: 1e6 })).success).toBe(false);
   });
 });

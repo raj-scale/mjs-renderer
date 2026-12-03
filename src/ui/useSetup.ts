@@ -1,3 +1,4 @@
+import { DEFAULT_HAND, makeHandwriting, restyleHandwriting, type HandSpec } from "../model/handwriting";
 import { create } from "zustand";
 import { useLibrary } from "../storage/library";
 import { LibraryError } from "../storage/repository";
@@ -5,8 +6,8 @@ import {
   createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, newPropId, addReference, updateReference, removeReference, setRevealMode, removeElementsFromGroup, updateGroup, reorderGroups,
   validateUrl, type ElementKey, type GroupPatch, type Meta, type Presentation,
 } from "../model/presentation";
-import { MAX_STROKES, makesPropAppear, type Effect, type Prop, type Reveal } from "../model/effects";
-import { makeDrawing, penSeconds, type RawStroke } from "../model/drawingProp";
+import { DEFAULT_PEN_SPEED, MAX_STROKES, makesPropAppear, type Effect, type Prop, type Reveal } from "../model/effects";
+import { makeDrawing, type RawStroke } from "../model/drawingProp";
 import { PEN_COLORS, type Point } from "../model/drawing";
 import { addSubgroup, deleteNode, findNode, locate, moveItem, removeItem, moveNode, moveSubtree, renameNode, setNodeTiming, type NodeKind, type Ref } from "../model/tree";
 import { remapKey, remapKeys } from "../model/reconcile";
@@ -63,6 +64,10 @@ interface SetupState {
   /** Adds a prop and selects it. */
   addProp(prop: Prop): void;
   patchProp(id: string, patch: Record<string, unknown>): void;
+  /** Adds a handwritten-text prop with its top-left corner at a point and selects it (Phase 36). */
+  addHandwriting(at: { x: number; y: number }, size?: number): void;
+  /** Changes the text, size, font or color of a handwritten prop; its strokes are made again. */
+  patchHand(id: string, patch: Partial<HandSpec> & { color?: string }): void;
   /**
    * Sets how a prop appears (Phase 34), null for the default. An explicit appearing effect of the same prop on the node that owns it
    * (an older file, or one added by hand) is removed, so a prop never has two ways of appearing.
@@ -180,7 +185,7 @@ export const useSetup = create<SetupState>((set, get) => {
       const d = makeDrawing(newPropId(), sk.strokes);
       if (!d) return;
       // A new drawing is drawn by a pen where it appears; its Reveal style (Props tab) says otherwise.
-      get().addProp({ ...d, reveal: { style: "pen", duration: penSeconds(d) } });
+      get().addProp({ ...d, reveal: { style: "pen", speed: DEFAULT_PEN_SPEED } });
     },
     addProp(prop) {
       // a new prop belongs to the group or effect subgroup being edited, so it appears with it; with none, it is always visible
@@ -192,6 +197,17 @@ export const useSetup = create<SetupState>((set, get) => {
       set({ selectedProp: prop.id });
     },
     patchProp: (id, patch) => edit((m) => updateProp(m, id, patch)),
+    addHandwriting(at, size) {
+      const d = makeHandwriting(newPropId(), { ...DEFAULT_HAND, size: size ?? DEFAULT_HAND.size }, "#111827", at);
+      if (!d) return;
+      get().addProp(d);
+      set({ selectedProp: d.id });
+    },
+    patchHand(id, patch) {
+      const p = get().meta?.props?.find((q) => q.id === id);
+      const next = p && p.kind === "drawing" ? restyleHandwriting(p, patch) : null;
+      if (next) get().patchProp(id, next);
+    },
     setReveal: (id, reveal) =>
       edit((m) => {
         let next = updateProp(m, id, { reveal: reveal ?? undefined });

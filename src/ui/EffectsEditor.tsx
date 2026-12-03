@@ -3,6 +3,7 @@ import { EFFECT_TYPES, MAX_EFFECTS_PER_GROUP, MAX_SECONDS, effectProblems, isEle
 import { newEffectId, type Meta } from "../model/presentation";
 import { carriesEffects, type Container } from "../model/tree";
 import { describeKey } from "./describe";
+import { RevealList } from "./RevealList";
 import { penSeconds } from "../model/drawingProp";
 import { propKindWord, propName } from "./propText";
 import { useSetup } from "./useSetup";
@@ -19,13 +20,15 @@ interface Props {
   index: DiagramIndex | null;
   /** Plays this group's effects on the canvas. */
   onPlay(): void;
+  /** Shows the step of a prop's group and plays how it appears. */
+  onPreviewProp(id: string): void;
 }
 
 /**
  * The effects of the selected group, in the order they apply: what each one does (type out, pop up, fade in, fade out), to which
  * prop or diagram element, when it starts (with the group or after its own fade), after what delay, and for how long.
  */
-export function EffectsEditor({ meta, node: group, index, onPlay }: Props) {
+export function EffectsEditor({ meta, node: group, index, onPlay, onPreviewProp }: Props) {
   const s = useSetup();
   if (!carriesEffects(group)) {
     return <div className="effects" data-testid="effects-editor"><p className="hint">Effects belong to a group or a prop group. Select the group, or a prop group, in the list.</p></div>;
@@ -115,6 +118,7 @@ export function EffectsEditor({ meta, node: group, index, onPlay }: Props) {
           </button>
         ))}
       </div>
+      <RevealList meta={meta} node={group} onPreview={onPreviewProp} />
     </div>
   );
 }

@@ -1,0 +1,100 @@
+/* PowerPoint-style theme (Phase 35). Loaded after app.css; tokens first, then overrides of the base controls. */
+:root {
+  --accent: #b7472a;
+  --accent-hover: #a33d23;
+  --accent-strong: #8f3520;
+  --accent-tint: #fbe9e4;
+  --accent-tint-2: #f6d3c9;
+  --chrome: #f3f3f3;
+  --chrome-2: #e6e6e6;
+  --surface: #ffffff;
+  --canvas: #d0d0d0;
+  --line: #d1d1d1;
+  --text: #242424;
+  --text-2: #616161;
+  --title-bar: #b7472a;
+  --font: "Segoe UI Variable", "Segoe UI", Aptos, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --radius: 4px;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  font-family: var(--font);
+  color: var(--text);
+  font-size: 14px;
+}
+body { background: var(--chrome); font-family: var(--font); }
+button, input, select, textarea { font-family: inherit; }
+button { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 4px 12px; transition: background 80ms; }
+button:hover:not(:disabled) { background: var(--chrome-2); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+button.danger { color: #a4262c; border-color: #e0b3b5; }
+input[type="text"], input:not([type]), input[type="number"], select, textarea { border: 1px solid #8a8886; border-radius: 2px; background: #fff; padding: 3px 6px; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
+a { color: var(--accent-strong); }
+table { border-radius: 0; border-color: var(--line); }
+th { color: var(--text-2); background: var(--chrome); }
+.modal { border-radius: 8px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+.error { border-radius: var(--radius); }
+.empty, .notice { border-radius: var(--radius); background: var(--surface); }
+* { scrollbar-width: thin; scrollbar-color: #a8a8a8 transparent; }
+
+/* ---- setup screen: title bar, ribbon, panes, status bar ---- */
+.setup { grid-template-rows: auto auto 1fr; background: var(--chrome); }
+.setup > .titlebar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 12px; height: 30px; background: var(--title-bar); color: #fff; font-size: 13px; }
+.setup > .titlebar a { color: #fff; text-decoration: none; opacity: 0.9; }
+.setup > .titlebar a:hover { opacity: 1; text-decoration: underline; }
+.setup > .titlebar h1 { margin: 0; flex: 1; font-size: 13px; font-weight: 600; text-align: center; color: #fff; }
+.setup > .titlebar .dirty { color: #fff; font-weight: 400; }
+.setup > .titlebar .error { padding: 1px 8px; margin: 0; font-size: 12px; }
+.setup > .titlebar button { background: rgba(255, 255, 255, 0.14); border-color: transparent; color: #fff; padding: 2px 12px; }
+.setup > .titlebar button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.26); }
+.setup > .titlebar button.primary { background: #fff; color: var(--accent-strong); }
+.setup > .titlebar button.primary:hover:not(:disabled) { background: #f3dcd5; }
+.setup > .titlebar button:disabled { opacity: 0.55; }
+.setup > .titlebar button.present-btn { background: #fff; color: var(--accent-strong); font-weight: 600; }
+.setup > .titlebar button.present-btn:hover:not(:disabled) { background: #f3dcd5; }
+
+.ribbon { grid-column: 1 / -1; background: var(--chrome); border-bottom: 1px solid var(--line); }
+.ribbon-tabs { display: flex; gap: 2px; padding: 0 12px; background: var(--chrome); }
+.ribbon-tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: 4px 14px 3px; font-size: 13px; color: var(--text); }
+.ribbon-tabs button:hover:not(:disabled) { background: var(--chrome-2); }
+.ribbon-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--accent-strong); font-weight: 600; }
+.ribbon-body { display: flex; align-items: stretch; gap: 0; padding: 2px 8px; min-height: 52px; background: var(--surface); border-top: 1px solid var(--line); overflow-x: auto; }
+.rb-group { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 10px; border-right: 1px solid var(--line); }
+.rb-group:last-child { border-right: none; }
+.rb-items { display: flex; align-items: center; gap: 2px; flex: 1; }
+.rb-label { font-size: 11px; color: var(--text-2); line-height: 1.1; }
+.rb-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1px solid transparent; background: transparent; padding: 2px 8px; min-width: 52px; font-size: 12px; border-radius: var(--radius); }
+.rb-btn:hover:not(:disabled) { background: var(--chrome-2); }
+.rb-btn[aria-pressed="true"], .rb-btn.on { background: var(--accent-tint); border-color: var(--accent-tint-2); }
+.rb-btn svg { width: 20px; height: 20px; }
+.rb-check { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 0 6px; }
+
+.setup .col { background: var(--chrome); }
+.setup .center { padding-top: 6px; padding-bottom: 8px; }
+.setup .center { background: var(--canvas); }
+.diagram { border-radius: 0; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.setup .statusbar { background: var(--chrome); }
+.group { border-radius: var(--radius); }
+.tabs { gap: 0; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; border: none; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
+.tabs button.on { background: transparent; color: var(--accent-strong); border-bottom-color: var(--accent); font-weight: 600; }
+.setup > .appbar { grid-column: 1 / -1; order: 99; display: flex; gap: 16px; align-items: center; padding: 2px 12px; height: 22px; background: var(--accent); color: #fff; font-size: 12px; }
+
+/* ---- library: Home page ---- */
+.page { max-width: none; padding: 0; }
+.lib { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.lib-nav { background: var(--title-bar); color: #fff; padding: 16px 0; }
+.lib-nav h1 { color: #fff; font-size: 16px; padding: 0 20px 16px; margin: 0; }
+.lib-nav .item { display: block; width: 100%; text-align: left; border: none; border-radius: 0; background: transparent; color: #fff; padding: 10px 20px; }
+.lib-nav .item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.lib-nav .item.on { background: rgba(255, 255, 255, 0.24); font-weight: 600; }
+.lib-main { padding: 28px 40px; }
+.lib-main h2 { font-weight: 600; font-size: 20px; margin: 0 0 16px; }
+.lib-main .bar .folder { color: var(--text-2); }
+.lib-new { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; width: 160px; height: 100px; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); font-size: 13px; }
+.lib-new:hover { border-color: var(--accent); }
+.lib-new .plus { font-size: 34px; color: var(--accent); line-height: 1; }
+tbody tr:hover td { background: var(--accent-tint); }
+.setup .center .editor.empty { height: auto; min-height: 0; padding-top: 8px; padding-bottom: 8px; }

@@ -216,7 +216,7 @@ test("a new drawing gets the pen as its Reveal style by itself, and Add strokes 
   await save(page);
   const m = await disk(page);
   expect(m.props[0].reveal).toMatchObject({ style: "pen" });
-  expect(m.props[0].reveal.duration).toBeGreaterThan(0);
+  expect(m.props[0].reveal.speed).toBeGreaterThan(0); // the pen has a speed, so a longer line takes longer
   expect(m.groups[0].effects ?? []).toEqual([]);
   await expect(page.getByTestId("reveal-style")).toHaveValue("pen");
   await page.getByTestId("add-strokes").click();
@@ -281,4 +281,41 @@ test("a drawing is dragged from the canvas onto a group card in the Groups tab a
   expect(m.props[0].reveal.style).toBe("pen");
   expect(m.props[0].x).toBeLessThan(200); // it was not also moved on the canvas
   await expect(page.getByTestId(`leaf-prop-${id}`)).toBeVisible();
+});
+
+test("the pen's speed slider sets the speed and shows the time, in the Props tab and in the group editor, and Add strokes makes it take longer", async ({ page }) => {
+  await open(page);
+  await page.getByTestId("add-drawing").click();
+  await stroke(page, [[40, 80], [200, 100], [60, 160]]);
+  await page.keyboard.press("Enter");
+  await save(page);
+  const id = (await disk(page)).props[0].id;
+  const time = async () => Number((await page.getByTestId("reveal-time").textContent())!.replace(/[^0-9.]/g, ""));
+  const slow = await (async () => { await page.getByTestId("reveal-speed").fill("1"); return time(); })();
+  const fast = await (async () => { await page.getByTestId("reveal-speed").fill("10"); return time(); })();
+  expect(fast).toBeLessThan(slow);
+  await save(page);
+  let m = await disk(page);
+  expect(m.props[0].reveal.speed).toBeGreaterThan(500); // level 10
+  expect(m.props[0].reveal.duration).toBeUndefined(); // the time follows the speed
+  // the same control is in the group editor, for each prop of the group, and edits the same value
+  const groupSpeed = page.getByTestId(`group-reveal-speed-${id}`);
+  await expect(groupSpeed).toBeVisible();
+  await groupSpeed.fill("3");
+  await save(page);
+  m = await disk(page);
+  expect(m.props[0].reveal.speed).toBeLessThan(100);
+  await expect(page.getByTestId("reveal-speed")).toHaveValue("3");
+  // more strokes at the same speed take longer
+  const before = await time();
+  await page.getByTestId("add-strokes").click();
+  await stroke(page, [[60, 200], [220, 240], [80, 260]]);
+  await page.keyboard.press("Enter");
+  await expect.poll(time).toBeGreaterThan(before);
+  // the style can be changed from the group editor, and the pen controls give way to a plain duration
+  await page.getByTestId(`group-reveal-style-${id}`).selectOption("pop");
+  await expect(page.getByTestId(`group-reveal-speed-${id}`)).toHaveCount(0);
+  await expect(page.getByLabel(/duration in seconds/).first()).toBeVisible();
+  await save(page);
+  expect((await disk(page)).props[0].reveal.style).toBe("pop");
 });

@@ -1,5 +1,7 @@
 import type { DrawingProp, Stroke } from "./effects";
-import { MAX_DRAWING_POINTS, MAX_STROKES } from "./effects";
+import { DEFAULT_PEN_SPEED, MAX_DRAWING_POINTS, MAX_STROKES, penTime, strokeLength } from "./effects";
+
+export { strokeLength };
 
 type Pt = readonly [number, number];
 
@@ -59,9 +61,5 @@ export function makeDrawing(id: string, raw: readonly RawStroke[], alt = ""): Dr
   return { id, kind: "drawing", x: r1(left), y: r1(top), w: r1(w), h: r1(h), vw: r1(w), vh: r1(h), strokes: out, alt };
 }
 
-/** How long a pen takes to draw this drawing: about as long as the line is long, between one and eight seconds. */
-export const penSeconds = (d: DrawingProp): number =>
-  Math.min(8, Math.max(1, Math.round((d.strokes.reduce((n, s) => n + strokeLength(s), 0) * (d.w / d.vw)) / 15) / 10));
-
-/** The length of a stroke's polyline (local units); strokes are drawn in time in proportion to it. */
-export const strokeLength = (s: Stroke) => s.points.reduce((n, p, i) => (i === 0 ? 0 : n + Math.hypot(p[0] - s.points[i - 1][0], p[1] - s.points[i - 1][1])), 0);
+/** How long a pen takes to draw this drawing at the default speed: about as long as the line is long, between a fifth of a second and the longest effect. */
+export const penSeconds = (d: DrawingProp): number => penTime(d, DEFAULT_PEN_SPEED);

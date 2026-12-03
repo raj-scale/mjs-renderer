@@ -28,7 +28,7 @@ const expectOpacity = (page: Page, key: string, value: "0" | "1") =>
 
 test("there is no Sequence tab: just Groups, Props and References", async ({ page }) => {
   await threeGroups(page);
-  await expect(page.getByRole("tab")).toHaveText([/^Groups$/, /^Props/, /^References/]);
+  await expect(page.locator(".col .tabs").getByRole("tab")).toHaveText([/^Groups$/, /^Props/, /^References/]);
   await expect(page.getByRole("tab", { name: "Sequence" })).toHaveCount(0);
 });
 

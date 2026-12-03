@@ -5,6 +5,7 @@ import { SetupPage } from "./ui/SetupPage";
 import { ControlPage } from "./ui/ControlPage";
 import { PresentationPage } from "./ui/PresentationPage";
 import "./ui/app.css";
+import "./ui/theme.css";
 
 // A data router is required for useBlocker (unsaved-change guard).
 const router = createHashRouter([

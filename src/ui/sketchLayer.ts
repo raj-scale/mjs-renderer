@@ -47,7 +47,7 @@ export function drawSketch(svg: SVGSVGElement, hooks: SketchHooks): () => void {
   sheet.setAttribute("fill", "transparent");
   sheet.setAttribute("pointer-events", "all");
   sheet.setAttribute("data-sketch-sheet", "");
-  (sheet as SVGElement).style.cursor = "crosshair";
+  (sheet as SVGElement).style.cursor = 'url("/pen-cursor.png") 1 31, crosshair';
   layer.append(sheet);
   svg.append(layer);
 

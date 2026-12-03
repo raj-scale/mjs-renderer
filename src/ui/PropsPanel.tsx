@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { propKindWord, propName } from "./propText";
-import { MAX_PROP_TEXT, MAX_PROPS, type Prop } from "../model/effects";
+import { MAX_HAND_TEXT, MAX_PROP_TEXT, MAX_PROPS, type Prop } from "../model/effects";
 import { newPropId, type Meta } from "../model/presentation";
 import { accepts, locate, numbering, type Container } from "../model/tree";
 import { UNASSIGNED, startDrag } from "./GroupTree";
@@ -35,6 +35,10 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
     if (focusText > 0) textBox.current?.focus();
   }, [focusText]);
 
+  const addHand = () => {
+    const w = box?.w ?? 400, h = box?.h ?? 300;
+    s.addHandwriting({ x: Math.round((box?.x ?? 0) + w * 0.1), y: Math.round((box?.y ?? 0) + h * 0.1) }, Math.max(8, Math.round(w / 30)));
+  };
   const addText = () => {
     const w = box?.w ?? 400, h = box?.h ?? 300;
     s.addProp({ id: newPropId(), kind: "text", text: "New text", x: Math.round((box?.x ?? 0) + w * 0.1), y: Math.round((box?.y ?? 0) + h * 0.1), fontSize: Math.max(12, Math.round(w / 18)), color: "#111827" });
@@ -64,6 +68,7 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
       <p className="hint">Text, images and drawings on the canvas. <b>Draw</b> lets you sketch on the diagram with the mouse. Drag one to move it, drag a corner of the selected one to resize. Drop an image file on the diagram to add it. Arrow keys nudge, Delete removes. An effect on a group decides when a prop appears.</p>
       <div className="create">
         <button className="primary" onClick={addText} disabled={props.length >= MAX_PROPS} data-testid="add-text">Add text</button>
+        <button onClick={addHand} disabled={props.length >= MAX_PROPS} data-testid="add-handwriting" title="Type text and have it written out by hand; the pen draws it when it appears">Add handwriting</button>
         <button onClick={() => s.startSketch()} disabled={props.length >= MAX_PROPS || !!s.sketch} data-testid="add-drawing" title="Draw on the diagram with the mouse; the drawing becomes a prop">Draw</button>
         <button onClick={() => fileInput.current?.click()} disabled={props.length >= MAX_PROPS} data-testid="add-image">Add image…</button>
         <input ref={fileInput} type="file" hidden multiple accept="image/png,image/jpeg,image/gif,image/webp,.png,.jpg,.jpeg,.gif,.webp" data-testid="image-file" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; if (f.length) onAddImages(f); }} />
@@ -108,6 +113,30 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
                 </label>
               </div>
             </>
+          ) : sel.kind === "drawing" && sel.hand ? (
+            <>
+              <label>
+                Text to write by hand
+                <textarea rows={2} maxLength={MAX_HAND_TEXT} value={sel.hand.text} aria-label="Handwriting text" data-testid="hand-text" onChange={(e) => s.patchHand(sel.id, { text: e.target.value })} />
+              </label>
+              <div className="prop-row">
+                <label className="prop-num">
+                  size
+                  <input type="number" min={4} max={500} value={sel.hand.size} aria-label="Handwriting size" data-testid="hand-size" onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= 4) s.patchHand(sel.id, { size: n }); }} />
+                </label>
+                <label className="prop-num">
+                  style
+                  <select aria-label="Handwriting style" data-testid="hand-font" value={sel.hand.font} onChange={(e) => s.patchHand(sel.id, { font: e.target.value as "cursive" | "print" })}>
+                    <option value="cursive">Cursive</option>
+                    <option value="print">Print</option>
+                  </select>
+                </label>
+                <label className="prop-num">
+                  color
+                  <input type="color" aria-label="Handwriting color" value={sel.strokes[0]?.color ?? "#111827"} onChange={(e) => s.patchHand(sel.id, { color: e.target.value })} />
+                </label>
+              </div>
+            </>
           ) : (
             <label>
               Description (read by screen readers)
@@ -127,7 +156,7 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
             {num(sel.id, "y", sel.y, -1e5, 1e5)}
             {sel.kind !== "text" && <>{num(sel.id, "w", sel.w, 1, 1e5)}{num(sel.id, "h", sel.h, 1, 1e5)}</>}
           </div>
-          {sel.kind === "drawing" && <button onClick={() => s.startSketch(sel.id)} disabled={!!s.sketch} data-testid="add-strokes" title="Draw more on this drawing">Add strokes</button>}
+          {sel.kind === "drawing" && !sel.hand && <button onClick={() => s.startSketch(sel.id)} disabled={!!s.sketch} data-testid="add-strokes" title="Draw more on this drawing">Add strokes</button>}
           <button className="danger" data-testid="delete-prop" onClick={() => s.deleteProp(sel.id)}>Delete this {propKindWord(sel).toLowerCase()}</button>
         </div>
       )}
