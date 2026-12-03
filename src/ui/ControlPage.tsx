@@ -10,9 +10,11 @@ import { displayName, roundZoom, setSavedPositions, setSavedZoom, sourceKind, ty
 import { BASE_ID, reconcile } from "../model/reconcile";
 import { visibleKeys } from "../model/reveal";
 import { allEffects, allElements } from "../model/tree";
+import { FxStrip } from "./FxStrip";
+import { useObjectUrls } from "./useObjectUrls";
 import { useAssetBlobs } from "./useAssetBlobs";
 import { useEffectView } from "./useEffectView";
-import { effectProblems, isElementTarget, withoutHidden } from "../model/effects";
+import { effectProblems, withoutHidden } from "../model/effects";
 import { useLibrary } from "../storage/library";
 import { PlaybackChannel } from "../sync/channel";
 import { colorOf } from "./colors";
@@ -107,6 +109,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   const positionsRef = useRef(positions);
   positionsRef.current = positions;
   const { blobs: assets, missing: missingAssets } = useAssetBlobs(presentation.name, meta.props);
+  const thumbs = useObjectUrls(assets);
   // Click-triggered effects the presenter has fired, remembered per step so that going back shows what was already done
   const [firedAt, setFiredAt] = useState<Record<number, string[]>>({});
   const fired = useMemo(() => firedAt[step] ?? [], [firedAt, step]);
@@ -667,17 +670,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
         </Modal>
       )}
 
-      {stepEffects.length > 0 && (
-        <div className="fx-strip" data-testid="fx-strip">
-          <span>Effects at this step: {stepEffects.filter((e) => e.trigger !== "click").map((e) => `${EFFECT_WORDS[e.type]} ${targetName(e.target, meta, audienceIndex)}`).join(", ") || "none that start by themselves"}.</span>
-          {stepEffects.filter((e) => e.trigger === "click").map((e) => (
-            <button key={e.id} className="small primary" disabled={fired.includes(e.id)} onClick={() => fire(e.id)} data-testid="fx-fire" title="Waits for your click">
-              {fired.includes(e.id) ? "✓" : "▶"} {EFFECT_WORDS[e.type]} {targetName(e.target, meta, audienceIndex)}
-            </button>
-          ))}
-          <button className="small" onClick={() => replayEffects("play")} data-testid="fx-replay">Replay effects</button>
-          <button className="small" onClick={() => replayEffects("skip")} data-testid="fx-skip" title="Finish any effect that is still running">Skip animation</button>
-        </div>
+      {stepEffects.length > 0 && activeNow && (
+        <FxStrip meta={meta} group={activeNow} stepNumber={step} fired={fired} onFire={fire} onReplay={replayEffects} index={audienceIndex} thumbs={thumbs} />
       )}
       <footer>
         <button disabled={!ready || step === 0} onClick={prev}>◀ Previous</button>
@@ -686,14 +680,4 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
       </footer>
     </div>
   );
-}
-
-
-const EFFECT_WORDS = { type: "type out", pop: "pop up", show: "fade in", hide: "fade out" } as const;
-
-/** A readable name for what an effect acts on: a prop's text or file, or the diagram element's label. */
-function targetName(target: string, meta: Meta, index: DiagramIndex | null): string {
-  if (isElementTarget(target)) return index ? describeKey(target, index) : target;
-  const p = meta.props?.find((x) => x.id === target);
-  return p ? (p.kind === "text" ? `"${p.text.split("\n")[0].slice(0, 24)}"` : p.asset) : target;
 }

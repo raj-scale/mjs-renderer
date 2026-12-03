@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { DrawingThumb } from "./DrawingThumb";
+import { propKindWord, propName } from "./propText";
 import type { DiagramIndex } from "../diagram/elements";
 import type { Effect, Prop } from "../model/effects";
 import type { Group, Meta } from "../model/presentation";
@@ -18,8 +20,8 @@ export interface Highlight {
 }
 export const NO_HIGHLIGHT: Highlight = { owner: new Set(), refs: new Set(), anc: new Set() };
 
-const TYPE_WORD: Record<Effect["type"], string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out" };
-const snippet = (p: Prop) => (p.kind === "text" ? p.text.split("\n")[0].slice(0, 24) || "(empty)" : p.alt || p.asset);
+const TYPE_WORD: Record<Effect["type"], string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing" };
+const snippet = (p: Prop) => propName(p);
 
 interface Ctx {
   meta: Meta;
@@ -55,6 +57,7 @@ function Chip({ e, ctx }: { e: Effect; ctx: Ctx }) {
 
 /** A prop as a small preview: an image as its thumbnail, a text as a boxed T with its first words. */
 function Preview({ p, ctx, big = false }: { p: Prop; ctx: Ctx; big?: boolean }) {
+  if (p.kind === "drawing") return <DrawingThumb p={p} className={`thumb draw${big ? " big" : ""}`} size={big ? 34 : 28} />;
   return p.kind === "image" ? (
     ctx.thumbs[p.asset] ? <img className={`thumb${big ? " big" : ""}`} src={ctx.thumbs[p.asset]} alt="" draggable={false} onDragStart={(e) => e.preventDefault()} /> : <span className="thumb none" aria-hidden="true">▣</span>
   ) : (
@@ -164,7 +167,7 @@ function PropLeaf({ prop, level, ctx }: { prop: Prop; level: number; ctx: Ctx })
       role="treeitem"
       aria-level={level}
       aria-selected={s.selectedProp === prop.id}
-      aria-label={`${prop.kind === "image" ? "Image" : "Text"} prop ${loc ?? ""} ${snippet(prop)}`}
+      aria-label={`${propKindWord(prop)} prop ${loc ?? ""} ${snippet(prop)}`}
       tabIndex={ctx.focusId === id ? 0 : -1}
       data-tree-row={id}
       data-testid={`leaf-prop-${prop.id}`}

@@ -34,7 +34,7 @@ interface Box {
 
 /** A prop's drawn box in diagram units: the real bounding box of its text, or the image's own rectangle. */
 function boxOf(p: Prop, g: SVGGElement | null): Box {
-  if (p.kind === "image") return { x: p.x, y: p.y, w: p.w, h: p.h };
+  if (p.kind === "image" || p.kind === "drawing") return { x: p.x, y: p.y, w: p.w, h: p.h };
   try {
     const b = (g?.querySelector("text") as SVGGraphicsElement | null)?.getBBox();
     if (b && b.width > 0) return { x: b.x, y: b.y, w: b.width, h: b.height };
@@ -183,7 +183,7 @@ export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => vo
           cancelDrag = null;
           if (scale === 1) return;
           const nb: Box = { x: c.ax + (b.x - c.ax) * scale, y: c.ay + (b.y - c.ay) * scale, w: b.w * scale, h: b.h * scale };
-          if (p.kind === "image") hooks.onChange(p.id, { x: round(nb.x), y: round(nb.y), w: round(nb.w), h: round(nb.h) });
+          if (p.kind === "image" || p.kind === "drawing") hooks.onChange(p.id, { x: round(nb.x), y: round(nb.y), w: round(nb.w), h: round(nb.h) });
           else hooks.onChange(p.id, { x: round(nb.x - (b.x - p.x) * scale), y: round(nb.y - (b.y - p.y) * scale), fontSize: Math.min(500, Math.max(4, round(p.fontSize * scale))) });
         };
         cancelDrag = up;

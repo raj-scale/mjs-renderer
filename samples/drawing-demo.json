@@ -1,0 +1,957 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "references": [],
+  "props": [
+    {
+      "id": "star",
+      "kind": "drawing",
+      "x": 203.5,
+      "y": 11.5,
+      "w": 43.0,
+      "h": 41.2,
+      "vw": 43.0,
+      "vh": 41.2,
+      "alt": "A hand-drawn star",
+      "strokes": [
+        {
+          "color": "#f59e0b",
+          "width": 3,
+          "points": [
+            [
+              21.5,
+              2.5
+            ],
+            [
+              33.3,
+              38.7
+            ],
+            [
+              2.5,
+              16.3
+            ],
+            [
+              40.5,
+              16.3
+            ],
+            [
+              9.8,
+              38.7
+            ],
+            [
+              21.5,
+              2.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "underline",
+      "kind": "drawing",
+      "x": 21.5,
+      "y": 144.0,
+      "w": 154.2,
+      "h": 21.3,
+      "vw": 154.2,
+      "vh": 21.3,
+      "alt": "A double underline in red and blue",
+      "strokes": [
+        {
+          "color": "#e11d48",
+          "width": 5,
+          "points": [
+            [
+              3.5,
+              6.0
+            ],
+            [
+              6.7,
+              7.0
+            ],
+            [
+              9.9,
+              7.8
+            ],
+            [
+              13.1,
+              8.4
+            ],
+            [
+              16.3,
+              8.5
+            ],
+            [
+              19.5,
+              8.2
+            ],
+            [
+              22.7,
+              7.5
+            ],
+            [
+              25.9,
+              6.5
+            ],
+            [
+              29.1,
+              5.5
+            ],
+            [
+              32.3,
+              4.6
+            ],
+            [
+              35.5,
+              3.8
+            ],
+            [
+              38.7,
+              3.5
+            ],
+            [
+              41.9,
+              3.6
+            ],
+            [
+              45.1,
+              4.1
+            ],
+            [
+              48.3,
+              4.9
+            ],
+            [
+              51.5,
+              5.9
+            ],
+            [
+              54.7,
+              6.9
+            ],
+            [
+              57.9,
+              7.8
+            ],
+            [
+              61.1,
+              8.3
+            ],
+            [
+              64.3,
+              8.5
+            ],
+            [
+              67.5,
+              8.2
+            ],
+            [
+              70.7,
+              7.5
+            ],
+            [
+              73.9,
+              6.6
+            ],
+            [
+              77.1,
+              5.6
+            ],
+            [
+              80.3,
+              4.6
+            ],
+            [
+              83.5,
+              3.9
+            ],
+            [
+              86.7,
+              3.5
+            ],
+            [
+              89.9,
+              3.6
+            ],
+            [
+              93.1,
+              4.0
+            ],
+            [
+              96.3,
+              4.8
+            ],
+            [
+              99.5,
+              5.8
+            ],
+            [
+              102.7,
+              6.8
+            ],
+            [
+              105.9,
+              7.7
+            ],
+            [
+              109.1,
+              8.3
+            ],
+            [
+              112.3,
+              8.5
+            ],
+            [
+              115.5,
+              8.2
+            ],
+            [
+              118.7,
+              7.6
+            ],
+            [
+              121.9,
+              6.7
+            ],
+            [
+              125.1,
+              5.7
+            ],
+            [
+              128.3,
+              4.7
+            ],
+            [
+              131.5,
+              3.9
+            ],
+            [
+              134.7,
+              3.5
+            ],
+            [
+              137.9,
+              3.5
+            ],
+            [
+              141.1,
+              4.0
+            ],
+            [
+              144.3,
+              4.7
+            ],
+            [
+              147.5,
+              5.7
+            ],
+            [
+              150.7,
+              6.8
+            ]
+          ]
+        },
+        {
+          "color": "#2563eb",
+          "width": 2,
+          "points": [
+            [
+              13.5,
+              17.5
+            ],
+            [
+              17.1,
+              17.7
+            ],
+            [
+              20.7,
+              17.8
+            ],
+            [
+              24.3,
+              17.6
+            ],
+            [
+              27.9,
+              17.3
+            ],
+            [
+              31.5,
+              16.8
+            ],
+            [
+              35.1,
+              16.2
+            ],
+            [
+              38.7,
+              15.6
+            ],
+            [
+              42.3,
+              15.1
+            ],
+            [
+              45.9,
+              14.6
+            ],
+            [
+              49.5,
+              14.3
+            ],
+            [
+              53.1,
+              14.2
+            ],
+            [
+              56.7,
+              14.3
+            ],
+            [
+              60.3,
+              14.5
+            ],
+            [
+              63.9,
+              14.9
+            ],
+            [
+              67.5,
+              15.5
+            ],
+            [
+              71.1,
+              16.1
+            ],
+            [
+              74.7,
+              16.7
+            ],
+            [
+              78.3,
+              17.2
+            ],
+            [
+              81.9,
+              17.5
+            ],
+            [
+              85.5,
+              17.7
+            ],
+            [
+              89.1,
+              17.8
+            ],
+            [
+              92.7,
+              17.6
+            ],
+            [
+              96.3,
+              17.2
+            ],
+            [
+              99.9,
+              16.7
+            ],
+            [
+              103.5,
+              16.1
+            ],
+            [
+              107.1,
+              15.5
+            ],
+            [
+              110.7,
+              15.0
+            ],
+            [
+              114.3,
+              14.6
+            ],
+            [
+              117.9,
+              14.3
+            ],
+            [
+              121.5,
+              14.2
+            ],
+            [
+              125.1,
+              14.3
+            ],
+            [
+              128.7,
+              14.6
+            ],
+            [
+              132.3,
+              15.0
+            ],
+            [
+              135.9,
+              15.6
+            ],
+            [
+              139.5,
+              16.2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "drawing",
+      "x": 188.0,
+      "y": 100.0,
+      "w": 38.0,
+      "h": 36.0,
+      "vw": 38.0,
+      "vh": 36.0,
+      "alt": "A green check mark",
+      "strokes": [
+        {
+          "color": "#16a34a",
+          "width": 6,
+          "points": [
+            [
+              4.0,
+              18.0
+            ],
+            [
+              13.0,
+              32.0
+            ],
+            [
+              34.0,
+              4.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smiley",
+      "kind": "drawing",
+      "x": 214.5,
+      "y": 179.5,
+      "w": 51.0,
+      "h": 51.0,
+      "vw": 51.0,
+      "vh": 51.0,
+      "alt": "A smiley face",
+      "strokes": [
+        {
+          "color": "#7c3aed",
+          "width": 3,
+          "points": [
+            [
+              47.5,
+              25.5
+            ],
+            [
+              47.1,
+              29.8
+            ],
+            [
+              45.8,
+              33.9
+            ],
+            [
+              43.8,
+              37.7
+            ],
+            [
+              41.1,
+              41.1
+            ],
+            [
+              37.7,
+              43.8
+            ],
+            [
+              33.9,
+              45.8
+            ],
+            [
+              29.8,
+              47.1
+            ],
+            [
+              25.5,
+              47.5
+            ],
+            [
+              21.2,
+              47.1
+            ],
+            [
+              17.1,
+              45.8
+            ],
+            [
+              13.3,
+              43.8
+            ],
+            [
+              9.9,
+              41.1
+            ],
+            [
+              7.2,
+              37.7
+            ],
+            [
+              5.2,
+              33.9
+            ],
+            [
+              3.9,
+              29.8
+            ],
+            [
+              3.5,
+              25.5
+            ],
+            [
+              3.9,
+              21.2
+            ],
+            [
+              5.2,
+              17.1
+            ],
+            [
+              7.2,
+              13.3
+            ],
+            [
+              9.9,
+              9.9
+            ],
+            [
+              13.3,
+              7.2
+            ],
+            [
+              17.1,
+              5.2
+            ],
+            [
+              21.2,
+              3.9
+            ],
+            [
+              25.5,
+              3.5
+            ],
+            [
+              29.8,
+              3.9
+            ],
+            [
+              33.9,
+              5.2
+            ],
+            [
+              37.7,
+              7.2
+            ],
+            [
+              41.1,
+              9.9
+            ],
+            [
+              43.8,
+              13.3
+            ],
+            [
+              45.8,
+              17.1
+            ],
+            [
+              47.1,
+              21.2
+            ],
+            [
+              47.5,
+              25.5
+            ]
+          ]
+        },
+        {
+          "color": "#7c3aed",
+          "width": 5,
+          "points": [
+            [
+              17.5,
+              18.5
+            ]
+          ]
+        },
+        {
+          "color": "#7c3aed",
+          "width": 5,
+          "points": [
+            [
+              33.5,
+              18.5
+            ]
+          ]
+        },
+        {
+          "color": "#7c3aed",
+          "width": 3,
+          "points": [
+            [
+              36.4,
+              32.6
+            ],
+            [
+              35.3,
+              34.4
+            ],
+            [
+              34.0,
+              36.0
+            ],
+            [
+              32.4,
+              37.3
+            ],
+            [
+              30.6,
+              38.4
+            ],
+            [
+              28.6,
+              39.1
+            ],
+            [
+              26.5,
+              39.5
+            ],
+            [
+              24.5,
+              39.5
+            ],
+            [
+              22.4,
+              39.1
+            ],
+            [
+              20.4,
+              38.4
+            ],
+            [
+              18.6,
+              37.3
+            ],
+            [
+              17.0,
+              36.0
+            ],
+            [
+              15.7,
+              34.4
+            ],
+            [
+              14.6,
+              32.6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zigzag",
+      "kind": "drawing",
+      "x": 203.0,
+      "y": 100,
+      "w": 108.8,
+      "h": 32.0,
+      "vw": 68.0,
+      "vh": 20.0,
+      "alt": "A zigzag spring drawn small and shown large",
+      "strokes": [
+        {
+          "color": "#0891b2",
+          "width": 2,
+          "points": [
+            [
+              2.0,
+              2.0
+            ],
+            [
+              10.0,
+              18.0
+            ],
+            [
+              18.0,
+              2.0
+            ],
+            [
+              26.0,
+              18.0
+            ],
+            [
+              34.0,
+              2.0
+            ],
+            [
+              42.0,
+              18.0
+            ],
+            [
+              50.0,
+              2.0
+            ],
+            [
+              58.0,
+              18.0
+            ],
+            [
+              66.0,
+              2.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrow",
+      "kind": "drawing",
+      "x": 187.0,
+      "y": 255.0,
+      "w": 82.0,
+      "h": 38.7,
+      "vw": 82.0,
+      "vh": 38.7,
+      "alt": "A hand-drawn arrow pointing at the last box",
+      "strokes": [
+        {
+          "color": "#dc2626",
+          "width": 4,
+          "points": [
+            [
+              79.0,
+              3.0
+            ],
+            [
+              72.7,
+              4.3
+            ],
+            [
+              66.3,
+              5.7
+            ],
+            [
+              60.0,
+              7.2
+            ],
+            [
+              53.7,
+              9.0
+            ],
+            [
+              47.3,
+              11.1
+            ],
+            [
+              41.0,
+              13.5
+            ],
+            [
+              34.7,
+              16.3
+            ],
+            [
+              28.3,
+              19.3
+            ],
+            [
+              22.0,
+              22.7
+            ],
+            [
+              15.7,
+              26.3
+            ],
+            [
+              9.3,
+              30.1
+            ],
+            [
+              3.0,
+              34.0
+            ]
+          ]
+        },
+        {
+          "color": "#dc2626",
+          "width": 4,
+          "points": [
+            [
+              17.9,
+              35.7
+            ],
+            [
+              3.0,
+              34.0
+            ]
+          ]
+        },
+        {
+          "color": "#dc2626",
+          "width": 4,
+          "points": [
+            [
+              12.5,
+              22.4
+            ],
+            [
+              3.0,
+              34.0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Idea",
+      "notes": "CHECK: a yellow star is drawn beside the box by a pen as the step appears, in about a second and a half. The pen leaves when it is done.",
+      "elements": [
+        "n:A"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "star"
+      ],
+      "effects": [
+        {
+          "id": "e1",
+          "type": "draw",
+          "target": "star",
+          "timing": "with",
+          "delay": 0.2,
+          "duration": 1.5
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Plan",
+      "notes": "CHECK: after the box has faded in, a thick red wave and then a thin blue one are drawn under it (two colours, two widths, one drawing). A green check mark waits for you: press its button in the effects strip. A zigzag fades in at the right; it is drawn small and shown large, so its line is thicker.",
+      "elements": [
+        "n:B",
+        "e:L_A_B_0"
+      ],
+      "color": "#d97706",
+      "props": [
+        "underline",
+        "check",
+        "zigzag"
+      ],
+      "effects": [
+        {
+          "id": "e2",
+          "type": "draw",
+          "target": "underline",
+          "timing": "after",
+          "delay": 0.3,
+          "duration": 1.6
+        },
+        {
+          "id": "e3",
+          "type": "draw",
+          "target": "check",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "trigger": "click"
+        },
+        {
+          "id": "e4",
+          "type": "show",
+          "target": "zigzag",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Build",
+      "notes": "CHECK: a purple smiley pops up (it scales and fades in, not drawn). Its eyes are single dots.",
+      "elements": [
+        "n:C",
+        "e:L_B_C_0"
+      ],
+      "color": "#16a34a",
+      "props": [
+        "smiley"
+      ],
+      "effects": [
+        {
+          "id": "e5",
+          "type": "pop",
+          "target": "smiley",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.7
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Ship",
+      "notes": "CHECK: the star from step 1 fades out. One second after the box appears, a red arrow is drawn from the right, pointing at it. Go back one step and the star comes back; jump straight to this step and everything is just there, with no pen.",
+      "elements": [
+        "n:D",
+        "e:L_C_D_0"
+      ],
+      "color": "#7c3aed",
+      "effects": [
+        {
+          "id": "e6",
+          "type": "hide",
+          "target": "star",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        }
+      ],
+      "children": [
+        {
+          "id": "g4-arrow",
+          "name": "Arrow",
+          "kind": "effects",
+          "timing": "after",
+          "delay": 1,
+          "props": [
+            "arrow"
+          ],
+          "effects": [
+            {
+              "id": "e7",
+              "type": "draw",
+              "target": "arrow",
+              "timing": "with",
+              "delay": 0,
+              "duration": 1.4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

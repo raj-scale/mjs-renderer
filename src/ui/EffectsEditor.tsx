@@ -3,10 +3,11 @@ import { EFFECT_TYPES, MAX_EFFECTS_PER_GROUP, MAX_SECONDS, effectProblems, isEle
 import { newEffectId, type Meta } from "../model/presentation";
 import { carriesEffects, type Container } from "../model/tree";
 import { describeKey } from "./describe";
+import { propKindWord, propName } from "./propText";
 import { useSetup } from "./useSetup";
 
-const TYPE_LABEL: Record<EffectType, string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out" };
-const propLabel = (p: Prop) => (p.kind === "text" ? `Text: ${p.text.split("\n")[0].slice(0, 24) || "(empty)"}` : `Image: ${p.asset}`);
+const TYPE_LABEL: Record<EffectType, string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing" };
+const propLabel = (p: Prop) => `${propKindWord(p)}: ${propName(p)}`;
 
 interface Props {
   meta: Meta;
@@ -34,7 +35,7 @@ export function EffectsEditor({ meta, node: group, index, onPlay }: Props) {
 
   // The target a new effect gets: the selected prop when it suits the type, else the first prop that does, else the selected element.
   const defaultTarget = (type: EffectType): string | null => {
-    const fits = (p: Prop) => type !== "type" || p.kind === "text";
+    const fits = (p: Prop) => (type !== "type" || p.kind === "text") && (type !== "draw" || p.kind === "drawing");
     const chosen = props.find((p) => p.id === s.selectedProp && fits(p)) ?? props.find(fits);
     if (chosen && (type !== "hide" || s.selectedProp === chosen.id || !selectedEl)) return chosen.id;
     return type === "hide" || type === "show" ? selectedEl : null;

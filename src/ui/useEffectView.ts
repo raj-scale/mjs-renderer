@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { autoEffectsAt, effectState, effectsAt, type Effect } from "../model/effects";
 import type { Meta } from "../model/presentation";
+import { scheduleEffects } from "../model/tree";
 import type { EffectView } from "./propLayer";
 
 const REVEAL_MS = 400; // the group's own fade, see `applyVisibility`
@@ -18,7 +19,14 @@ export function useEffectView(meta: Meta | undefined, step: number, assets: Read
   const [seenReplay, setSeenReplay] = useState(replay?.n ?? 0);
   // Replay plays the current step's effects again; skip shows the end state at once (and stops anything still running). Either one
   // takes precedence over a step change that happens in the same render, so Play from another step still plays.
-  if ((replay?.n ?? 0) !== seenReplay) {
+  // The first time there is a presentation to look at (a window that has just opened or reloaded gets its snapshot after it
+  // starts at step 0), whatever step it shows is the state it was found in, not a step the presenter just took.
+  const [armed, setArmed] = useState(!!meta);
+  if (meta && !armed) {
+    setArmed(true);
+    setArrival({ step, token: arrival.token + 1, moved: false });
+    setSeenFired({ step, key: firedKey });
+  } else if ((replay?.n ?? 0) !== seenReplay) {
     setSeenReplay(replay?.n ?? 0);
     // replay plays what has happened on this step: the automatic effects and the click ones already fired
     const again = replay?.kind === "play" && meta ? effectsAt(meta, step).filter((e) => !fired || e.trigger !== "click" || fired.includes(e.id)).map((e) => e.id) : undefined;
@@ -38,7 +46,8 @@ export function useEffectView(meta: Meta | undefined, step: number, assets: Read
   // The presentation window gets fresh copies of the props, effects and image bytes with every snapshot. Everything is keyed by
   // content so a re-sent snapshot neither rebuilds the images nor replays an animation.
   const assetKey = Object.entries(assets ?? {}).map(([k, b]) => `${k}:${b.size}`).sort().join("|");
-  const fxKey = JSON.stringify([meta?.props ?? [], meta?.groups.map((g) => g.effects ?? [])]);
+  // the props, and every group's effects, props, timing and subgroups (not names or narration)
+  const fxKey = JSON.stringify([meta?.props ?? [], meta?.groups.map((g) => [g.effects ?? [], g.props ?? [], g.children ?? []])]);
   const latest = useRef({ meta, assets });
   latest.current = { meta, assets };
 
@@ -58,7 +67,14 @@ export function useEffectView(meta: Meta | undefined, step: number, assets: Read
       ? effectsAt(meta, step).filter((e) => arrival.only!.includes(e.id))
       : fired ? autoEffectsAt(meta, step) : effectsAt(meta, step);
   const view = useMemo<EffectView | undefined>(
-    () => (meta?.props?.length && state ? { props: meta.props, urls, shown: state.shown, arriving, token: arrival.token, revealMs: instant ? 0 : REVEAL_MS } : undefined),
+    () => {
+      if (!meta?.props?.length || !state) return undefined;
+      // nested timing: a subgroup starts with its parent or after the ones before it, plus its delay
+      const group = step >= 1 ? meta.groups[step - 1] : undefined;
+      const startAt = new Map<string, number>();
+      if (group) for (const s of scheduleEffects(group, (instant ? 0 : REVEAL_MS) / 1000)) if (s.effect.trigger !== "click") startAt.set(s.effect.id, s.start * 1000);
+      return { props: meta.props, urls, shown: state.shown, arriving, token: arrival.token, revealMs: instant ? 0 : REVEAL_MS, startAt };
+    },
     // `arriving` follows `arrival.token`, so the token stands for it
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [fxKey, state, urls, arrival.token, instant],

@@ -297,3 +297,36 @@ test("an element dragged from the canvas onto a subgroup row goes into that subg
   const g2box = (await disk(page)).groups[1].children.find((c: any) => c.id === "g2-box");
   expect(g2box.elements).toContain("n:A");
 });
+
+test("playback follows the tree: a subgroup's delay holds back its effects, and the control strip shows the tree", async ({ page }) => {
+  await page.setViewportSize({ width: 1500, height: 1000 });
+  await freshLibrary(page);
+  const meta = JSON.parse(sample("group-tree-demo.json"));
+  meta.groups[1].children.find((c: any) => c.id === "g2-badge").delay = 3;
+  await writeOnDisk(page, "tree.mmd", sample("group-tree-demo.mmd"));
+  await writeOnDisk(page, "tree.json", JSON.stringify(meta));
+  await page.evaluate(async (b64) => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle("e2e-library");
+    const dir = await root.getDirectoryHandle("tree.assets", { create: true });
+    const w = await (await dir.getFileHandle("badge.png", { create: true })).createWritable();
+    await w.write(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+    await w.close();
+  }, PNG.toString("base64"));
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await page.goto("/#/control/tree");
+  await expect(page.getByTestId("partial-view").locator("svg")).toBeVisible();
+  const opacity = (id: string) => page.evaluate((id) => Number(getComputedStyle(document.querySelector(`.static-diagram [data-prop-id="${id}"]`)!).opacity), id);
+  const next = () => page.getByRole("button", { name: /^Next/ }).click();
+  await next();
+  await next(); // group 2: the badge subgroup starts 3 seconds late
+  const strip = page.getByTestId("fx-strip");
+  await expect(strip).toBeVisible();
+  await expect(strip.getByRole("treeitem")).toHaveCount(1); // only the subgroup that has something to show (the badge)
+  await expect(strip.locator(".fx-num-tag")).toHaveText("2.3");
+  await expect(strip.locator("img.fx-thumb")).toHaveCount(1);
+  await expect(strip).toContainText("pop up");
+  expect(await opacity("badge")).toBe(0);
+  await page.waitForTimeout(1200);
+  expect(await opacity("badge")).toBe(0); // still waiting for its delay
+  await expect.poll(() => opacity("badge"), { timeout: 8000 }).toBe(1);
+});

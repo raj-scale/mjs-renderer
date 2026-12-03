@@ -48,16 +48,46 @@ export const ImagePropSchema = z.object({
   h: size,
 });
 
-export const PropSchema = z.discriminatedUnion("kind", [TextPropSchema, ImagePropSchema]);
+export const MAX_STROKES = 100;
+export const MAX_DRAWING_POINTS = 4000;
+const local = z.number().finite().min(-1e5).max(1e5);
 
-export const EFFECT_TYPES = ["type", "pop", "show", "hide"] as const;
+/** One pen stroke of a drawing, in the drawing's own space (0 to `vw` by 0 to `vh`). */
+export const StrokeSchema = z.object({
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  width: z.number().finite().min(0.5).max(80),
+  points: z.array(z.tuple([local, local])).min(1).max(MAX_DRAWING_POINTS),
+});
+
+/**
+ * A drawing the author made with the pen (Phase 31). The strokes live in a local space of `vw` by `vh`, drawn into the box
+ * `x, y, w, h` of the diagram, so moving changes `x, y` and resizing changes `w, h` (the strokes scale with the box).
+ */
+export const DrawingPropSchema = z
+  .object({
+    id: propId,
+    kind: z.literal("drawing"),
+    x: coord,
+    y: coord,
+    w: size,
+    h: size,
+    vw: size,
+    vh: size,
+    strokes: z.array(StrokeSchema).min(1).max(MAX_STROKES),
+    alt: z.string().max(200).default(""),
+  })
+  .refine((d) => d.strokes.reduce((n, s) => n + s.points.length, 0) <= MAX_DRAWING_POINTS, { message: `A drawing has at most ${MAX_DRAWING_POINTS} points in all.` });
+
+export const PropSchema = z.discriminatedUnion("kind", [TextPropSchema, ImagePropSchema, DrawingPropSchema]);
+
+export const EFFECT_TYPES = ["type", "pop", "show", "hide", "draw"] as const;
 export type EffectType = (typeof EFFECT_TYPES)[number];
 
 export const EffectSchema = z.object({
   id: z.string().min(1).max(64),
   /**
    * `type`: a text prop is typed out (and appears). `pop`: a prop appears with a scale-and-fade. `show`: a prop (or a diagram element
-   * hidden before) fades in. `hide`: a prop or a diagram element fades out.
+   * hidden before) fades in. `hide`: a prop or a diagram element fades out. `draw`: a drawing is drawn stroke by stroke, with a pen.
    */
   type: z.enum(EFFECT_TYPES),
   /** A prop id, or an element key (contains a colon) for a diagram element. */
@@ -69,15 +99,19 @@ export const EffectSchema = z.object({
   duration: z.number().finite().min(0.05).max(MAX_SECONDS).default(0.8),
   /** `auto` (the default, never written): runs when the group is reached. `click`: waits until the presenter clicks it on the control screen. */
   trigger: z.enum(["auto", "click"]).optional(),
+  /** `draw` only: show a pen following the line (the default); written only when false. */
+  showPen: z.boolean().optional(),
 });
 
 export type TextProp = z.infer<typeof TextPropSchema>;
 export type ImageProp = z.infer<typeof ImagePropSchema>;
+export type DrawingProp = z.infer<typeof DrawingPropSchema>;
+export type Stroke = z.infer<typeof StrokeSchema>;
 export type Prop = z.infer<typeof PropSchema>;
 export type Effect = z.infer<typeof EffectSchema>;
 
 /** The effect kinds that make a prop appear. */
-const APPEARS = new Set<EffectType>(["type", "pop", "show"]);
+const APPEARS = new Set<EffectType>(["type", "pop", "show", "draw"]);
 
 /** What the traversals need of a group or a subgroup (Phase 28): its effects, the props it owns, and its subgroups. */
 export interface NodeLike {
@@ -173,11 +207,12 @@ export function effectProblems(meta: HasEffects & { groups: readonly (NodeLike &
       const add = (message: string) => out.push({ groupId, nodeId: n.id ?? groupId, effectId: e.id, message });
       if (isElementTarget(e.target)) {
         if (!elements.has(e.target)) add(`"${e.target}" is not in the diagram.`);
-        else if (e.type === "type" || e.type === "pop") add(`${e.type} works on a prop, not on a diagram element.`);
+        else if (e.type === "type" || e.type === "pop" || e.type === "draw") add(`${e.type} works on a prop, not on a diagram element.`);
       } else {
         const p = props.get(e.target);
         if (!p) add(`The prop "${e.target}" does not exist.`);
         else if (e.type === "type" && p.kind !== "text") add("Typing works on a text prop.");
+        else if (e.type === "draw" && p.kind !== "drawing") add("Pen drawing works on a drawing.");
       }
     }
     n.children?.forEach((c) => check(groupId, c));

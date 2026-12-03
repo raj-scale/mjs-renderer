@@ -1,5 +1,7 @@
 import type { Effect, Prop } from "../model/effects";
 import { isElementTarget } from "../model/effects";
+import { pathD } from "../model/drawing";
+import { strokeLength } from "../model/drawingProp";
 
 const NS = "http://www.w3.org/2000/svg";
 const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -17,6 +19,8 @@ export interface EffectView {
   token: number;
   /** How long the group's own reveal takes, which an "after" effect waits for. */
   revealMs: number;
+  /** When each automatic effect of the step starts, in ms from the group's arrival, from the group tree's timing (`scheduleEffects`). An effect not listed starts by its own timing and delay (a click effect counts from its click). */
+  startAt?: ReadonlyMap<string, number>;
   /** In the editor a prop that is not on screen at the previewed step is drawn faint (this opacity) so it can still be placed. Absent: not drawn. */
   ghost?: number;
 }
@@ -52,6 +56,25 @@ function draw(prop: Prop, urls: Readonly<Record<string, string>>): SVGGElement {
     t.style.whiteSpace = "pre";
     setLines(t, prop.text, prop.x, prop.fontSize);
     g.append(t);
+  } else if (prop.kind === "drawing") {
+    // the strokes are in the drawing's own space; a transform scales them into the box (a plain group, not a nested <svg>, so
+    // nothing that looks for "the diagram's svg" ever finds a second one)
+    const box = document.createElementNS(NS, "g");
+    box.setAttribute("transform", `translate(${prop.x} ${prop.y}) scale(${prop.w / prop.vw} ${prop.h / prop.vh})`);
+    for (const s of prop.strokes) {
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", pathD(s.points));
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", s.color);
+      path.setAttribute("stroke-width", String(s.width));
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      path.setAttribute("pathLength", "1");
+      box.append(path);
+    }
+    g.setAttribute("role", "img");
+    if (prop.alt) g.setAttribute("aria-label", prop.alt);
+    g.append(box);
   } else {
     const img = document.createElementNS(NS, "image");
     const url = urls[prop.asset];
@@ -63,6 +86,81 @@ function draw(prop: Prop, urls: Readonly<Record<string, string>>): SVGGElement {
     g.append(img);
   }
   return g;
+}
+
+const PAUSE_MS = 120; // the pen lifts for this long between two strokes
+
+/**
+ * The pen drawing effect: the strokes are drawn one after the other, each in proportion to its length, and a small pen follows
+ * the tip. Each path is `pathLength=1`, so a dash offset from 1 to 0 draws it. The finished drawing is already in place; the
+ * animations only decorate the way there (`fill: backwards` keeps each stroke hidden until its turn).
+ */
+function penDraw(g: SVGGElement, prop: Extract<Prop, { kind: "drawing" }>, o: { delay: number; duration: number; showPen: boolean } /* both in milliseconds */, animations: Animation[], frames: number[]) {
+  const paths = [...g.querySelectorAll("path")] as SVGPathElement[];
+  if (paths.length === 0) return;
+  const lengths = prop.strokes.map((s) => Math.max(strokeLength(s), 0.001));
+  const total = lengths.reduce((a, b) => a + b, 0);
+  const pause = paths.length > 1 ? Math.min(PAUSE_MS, o.duration / (4 * (paths.length - 1))) : 0;
+  const drawMs = Math.max(1, o.duration - pause * (paths.length - 1));
+  const slots: { start: number; ms: number }[] = [];
+  let at = 0;
+  lengths.forEach((len, i) => {
+    const ms = (drawMs * len) / total;
+    slots.push({ start: at, ms });
+    at += ms + pause;
+    const path = paths[i];
+    path.style.strokeDasharray = "1 1";
+    animations.push(path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: Math.max(1, ms), delay: o.delay + slots[i].start, easing: "linear", fill: "backwards" }));
+  });
+  if (!o.showPen) return;
+
+  // the pen: a tilted nib with its tip at the origin, in the colour of the stroke being drawn
+  const pen = document.createElementNS(NS, "g");
+  pen.setAttribute("data-dp-pen", "");
+  pen.style.opacity = "0";
+  pen.style.pointerEvents = "none";
+  const size = Math.max(10, Math.min(36, Math.max(prop.w, prop.h) * 0.08));
+  const body = document.createElementNS(NS, "path");
+  body.setAttribute("d", "M0 0 L-0.28 -0.9 L0.1 -1.0 L0.62 -0.4 Z");
+  body.setAttribute("transform", `scale(${size * 1.5})`);
+  body.setAttribute("stroke", "#111827");
+  body.setAttribute("stroke-width", String(0.05));
+  body.setAttribute("stroke-linejoin", "round");
+  pen.append(body);
+  g.append(pen);
+  const toBox = (p: DOMPoint) => [prop.x + (p.x * prop.w) / prop.vw, prop.y + (p.y * prop.h) / prop.vh] as const;
+  const at01 = (i: number, f: number) => toBox(paths[i].getPointAtLength(lengthOf(paths[i]) * f));
+  const lengthOf = (p: SVGPathElement) => p.getTotalLength();
+  const first = at01(0, 0);
+  pen.setAttribute("transform", `translate(${first[0]} ${first[1]})`); // parked at the first point so it never stretches the prop's box
+  const t0 = performance.now() + o.delay;
+  const end = o.duration;
+  const tick = (now: number) => {
+    const t = now - t0;
+    if (t < 0) {
+      pen.style.opacity = "0";
+    } else if (t >= end) {
+      pen.remove(); // done: the pen leaves and takes its place in the box with it
+      return;
+    } else {
+      // the stroke being drawn, or the gap after it (the pen travels to the next stroke's start)
+      let i = slots.findIndex((s, k) => t < s.start + s.ms + (k === slots.length - 1 ? 0 : pause));
+      if (i < 0) i = slots.length - 1;
+      const s = slots[i];
+      let pos: readonly [number, number];
+      if (t <= s.start + s.ms) {
+        pos = at01(i, Math.min(1, Math.max(0, (t - s.start) / s.ms)));
+        body.setAttribute("fill", prop.strokes[i].color);
+      } else {
+        const a = at01(i, 1), b = at01(i + 1, 0), f = (t - s.start - s.ms) / Math.max(1, pause);
+        pos = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      }
+      pen.setAttribute("transform", `translate(${pos[0]} ${pos[1]})`);
+      pen.style.opacity = "1";
+    }
+    frames.push(requestAnimationFrame(tick));
+  };
+  frames.push(requestAnimationFrame(tick));
 }
 
 /**
@@ -92,7 +190,7 @@ export function drawProps(svg: SVGSVGElement, fx: EffectView, animate: boolean):
       const g = nodes.get(e.target);
       const prop = fx.props.find((p) => p.id === e.target);
       if (!g || !prop) continue;
-      const delay = e.delay * 1000 + (e.timing === "after" ? fx.revealMs : 0);
+      const delay = fx.startAt?.get(e.id) ?? e.delay * 1000 + (e.timing === "after" ? fx.revealMs : 0);
       const duration = e.duration * 1000;
       if (e.type === "type" && prop.kind === "text") {
         const text = prop.text;
@@ -105,6 +203,8 @@ export function drawProps(svg: SVGSVGElement, fx: EffectView, animate: boolean):
           if (p < 1) frames.push(requestAnimationFrame(step));
         };
         frames.push(requestAnimationFrame(step));
+      } else if (e.type === "draw" && prop.kind === "drawing") {
+        penDraw(g, prop, { delay, duration, showPen: e.showPen !== false }, animations, frames);
       } else if (e.type === "pop") {
         animations.push(g.animate([{ opacity: 0, transform: "scale(0.4)" }, { opacity: 1, transform: "scale(1)" }], { duration, delay, easing: "cubic-bezier(.2,1.4,.4,1)", fill: "backwards" }));
       } else if (e.type === "show") {

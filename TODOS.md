@@ -786,12 +786,52 @@ Props become members of the group structure: groups contain subgroups (plain, or
 
 ---
 
-## Phase 30: Group tree, playback and polish (proposed)
+## Phase 30: Group tree, playback and polish (built, awaiting review)
 
-- [ ] Presentation and control screens use the tree: the control strip shows the step's tree with chips and thumbnails; Replay and Skip as now
-- [ ] Nested timing in the presentation: a subgroup's `timing` and `delay` stagger its effects
-- [ ] Sample presentation with a tree; README and DESIGN; the demo files migrated by hand to the tree form
+- [x] Control screen: the effects strip shows the step's tree (`FxStrip.tsx`): the group and its subgroups with their numbered path, when a subgroup starts, the props each holds as previews (image thumbnails, a boxed first words for text) and its effects as chips; click effects are buttons; Replay and Skip as before
+- [x] Nested timing in the presentation: `useEffectView` builds `EffectView.startAt` from `scheduleEffects` (a subgroup starts with its parent or after the ones before it, plus its delay; an effect's own `after` and delay on top); `drawProps` uses it for the automatic effects; click effects count from the click; the effect key now covers subgroups, so editing a subgroup updates playback
+- [x] Sample: `samples/group-tree-demo` is the tree sample (a subgroup that starts after the group with a one second delay); no other file needed migrating, older files are already trees with no subgroups
+- [x] README and DESIGN; tests: e2e (a three second subgroup delay holds the badge back, the strip shows tree, number and thumbnail)
 - [ ] Revisit later: an option to make subgroups steppable (each its own Next press)
+- Known limits: the strip lists only subgroups that hold props or effects; element-only subgroups are not shown there
+
+---
+
+## Phase 31: Drawn props and the pen drawing effect, model and playback (built, awaiting review, design in DESIGN.md section 26)
+
+- [x] `drawing` prop kind (`x, y, w, h, vw, vh`, strokes in local space, limits: 100 strokes, 4000 points, bounded numbers, hex colours, width 0.5 to 80), older files unchanged
+- [x] `makeDrawing` and `simplify` (Ramer-Douglas-Peucker, rounding, squeezes a too big drawing under the limit), pure and tested (`src/model/drawingProp.ts`)
+- [x] `draw` effect type ("Pen drawing", optional `showPen`, written only when false): in the `effectState` fold as an appearing effect, `effectProblems` for the wrong kind of target, click-trigger and nested timing work unchanged
+- [x] Rendering in `drawProps`: a transformed group (not a nested svg, so nothing that looks for the diagram's svg finds a second one), the box grows the canvas like an image, ghost opacity in the editor, move/resize hit boxes like an image
+- [x] Playback: strokes in order, each in proportion to its length, a short pause between, `stroke-dashoffset` animation, a pen cursor (`data-dp-pen`) following `getPointAtLength` that leaves when done, `showPen: false` for no pen; going back, jumping, reloading and instant show the finished drawing
+- [x] Screens that list props know drawings: tree (stroke thumbnail), control strip (thumbnail, "pen draw" chip), effects editor ("Pen drawing", only offered for drawings), Props tab (name, size fields, delete)
+- [x] Fix found on the way: a presentation window that opened or reloaded at step 1 replayed that step's animation (it started at step 0 and the snapshot looked like one step forward); the first snapshot now shows the state as found
+- [x] Sample `samples/pen-demo` (also in `samples/svg`): a wavy underline that is drawn by itself, a circle that waits for a click, an arrow from outside the diagram with the pen switched off
+- [x] Sample `samples/drawing-demo` (also in `samples/svg`), a test bench with a CHECK line in every step's narration: a multi-colour double underline drawn after the box, a click-triggered check mark, a drawing shown at 1.6 times its own size (a thicker line), dot-only strokes, `pop` and `show` on drawings, `hide` of a drawing from an earlier step, and a drawing in a subgroup that starts a second late
+- [x] Tests: `tests/drawingProp.test.ts` (16), `e2e/penDrawing.spec.ts` (5)
+- Known limits until Phase 32: there is no Draw tool yet (drawings come from files such as the sample); the Effects editor can add the effect to a drawing that exists
+
+**Checkpoint (awaiting your review):** open `pen-demo` on the control screen (it is in `samples/svg`) and step through it: step 1 draws the underline with a pen, step 2 has a button in the effects strip that draws the circle, step 3 draws the arrow with no pen.
+
+---
+
+## Phase 32: Drawn props, authoring (proposed)
+
+- [ ] Draw tool in the Props tab: pointer capture on the canvas, colour and width, Undo (Ctrl/Cmd+Z), Clear, Done (Esc/Enter), Add strokes to a selected drawing
+- [ ] The finished drawing joins the node being edited (like text and images) and is selected; move, resize, nudge and delete through the existing prop editor
+- [ ] Tree and chips: a stroke thumbnail in the film strip, a pen marker on the chip; canvas badge as for props
+- [ ] Effects editor: *Pen drawing* in Add effect, the *Show pen* checkbox, Play effects
+- [ ] Tests: e2e (draw, undo, done, move, resize, effect, reload), accessibility check, README and DESIGN
+
+**Checkpoint:** draw in the setup screen, give the drawing a pen effect, present it.
+
+---
+
+## Phase 33: Drawn props, polish (proposed, optional)
+
+- [ ] Keep my pace: record point times and replay at the author's speed, scaled to the duration
+- [ ] Delete single strokes of a drawing; straight lines with Shift; arrow and highlighter pens; tablet pressure
+- [ ] Save a presenter's live annotations as a drawing; duplicate a drawing
 
 ---
 

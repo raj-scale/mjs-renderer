@@ -10,3 +10,7 @@ playwright.tmp.config.ts
 samples/svg/vecteezy_*
 .DS_Store
 .env*
+
+# customer material, kept local
+samples/wa-scale-partnership.*
+samples/svg/wa-scale-partnership.*

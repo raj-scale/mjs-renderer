@@ -478,3 +478,16 @@ fieldset.kind legend { padding: 0; font-weight: 600; }
 .nodebar .nb-timing input { width: 60px; }
 .nodebar .nb-move { display: inline-flex; gap: 4px; margin-left: auto; }
 .gtree { user-select: none; }
+.control .fx-strip { display: block; }
+.fx-strip-head { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.fx-strip-head span { flex: 1; }
+.fx-tree { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fx-tree li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fx-num-tag { font-size: 12px; font-weight: 700; color: #5b21b6; background: #ede9fe; border-radius: 10px; padding: 1px 8px; }
+.fx-node-name { font-size: 12px; color: #475569; }
+.fx-thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd6fe; background: #fff; }
+.fx-thumb.text { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 28px; padding: 0 6px; font-size: 11px; color: #5b21b6; white-space: nowrap; }
+.fx-chip { font-size: 12px; border-radius: 12px; padding: 2px 10px; background: #f5f3ff; border: 1px solid #ddd6fe; color: #4c1d95; }
+.fx-chip small { color: #6b7280; }
+button.fx-chip.primary { color: #fff; background: #4c1d95; border-color: #4c1d95; }
+button.fx-chip.primary:disabled { opacity: 0.6; }

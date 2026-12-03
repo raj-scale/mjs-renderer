@@ -470,3 +470,66 @@ Not built. It changes how props belong to the presentation: today props are a se
 ### As built in Phase 24.1: effects that wait for a click
 
 `Effect.trigger` is `"click"` or absent (automatic). `effectState(meta, step, fired)` stays a pure function: on the current step an effect with `trigger: "click"` applies only when its id is in `fired`; on earlier steps it always applies, so moving on never leaves a pending effect behind; with `fired` undefined (the setup preview) everything applies. The control screen owns the fired ids, per step (`Record<step, ids>`), and sends the whole record in the snapshot and in `fired` messages, so a lost message is repaired by the next. `useEffectView` plays only the newly fired effects when the record grows on the current step.
+
+
+### As built in Phase 30: playback of the tree
+
+`useEffectView` computes `EffectView.startAt` (effect id to milliseconds) from `scheduleEffects(group, revealMs / 1000)` for the current step, leaving out click effects, which start at their click with only their own delay. `drawProps` takes `startAt` over the old `delay + (after ? reveal : 0)` formula, which gives the same numbers for a group with no subgroups. The effect key (`fxKey`) covers each group's effects, props and subgroups, so editing the tree is seen by playback. `FxStrip` is the control screen's view of the same tree for the active step.
+
+
+## 26. Drawn props and the pen drawing effect (proposed, Phases 31 to 33)
+
+**Goal.** In the setup screen the author draws on the diagram with a pen. The drawing is saved as a prop, belongs to a group or prop group like any other prop, and an effect, *Pen drawing*, makes it appear at runtime as if an on-screen pen were drawing it.
+
+**Not the same as pen annotations (section 12).** Annotations are what the presenter draws live on the presentation window; they are per session and never saved in the presentation file. A drawn prop is authored ahead of time, saved in `<name>.json`, and played by an effect. Keeping them separate keeps both simple. A later idea (Phase 33): save the live annotations of a session as a drawn prop.
+
+### Model
+
+A third prop kind, next to text and image:
+
+```
+{ id, kind: "drawing", x, y, w, h, strokes: [{ color, width, points: [[x, y], ...] }, ...], alt? }
+```
+
+- `x, y, w, h` is the box in diagram units, like an image. The points are stored in the drawing's own local space (0 to the size it was drawn at) and rendered through a nested `viewBox`, so moving changes `x, y` and resizing changes `w, h`; the strokes scale with the box. A resized drawing gets a thicker or thinner line, which is accepted.
+- The points are simplified when the drawing is finished (Ramer-Douglas-Peucker, tolerance about half the pen width) and rounded to one decimal, so a drawing stays a few KB in the JSON. No timestamps are stored: playback pace comes from the effect's duration.
+- Limits in the schema (`superRefine`, like the tree): at most 100 strokes per drawing, 4000 points in all, coordinates finite and bounded, colours `#rrggbb`, width 0.5 to 80, `MAX_PROPS` still applies. Everything is plain numbers rendered with `setAttribute`, so no markup from the file is ever interpreted.
+- Older files need no migration (a new kind in a discriminated union). A file with a drawing opened by an older build is refused with the usual metadata error rather than half shown.
+
+### The effect
+
+`draw` joins `type`, `pop`, `show` and `hide` (the editor calls it **Pen drawing**). It is a prop-appearing effect, so everything that already works for effects works for it: ordering in the group tree, `with` or `after` timing, delay, duration, **wait for a click**, replay and skip, nested subgroup timing, the control strip chip and the `effectState` fold (it is added to the set of effects that make a prop appear; going back, jumping and reloading show the finished drawing). `effectProblems` warns when `draw` targets a text or image prop, or `type` targets a drawing; neither blocks playback.
+
+Playback (`propLayer`):
+- The strokes are drawn one after the other. Each stroke gets a share of the duration proportional to its length (so a long line is not drawn faster than a short one), with a short fixed pause between strokes. Per path: `pathLength="1"` and a WAAPI animation of `stroke-dashoffset` from 1 to 0, with `fill: backwards`, as the other effects do. The end state is always set first and the animation only decorates the way there.
+- **Pen cursor.** An optional small pen icon (an SVG group in the prop's layer, in the stroke's colour, tilted like a real pen) follows the tip: a rAF loop reads `getPointAtLength` of the current path, like the typing effect reads time. Between strokes the pen lifts and moves to the next start. The effect has a **Show pen** checkbox (default on). The cursor fades out when the drawing is done.
+- `prefers-reduced-motion`, instant mode, going back and jumping show the finished drawing at once, as for the other effects.
+- A drawing can also use `pop`, `show` and `hide`; `draw` is only the pen look.
+
+### Authoring (setup screen)
+
+- A **Draw** tool in the Props tab, next to Add text and Add image. While it is on, the canvas does not select or pan: a mouse or pen press draws a stroke (pointer events, so a tablet pen with pressure is possible later), with colour and width pickers and the same palette as the live pen. **Undo** (also Ctrl/Cmd+Z) removes the last stroke, **Clear** the whole sketch, **Done** (or Esc, or Enter) turns the sketch into one drawing prop and selects it. A sketch with no strokes creates nothing.
+- One session makes one prop (recommended: one drawing is one thing to move, order and animate; an arrow made of three strokes should not need three effects). Drawing again while a drawing is selected can append to it (**Add strokes**), so a drawing can be extended later; removing single strokes later is Phase 33.
+- The new prop goes into the node being edited, exactly like the other props (Phase 29): a group, a prop group, or nowhere. A prop group is created on the fly only when nothing is being edited, as for text.
+- A finished drawing is moved and resized with the existing prop editor (box, corner handles, snapping, arrow-key nudge, Delete). In the tree it shows as a prop with a thumbnail of its strokes in the film strip and a pen marker in its chips; the canvas badge is the usual violet one.
+- Effects section: **Add effect** offers *Pen drawing* when a drawing is selected or the default target is a drawing; the row gets *Show pen*.
+- Play effects, the control strip and the presentation window use the same path as every other effect.
+
+### Phases
+
+- **Phase 31, model and playback:** `drawing` prop kind with its limits, `draw` effect in the fold and in problems, stroke simplification (pure, tested), the nested-viewBox rendering and the pen-drawing animation with the cursor in `propLayer`, extent growth, a sample (`samples/pen-demo`), unit and e2e tests.
+- **Phase 32, authoring:** the Draw tool (capture, colour, width, undo, clear, done, add strokes), integration with the Props tab, tree thumbnails, the effects editor row, move and resize, tests.
+- **Phase 33, polish (optional):** keep my pace (record the time of each point and replay at the author's own speed, scaled to the duration), delete single strokes, straight lines with Shift, arrows and highlighter pens, tablet pressure, save live annotations as a drawing, duplicate.
+
+### Decisions I recommend (to confirm)
+
+1. **One drawing session is one prop.** Alternative: one prop per stroke (more flexible, much more clutter).
+2. **No recorded pace in the first version**, a duration with length-proportional strokes instead. Recording is Phase 33 because it needs timestamps in the file and a scaling rule.
+3. **Drawings scale when resized** (thicker or thinner lines). Alternative: keep the line width fixed, which looks off after a big resize.
+4. **A pen cursor on by default**, switchable per effect.
+5. **Strokes stay in the prop, not in assets files**: they are small and travel with the JSON, and no asset folder is needed.
+
+
+### As built in Phase 31
+
+`DrawingPropSchema` and `makeDrawing` follow the model above. Two details that differ from the plan: a drawing is drawn as a plain `<g transform="translate scale">` instead of a nested `<svg>`, because code and tests that look for "the svg" would otherwise find several; and the pen cursor is a group marked `data-dp-pen` that is parked at the first point, follows `getPointAtLength` in a `requestAnimationFrame` loop, and removes itself when the effect is over. Stroke time shares use the polyline length of the stored points. A related fix in `useEffectView`: a window gets its first snapshot after it has started at step 0, which looked like a step forward and replayed the animation of step 1 on a reload; the first presentation it sees is now taken as the state found, not as a step taken.

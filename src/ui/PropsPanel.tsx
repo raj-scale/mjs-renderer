@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { propKindWord, propName } from "./propText";
 import { MAX_PROP_TEXT, MAX_PROPS, type Prop } from "../model/effects";
 import { newPropId, type Meta } from "../model/presentation";
 import { useSetup } from "./useSetup";
@@ -15,7 +16,7 @@ interface Props {
   focusText: number;
 }
 
-const label = (p: Prop) => (p.kind === "text" ? `Text: ${p.text.split("\n")[0].slice(0, 28) || "(empty)"}` : `Image: ${p.asset}`);
+const label = (p: Prop) => `${propKindWord(p)}: ${propName(p, 28)}`;
 
 /** The props of the presentation: add text or an image, pick one to edit its fields, delete it. Moving and resizing is on the canvas. */
 export function PropsPanel({ meta, box, onAddImages, message, focusText }: Props) {
@@ -88,9 +89,9 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText }: Props
           <div className="prop-row">
             {num(sel.id, "x", sel.x, -1e5, 1e5)}
             {num(sel.id, "y", sel.y, -1e5, 1e5)}
-            {sel.kind === "image" && <>{num(sel.id, "w", sel.w, 1, 1e5)}{num(sel.id, "h", sel.h, 1, 1e5)}</>}
+            {sel.kind !== "text" && <>{num(sel.id, "w", sel.w, 1, 1e5)}{num(sel.id, "h", sel.h, 1, 1e5)}</>}
           </div>
-          <button className="danger" data-testid="delete-prop" onClick={() => s.deleteProp(sel.id)}>Delete this {sel.kind === "text" ? "text" : "image"}</button>
+          <button className="danger" data-testid="delete-prop" onClick={() => s.deleteProp(sel.id)}>Delete this {propKindWord(sel).toLowerCase()}</button>
         </div>
       )}
     </div>

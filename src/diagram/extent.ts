@@ -6,7 +6,7 @@ const MARGIN = 12;
 
 /** A prop's box in diagram units. Text is an estimate (average glyph width), padded a little so a wide line is not cut off. */
 export function propBox(p: Prop): { left: number; top: number; right: number; bottom: number } {
-  if (p.kind === "image") return { left: p.x, top: p.y, right: p.x + p.w, bottom: p.y + p.h };
+  if (p.kind === "image" || p.kind === "drawing") return { left: p.x, top: p.y, right: p.x + p.w, bottom: p.y + p.h };
   const lines = p.text.split("\n");
   const w = Math.max(1, ...lines.map((l) => l.length)) * p.fontSize * 0.62;
   return { left: p.x, top: p.y, right: p.x + w, bottom: p.y + lines.length * p.fontSize * 1.25 };
