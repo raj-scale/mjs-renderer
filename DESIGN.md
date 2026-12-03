@@ -579,3 +579,8 @@ A pure function `withReveals(meta)` turns every prop's reveal into the effect it
 2. **The Effects section stays**, for diagram elements and for hiding a prop later; only the "make a prop appear" effects move to the Props tab.
 3. **Older files are converted when you edit them**, not on load, so opening a file never changes it.
 4. **A prop with no group ignores its style** (it is always on screen), with a hint in the form.
+
+
+### As built in Phase 34
+
+`withReveals` runs on a copy: playback (`useEffectView`, keyed by content so a re-sent snapshot does not replay anything), the control strip (`FxStrip`) and the tree's prop chips use the resolved tree, while the setup editors (the Effects list, `moveItem`, the store) work on the real one, so no reveal is ever written as an effect entry and nothing in the file changes unless the author edits it. A reveal's effect has the id `reveal-<propId>`, which is what the click button and the "fired" record use. `RevealForm` reads `prop.reveal`, or else the owner node's explicit appearing effect for that prop, so older files show truthfully; `setReveal` writes the reveal and removes that explicit effect in one edit. Moving a prop still carries explicit appearing effects with it (for older files); a reveal needs no carrying.

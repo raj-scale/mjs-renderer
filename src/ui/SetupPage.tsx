@@ -234,6 +234,15 @@ export function SetupPage() {
     r.props.forEach((p) => useSetup.getState().addProp(p));
     setPropMsg(r.errors.length ? r.errors.join(" ") : null);
   };
+  // Preview of how a prop appears: its group's step is shown and the effects there are played
+  const previewProp = (id: string) => {
+    if (!meta) return;
+    const at = meta.groups.findIndex((g) => allProps(g).includes(id));
+    if (at < 0) return;
+    useSetup.getState().setPreview(at + 1);
+    setReplayKind("play");
+    setReplay((n) => n + 1);
+  };
   const propEdit: PropEdit | undefined = editFx
     ? {
         props: meta.props ?? [],
@@ -447,7 +456,7 @@ export function SetupPage() {
           ))}
         </div>
         {tab === "groups" && <GroupPanel meta={meta} index={index} recon={recon} warnings={warnings} thumbs={thumbs} />}
-        {tab === "props" && <PropsPanel meta={meta} box={canvasBox} onAddImages={(f, at) => void addImages(f, at)} message={propMsg} focusText={focusText} />}
+        {tab === "props" && <PropsPanel meta={meta} box={canvasBox} onAddImages={(f, at) => void addImages(f, at)} message={propMsg} focusText={focusText} onPreview={previewProp} />}
         {tab === "references" && <ReferencesPanel meta={meta} />}
       </div>
 

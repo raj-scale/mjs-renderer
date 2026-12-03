@@ -241,7 +241,7 @@ test("the effects editor works on the selected prop group, and says what to do o
   const panel = page.getByTestId("effects-editor");
   await expect(panel.locator("li")).toHaveCount(1);
   await expect(panel.getByLabel("Effect 1 type")).toHaveValue("type");
-  await panel.getByTestId("add-effect-pop").click(); // aimed at the selected prop... the group's props are used
+  await panel.getByTestId("add-effect-show").click(); // aimed at the selected prop... the group's props are used
   await expect(panel.locator("li")).toHaveCount(2);
   await expect(node(page, "g1-caption").locator(".strip .chip")).toHaveCount(2);
   await node(page, "g2-box").locator(".nhead").click();

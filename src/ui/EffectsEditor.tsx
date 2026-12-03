@@ -8,6 +8,8 @@ import { propKindWord, propName } from "./propText";
 import { useSetup } from "./useSetup";
 
 const TYPE_LABEL: Record<EffectType, string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing" };
+/** What the Effects list adds: fading diagram elements (and props) in and out. How a prop appears is its Reveal style, in the Props tab. */
+const ADD_TYPES = ["show", "hide"] as const;
 const propLabel = (p: Prop) => `${propKindWord(p)}: ${propName(p)}`;
 
 interface Props {
@@ -107,8 +109,8 @@ export function EffectsEditor({ meta, node: group, index, onPlay }: Props) {
 
       <div className="fx-add">
         <span>Add:</span>
-        {EFFECT_TYPES.map((t) => (
-          <button key={t} className="small" disabled={!canAdd(t)} data-testid={`add-effect-${t}`} onClick={() => add(t)} title={canAdd(t) ? undefined : t === "type" ? "Select a text prop first" : "Select a prop (or, for fade in and out, a diagram element) first"}>
+        {ADD_TYPES.map((t) => (
+          <button key={t} className="small" disabled={!canAdd(t)} data-testid={`add-effect-${t}`} onClick={() => add(t)} title={canAdd(t) ? undefined : "Select a prop or a diagram element first"}>
             {TYPE_LABEL[t]}
           </button>
         ))}

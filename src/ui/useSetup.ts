@@ -2,13 +2,13 @@ import { create } from "zustand";
 import { useLibrary } from "../storage/library";
 import { LibraryError } from "../storage/repository";
 import {
-  createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, newPropId, newEffectId, addReference, updateReference, removeReference, setRevealMode, removeElementsFromGroup, updateGroup, reorderGroups,
+  createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, newPropId, addReference, updateReference, removeReference, setRevealMode, removeElementsFromGroup, updateGroup, reorderGroups,
   validateUrl, type ElementKey, type GroupPatch, type Meta, type Presentation,
 } from "../model/presentation";
-import { MAX_STROKES, type Effect, type Prop } from "../model/effects";
+import { MAX_STROKES, makesPropAppear, type Effect, type Prop, type Reveal } from "../model/effects";
 import { makeDrawing, penSeconds, type RawStroke } from "../model/drawingProp";
 import { PEN_COLORS, type Point } from "../model/drawing";
-import { addSubgroup, carriesEffects, deleteNode, findNode, moveItem, removeItem, moveNode, moveSubtree, renameNode, setNodeTiming, type NodeKind, type Ref } from "../model/tree";
+import { addSubgroup, deleteNode, findNode, locate, moveItem, removeItem, moveNode, moveSubtree, renameNode, setNodeTiming, type NodeKind, type Ref } from "../model/tree";
 import { remapKey, remapKeys } from "../model/reconcile";
 
 const signature = (source: string, meta: Meta) => JSON.stringify([source, meta]);
@@ -63,6 +63,11 @@ interface SetupState {
   /** Adds a prop and selects it. */
   addProp(prop: Prop): void;
   patchProp(id: string, patch: Record<string, unknown>): void;
+  /**
+   * Sets how a prop appears (Phase 34), null for the default. An explicit appearing effect of the same prop on the node that owns it
+   * (an older file, or one added by hand) is removed, so a prop never has two ways of appearing.
+   */
+  setReveal(id: string, reveal: Reveal | null): void;
   /** Removes a prop and the effects that targeted it. */
   deleteProp(id: string): void;
   addEffect(groupId: string, effect: Effect): void;
@@ -174,12 +179,8 @@ export const useSetup = create<SetupState>((set, get) => {
       }
       const d = makeDrawing(newPropId(), sk.strokes);
       if (!d) return;
-      get().addProp(d);
-      // A new drawing is drawn by a pen where it appears: the effect is added to the group or prop group being edited. Delete it for a
-      // drawing that just appears, or untick "show pen" for a line that draws itself.
-      const at = get().activeNodeId, meta = get().meta;
-      const home = at && meta ? findNode(meta, at) : null;
-      if (at && home && carriesEffects(home.node)) get().addEffect(at, { id: newEffectId(), type: "draw", target: d.id, timing: "with", delay: 0, duration: penSeconds(d) });
+      // A new drawing is drawn by a pen where it appears; its Reveal style (Props tab) says otherwise.
+      get().addProp({ ...d, reveal: { style: "pen", duration: penSeconds(d) } });
     },
     addProp(prop) {
       // a new prop belongs to the group or effect subgroup being edited, so it appears with it; with none, it is always visible
@@ -191,6 +192,14 @@ export const useSetup = create<SetupState>((set, get) => {
       set({ selectedProp: prop.id });
     },
     patchProp: (id, patch) => edit((m) => updateProp(m, id, patch)),
+    setReveal: (id, reveal) =>
+      edit((m) => {
+        let next = updateProp(m, id, { reveal: reveal ?? undefined });
+        const owner = locate(next, { t: "prop", id }).owner;
+        const node = owner ? findNode(next, owner[owner.length - 1])?.node : null;
+        for (const e of node?.effects ?? []) if (e.target === id && makesPropAppear(e)) next = removeEffect(next, node!.id, e.id);
+        return next;
+      }),
     deleteProp(id) {
       edit((m) => removeProp(m, id));
       if (get().selectedProp === id) set({ selectedProp: null });

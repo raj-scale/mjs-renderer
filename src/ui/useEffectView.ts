@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { autoEffectsAt, effectState, effectsAt, type Effect } from "../model/effects";
+import { autoEffectsAt, effectState, effectsAt, withReveals, type Effect } from "../model/effects";
 import type { Meta } from "../model/presentation";
 import { scheduleEffects } from "../model/tree";
 import type { EffectView } from "./propLayer";
@@ -10,7 +10,15 @@ const REVEAL_MS = 400; // the group's own fade, see `applyVisibility`
  * What to draw for the props of `meta` at `step`. The state is a pure function of the step; an animation is requested only when
  * the step moved forward by exactly one, so going back, jumping and reloading just show the state.
  */
-export function useEffectView(meta: Meta | undefined, step: number, assets: Readonly<Record<string, Blob>> | undefined, instant: boolean, replay?: { n: number; kind: "play" | "skip" }, fired?: readonly string[]): { view: EffectView | undefined; hidden: ReadonlySet<string> } {
+export function useEffectView(rawMeta: Meta | undefined, step: number, assets: Readonly<Record<string, Blob>> | undefined, instant: boolean, replay?: { n: number; kind: "play" | "skip" }, fired?: readonly string[]): { view: EffectView | undefined; hidden: ReadonlySet<string> } {
+  // The props, and every group's effects, props, timing and subgroups (not names or narration). Everything below is keyed by this
+  // content, so a re-sent snapshot neither rebuilds the images nor replays an animation.
+  const fxKey = JSON.stringify([rawMeta?.props ?? [], rawMeta?.groups.map((g) => [g.effects ?? [], g.props ?? [], g.children ?? []])]);
+  // A prop's reveal style is the effect it stands for, placed on the node that owns the prop (Phase 34); the rest sees the result.
+  const rawRef = useRef(rawMeta);
+  rawRef.current = rawMeta;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const meta = useMemo(() => (rawRef.current ? withReveals(rawRef.current) : undefined), [fxKey]);
   const [arrival, setArrival] = useState<{ step: number; token: number; moved: boolean; only?: string[] }>({ step, token: 0, moved: false });
   // `fired` undefined (the editor) means every effect has been clicked, so nothing waits
   const firedKey = fired ? fired.join("|") : "*";
@@ -46,8 +54,6 @@ export function useEffectView(meta: Meta | undefined, step: number, assets: Read
   // The presentation window gets fresh copies of the props, effects and image bytes with every snapshot. Everything is keyed by
   // content so a re-sent snapshot neither rebuilds the images nor replays an animation.
   const assetKey = Object.entries(assets ?? {}).map(([k, b]) => `${k}:${b.size}`).sort().join("|");
-  // the props, and every group's effects, props, timing and subgroups (not names or narration)
-  const fxKey = JSON.stringify([meta?.props ?? [], meta?.groups.map((g) => [g.effects ?? [], g.props ?? [], g.children ?? []])]);
   const latest = useRef({ meta, assets });
   latest.current = { meta, assets };
 

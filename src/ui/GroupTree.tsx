@@ -2,7 +2,7 @@ import { useState } from "react";
 import { DrawingThumb } from "./DrawingThumb";
 import { propKindWord, propName } from "./propText";
 import type { DiagramIndex } from "../diagram/elements";
-import type { Effect, Prop } from "../model/effects";
+import { withReveals, type Effect, type Prop } from "../model/effects";
 import type { Group, Meta } from "../model/presentation";
 import { allEffects, numbering, type Container, type Numbers, type SubNode } from "../model/tree";
 import { colorOf } from "./colors";
@@ -184,7 +184,7 @@ function PropLeaf({ prop, level, ctx }: { prop: Prop; level: number; ctx: Ctx })
       <span className="lnum">{loc}</span>
       <Preview p={prop} ctx={ctx} big />
       <span className="effs">
-        {ctx.meta.groups.flatMap(allEffects).filter((e) => e.target === prop.id).map((e) => <Chip key={e.id} e={e} ctx={ctx} />)}
+        {withReveals(ctx.meta).groups.flatMap(allEffects).filter((e) => e.target === prop.id).map((e) => <Chip key={e.id} e={e} ctx={ctx} />)}
       </span>
     </li>
   );

@@ -91,7 +91,7 @@ test("Done or Escape with nothing drawn makes nothing, Discard throws the sketch
   expect(m.props[0].strokes).toHaveLength(2);
 });
 
-test("colour and width are used, the drawing moves and resizes like a prop, and a pen effect can be added and played", async ({ page }) => {
+test("colour and width are used, the drawing moves and resizes like a prop, and the pen is its Reveal style and can be previewed", async ({ page }) => {
   await open(page);
   await page.getByTestId("add-drawing").click();
   await page.getByRole("button", { name: "Pen colour #2563eb" }).click();
@@ -110,14 +110,14 @@ test("colour and width are used, the drawing moves and resizes like a prop, and 
   await save(page);
   m = await disk(page);
   expect(m.props[0].x).toBe(x0 + 10);
-  // the pen effect was added with the drawing: it targets the drawing and has a Show pen switch
-  await expect(page.getByLabel("Effect 1 target")).toHaveValue(id);
-  await expect(page.getByLabel("Effect 1 type")).toHaveValue("draw");
-  await page.getByLabel("Effect 1 shows a pen").uncheck();
+  // the pen was set as the drawing's Reveal style (Props tab); it can be switched off, and previewed
+  await expect(page.getByTestId("reveal-style")).toHaveValue("pen");
+  await page.getByLabel("Reveal shows a pen").uncheck();
   await save(page);
   m = await disk(page);
-  expect(m.groups[0].effects[0]).toMatchObject({ type: "draw", target: id, showPen: false });
-  await page.getByTestId("play-effects").click();
+  expect(m.props[0].reveal).toMatchObject({ style: "pen", showPen: false });
+  expect(m.groups[0].effects ?? []).toEqual([]); // a reveal is not an effect entry
+  await page.getByTestId("reveal-preview").click();
   await expect(page.locator(".diagram [data-prop-id]")).toHaveCount(1);
   // the sketch tools pass an accessibility check while drawing
   await page.getByTestId("add-drawing").click();
@@ -174,7 +174,7 @@ test("a drawing with no group can be dragged onto a group or a prop group, back 
   expect(m.groups[2].props).toEqual([id]);
 });
 
-test("moving a drawing to another group keeps its pen effect: the effect moves with it", async ({ page }) => {
+test("moving a drawing to another group keeps its reveal style: it belongs to the prop", async ({ page }) => {
   await open(page);
   await page.getByTestId("add-drawing").click();
   await stroke(page, [[60, 80], [120, 60], [180, 100], [220, 70]]);
@@ -182,17 +182,16 @@ test("moving a drawing to another group keeps its pen effect: the effect moves w
   await save(page);
   let m = await disk(page);
   const id = m.props[0].id;
-  expect(m.groups[0].effects).toHaveLength(1); // added with the drawing
-  expect(m.groups[0].effects[0]).toMatchObject({ type: "draw", target: id });
+  expect(m.props[0].reveal.style).toBe("pen");
+  expect(m.groups[0].effects ?? []).toEqual([]);
   // move it to group 2 with the select in the Props tab
   await page.getByTestId("prop-home").selectOption({ index: 2 });
   await save(page);
   m = await disk(page);
   expect(m.groups[1].props).toEqual([id]);
-  expect(m.groups[1].effects).toHaveLength(1);
-  expect(m.groups[1].effects[0]).toMatchObject({ type: "draw", target: id });
-  expect(m.groups[0].effects ?? []).toEqual([]);
-  // and by drag on the Groups tab, from the group back to the tray and onto group 3: the effect goes along each time
+  expect(m.props[0].reveal.style).toBe("pen");
+  await expect(page.getByTestId("reveal-style")).toHaveValue("pen");
+  // and by drag on the Groups tab, onto group 3
   await page.getByRole("tab", { name: /^Groups/ }).click();
   const leaf = page.getByTestId(`leaf-prop-${id}`);
   await expect(leaf).toBeVisible();
@@ -204,29 +203,32 @@ test("moving a drawing to another group keeps its pen effect: the effect moves w
   await save(page);
   m = await disk(page);
   expect(m.groups[2].props).toEqual([id]);
-  expect(m.groups[2].effects[0]).toMatchObject({ type: "draw", target: id });
-  expect(m.groups[1].effects ?? []).toEqual([]);
+  expect(m.props[0].reveal.style).toBe("pen");
+  // the tree shows it as a chip on the prop
+  await expect(page.getByTestId(`leaf-prop-${id}`).locator(".chip")).toContainText("Pen drawing");
 });
 
-test("a new drawing gets a pen effect by itself, and the effect is not added when the drawing joins nothing that takes effects", async ({ page }) => {
+test("a new drawing gets the pen as its Reveal style by itself, and Add strokes keeps it", async ({ page }) => {
   await open(page);
   await page.getByTestId("add-drawing").click();
   await stroke(page, [[60, 80], [200, 100]]);
   await page.keyboard.press("Enter");
   await save(page);
   const m = await disk(page);
-  expect(m.groups[0].effects).toHaveLength(1);
-  expect(m.groups[0].effects[0]).toMatchObject({ type: "draw", target: m.props[0].id, timing: "with" });
-  // the effects editor lists it, and Add strokes does not add another
-  await expect(page.getByLabel("Effect 1 type")).toHaveValue("draw");
+  expect(m.props[0].reveal).toMatchObject({ style: "pen" });
+  expect(m.props[0].reveal.duration).toBeGreaterThan(0);
+  expect(m.groups[0].effects ?? []).toEqual([]);
+  await expect(page.getByTestId("reveal-style")).toHaveValue("pen");
   await page.getByTestId("add-strokes").click();
   await stroke(page, [[60, 200], [220, 220]]);
   await page.keyboard.press("Enter");
   await save(page);
-  expect((await disk(page)).groups[0].effects).toHaveLength(1);
+  const after = await disk(page);
+  expect(after.props[0].strokes).toHaveLength(2);
+  expect(after.props[0].reveal.style).toBe("pen");
 });
 
-test("a prop is dragged from the Props list onto a group in the same tab, and the pen effect goes with it", async ({ page }) => {
+test("a prop is dragged from the Props list onto a group in the same tab, and keeps its reveal style", async ({ page }) => {
   await open(page);
   await page.getByTestId("add-drawing").click();
   await stroke(page, [[60, 80], [200, 100]]);
@@ -244,8 +246,7 @@ test("a prop is dragged from the Props list onto a group in the same tab, and th
   await save(page);
   let m = await disk(page);
   expect(m.groups[1].props).toEqual([id]);
-  expect(m.groups[1].effects[0]).toMatchObject({ type: "draw", target: id });
-  expect(m.groups[0].effects ?? []).toEqual([]);
+  expect(m.props[0].reveal.style).toBe("pen");
   // and out again, onto "No group"
   const none = page.getByTestId("home-none");
   const row2 = page.getByTestId(`prop-item-${id}`);
@@ -277,7 +278,7 @@ test("a drawing is dragged from the canvas onto a group card in the Groups tab a
   await save(page);
   const m = await disk(page);
   expect(m.groups[2].props).toEqual([id]);
-  expect(m.groups[2].effects[0]).toMatchObject({ type: "draw", target: id });
+  expect(m.props[0].reveal.style).toBe("pen");
   expect(m.props[0].x).toBeLessThan(200); // it was not also moved on the canvas
   await expect(page.getByTestId(`leaf-prop-${id}`)).toBeVisible();
 });

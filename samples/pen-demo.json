@@ -225,7 +225,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "reveal": {
+        "style": "pen",
+        "delay": 0.2,
+        "duration": 1.2
+      }
     },
     {
       "id": "circle",
@@ -408,7 +413,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "reveal": {
+        "style": "pen",
+        "delay": 0.2,
+        "duration": 1.6,
+        "trigger": "click"
+      }
     },
     {
       "id": "arrow",
@@ -499,36 +510,32 @@
             ]
           ]
         }
-      ]
+      ],
+      "reveal": {
+        "style": "pen",
+        "delay": 0.2,
+        "duration": 1.0,
+        "showPen": false
+      }
     }
   ],
   "groups": [
     {
       "id": "g1",
       "name": "The start",
-      "notes": "An underline is drawn by a pen as this step appears. It starts by itself.",
+      "notes": "An underline is drawn by a pen as this step appears. Its Reveal style (Props tab) is Pen drawing, so it starts by itself.",
       "elements": [
         "n:A"
       ],
       "color": "#2563eb",
       "props": [
         "underline"
-      ],
-      "effects": [
-        {
-          "id": "e1",
-          "type": "draw",
-          "target": "underline",
-          "timing": "with",
-          "delay": 0.2,
-          "duration": 1.2
-        }
       ]
     },
     {
       "id": "g2",
       "name": "The work",
-      "notes": "The circle waits for you. Press its button in the effects strip on the control screen and the pen draws it.",
+      "notes": "The circle waits for you: its Reveal style is Pen drawing with 'wait for a click'. Press its button in the effects strip on the control screen and the pen draws it.",
       "elements": [
         "n:B",
         "e:L_A_B_0"
@@ -536,23 +543,12 @@
       "color": "#d97706",
       "props": [
         "circle"
-      ],
-      "effects": [
-        {
-          "id": "e2",
-          "type": "draw",
-          "target": "circle",
-          "timing": "with",
-          "delay": 0.2,
-          "duration": 1.6,
-          "trigger": "click"
-        }
       ]
     },
     {
       "id": "g3",
       "name": "Done",
-      "notes": "An arrow is drawn from outside the diagram. This effect has the pen switched off, so the line just draws itself.",
+      "notes": "An arrow is drawn from outside the diagram. Its Reveal style has the pen switched off, so the line just draws itself.",
       "elements": [
         "n:C",
         "e:L_B_C_0"
@@ -560,17 +556,6 @@
       "color": "#16a34a",
       "props": [
         "arrow"
-      ],
-      "effects": [
-        {
-          "id": "e3",
-          "type": "draw",
-          "target": "arrow",
-          "timing": "with",
-          "delay": 0.2,
-          "duration": 1.0,
-          "showPen": false
-        }
       ]
     }
   ]

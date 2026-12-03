@@ -839,16 +839,19 @@ Props become members of the group structure: groups contain subgroups (plain, or
 
 ---
 
-## Phase 34: Reveal style on the prop (proposed, design in DESIGN.md section 27)
+## Phase 34: Reveal style on the prop (built, awaiting review, design in DESIGN.md section 27)
 
-- [ ] `Prop.reveal` (style instant, fade, pop, pen, type by kind; starts, delay, duration, wait for a click, show pen), schema and limits; older files unchanged
-- [ ] `withReveals(meta)`: each prop's reveal becomes the effect it stands for, first in its owner node's effects; `useEffectView`, the control strip and the tree read the resolved tree; no effect entry is written for a reveal
-- [ ] Props tab: **Reveal style** select with the settings that apply and a **Preview** button; a hint for a prop with no group
-- [ ] A finished drawing gets `reveal: { style: "pen" }` instead of an effect entry; Add strokes changes nothing
-- [ ] Older files: the form shows an explicit appearing effect as the style; editing converts it to `reveal` and removes the effect entry; the Effects section keeps fade in and fade out for elements and later hiding
-- [ ] Chips in the tree and the control strip for a reveal; tests (unit for `withReveals`, moving a prop keeps its reveal, e2e for the form and playback), README and DESIGN
+- [x] `Prop.reveal` (style instant, fade, pop, pen, type by kind; starts with or after, delay, duration, wait for a click, show pen) on text, image and drawing props; schema limits; older files unchanged
+- [x] `withReveals(meta)` (`src/model/effects.ts`): each prop's reveal becomes the effect it stands for (`reveal-<propId>`) and goes first in the effects of the node that owns the prop; `useEffectView` (playback on the control screen, the presentation window and the editor preview), the control strip and the tree's prop chips read the resolved tree; no effect entry is written for a reveal; a prop with no group ignores its style; a style the kind does not have is ignored
+- [x] Props tab: **Reveal style** form (`RevealForm.tsx`) with the styles of the prop's kind, the settings that apply, a hint for a prop in no group, and **Preview**
+- [x] A finished drawing gets `reveal: { style: "pen" }` (no effect entry); Add strokes keeps it; moving the prop moves it
+- [x] Older files: a prop's explicit appearing effect on its owner is shown as its style (with a note), and changing anything in the form stores `reveal` on the prop and removes that effect entry (`setReveal`); opening a file never changes it
+- [x] The Effects list now adds **Fade in** and **Fade out** (diagram elements, and hiding a prop later); Type out, Pop up and Pen drawing are Reveal styles. Existing entries of every type keep working and stay editable there
+- [x] Sample `pen-demo` now uses reveal styles (`drawing-demo` keeps explicit effects, so both ways stay tested)
+- [x] Tests: `tests/reveal.test.ts` (10), `e2e/reveal.spec.ts` (5); effects editor, tree and draw-tool specs updated; README and DESIGN
+- Known limits: the control strip lists a reveal as an effect chip ("pen draw"), not by its own name
 
-**Checkpoint:** draw something, choose Reveal style Pen drawing in the Props tab, move it to another group, present it.
+**Checkpoint (awaiting your review):** draw something, set Reveal style in the Props tab, move the drawing to another group, present it; open `drawing-demo` (explicit effects) and see its drawings' styles in the form.
 
 ---
 

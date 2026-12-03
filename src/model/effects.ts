@@ -23,6 +23,23 @@ const coord = z.number().finite().min(-1e5).max(1e5);
 const size = z.number().finite().min(1).max(1e5);
 const propId = z.string().min(1).max(64).regex(/^[A-Za-z0-9_-]+$/, "A prop id has letters, digits, - and _ only.");
 
+export const REVEAL_STYLES = ["instant", "fade", "pop", "pen", "type"] as const;
+export type RevealStyle = (typeof REVEAL_STYLES)[number];
+
+/**
+ * How a prop appears when its group is reached (Phase 34). Absent means `instant`: it is simply there with its group. The settings
+ * are those of an effect: `after` waits for the group's own fade, `trigger: "click"` waits for the presenter. A style that does not
+ * suit the prop's kind (a pen on a text) is ignored.
+ */
+export const RevealSchema = z.object({
+  style: z.enum(REVEAL_STYLES),
+  timing: z.enum(["with", "after"]).optional(),
+  delay: z.number().finite().min(0).max(MAX_SECONDS).optional(),
+  duration: z.number().finite().min(0.05).max(MAX_SECONDS).optional(),
+  trigger: z.enum(["auto", "click"]).optional(),
+  showPen: z.boolean().optional(),
+});
+
 export const TextPropSchema = z.object({
   id: propId,
   kind: z.literal("text"),
@@ -34,6 +51,7 @@ export const TextPropSchema = z.object({
   fontSize: z.number().finite().min(4).max(500).default(32),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#111827"),
   bold: z.boolean().optional(),
+  reveal: RevealSchema.optional(),
 });
 
 export const ImagePropSchema = z.object({
@@ -46,6 +64,7 @@ export const ImagePropSchema = z.object({
   y: coord,
   w: size,
   h: size,
+  reveal: RevealSchema.optional(),
 });
 
 export const MAX_STROKES = 100;
@@ -75,6 +94,7 @@ export const DrawingPropSchema = z
     vh: size,
     strokes: z.array(StrokeSchema).min(1).max(MAX_STROKES),
     alt: z.string().max(200).default(""),
+    reveal: RevealSchema.optional(),
   })
   .refine((d) => d.strokes.reduce((n, s) => n + s.points.length, 0) <= MAX_DRAWING_POINTS, { message: `A drawing has at most ${MAX_DRAWING_POINTS} points in all.` });
 
@@ -103,6 +123,7 @@ export const EffectSchema = z.object({
   showPen: z.boolean().optional(),
 });
 
+export type Reveal = z.infer<typeof RevealSchema>;
 export type TextProp = z.infer<typeof TextPropSchema>;
 export type ImageProp = z.infer<typeof ImagePropSchema>;
 export type DrawingProp = z.infer<typeof DrawingPropSchema>;
@@ -115,6 +136,49 @@ const APPEARS = new Set<EffectType>(["type", "pop", "show", "draw"]);
 
 /** True for an effect that makes a prop appear (type, pop, show or draw on a prop, not on a diagram element). */
 export const makesPropAppear = (e: Effect) => APPEARS.has(e.type) && !isElementTarget(e.target);
+
+/** The reveal styles a kind of prop can have (Phase 34). */
+export const stylesFor = (kind: Prop["kind"]): readonly RevealStyle[] => (kind === "drawing" ? ["instant", "fade", "pop", "pen"] : kind === "text" ? ["instant", "fade", "pop", "type"] : ["instant", "fade", "pop"]);
+
+const REVEAL_TYPE: Record<Exclude<RevealStyle, "instant">, EffectType> = { fade: "show", pop: "pop", pen: "draw", type: "type" };
+const REVEAL_SECONDS: Record<Exclude<RevealStyle, "instant">, number> = { fade: 0.8, pop: 0.8, pen: 1.5, type: 1.2 };
+
+/** The effect a prop's reveal style stands for, or null for `instant`, no reveal, or a style that does not suit the prop. */
+export function revealEffect(p: Prop): Effect | null {
+  const r = p.reveal;
+  if (!r || r.style === "instant" || !stylesFor(p.kind).includes(r.style)) return null;
+  return {
+    id: `reveal-${p.id}`,
+    type: REVEAL_TYPE[r.style],
+    target: p.id,
+    timing: r.timing ?? "with",
+    delay: r.delay ?? 0,
+    duration: r.duration ?? REVEAL_SECONDS[r.style],
+    ...(r.trigger === "click" ? { trigger: "click" as const } : {}),
+    ...(r.style === "pen" && r.showPen === false ? { showPen: false } : {}),
+  };
+}
+
+/**
+ * The tree with every prop's reveal turned into the effect it stands for, placed first in the effects of the node that owns the prop.
+ * Playback, the control strip and the tree read this, so a reveal needs no mechanism of its own and nothing written to the file. A
+ * prop that belongs to no group has no moment to appear at, so its reveal does nothing. Returns the same object when no prop has one.
+ */
+export function withReveals<M extends { groups: readonly NodeLike[]; props?: readonly Prop[] }>(meta: M): M {
+  const byId = new Map((meta.props ?? []).map((p) => [p.id, p]));
+  if (![...byId.values()].some((p) => revealEffect(p))) return meta;
+  const walk = <N extends NodeLike>(n: N): N => {
+    const own = (n.props ?? []).flatMap((id) => {
+      const p = byId.get(id);
+      const e = p && revealEffect(p);
+      return e ? [e] : [];
+    });
+    const children = n.children?.map((c) => walk(c));
+    if (own.length === 0 && !children) return n;
+    return { ...n, ...(own.length ? { effects: [...own, ...(n.effects ?? [])] } : {}), ...(children ? { children } : {}) };
+  };
+  return { ...meta, groups: meta.groups.map((g) => walk(g)) };
+}
 
 /** What the traversals need of a group or a subgroup (Phase 28): its effects, the props it owns, and its subgroups. */
 export interface NodeLike {

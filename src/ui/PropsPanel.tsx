@@ -4,6 +4,7 @@ import { MAX_PROP_TEXT, MAX_PROPS, type Prop } from "../model/effects";
 import { newPropId, type Meta } from "../model/presentation";
 import { accepts, locate, numbering, type Container } from "../model/tree";
 import { UNASSIGNED, startDrag } from "./GroupTree";
+import { RevealForm } from "./RevealForm";
 import { useSetup } from "./useSetup";
 
 interface Props {
@@ -16,12 +17,14 @@ interface Props {
   message: string | null;
   /** Bumped when a double-click on a text prop asks to edit its text. */
   focusText: number;
+  /** Shows the step of the prop's group and plays how it appears. */
+  onPreview(id: string): void;
 }
 
 const label = (p: Prop) => `${propKindWord(p)}: ${propName(p, 28)}`;
 
 /** The props of the presentation: add text or an image, pick one to edit its fields, delete it. Moving and resizing is on the canvas. */
-export function PropsPanel({ meta, box, onAddImages, message, focusText }: Props) {
+export function PropsPanel({ meta, box, onAddImages, message, focusText, onPreview }: Props) {
   const s = useSetup();
   const props = meta.props ?? [];
   const sel = props.find((p) => p.id === s.selectedProp);
@@ -118,6 +121,7 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText }: Props
               {homes.map((h) => <option key={h.id} value={h.id}>{h.label}</option>)}
             </select>
           </label>
+          <RevealForm meta={meta} prop={sel} onPreview={onPreview} />
           <div className="prop-row">
             {num(sel.id, "x", sel.x, -1e5, 1e5)}
             {num(sel.id, "y", sel.y, -1e5, 1e5)}

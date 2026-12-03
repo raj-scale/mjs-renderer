@@ -14,7 +14,7 @@ import { FxStrip } from "./FxStrip";
 import { useObjectUrls } from "./useObjectUrls";
 import { useAssetBlobs } from "./useAssetBlobs";
 import { useEffectView } from "./useEffectView";
-import { effectProblems, withoutHidden } from "../model/effects";
+import { effectProblems, withReveals, withoutHidden } from "../model/effects";
 import { useLibrary } from "../storage/library";
 import { PlaybackChannel } from "../sync/channel";
 import { colorOf } from "./colors";
@@ -91,7 +91,10 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   // follow the step, so the earlier group's are gone as soon as the next group appears. Hand-made ones are kept as they are.
   const [autoHighlight, setAutoHighlight] = useState(false);
   const [autoArrows, setAutoArrows] = useState(false);
+  // a prop's reveal style is shown in the strip as the effect it stands for
+  const revealed = useMemo(() => withReveals(meta), [meta]);
   const activeNow = activeGroup(meta, step);
+  const activeRevealed = activeGroup(revealed, step);
   const newest = activeNow ? allElements(activeNow) : [];
   const effectiveHighlights = useMemo(
     () => [...new Set([...highlights, ...(autoHighlight ? newest : [])])],
@@ -409,7 +412,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     setFiredAt(next);
     channel.current?.send({ type: "fired", fired: next });
   };
-  const stepEffects = activeNow ? allEffects(activeNow) : [];
+  const stepEffects = activeRevealed ? allEffects(activeRevealed) : [];
   const fxState = useEffectView(meta, step, assets, mode === "instant", fxReplay, fired);
   const visibleNow = useMemo(() => withoutHidden(visibleKeys(meta, step), fxState.hidden), [meta, step, fxState.hidden]);
   const states = groupStates(meta, step);
@@ -670,8 +673,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
         </Modal>
       )}
 
-      {stepEffects.length > 0 && activeNow && (
-        <FxStrip meta={meta} group={activeNow} stepNumber={step} fired={fired} onFire={fire} onReplay={replayEffects} index={audienceIndex} thumbs={thumbs} />
+      {stepEffects.length > 0 && activeRevealed && (
+        <FxStrip meta={revealed} group={activeRevealed} stepNumber={step} fired={fired} onFire={fire} onReplay={replayEffects} index={audienceIndex} thumbs={thumbs} />
       )}
       <footer>
         <button disabled={!ready || step === 0} onClick={prev}>◀ Previous</button>

@@ -157,20 +157,21 @@ test("the Effects panel adds, edits, reorders and removes effects, and the file 
   await page.getByTestId("group-1").click();
   const panel = page.getByTestId("effects-editor");
   await expect(panel).toContainText("None.");
-  // with a text prop selected, "Type out" is available; with nothing suitable selected the first text prop is used
-  await panel.getByTestId("add-effect-type").click();
-  await panel.getByTestId("add-effect-pop").click();
+  // the list adds fading in and out (how a prop appears is its Reveal style, in the Props tab); with nothing selected the first prop is used
+  await expect(panel.getByTestId("add-effect-pop")).toHaveCount(0);
+  await panel.getByTestId("add-effect-show").click();
+  await panel.getByTestId("add-effect-hide").click();
   await expect(panel.locator("li")).toHaveCount(2);
-  await expect(panel.getByLabel("Effect 1 type")).toHaveValue("type");
-  await expect(panel.getByLabel("Effect 2 type")).toHaveValue("pop");
+  await expect(panel.getByLabel("Effect 1 type")).toHaveValue("show");
+  await expect(panel.getByLabel("Effect 2 type")).toHaveValue("hide");
   await panel.getByLabel("Effect 1 timing").selectOption("after");
   await panel.getByLabel("Effect 1 delay in seconds").fill("0.5");
   await panel.getByLabel("Effect 1 duration in seconds").fill("2");
   await panel.getByLabel("Move effect 2 up").click();
-  await expect(panel.getByLabel("Effect 1 type")).toHaveValue("pop");
+  await expect(panel.getByLabel("Effect 1 type")).toHaveValue("hide");
   await save(page);
   const fx = (await disk(page)).groups[1].effects;
-  expect(fx.map((e: any) => e.type)).toEqual(["pop", "type"]);
+  expect(fx.map((e: any) => e.type)).toEqual(["hide", "show"]);
   expect(fx[1]).toMatchObject({ timing: "after", delay: 0.5, duration: 2 });
   await panel.getByLabel("Remove effect 1").click();
   await panel.getByLabel("Remove effect 1").click();
