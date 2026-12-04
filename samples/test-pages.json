@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "gmx9k2onz0",
+      "name": "revenue-leakage",
+      "notes": "",
+      "elements": [],
+      "color": "#2563eb",
+      "page": {
+        "name": "revenue-leakage",
+        "effect": "fade"
+      }
+    },
+    {
+      "id": "gmx9k2sue1",
+      "name": "revenue-leakage-prevention-with-ai",
+      "notes": "",
+      "elements": [],
+      "color": "#d97706",
+      "page": {
+        "name": "revenue-leakage-prevention-with-ai",
+        "effect": "fade"
+      }
+    }
+  ],
+  "references": []
+}

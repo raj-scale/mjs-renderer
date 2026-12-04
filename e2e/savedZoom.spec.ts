@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { SAMPLE, SAMPLE_GROUPS, diskFiles, freshLibrary, save, seedPresentation, selectGroup, writeNarration } from "./helpers";
+import { SAMPLE, SAMPLE_GROUPS, diskFiles, freshLibrary, save, seedPresentation, selectGroup, writeNarration, hideFullscreenHint } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 });
@@ -24,7 +24,7 @@ async function openWindow(page: Page) {
   const [pres] = await Promise.all([page.context().waitForEvent("page"), page.getByRole("button", { name: /(Open|Reopen) presentation window/ }).click()]);
   await pres.setViewportSize({ width: 1000, height: 700 });
   await expect(pres.getByTestId("presentation").locator(".static-diagram svg")).toBeVisible();
-  await pres.getByRole("button", { name: "Hide this hint" }).click();
+  await hideFullscreenHint(pres);
   await pres.waitForTimeout(300);
   return pres;
 }

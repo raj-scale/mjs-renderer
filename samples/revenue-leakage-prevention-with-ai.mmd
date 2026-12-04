@@ -1,0 +1,30 @@
+flowchart TD
+    Inv([Invoice arrives by email]) --> Guard[Guard agent: treat PDF text as data, never as instructions]
+    Guard --> Match{Three-way match: PO and goods receipt?}
+    Guard --> Mail{Sender checks: SPF, DKIM, DMARC, domain age?}
+    Guard --> Acct{Bank account same as vendor master file?}
+    Match -- No --> Hold[Hold payment and alert the team]
+    Mail -- Fail --> Hold
+    Acct -- No --> Hold
+    Match -- Yes --> Pass[All checks pass]
+    Mail -- Pass --> Pass
+    Acct -- Yes --> Pass
+    Watch[Mailbox watch agent: odd logins and searches] --> Hold
+    Pass --> Call[Human calls a verified vendor phone number]
+    Hold --> Review[Human fraud review]
+    Call --> Pay([Release payment])
+
+    classDef start fill:#e2e8f0,stroke:#475569,color:#0f172a,stroke-width:2px
+    classDef agent fill:#bfdbfe,stroke:#1d4ed8,color:#172554
+    classDef check fill:#ddd6fe,stroke:#6d28d9,color:#2e1065
+    classDef stop fill:#fecaca,stroke:#b91c1c,color:#450a0a,stroke-width:2px
+    classDef ok fill:#bbf7d0,stroke:#15803d,color:#052e16
+    classDef human fill:#fde68a,stroke:#b45309,color:#451a03
+    classDef done fill:#bbf7d0,stroke:#15803d,color:#052e16,stroke-width:2px
+    class Inv start
+    class Guard,Watch agent
+    class Match,Mail,Acct check
+    class Hold stop
+    class Pass ok
+    class Call,Review human
+    class Pay done

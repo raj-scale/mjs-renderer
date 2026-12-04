@@ -9,6 +9,10 @@ import { EffectsEditor } from "./EffectsEditor";
 import { NodeBar } from "./NodeBar";
 import { allElements, findNode, type Container } from "../model/tree";
 import { useSetup } from "./useSetup";
+import { useLibrary } from "../storage/library";
+import { usePages } from "./usePages";
+import { describeProblem, flowProblems } from "../model/flow";
+import { DEFAULT_PAGE_FADE, MAX_PAGE_FADE, MIN_PAGE_FADE } from "../model/presentation";
 
 interface Props {
   meta: Meta;
@@ -43,6 +47,8 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false,
       </section>
     );
   }
+
+  if (g.page) return <PageGroupEditor meta={meta} index={i} />;
 
   // The node being edited: the group itself, or one of its subgroups (Phase 29)
   const nodeFound = s.activeNodeId ? findNode(meta, s.activeNodeId) : null;
@@ -159,6 +165,67 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false,
         </div>
         <NodeBar meta={meta} nodeId={node.id} />
         <EffectsEditor meta={meta} node={node} index={index} onPlay={() => onPlayEffects?.()} onPreviewProp={(id) => onPreviewProp?.(id)} />
+      </div>
+    </section>
+  );
+}
+
+/** The editor of a page group (Phase 41): which page, how it comes in, and what to say at the entry step. */
+function PageGroupEditor({ meta, index: i }: { meta: Meta; index: number }) {
+  const s = useSetup();
+  const g = meta.groups[i];
+  const page = g.page!;
+  const entries = useLibrary((l) => l.entries).filter((e) => e.status === "ok" && e.name.toLowerCase() !== s.name.toLowerCase());
+  const { pages } = usePages(meta, false);
+  const problem = flowProblems(meta, s.name, new Map([...pages].map(([n, p]) => [n, p?.presentation.meta]))).find((p) => p.groupId === g.id);
+  const known = entries.some((e) => e.name.toLowerCase() === page.name.toLowerCase());
+  return (
+    <section className="editor page-editor" data-testid="editor-panel" aria-label="Page group details" style={{ ["--gc" as string]: colorOf(g, i) }}>
+      <header className="ed-head">
+        <span className="ed-dot" style={{ background: colorOf(g, i) }} aria-hidden="true" />
+        <div className="ed-title">
+          <span className="ed-kicker">Page group {i + 1} of {meta.groups.length}</span>
+          <input className="ed-name" aria-label={`Name of group ${i + 1}`} placeholder={page.name} value={g.name} onChange={(e) => s.editGroup(g.id, { name: e.target.value })} />
+        </div>
+        <div className="ed-tools">
+          <button className="danger" aria-label={`Delete group ${i + 1}`} onClick={() => s.removeGroup(g.id)}>Delete</button>
+        </div>
+      </header>
+      <div className="ed-body">
+        <section className="ed-card ed-narration">
+          <h2 className="ed-h">Narration</h2>
+          <p className="ed-sub">What you will say when this page comes in. The page's own groups have their own narration.</p>
+          <textarea aria-label={`Narration for ${displayName(g, i)}`} placeholder="What will you say as the page changes?" value={g.notes} onChange={(e) => s.editGroup(g.id, { notes: e.target.value })} />
+        </section>
+        <div className="ed-side">
+          <section className="ed-card">
+            <h2 className="ed-h">Page</h2>
+            <p className="ed-sub">The presentation shown at this step. The page on screen fades out as it comes in.</p>
+            <label className="ed-field">
+              Page{" "}
+              <select aria-label="Page" value={page.name} onChange={(e) => s.editPage(g.id, { name: e.target.value })}>
+                {!known && <option value={page.name}>{page.name} (not found)</option>}
+                {entries.map((e) => <option key={e.name} value={e.name}>{e.name}</option>)}
+              </select>
+            </label>
+            <label className="ed-field">
+              Effect{" "}
+              <select aria-label="Page effect" value={page.effect} onChange={(e) => s.editPage(g.id, { effect: e.target.value as "fade" })}>
+                <option value="fade">Fade</option>
+              </select>
+            </label>
+            <label className="ed-field">
+              Seconds{" "}
+              <input
+                type="number" aria-label="Page change seconds" min={MIN_PAGE_FADE} max={MAX_PAGE_FADE} step={0.1}
+                value={page.duration ?? DEFAULT_PAGE_FADE}
+                onChange={(e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) s.editPage(g.id, { duration: v }); }}
+              />
+            </label>
+            <p className="ed-sub">Ignored when the reveal style is Instant.</p>
+            {problem && <p className="ed-alert bad" role="alert" data-testid="page-problem">⚠ {describeProblem(problem)}</p>}
+          </section>
+        </div>
       </div>
     </section>
   );

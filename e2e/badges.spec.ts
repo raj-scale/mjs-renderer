@@ -32,6 +32,7 @@ test("clicking a badge offers to remove the element from its group", async ({ pa
 });
 
 test("dragging an element or its badge onto a group card moves it to that group", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 }); // the group cards (below the Group 0 panel) must be on screen to be dropped on
   await freshLibrary(page);
   await seedPresentation(page, "badges3", SAMPLE, SAMPLE_GROUPS);
   await page.goto("/#/setup/badges3");

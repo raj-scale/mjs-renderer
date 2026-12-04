@@ -1,3 +1,4 @@
+import { insertPageGroup, updatePage } from "../model/flow";
 import { DEFAULT_HAND, makeHandwriting, restyleHandwriting, type HandSpec } from "../model/handwriting";
 import { create } from "zustand";
 import { useLibrary } from "../storage/library";
@@ -105,6 +106,9 @@ interface SetupState {
   markBase(keys: ElementKey[]): void;
   unmarkBase(keys: ElementKey[]): void;
   removeGroup(groupId: string): void;
+  /** Adds a page group (Phase 41) showing the library presentation `pageName`, at position `at` (the end by default); it becomes the active group. */
+  addPageGroup(pageName: string, at?: number): void;
+  editPage(groupId: string, patch: { name?: string; effect?: "fade"; duration?: number | null }): void;
   editGroup(groupId: string, patch: GroupPatch): void;
   moveGroup(from: number, to: number): void;
   remap(oldKey: ElementKey, newKey: ElementKey): void;
@@ -288,6 +292,12 @@ export const useSetup = create<SetupState>((set, get) => {
       set({ selection: new Set() });
     },
     unmarkBase: (keys) => edit((m) => removeFromBase(m, keys)),
+    addPageGroup(pageName, at) {
+      const id = newId();
+      edit((m) => insertPageGroup(m, pageName, at, id));
+      set({ activeGroupId: id, previewStep: null });
+    },
+    editPage: (groupId, patch) => edit((m) => updatePage(m, groupId, patch)),
     removeGroup(groupId) {
       edit((m) => deleteGroup(m, groupId));
       set({ previewStep: null, ...(get().activeGroupId === groupId ? { activeGroupId: null } : {}) });

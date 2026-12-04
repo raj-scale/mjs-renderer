@@ -9,6 +9,21 @@ export type ElementKey = string;
 /** Labels are one line of text, so they are kept short. */
 export const MAX_LABEL = 60;
 
+/** Effects a page change can use. One for now; more can be added without a format change. */
+export const PAGE_EFFECTS = ["fade"] as const;
+export const MIN_PAGE_FADE = 0.1;
+export const MAX_PAGE_FADE = 3;
+export const DEFAULT_PAGE_FADE = 0.6;
+
+export const PageRefSchema = z.object({
+  /** Library name of the presentation shown (its base file name). */
+  name: z.string().refine((n) => validateName(n) === null, "Not a valid presentation name."),
+  effect: z.enum(PAGE_EFFECTS).default("fade"),
+  /** Seconds the change takes; ignored in Instant reveal mode. */
+  duration: z.number().min(MIN_PAGE_FADE).max(MAX_PAGE_FADE).optional(),
+});
+export type PageRef = z.infer<typeof PageRefSchema>;
+
 export const GroupSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -28,6 +43,8 @@ export const GroupSchema = z.object({
   props: z.array(z.string()).optional(),
   /** Subgroups (Phase 28), a tree up to four numbers deep. Absent means none. */
   children: z.array(SubNodeSchema).optional(),
+  /** A page group (Phase 41): instead of elements it shows another presentation, fading the previous page out. */
+  page: PageRefSchema.optional(),
 });
 
 /** Colors offered to groups, in the order they are handed out. */
@@ -69,6 +86,11 @@ export const MetaSchema = z.object({
   groups: z.array(GroupSchema),
   references: z.array(ReferenceSchema),
 }).superRefine((m, ctx) => {
+  m.groups.forEach((g, i) => {
+    if (g.page && (g.elements.length || g.children?.length || g.props?.length || g.effects?.length)) {
+      ctx.addIssue({ code: "custom", path: ["groups", i], message: "A page group holds a page, not elements, subgroups, props or effects." });
+    }
+  });
   const problem = treeProblem(m.groups);
   if (problem) ctx.addIssue({ code: "custom", path: ["groups"], message: problem });
 });

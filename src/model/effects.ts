@@ -42,6 +42,24 @@ export const RevealSchema = z.object({
   speed: z.number().finite().min(5).max(5000).optional(),
 });
 
+/**
+ * Pinned to a screen corner (Phase 39, Group 0 for props). A pinned text or image is not part of the diagram: it stays in a corner
+ * of the window at a size that follows the window's width, ignores pan and zoom, and is on screen at every step (its group, reveal
+ * and effects are ignored). `inset` is the distance from the corner (plus `dx` and `dy` along each side) and `size` the image's width, or the text's font size, both
+ * in percent of the window's width.
+ */
+export const PIN_CORNERS = ["tl", "tr", "bl", "br"] as const;
+export type PinCorner = (typeof PIN_CORNERS)[number];
+export const PinSchema = z.object({
+  corner: z.enum(PIN_CORNERS),
+  inset: z.number().finite().min(0).max(50).default(1.5),
+  size: z.number().finite().min(0.5).max(100),
+  /** Extra distance in from the corner along each side (percent of the window's width), to set pinned props side by side. Absent means 0. */
+  dx: z.number().finite().min(0).max(100).optional(),
+  dy: z.number().finite().min(0).max(100).optional(),
+});
+export type Pin = z.infer<typeof PinSchema>;
+
 export const TextPropSchema = z.object({
   id: propId,
   kind: z.literal("text"),
@@ -54,6 +72,7 @@ export const TextPropSchema = z.object({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#111827"),
   bold: z.boolean().optional(),
   reveal: RevealSchema.optional(),
+  pin: PinSchema.optional(),
 });
 
 export const ImagePropSchema = z.object({
@@ -67,6 +86,7 @@ export const ImagePropSchema = z.object({
   w: size,
   h: size,
   reveal: RevealSchema.optional(),
+  pin: PinSchema.optional(),
 });
 
 export const MAX_STROKES = 400;
@@ -136,6 +156,9 @@ export type ImageProp = z.infer<typeof ImagePropSchema>;
 export type DrawingProp = z.infer<typeof DrawingPropSchema>;
 export type Stroke = z.infer<typeof StrokeSchema>;
 export type Prop = z.infer<typeof PropSchema>;
+
+/** A text or image prop pinned to a screen corner. It is outside the diagram's own units, so the diagram's viewBox and layer skip it. */
+export const isPinned = (p: Prop): p is Prop & { pin: Pin } => p.kind !== "drawing" && !!p.pin;
 export type Effect = z.infer<typeof EffectSchema>;
 
 /** The effect kinds that make a prop appear. */

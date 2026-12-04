@@ -20,7 +20,10 @@ export function openPresentationWindow(): Window | null {
     open.focus();
     return open;
   }
-  handle = window.open("#/present", "dp-present", "popup,width=1280,height=720");
+  // As big as the screen, at its top left: the window then covers it even when fullscreen is refused (the presentation window asks
+  // for fullscreen itself; a browser only grants that after a click or key press in that window, so it also tries on the first one).
+  const { availWidth: w, availHeight: h, availLeft: l = 0, availTop: t = 0 } = window.screen as Screen & { availLeft?: number; availTop?: number };
+  handle = window.open("#/present", "dp-present", `popup,left=${l},top=${t},width=${w},height=${h}`);
   return handle;
 }
 

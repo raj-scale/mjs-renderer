@@ -57,7 +57,7 @@ test("dragging with the mouse pans the presentation window", async ({ page }) =>
   await pres.mouse.move(100, 100);
   expect(await scroll(pres)).toEqual({ x: 0, y: 0 });
 
-  expect(await pres.evaluate(() => !!document.fullscreenElement)).toBe(false); // a drag is not a double-click
+  expect(await pres.evaluate(() => !!document.fullscreenElement)).toBe(true); // the window went fullscreen by itself on the first gesture and the drag did not toggle it back out (a drag is not a double-click)
 });
 
 test("when zoomed in past the window width, dragging pans sideways too", async ({ page }) => {

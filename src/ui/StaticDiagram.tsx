@@ -33,6 +33,8 @@ export function StaticDiagram({ rendered, visible, mode, natural = false, scale 
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const onIndexRef = useRef(onIndex);
   onIndexRef.current = onIndex;
+  const visibleRef = useRef(visible);
+  visibleRef.current = visible;
 
   useLayoutEffect(() => {
     const el = host.current!;
@@ -45,6 +47,9 @@ export function StaticDiagram({ rendered, visible, mode, natural = false, scale 
     svg.style.overflow = "visible"; // a node dragged past the layout's own box (E5-S13) must not be clipped
     const idx = rendered.buildIndex(svg);
     for (const [key, { els }] of idx.elements) for (const e of els) e.dataset.dpKey = key;
+    // A new diagram is at full opacity until its visibility is applied. Do that now, before the browser paints and without a
+    // transition, or the whole diagram shows for a moment and then fades away.
+    applyVisibility(idx, visibleRef.current ?? new Set(), "instant", visibleRef.current === null);
     setIndex(idx);
     onIndexRef.current?.(idx);
   }, [rendered, natural]);

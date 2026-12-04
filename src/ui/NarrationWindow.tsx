@@ -11,6 +11,8 @@ const screen = () => ({ w: window.innerWidth, h: window.innerHeight });
 interface Props {
   step: number;
   active: Group | undefined;
+  /** Hides the window; the control screen then offers a button to show it again. */
+  onHide(): void;
 }
 
 /**
@@ -18,7 +20,7 @@ interface Props {
  * panel (so nothing is left empty), and dragging its title bar lifts it out so it floats anywhere on the
  * screen. It can be resized, remembers where it was, and has a button that puts it back.
  */
-export function NarrationWindow({ step, active }: Props) {
+export function NarrationWindow({ step, active, onHide }: Props) {
   const el = useRef<HTMLElement>(null);
   const [box, setBox] = useState<Box | null>(() => {
     const saved = parseBox(localStorage.getItem(KEY));
@@ -103,6 +105,9 @@ export function NarrationWindow({ step, active }: Props) {
       data-floating={floating ? "true" : "false"}
     >
       <div className="nw-bar">
+        <button className="nw-hide" aria-label="Hide the narration window" title="Hide the narration (show it again from the side panel)" onClick={onHide}>
+          ×
+        </button>
         <button
           className="nw-handle"
           aria-label="Move the narration window: drag it, or use the arrow keys (Shift for bigger steps)"

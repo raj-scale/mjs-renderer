@@ -3,6 +3,12 @@ import type { RevealMode } from "../diagram/apply";
 import type { Layout } from "../diagram/direction";
 import type { PenSettings } from "../model/drawing";
 
+/** A page of a flow (Phase 41): the presentation and the images its image props use. */
+export interface PageSnapshot {
+  presentation: Presentation;
+  assets: Record<string, Blob>;
+}
+
 export interface Snapshot {
   presentation: Presentation;
   step: number;
@@ -19,6 +25,10 @@ export interface Snapshot {
   assets?: Record<string, Blob>;
   /** The click-triggered effects the presenter has fired on the current step. */
   fired?: Record<number, string[]>;
+  /** The presenter switched Group 0 (the always-visible elements and the pinned props) off for now. Absent means shown. */
+  group0Hidden?: boolean;
+  /** The pages the presentation's page groups show, by page name (Phase 41). A page that could not be read is left out. */
+  pages?: Record<string, PageSnapshot>;
 }
 
 /** How an animated arrow looks: dots running along it, or the arrow itself turned into running dashes. */
@@ -49,6 +59,8 @@ export type Message =
   | { type: "fired"; fired: Record<number, string[]> }
   /** The full set of moved nodes (absolute). */
   | { type: "positions"; positions: Record<string, { dx: number; dy: number }> }
+  /** Group 0 shown or hidden for now (absolute). */
+  | { type: "group0"; hidden: boolean }
   | { type: "end" }
   | { type: "zoom"; zoom: number }
   | { type: "view"; action: "in" | "out" | "reset" }

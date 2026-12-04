@@ -29,7 +29,7 @@ test("import an SVG file, group it, mark the title always visible, save: the fil
   expect(await page.locator(".diagram [data-dp-key]").evaluateAll((els) => new Set(els.map((e) => (e as SVGElement).dataset.dpKey)).size)).toBe(16);
 
   await clickKey(page, "g:title");
-  await page.getByRole("button", { name: /Mark selection always visible \(1\)/ }).click();
+  await page.getByRole("button", { name: /Add selection to Group 0 \(1\)/ }).click();
   await expect(page.getByTestId("ungrouped-count")).toHaveText("15 ungrouped");
   await expect(page.getByTestId("base-item")).toHaveText(/Three-tier web application/);
 
@@ -168,7 +168,7 @@ test("Mermaid presentations are unaffected: the source panel is still there and 
   await page.getByLabel("Presentation name").fill("flow");
   await page.getByRole("button", { name: "Create" }).click();
   await expect(page.getByRole("button", { name: "Show Mermaid source" })).toBeVisible();
-  await expect(page.getByTestId("always-visible")).toHaveCount(0);
+  await expect(page.getByTestId("select-inside")).toHaveCount(0); // the SVG shortcuts are not offered
   await expect(page.getByRole("row")).toHaveCount(0);
   expect((await diskFiles(page))["flow.json"]).not.toContain('"source"');
 });

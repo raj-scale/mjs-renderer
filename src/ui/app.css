@@ -47,7 +47,8 @@ td.actions button { margin-left: 6px; }
 .setup .counts .blocked-note { color: #7a3e00; }
 .setup .counts .bad { color: #b45309; font-weight: 600; }
 .diagram { background: #fff; border: 1px solid #dde1e7; border-radius: 6px; min-height: 200px; user-select: none; overflow: auto; }
-.diagram-host svg { display: block; margin: 12px auto; }
+.diagram-host { padding: 0 32px; } /* room for the numbered badges on the leftmost elements */
+.diagram-host svg { display: block; margin: 12px auto; overflow: visible; }
 .diagram .marquee { position: absolute; border: 1px dashed var(--accent); background: rgba(183, 71, 42, .1); pointer-events: none; }
 .diagram [data-dp-key] { cursor: pointer; }
 .diagram [data-selected] { filter: drop-shadow(0 0 4px var(--accent)) drop-shadow(0 0 2px var(--accent)); }
@@ -101,6 +102,11 @@ td.actions button { margin-left: 6px; }
 .control .narration { background: #fff; border: 1px solid #dde1e7; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
 .control .narration h2 { font-size: 16px; }
 .control .notes-text { white-space: pre-wrap; font-size: 20px; line-height: 1.4; margin: 0; }
+.control .sequence > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+.control .sequence > summary::-webkit-details-marker { display: none; }
+.control .sequence > summary::before { content: "▸"; font-size: 12px; color: #555; }
+.control .sequence[open] > summary::before { content: "▾"; }
+.control .sequence > summary h2 { margin: 12px 0 8px; }
 .control .steps { list-style: none; margin: 0 0 12px; padding: 0; }
 .control .steps li { border-left: 6px solid; padding: 4px 8px; margin-bottom: 4px; background: #fff; font-size: 13px; border-radius: 0 4px 4px 0; }
 .control .steps li.done { opacity: 0.55; }
@@ -206,6 +212,8 @@ html:has(.present) { scrollbar-width: none; }
 .nw-handle { flex: 1; text-align: left; border: none; background: none; border-radius: 8px 0 0 0; padding: 6px 10px; font-size: 13px; font-weight: 600; color: #333; cursor: grab; touch-action: none; }
 .nw-handle:active { cursor: grabbing; }
 .nw-dock { border: none; background: none; padding: 4px 10px; font-size: 16px; cursor: pointer; }
+.nw-hide { border: none; background: none; padding: 4px 10px; font-size: 18px; line-height: 1; cursor: pointer; } /* on the left, like a window's close button, so the title bar's right end that must stay reachable is still the handle */
+.show-narration { align-self: flex-start; }
 .control .narration-window .narration { border: none; border-radius: 0 0 8px 8px; margin: 0; padding: 12px; flex: 1; min-height: 100px; }
 
 /* ---- group label: drawn on top of the diagram, scaling with it ---- */
@@ -522,3 +530,12 @@ button.fx-chip.primary:disabled { opacity: 0.6; }
 .reveal-speed { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #4b5563; }
 .reveal-speed input[type="range"] { width: 120px; }
 .reveal-speed output { color: #1f2937; min-width: 72px; }
+
+/* Page groups (Phase 41) */
+.pages-section { margin: 12px 0; }
+.pages-section h2 { font-size: 15px; margin: 0 0 8px; }
+.page-item { display: flex; align-items: center; gap: 6px; padding: 5px 8px; margin-bottom: 6px; border: 1px dashed #b9c0cc; border-radius: 6px; background: #fff; cursor: grab; font-size: 13px; }
+.page-item .pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page-item .count { font-size: 12px; color: #444; }
+.page-mark { color: #475569; font-size: 14px; }
+.group .badge.page { background: #eef2ff; color: #3730a3; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

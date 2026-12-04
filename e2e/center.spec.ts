@@ -109,6 +109,9 @@ test("a layout flip re-centres the diagram", async ({ page }) => {
 
 test("resizing the window keeps the diagram centred", async ({ page }) => {
   const pres = await open(page, SMALL, SMALL_GROUPS);
+  // the window opens in fullscreen, which cannot be resized: leave it first
+  if (await pres.evaluate(() => !!document.fullscreenElement)) await pres.evaluate(() => document.exitFullscreen());
+  await expect.poll(() => pres.evaluate(() => !document.fullscreenElement)).toBe(true);
   await pres.setViewportSize({ width: 1400, height: 900 });
   await expectCentred(pres, "larger window");
   await pres.setViewportSize({ width: 760, height: 520 });

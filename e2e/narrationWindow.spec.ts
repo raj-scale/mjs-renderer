@@ -175,3 +175,27 @@ test("axe finds nothing with the narration window floating", async ({ page }) =>
   const v = (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations.map((x) => `${x.id}: ${x.help} -> ${x.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
   expect(v).toEqual([]);
 });
+
+test("the narration window can be hidden, shown again, and stays hidden after a reload", async ({ page }) => {
+  await expect(page.getByTestId("narration")).toBeVisible();
+  await page.getByRole("button", { name: "Hide the narration window" }).click();
+  await expect(page.getByTestId("narration")).toHaveCount(0);
+  await expect(page.getByTestId("step-label")).toBeVisible(); // the rest of the screen still works
+  await page.reload();
+  await expect(page.getByTestId("narration")).toHaveCount(0);
+  await page.getByTestId("show-narration").click();
+  await expect(page.getByTestId("narration")).toBeVisible();
+  await expect(page.getByTestId("show-narration")).toHaveCount(0);
+});
+
+test("the Sequence list is collapsed by default, opens on click, and the choice is remembered", async ({ page }) => {
+  const seq = page.getByTestId("sequence");
+  await expect(seq.getByRole("heading", { name: /^Sequence \(8\)/ })).toBeVisible();
+  await expect(page.getByTestId("steps")).toBeHidden();
+  await seq.locator("summary").click();
+  await expect(page.getByTestId("steps")).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId("steps")).toBeVisible(); // remembered
+  await page.getByTestId("sequence").locator("summary").click();
+  await expect(page.getByTestId("steps")).toBeHidden();
+});

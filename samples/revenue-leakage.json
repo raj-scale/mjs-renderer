@@ -1,0 +1,335 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "headline",
+      "kind": "image",
+      "asset": "headline.png",
+      "alt": "Headline: Man Pleads Guilty To Phishing Scheme That Fleeced Facebook, Google Of $100 Million. March 25, 2019",
+      "x": 0,
+      "y": 0,
+      "w": 747,
+      "h": 221,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 24
+      }
+    },
+    {
+      "id": "logoGoogle",
+      "kind": "image",
+      "asset": "google-logo.png",
+      "alt": "Google",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 32,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 2.892,
+        "dx": 17.253,
+        "dy": 0.193
+      }
+    },
+    {
+      "id": "logoFacebook",
+      "kind": "image",
+      "asset": "facebook-logo.png",
+      "alt": "Facebook",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 32,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 2.892,
+        "dx": 20.305,
+        "dy": 0.193
+      }
+    },
+    {
+      "id": "who",
+      "kind": "text",
+      "text": "Evaldas Rimasauskas\n2013 to 2015",
+      "x": 230,
+      "y": 10,
+      "fontSize": 16,
+      "color": "#1d4ed8",
+      "bold": true,
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "lookalike",
+      "kind": "image",
+      "asset": "lookalike.png",
+      "alt": "Real Quanta Computer in Taiwan next to the shell company in Latvia",
+      "x": 230,
+      "y": 95,
+      "w": 220,
+      "h": 90,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "bank",
+      "kind": "image",
+      "asset": "bank.png",
+      "alt": "A bank card for the shell company, in Latvia",
+      "x": 230,
+      "y": 222,
+      "w": 200,
+      "h": 90,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "amounts",
+      "kind": "text",
+      "text": "Google: about $23M\nFacebook: about $98M\nTotal: over $120M",
+      "x": 230,
+      "y": 355,
+      "fontSize": 15,
+      "color": "#b45309",
+      "bold": true,
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "invoice",
+      "kind": "image",
+      "asset": "invoice.png",
+      "alt": "A forged invoice with a forged signature",
+      "x": 230,
+      "y": 455,
+      "w": 140,
+      "h": 180,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "looksReal",
+      "kind": "text",
+      "text": "Real vendor name.\nReal-looking contracts.\nNo one asks questions.",
+      "x": 230,
+      "y": 665,
+      "fontSize": 15,
+      "color": "#be185d",
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "wireText",
+      "kind": "text",
+      "text": "Wires to Latvia\nand Cyprus",
+      "x": 230,
+      "y": 900,
+      "fontSize": 16,
+      "color": "#6d28d9",
+      "bold": true,
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "spreadText",
+      "kind": "text",
+      "text": "Spread across banks\nin many countries",
+      "x": 230,
+      "y": 1010,
+      "fontSize": 16,
+      "color": "#0e7490",
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "fbi",
+      "kind": "image",
+      "asset": "fbi.png",
+      "alt": "FBI badge",
+      "x": 230,
+      "y": 1115,
+      "w": 80,
+      "h": 80,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "outcome",
+      "kind": "text",
+      "text": "Arrested 2017\nGuilty plea 2019\n$49.7M forfeited\n5 years in prison",
+      "x": 325,
+      "y": 1115,
+      "fontSize": 14,
+      "color": "#334155",
+      "bold": true,
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "humanScale",
+      "kind": "text",
+      "text": "The human scale challenge:\nA large enterprise handles a\nhuge number of invoices.\nNo person can check\nevery one by hand.",
+      "x": 230,
+      "y": 735,
+      "fontSize": 14,
+      "color": "#b45309",
+      "bold": true,
+      "reveal": {
+        "style": "type",
+        "delay": 1.5
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "The scammer",
+      "notes": "Meet Evaldas Rimasauskas, a Lithuanian man. Between 2013 and 2015 he ran one of the biggest invoice scams ever, and he never hacked a single payment system.",
+      "elements": [
+        "n:Crook"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "who"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "A company with a familiar name",
+      "notes": "He registered a company in Latvia called Quanta Computer. The real Quanta Computer is a Taiwanese hardware maker that both Google and Facebook really bought from. Same name, different company.",
+      "elements": [
+        "e:L_Crook_Shell_0",
+        "n:Shell"
+      ],
+      "color": "#d97706",
+      "props": [
+        "lookalike"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Bank accounts to receive money",
+      "notes": "He opened bank accounts in Latvia and Cyprus in the shell company's name. These were the accounts the stolen money would land in.",
+      "elements": [
+        "e:L_Shell_Bank_0",
+        "n:Bank"
+      ],
+      "color": "#059669",
+      "props": [
+        "bank"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Choosing the victims",
+      "notes": "He picked companies that buy a lot from big vendors and pay large invoices all the time: Google and Facebook. In the end he took about 23 million dollars from Google and 98 million from Facebook.",
+      "elements": [
+        "e:L_Bank_Target_0",
+        "n:Target"
+      ],
+      "color": "#db2777",
+      "props": [
+        "amounts"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Forged paperwork",
+      "notes": "He emailed invoices, contracts and letters carrying forged executive signatures. They looked just like the paperwork the real vendor sent. The only change was where to send the money.",
+      "elements": [
+        "e:L_Target_Invoice_0",
+        "n:Invoice"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "invoice"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "Nobody looks twice",
+      "notes": "Accounts payable sees a known vendor name, a plausible amount and signed contracts, so nothing stands out. No one checks that the goods were ever delivered or that the bank account is new. This is the human scale challenge: a large enterprise deals with a huge number of invoices, and no person can verify every one by hand.",
+      "elements": [
+        "e:L_Invoice_AP_0",
+        "n:AP"
+      ],
+      "color": "#0891b2",
+      "props": [
+        "looksReal",
+        "humanScale"
+      ]
+    },
+    {
+      "id": "g7",
+      "name": "The money is wired",
+      "notes": "Payments go out by wire transfer to the Latvian and Cyprus accounts. Wires are fast and hard to pull back.",
+      "elements": [
+        "e:L_AP_Wire_0",
+        "n:Wire"
+      ],
+      "color": "#dc2626",
+      "props": [
+        "wireText"
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "Money on the move",
+      "notes": "The funds are quickly spread across banks in several countries, which makes them hard to trace and recover.",
+      "elements": [
+        "e:L_Wire_Spread_0",
+        "n:Spread"
+      ],
+      "color": "#65a30d",
+      "props": [
+        "spreadText"
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "Caught",
+      "notes": "Google noticed the problems and called the FBI. He was arrested in Lithuania in 2017 and sent to the United States. In 2019 he pleaded guilty to wire fraud, gave up 49.7 million dollars and got five years in prison.",
+      "elements": [
+        "e:L_Spread_Caught_0",
+        "n:Caught"
+      ],
+      "color": "#9333ea",
+      "props": [
+        "fbi",
+        "outcome"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "doj",
+      "label": "US Department of Justice: Lithuanian man pleads guilty to $120 million fraud on Google and Facebook",
+      "url": "https://www.justice.gov/usao-sdny/pr/lithuanian-man-pleads-guilty-orchestrating-over-120-million-fraudulent-email-compromise"
+    }
+  ]
+}

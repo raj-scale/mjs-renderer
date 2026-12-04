@@ -1,4 +1,4 @@
-import type { Prop } from "../model/effects";
+import { isPinned, type Prop } from "../model/effects";
 
 const ROOT = /<svg\b[^>]*>/i;
 const VIEWBOX = /\sviewBox\s*=\s*(["'])([^"']*)\1/i;
@@ -18,7 +18,7 @@ export function propBox(p: Prop): { left: number; top: number; right: number; bo
  * Everything that reads the viewBox (the pen layer, label placement, zoom) then sees the same, larger, canvas.
  */
 export function extendViewBox(svg: string, props: readonly Prop[] | undefined): string {
-  if (!props?.length) return svg;
+  if (!props?.some((p) => !isPinned(p))) return svg;
   const root = ROOT.exec(svg)?.[0];
   const vb = root && VIEWBOX.exec(root);
   if (!root || !vb) return svg;
@@ -26,6 +26,7 @@ export function extendViewBox(svg: string, props: readonly Prop[] | undefined): 
   if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0) return svg;
   let left = x, top = y, right = x + w, bottom = y + h;
   for (const p of props) {
+    if (isPinned(p)) continue; // pinned to the window, not part of the diagram's area
     const b = propBox(p);
     if (b.left < left) left = b.left - MARGIN;
     if (b.top < top) top = b.top - MARGIN;

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { visibleKeys } from "../model/reveal";
-import { clampStep } from "../model/playback";
 import { revealScrollTarget, unionRects } from "../model/view";
 import type { DiagramIndex } from "../diagram/elements";
 import { PlaybackChannel, type Snapshot } from "../sync/channel";
@@ -8,7 +7,10 @@ import { allElements } from "../model/tree";
 import { useEffectView } from "./useEffectView";
 import { withoutHidden } from "../model/effects";
 import { StaticDiagram } from "./StaticDiagram";
+import { PinnedProps } from "./PinnedProps";
 import { useRendered } from "./useRendered";
+import { effectiveAt, useStagedPosition } from "./useFlow";
+import { identity } from "../model/flow";
 import { useViewport } from "./useViewport";
 import { DrawingLayer, viewBoxOf } from "./DrawingLayer";
 import { GroupLabelLayer } from "./GroupLabelLayer";
@@ -50,7 +52,6 @@ export function PresentationPage() {
     ch.listen((m) => {
       if (m.type === "snapshot") {
         clearInterval(retry);
-        savedZoom.current = m.presentation.meta.zoom;
         if (appliedFor.current !== m.presentation.name) {
           // the first time this window gets this presentation: start at its saved zoom. Later snapshots (a re-send, or
           // a save from the control screen) never override a zoom that was set during the session.
@@ -58,7 +59,7 @@ export function PresentationPage() {
           view.setZoomNow(m.presentation.meta.zoom ?? 1);
         }
         setSnapshots((n) => n + 1);
-        setSnap({ presentation: m.presentation, step: m.step, mode: m.mode, layout: m.layout, pen: sanitizePen(m.pen), highlights: m.highlights, flows: m.flows, positions: m.positions, assets: m.assets, fired: m.fired });
+        setSnap({ presentation: m.presentation, step: m.step, mode: m.mode, layout: m.layout, pen: sanitizePen(m.pen), highlights: m.highlights, flows: m.flows, positions: m.positions, assets: m.assets, fired: m.fired, group0Hidden: m.group0Hidden, pages: m.pages });
       }
       else if (m.type === "step") setSnap((s) => s && { ...s, step: m.step });
       else if (m.type === "mode") setSnap((s) => s && { ...s, mode: m.mode });
@@ -67,6 +68,7 @@ export function PresentationPage() {
       else if (m.type === "flows") setSnap((s) => s && { ...s, flows: m.flows });
       else if (m.type === "positions") setSnap((s) => s && { ...s, positions: m.positions });
       else if (m.type === "highlight") setSnap((s) => s && { ...s, highlights: m.keys });
+      else if (m.type === "group0") setSnap((s) => s && { ...s, group0Hidden: m.hidden });
       else if (m.type === "fired") setSnap((s) => s && { ...s, fired: m.fired });
       else if (m.type === "fxReplay") setFxReplay({ n: m.n, kind: m.kind });
       else if (m.type === "clearDrawings") setClearToken((n) => n + 1);
@@ -92,15 +94,32 @@ export function PresentationPage() {
     };
   }, []);
 
+  // ---- flows (Phase 41): the position is a flat position across the host's groups and its pages ----
+  // Across a page change the page on screen fades out first, then the new page fades in; `staged.pos` is what is drawn.
+  const staged = useStagedPosition(snap?.presentation ?? null, snap?.pages, snap?.step ?? 0, snap?.mode === "instant");
+  const eff = useMemo(() => (snap ? effectiveAt(snap.presentation, snap.assets, snap.pages, staged.pos) : null), [snap, staged.pos]);
+  const stageKey = eff ? identity(eff.stage) : "";
+  savedZoom.current = eff?.presentation.meta.zoom; // a page has its own saved zoom
+  const appliedStage = useRef<string | null>(null);
+  useEffect(() => {
+    if (!eff || snapshots === 0) return;
+    if (appliedStage.current === null) { appliedStage.current = stageKey; return; } // the first stage: the snapshot handler set the zoom
+    if (appliedStage.current === stageKey) return;
+    appliedStage.current = stageKey;
+    view.setZoomNow(eff.presentation.meta.zoom ?? 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stageKey, snapshots]);
+
   // ---- follow the newest group: when it is not fully in view, shift the view to it ----
   const diagramIndex = useRef<DiagramIndex | null>(null);
   const lastStep = useRef<number | null>(null);
-  const step = snap ? clampStep(snap.step, snap.presentation.meta) : 0;
-  // A flip changes where everything is, so the next layout of the diagram is treated like a fresh arrival at this step.
+  const step = eff?.step ?? 0;
+  // A flip, or another page, changes where everything is, so the next layout of the diagram is treated like a fresh arrival at this step.
   const layout = snap?.layout;
   useEffect(() => {
     lastStep.current = null;
-  }, [layout]);
+    diagramIndex.current = null; // the new diagram announces itself; until then there is nothing to follow
+  }, [layout, stageKey]);
   useEffect(() => {
     const idx = diagramIndex.current;
     if (!snap || !idx) return;
@@ -112,7 +131,7 @@ export function PresentationPage() {
     }
     if (previous === step) return;
     view.stop(); // measure from where the view is now, not from where an earlier glide was heading
-    const group = snap.presentation.meta.groups[step - 1];
+    const group = eff?.presentation.meta.groups[step - 1];
     const all: DOMRect[] = [];
     const nodes: DOMRect[] = [];
     for (const key of group ? allElements(group) : []) {
@@ -174,6 +193,25 @@ export function PresentationPage() {
   useEffect(() => {
     const onChange = () => setFullscreen(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", onChange);
+    // Fullscreen by default: try at once (a browser may allow it because this window was just opened by a click), and otherwise on the
+    // first click or key press, which is the earliest a browser grants it. Only once, so leaving fullscreen with Esc stays left.
+    let autoAt = 0;
+    const disarm = () => {
+      window.removeEventListener("pointerdown", onFirst, true);
+      window.removeEventListener("keydown", onFirst, true);
+    };
+    const onFirst = (e: Event) => {
+      // F, Esc and the fullscreen button are fullscreen controls of their own; anything else is the first gesture
+      const own = e instanceof KeyboardEvent ? e.key === "f" || e.key === "F" || e.key === "Escape" || e.metaKey || e.ctrlKey || e.altKey : !!(e.target as Element | null)?.closest?.("[data-no-draw]");
+      disarm();
+      if (own || document.fullscreenElement) return;
+      autoAt = Date.now();
+      document.documentElement.requestFullscreen?.()?.catch?.(() => undefined);
+    };
+    // allowed at once when the browser lets a window that was just opened by a click do it; otherwise the first click or key does it
+    document.documentElement.requestFullscreen?.()?.then?.(disarm, () => undefined)?.catch?.(() => undefined);
+    window.addEventListener("pointerdown", onFirst, true);
+    window.addEventListener("keydown", onFirst, true);
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "f" || e.key === "F") toggleFullscreen();
@@ -182,7 +220,7 @@ export function PresentationPage() {
         channel.current?.send({ type: "nav", delta: e.key === "ArrowRight" ? 1 : -1 });
       }
     };
-    const dbl = () => penRef.current.tool === "hand" && toggleFullscreen(); // a double-click while drawing is not a request for fullscreen
+    const dbl = () => penRef.current.tool === "hand" && Date.now() - autoAt > 800 && toggleFullscreen(); // a double-click while drawing is not a request for fullscreen
     let timer: ReturnType<typeof setTimeout>;
     const move = () => {
       setHideCursor(false);
@@ -195,6 +233,7 @@ export function PresentationPage() {
     move();
     return () => {
       document.removeEventListener("fullscreenchange", onChange);
+      disarm();
       window.removeEventListener("keydown", key);
       window.removeEventListener("dblclick", dbl);
       window.removeEventListener("mousemove", move);
@@ -202,15 +241,16 @@ export function PresentationPage() {
     };
   }, []);
 
-  const source = snap?.presentation.source ?? null;
-  const { rendered, error } = useRendered(source, 1, snap?.layout ?? "written", snap ? sourceKind(snap.presentation.meta) : "mermaid", snap?.presentation.meta.props);
+  const source = eff?.presentation.source ?? null;
+  const { rendered, error } = useRendered(source, 1, snap?.layout ?? "written", eff ? sourceKind(eff.presentation.meta) : "mermaid", eff?.presentation.meta.props);
   const [fxReplay, setFxReplay] = useState<{ n: number; kind: "play" | "skip" }>({ n: 0, kind: "play" });
-  const shownStep = snap ? clampStep(snap.step, snap.presentation.meta) : 0;
-  const fxState = useEffectView(snap?.presentation.meta, shownStep, snap?.assets, snap?.mode === "instant", fxReplay, snap?.fired?.[shownStep] ?? NO_FIRED);
+  const shownStep = step;
+  const fxState = useEffectView(eff?.presentation.meta, shownStep, eff?.assets, snap?.mode === "instant", fxReplay, snap?.fired?.[staged.pos] ?? NO_FIRED);
   const visible = useMemo(
-    () => (snap ? withoutHidden(visibleKeys(snap.presentation.meta, shownStep), fxState.hidden) : null),
-    [snap, shownStep, fxState.hidden],
+    () => (snap && eff ? withoutHidden(visibleKeys(eff.presentation.meta, shownStep, !!snap.group0Hidden), fxState.hidden) : null),
+    [snap, eff, shownStep, fxState.hidden],
   );
+  const fadeStyle = { opacity: staged.opacity, transition: staged.ms ? `opacity ${staged.ms}ms ease` : undefined };
 
   return (
     <div className={`present${hideCursor ? " no-cursor" : ""}${view.dragging ? " dragging" : ""}`} data-testid="presentation" data-tool={snap?.pen.tool ?? "hand"}>
@@ -233,8 +273,9 @@ export function PresentationPage() {
       )}
       {!snap && <div className="waiting">Waiting for the control screen…</div>}
       {error && <div className="waiting">{error}</div>}
+      {snap && rendered && <PinnedProps fixed opacity={fadeStyle} props={snap?.group0Hidden ? undefined : fxState.view?.props} urls={fxState.view?.urls ?? {}} />}
       {snap && rendered && (
-        <div className="canvas">
+        <div className="canvas" style={fadeStyle} data-stage={stageKey}>
           <div className="stack">
             <StaticDiagram
               rendered={rendered[0]}
@@ -253,14 +294,14 @@ export function PresentationPage() {
             />
             <GroupLabelLayer
               index={diagramIndex.current}
-              group={snap.presentation.meta.groups[step - 1]}
-              color={snap.presentation.meta.groups[step - 1] ? colorOf(snap.presentation.meta.groups[step - 1], step - 1) : "#2563eb"}
+              group={eff?.presentation.meta.groups[step - 1]}
+              color={eff?.presentation.meta.groups[step - 1] ? colorOf(eff.presentation.meta.groups[step - 1], step - 1) : "#2563eb"}
               version={indexVersion}
             />
             <DrawingLayer
               box={viewBoxOf(rendered[0].svg)}
               pen={snap.pen}
-              storageKey={`dp-drawing:${snap.presentation.name}:${snap.layout}`}
+              storageKey={`dp-drawing:${eff?.presentation.name ?? snap.presentation.name}:${snap.layout}${eff?.stage.kind === "page" ? `:${eff.stage.groupId}` : ""}`}
               clearToken={clearToken}
             />
           </div>

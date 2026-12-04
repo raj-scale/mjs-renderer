@@ -74,7 +74,8 @@ test("with no presentation window open it simply returns to the library", async 
 test("a new presentation after ending starts fresh at step 0, with no drawings left over", async ({ page }) => {
   const pres = await openWindow(page);
   await page.getByRole("radio", { name: /^Pen/ }).click();
-  await pres.getByRole("button", { name: "Hide this hint" }).click();
+  const hide = pres.getByRole("button", { name: "Hide this hint" });
+  if (await hide.count()) await hide.click(); // the hint is only there outside fullscreen, and the window now opens in fullscreen
   await pres.mouse.move(300, 300);
   await pres.mouse.down();
   await pres.mouse.move(500, 340, { steps: 6 });

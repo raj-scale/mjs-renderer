@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { SAMPLE, SAMPLE_GROUPS, freshLibrary, seedPresentation } from "./helpers";
+import { SAMPLE, SAMPLE_GROUPS, freshLibrary, seedPresentation, hideFullscreenHint } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1500, height: 1000 });
@@ -16,7 +16,7 @@ async function openWindow(page: Page) {
   await expect(pres.getByTestId("presentation").locator(".static-diagram svg").first()).toBeVisible();
   // The "Go fullscreen" hint sits over the top of the window until the window is fullscreen. A presenter who is
   // recording has gone fullscreen, so hide it here to draw anywhere (it is covered in fullscreen.spec.ts).
-  await pres.getByRole("button", { name: "Hide this hint" }).click();
+  await hideFullscreenHint(pres);
   await pres.waitForTimeout(300);
   return pres;
 }

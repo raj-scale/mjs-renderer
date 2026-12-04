@@ -98,3 +98,4 @@ th { color: var(--text-2); background: var(--chrome); }
 .lib-new .plus { font-size: 34px; color: var(--accent); line-height: 1; }
 tbody tr:hover td { background: var(--accent-tint); }
 .setup .center .editor.empty { height: auto; min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+.modal-bg { z-index: 100; }

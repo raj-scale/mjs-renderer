@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { propKindWord, propName } from "./propText";
-import { MAX_HAND_TEXT, MAX_PROP_TEXT, MAX_PROPS, type Prop } from "../model/effects";
+import { MAX_HAND_TEXT, MAX_PROP_TEXT, MAX_PROPS, PIN_CORNERS, type PinCorner, type Prop } from "../model/effects";
 import { newPropId, type Meta } from "../model/presentation";
 import { accepts, locate, numbering, type Container } from "../model/tree";
 import { UNASSIGNED, startDrag } from "./GroupTree";
@@ -20,6 +20,8 @@ interface Props {
   /** Shows the step of the prop's group and plays how it appears. */
   onPreview(id: string): void;
 }
+
+const CORNER_NAMES: Record<PinCorner, string> = { tl: "Top left", tr: "Top right", bl: "Bottom left", br: "Bottom right" };
 
 const label = (p: Prop) => `${propKindWord(p)}: ${propName(p, 28)}`;
 
@@ -143,6 +145,50 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
               <input maxLength={200} value={sel.alt} aria-label="Prop description" onChange={(e) => s.patchProp(sel.id, { alt: e.target.value })} />
             </label>
           )}
+          {sel.kind !== "drawing" && (
+            <div className="pin-form" data-testid="pin-form">
+              <label>
+                Pin to screen (Group 0)
+                <select
+                  aria-label="Pin to screen corner"
+                  data-testid="pin-corner"
+                  value={sel.pin?.corner ?? ""}
+                  onChange={(e) => {
+                    const corner = e.target.value as PinCorner | "";
+                    s.patchProp(sel.id, { pin: corner ? { corner, inset: sel.pin?.inset ?? 1.5, size: sel.pin?.size ?? (sel.kind === "image" ? 8 : 2) } : undefined });
+                  }}
+                >
+                  <option value="">Not pinned (part of the diagram)</option>
+                  {PIN_CORNERS.map((c) => <option key={c} value={c}>{CORNER_NAMES[c]}</option>)}
+                </select>
+              </label>
+              {sel.pin && (
+                <>
+                  <p className="hint">Stays in that corner of the window at every step, whatever the pan and zoom. Sizes are percent of the window's width.</p>
+                  <div className="prop-row">
+                    <label className="prop-num">
+                      {sel.kind === "image" ? "width %" : "size %"}
+                      <input type="number" aria-label="Pinned size" min={0.5} max={100} step="0.5" value={sel.pin.size} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= 0.5 && n <= 100) s.patchProp(sel.id, { pin: { ...sel.pin!, size: n } }); }} />
+                    </label>
+                    <label className="prop-num">
+                      across %
+                      <input type="number" aria-label="Pinned shift across" min={0} max={100} step="0.5" value={sel.pin.dx ?? 0} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= 0 && n <= 100) s.patchProp(sel.id, { pin: { ...sel.pin!, dx: n || undefined } }); }} />
+                    </label>
+                    <label className="prop-num">
+                      down %
+                      <input type="number" aria-label="Pinned shift down" min={0} max={100} step="0.5" value={sel.pin.dy ?? 0} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= 0 && n <= 100) s.patchProp(sel.id, { pin: { ...sel.pin!, dy: n || undefined } }); }} />
+                    </label>
+                    <label className="prop-num">
+                      inset %
+                      <input type="number" aria-label="Pinned inset" min={0} max={50} step="0.5" value={sel.pin.inset} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= 0 && n <= 50) s.patchProp(sel.id, { pin: { ...sel.pin!, inset: n } }); }} />
+                    </label>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+          {!(sel.kind !== "drawing" && sel.pin) && (
+            <>
           <label>
             Shows with
             <select aria-label="Prop group membership" data-testid="prop-home" value={ownerId} onChange={(e) => (e.target.value ? s.moveItem({ t: "prop", id: sel.id }, e.target.value) : s.unassignProp(sel.id))}>
@@ -156,6 +202,8 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
             {num(sel.id, "y", sel.y, -1e5, 1e5)}
             {sel.kind !== "text" && <>{num(sel.id, "w", sel.w, 1, 1e5)}{num(sel.id, "h", sel.h, 1, 1e5)}</>}
           </div>
+            </>
+          )}
           {sel.kind === "drawing" && !sel.hand && <button onClick={() => s.startSketch(sel.id)} disabled={!!s.sketch} data-testid="add-strokes" title="Draw more on this drawing">Add strokes</button>}
           <button className="danger" data-testid="delete-prop" onClick={() => s.deleteProp(sel.id)}>Delete this {propKindWord(sel).toLowerCase()}</button>
         </div>

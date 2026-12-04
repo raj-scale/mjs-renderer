@@ -281,3 +281,25 @@ describe("remapKeys (Replace diagram)", () => {
     expect(reconcile(r, new Set(["p:5", "p:6", "p:8"])).impacted.map((i) => [i.groupId, i.missing])).toEqual([["g1", ["p:2"]]]);
   });
 });
+
+describe("Group 0 (always visible) on a Mermaid presentation", () => {
+  it("shows at every step, is in no numbered group, and never blocks playback", async () => {
+    const { addToBase, createGroup: mk } = await import("../src/model/presentation");
+    let m = mk(emptyMeta(), "one", ["n:B"], "g1");
+    m = addToBase(m, ["n:A"]);
+    expect([...visibleKeys(m, 0)]).toEqual(["n:A"]);
+    expect([...visibleKeys(m, 1)].sort()).toEqual(["n:A", "n:B"]);
+    expect(reconcile(m, new Set(["n:A", "n:B"])).playable).toBe(true);
+    m = mk(m, "two", ["n:A"], "g2"); // joining a numbered group takes it out of Group 0
+    expect(m.base).toBeUndefined();
+  });
+});
+
+describe("Group 0 switched off", () => {
+  it("visibleKeys drops the base when hideBase is set, and keeps the groups", () => {
+    const m = { ...createGroup(emptyMeta(), "one", ["n:B"], "g1"), base: ["n:A"] };
+    expect([...visibleKeys(m, 1, true)]).toEqual(["n:B"]);
+    expect([...visibleKeys(m, 0, true)]).toEqual([]);
+    expect([...visibleKeys(m, 1)].sort()).toEqual(["n:A", "n:B"]);
+  });
+});

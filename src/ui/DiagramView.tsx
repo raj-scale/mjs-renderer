@@ -1,3 +1,4 @@
+import { applyOffsets, type Offsets } from "../diagram/reposition";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DiagramIndex } from "../diagram/elements";
 import type { Rendered } from "../diagram/render";
@@ -8,6 +9,7 @@ import { paintElement } from "./paint";
 import { isStrokeOnly } from "../diagram/svg/units";
 import { unionRect } from "../diagram/geometry";
 import type { Prop } from "../model/effects";
+import { PinnedProps } from "./PinnedProps";
 import { drawProps, type EffectView } from "./propLayer";
 import { drawPropEditor } from "./propEditor";
 import { drawSketch } from "./sketchLayer";
@@ -33,6 +35,8 @@ interface Props {
   mode?: RevealMode;
   decoration: Decoration;
   onIndex(index: DiagramIndex): void;
+  /** Nodes moved from where the layout put them, as saved from the control screen: the editor shows them where the presentation does. */
+  offsets?: Offsets;
   /** Click on an element. `additive` is true with shift, cmd, or ctrl. */
   onClickElement(key: ElementKey, additive: boolean): void;
   onClickEmpty(): void;
@@ -82,7 +86,7 @@ const HIT_WIDTH = 14;
 const MIN_ZOOM = 0.25, MAX_ZOOM = 4, ZOOM_STEP = 1.25;
 
 /** Renders a Mermaid SVG and makes its elements clickable and decorated. */
-export function DiagramView({ rendered, visible = null, mode = "instant", decoration, onIndex, onClickElement, onClickEmpty, onMarquee, onBadgeClick, onDropOnGroup, overlay, propEdit, sketch }: Props) {
+export function DiagramView({ rendered, offsets, visible = null, mode = "instant", decoration, onIndex, onClickElement, onClickEmpty, onMarquee, onBadgeClick, onDropOnGroup, overlay, propEdit, sketch }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -97,11 +101,15 @@ export function DiagramView({ rendered, visible = null, mode = "instant", decora
     el.innerHTML = rendered.svg;
     const svg = el.querySelector("svg") as unknown as SVGElement;
     const idx = rendered.buildIndex(svg);
+    if (offsets) {
+      applyOffsets(idx, offsets); // before the hit areas, which copy the arrows' paths
+      growToContent(svg as unknown as SVGSVGElement); // a node moved past the layout's own box must not be cut off
+    }
     addEdgeHitAreas(idx);
     makeFocusable(idx);
     setIndex(idx);
     cb.current.onIndex(idx);
-  }, [rendered]);
+  }, [rendered]); // eslint-disable-line react-hooks/exhaustive-deps -- offsets only change with the file, which reloads the page
 
   // Zoom: 1 is the diagram as laid out (fitted to the pane); other values scale that width. The SVG is not re-rendered.
   useLayoutEffect(() => {
@@ -356,6 +364,7 @@ export function DiagramView({ rendered, visible = null, mode = "instant", decora
         <button className="small" aria-label="Reset zoom" title="Back to fit" onClick={() => setZoom(1)} data-testid="diagram-zoom-level">{Math.round(zoom * 100)}%</button>
         <button className="small" aria-label="Zoom in" title="Zoom in (Ctrl/Cmd + wheel)" disabled={zoom >= MAX_ZOOM} onClick={() => zoomBy(ZOOM_STEP)}>+</button>
       </div>
+      {propEdit && <PinnedProps props={propEdit.props} urls={propEdit.fx.urls ?? {}} />}
       <div ref={host} className="diagram-host" />
       {overlay}
       {marquee && <div className="marquee" style={{ left: marquee.x, top: marquee.y, width: marquee.w, height: marquee.h }} />}
@@ -522,4 +531,17 @@ function drawSelection(svg: SVGSVGElement, index: DiagramIndex, selected: Readon
   }
   svg.append(layer);
   return () => layer.remove();
+}
+
+/** Grows the viewBox so everything drawn is inside it (never shrinks it), with a margin. */
+function growToContent(svg: SVGSVGElement) {
+  const vb = svg.viewBox?.baseVal;
+  if (!vb || !vb.width || !vb.height) return;
+  let b: DOMRect;
+  try { b = svg.getBBox(); } catch { return; }
+  const m = 12;
+  const left = Math.min(vb.x, b.x - m), top = Math.min(vb.y, b.y - m);
+  const right = Math.max(vb.x + vb.width, b.x + b.width + m), bottom = Math.max(vb.y + vb.height, b.y + b.height + m);
+  if (left === vb.x && top === vb.y && right === vb.x + vb.width && bottom === vb.y + vb.height) return;
+  svg.setAttribute("viewBox", `${left} ${top} ${right - left} ${bottom - top}`);
 }

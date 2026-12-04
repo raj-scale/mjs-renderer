@@ -883,6 +883,72 @@ Goal: the app looks and is laid out like current Windows PowerPoint, with no cha
 
 ---
 
+## Phase 37: Revenue-leakage samples (requested)
+
+- [x] `samples/revenue-leakage` (.mmd, .json, `.assets/` with four PNGs): the Google and Facebook fake-invoice scam in 9 groups, with text props (typed out) and image props (pop) owned by groups
+- [x] `samples/revenue-leakage-prevention-with-ai` (.mmd, .json, `.assets/` with two PNGs): the same invoice checked by AI agents, 11 groups, ending with where agents still fail
+- [x] `tests/revenueSamples.test.ts` (10): JSON parses, images exist, every node and arrow is grouped once, every prop is owned
+- [ ] Look at both in the setup and presentation screens and nudge any prop that overlaps an arrow (positions were set from the rendered layout, not seen on screen)
+
+**Checkpoint (awaiting your review):** open both samples and present them.
+
+---
+
+## Phase 38: Group 0, always visible (requested)
+
+Decision: Group 0 is the existing always-visible list (`Meta.base`), not a real group with an order and narration (see the Phase 20 baseline note), so array order is still the sequence. Elements in it show from step 0, are in no other group, and never block playback. Until now only SVG presentations could edit it.
+
+- [x] Setup: show the panel for every presentation, titled "Group 0: always visible"; the Shortcuts (Select inside, Draft groups) stay SVG only
+- [x] Tests: `tests/model.test.ts` (Group 0), `e2e/group0.spec.ts`; `e2e/svg.spec.ts` updated for the new button name and the Mermaid check
+- [x] README updated
+
+**Checkpoint (awaiting your review):** mark an element Group 0 in a Mermaid presentation and present it.
+
+---
+
+## Phase 39: Pinned props, Group 0 for props (requested)
+
+A text or image prop can be pinned to a screen corner. It lives outside the diagram's units: it keeps its corner and a size that follows the window's width, ignores pan and zoom, and is on screen at every step (group, reveal and effects ignored). Drawings cannot be pinned.
+
+- [x] `Prop.pin` on text and image (`corner` tl/tr/bl/br, `inset`, `size`, optional `dx`/`dy`, all percent of the window's width); `isPinned`
+- [x] The diagram skips pinned props: `extendViewBox` ignores them and `drawProps` does not draw them
+- [x] `PinnedProps` (`src/ui/PinnedProps.tsx`): fixed to the presentation window, sticky inside the control screen's audience view
+- [x] Setup: Props tab "Pin to screen (Group 0)" (corner, size, shift, inset); the Group 0 panel lists pinned props with an unpin ×
+- [x] `revenue-leakage`: both logos pinned top left, side by side
+- [x] Tests: `tests/pinned.test.ts` (3), `e2e/pinned.spec.ts`
+- Known limits: pinned props are not drawn on the setup canvas (they show on the control and presentation screens); the full-diagram overlay does not show them
+
+**Checkpoint (awaiting your review):** open `revenue-leakage` on the control screen and in the presentation window; pin a prop in the Props tab.
+
+---
+
+## Phase 40: Switch Group 0 off during the presentation (requested)
+
+- [x] Control screen: a **Group 0** switch (*Show Group 0 (always visible)*) above Emphasis, only when the presentation has a Group 0 (always-visible elements or pinned props); off hides both in the audience view and the presentation window, on shows them again
+- [x] Session only, not saved: `Snapshot.group0Hidden` and a `group0` message; `visibleKeys(meta, step, hideBase)`; `PinnedProps` gets no props while off; stepping keeps it off
+- [x] Tests: `tests/model.test.ts`, `e2e/group0Toggle.spec.ts` (2)
+
+## Phase 40.1: Window, narration and sequence defaults (requested)
+
+- [x] The presentation window opens fullscreen by default (sized to the screen, fullscreen on the first gesture if the browser needs one)
+- [x] The narration window can be hidden (the x on its bar), with a *Show narration* button to bring it back; remembered in localStorage (`dp-narration-hidden`)
+- [x] The control screen's Sequence list is collapsed by default, opens on click, and remembers the choice (`dp-sequence-open`)
+
+---
+
+## Phase 41: Page groups, multi-page flows (requested; design in `DESIGN.md` section 28, proposed)
+
+Do not start until the design is reviewed.
+
+- [x] 41.1 Model: `Group.page { name, effect: "fade", duration }`, schema rules (no elements with a page, library-name validation), `src/model/flow.ts` (`timeline`, `stageAt`, `transitionBetween`), `flowProblems` (missing, nested, cycle; wiring into the playable check comes with the UI in 41.3); `tests/flow.test.ts`
+- [x] 41.2 Loading: the control screen loads every used page (source, `Meta`, assets) from the library and sends them in `snapshot.pages`; images travel as Blobs in the snapshot (`assets`), so each page's go in `snapshot.pages[name].assets`; `usePages` (`src/ui/usePages.ts`); a flow with a missing, nested or self-referencing page makes the control screen not ready and shows why
+- [x] 41.3 Setup: Pages list, drag a page into the group list or *Add page group*, page group card and page editor, status-bar reasons for blocked playback. Built as a *Pages* section in the Groups tab (not a separate tab); the page-frame preview in the setup canvas is not built. `e2e/pageGroups.spec.ts`, `tests/flow.test.ts`
+- [x] 41.3b The New presentation dialog has an optional *Pages* list (tick the presentations to add, in tick order) that creates the page groups with the new presentation (`createPresentation(name, { pages })`); `e2e/pageGroups.spec.ts`
+- [x] 41.4 Player: the flat position drives both screens (`stageAt`, `src/ui/useFlow.ts`); the presentation window fades the page out (half of the page group's seconds), swaps, and fades the new page in; Instant mode swaps at once; a window opened mid-flow goes straight to the page; per-page saved zoom, drawings (keyed by page group), Group 0 and pinned props; the control screen's narration, step label, Next/Previous and Sequence list follow the flat position (the Sequence list shows the host's groups with the current one marked; the inner groups of a page are not listed yet); `e2e/flowPlayback.spec.ts`
+- [ ] 41.5 E2E and a two-page sample (for example `revenue-leakage` then `revenue-leakage-prevention-with-ai`), README and samples README
+
+---
+
 ## Phase 6: Later (not scheduled)
 
 - [ ] Highlight the newest group on the presentation screen (E6-S6), decision TBD

@@ -1,0 +1,253 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "logoGoogle",
+      "kind": "image",
+      "asset": "google-logo.png",
+      "alt": "Google",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 32,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 9
+      }
+    },
+    {
+      "id": "logoFacebook",
+      "kind": "image",
+      "asset": "facebook-logo.png",
+      "alt": "Facebook",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 32,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 9,
+        "dx": 9.5
+      }
+    },
+    {
+      "id": "logoCaption",
+      "kind": "text",
+      "text": "AI agents for prevention",
+      "x": 0,
+      "y": 0,
+      "fontSize": 20,
+      "color": "#065f46",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.6,
+        "dy": 4.8
+      }
+    },
+    {
+      "id": "guardNote",
+      "kind": "text",
+      "text": "Hidden text in a PDF\nis ignored",
+      "x": 470,
+      "y": 130,
+      "fontSize": 13,
+      "color": "#065f46",
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "stopped",
+      "kind": "text",
+      "text": "Scam stopped here",
+      "x": 775,
+      "y": 715,
+      "fontSize": 16,
+      "color": "#dc2626",
+      "bold": true,
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "shield",
+      "kind": "image",
+      "asset": "shield.png",
+      "alt": "All checks pass",
+      "x": 200,
+      "y": 715,
+      "w": 80,
+      "h": 80,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "phone",
+      "kind": "image",
+      "asset": "phone.png",
+      "alt": "Call back on a trusted number",
+      "x": 190,
+      "y": 795,
+      "w": 130,
+      "h": 100,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "limits",
+      "kind": "text",
+      "text": "Agents can still miss:\n- a hijacked internal account\n- a poisoned vendor file\n- prompt injection in a PDF",
+      "x": 350,
+      "y": 835,
+      "fontSize": 13,
+      "color": "#b91c1c",
+      "reveal": {
+        "style": "type",
+        "delay": 0.3
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "An invoice arrives",
+      "notes": "The same kind of invoice that fooled Google and Facebook arrives by email. This time an AI agent sits between the email and the payment system.",
+      "elements": [
+        "n:Inv"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g2",
+      "name": "Guard agent",
+      "notes": "First an agent reads the PDF and the email. It treats everything inside the document as data and never as instructions, so hidden text telling it to approve the payment does nothing.",
+      "elements": [
+        "e:L_Inv_Guard_0",
+        "n:Guard"
+      ],
+      "color": "#d97706",
+      "props": [
+        "guardNote"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Check 1: three-way match",
+      "notes": "The agent compares the invoice with the purchase order and the warehouse receipt. An invoice for goods nobody ordered or received does not match.",
+      "elements": [
+        "e:L_Guard_Match_0",
+        "n:Match"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "g4",
+      "name": "Check 2: who sent it",
+      "notes": "The agent checks the email's SPF, DKIM and DMARC results and the age of the sender's domain. A look-alike or spoofed sender fails here, before a person sees it.",
+      "elements": [
+        "e:L_Guard_Mail_0",
+        "n:Mail"
+      ],
+      "color": "#db2777"
+    },
+    {
+      "id": "g5",
+      "name": "Check 3: the bank account",
+      "notes": "The agent compares the bank account on the invoice with the vendor master file. A Taiwanese manufacturer suddenly asking to be paid in Latvia or Cyprus does not match.",
+      "elements": [
+        "e:L_Guard_Acct_0",
+        "n:Acct"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "g6",
+      "name": "Any failed check holds the payment",
+      "notes": "If any one check fails, the payment is held and the team is alerted. In the 2013 scam this is where the money would have stopped.",
+      "elements": [
+        "e:L_Match_Hold_0",
+        "e:L_Mail_Hold_0",
+        "e:L_Acct_Hold_0",
+        "n:Hold"
+      ],
+      "color": "#0891b2",
+      "props": [
+        "stopped"
+      ]
+    },
+    {
+      "id": "g7",
+      "name": "Mailbox watch agent",
+      "notes": "A second agent watches how internal mailboxes are used: logins from odd places and unusual searches for payment schedules. Either one raises the same hold.",
+      "elements": [
+        "n:Watch",
+        "e:L_Watch_Hold_0"
+      ],
+      "color": "#dc2626"
+    },
+    {
+      "id": "g8",
+      "name": "All checks pass",
+      "notes": "If all three checks pass, the invoice looks sound.",
+      "elements": [
+        "e:L_Match_Pass_0",
+        "e:L_Mail_Pass_0",
+        "e:L_Acct_Pass_0",
+        "n:Pass"
+      ],
+      "color": "#65a30d",
+      "props": [
+        "shield"
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "A human still calls",
+      "notes": "For large payments a person calls a vendor phone number that was on file before this invoice arrived, never the number on the invoice. This is the check that holds even if an agent was fooled.",
+      "elements": [
+        "e:L_Pass_Call_0",
+        "n:Call"
+      ],
+      "color": "#9333ea",
+      "props": [
+        "phone"
+      ]
+    },
+    {
+      "id": "g10",
+      "name": "A person reviews the hold",
+      "notes": "A person looks at everything the agents found and decides what to do with a held payment.",
+      "elements": [
+        "e:L_Hold_Review_0",
+        "n:Review"
+      ],
+      "color": "#475569"
+    },
+    {
+      "id": "g11",
+      "name": "Payment released",
+      "notes": "Only now is the payment released. The agents help a lot, but they are not enough alone.",
+      "elements": [
+        "e:L_Call_Pay_0",
+        "n:Pay"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "limits"
+      ]
+    }
+  ],
+  "references": []
+}

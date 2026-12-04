@@ -12,9 +12,14 @@ import { describeKey } from "./describe";
 import type { Reconciliation } from "../model/reconcile";
 import type { OrderWarning } from "../model/reveal";
 import { colorOf } from "./colors";
+import { isPinned } from "../model/effects";
+import { propKindWord, propName } from "./propText";
 import { Modal } from "./Modal";
 import { GroupSortContext } from "./groupSort";
 import { useSetup } from "./useSetup";
+import { useLibrary } from "../storage/library";
+
+const PAGE_MIME = "application/x-dp-page";
 
 interface Props {
   /** Image prop asset name to a URL for its thumbnail. */
@@ -54,8 +59,21 @@ export function GroupPanel({ meta, index, recon, warnings, thumbs = {} }: Props)
     if (hl.owner.size + hl.refs.size === 0) return;
     document.querySelector<HTMLElement>(".gtree .hl-owner, .gtree .hl-ref")?.scrollIntoView({ block: "nearest" });
   }, [hl]);
-  const emptyIds = meta.groups.filter((g) => allElements(g).length === 0).map((g) => g.id);
+  const emptyIds = meta.groups.filter((g) => !g.page && allElements(g).length === 0).map((g) => g.id);
   const impacted = new Map(recon?.impacted.map((i) => [i.groupId, i.missing.length]));
+
+  // A page dragged from the Pages list is dropped between groups: the position is decided by the card the pointer is over
+  const onListDragOver = (e: React.DragEvent) => {
+    if (e.dataTransfer.types.includes(PAGE_MIME)) e.preventDefault();
+  };
+  const onListDrop = (e: React.DragEvent) => {
+    const page = e.dataTransfer.getData(PAGE_MIME);
+    if (!page) return;
+    e.preventDefault();
+    const cards = [...e.currentTarget.querySelectorAll<HTMLElement>(".group-block")];
+    const at = cards.findIndex((c) => { const r = c.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
+    s.addPageGroup(page, at < 0 ? meta.groups.length : at);
+  };
 
   return (
     <div className="groups">
@@ -82,32 +100,40 @@ export function GroupPanel({ meta, index, recon, warnings, thumbs = {} }: Props)
           </form>
         </Modal>
       )}
-      {sourceKind(meta) === "svg" && (
-        <div className="always-visible" data-testid="always-visible">
-          <h2>Always visible{meta.base?.length ? ` (${meta.base.length})` : ""}</h2>
-          <p className="hint">A title or other part that is on screen from the start and is not in any group.</p>
-          <div className="create">
-            <button disabled={selection.length === 0} onClick={() => s.markBase(selection)} title="Show the selected elements from step 0, outside any group">
-              Mark selection always visible ({selection.length})
-            </button>
-          </div>
-          <h2>Shortcuts</h2>
-          <div className="create">
-            <button disabled={selection.length === 0 || !index} data-testid="select-inside" onClick={selectInside} title="Add everything that lies inside the selected shapes (their labels and parts)">
-              Select inside ({selection.length})
-            </button>
-            <button disabled={!index || (recon?.ungrouped.length ?? 0) === 0} data-testid="draft-groups" onClick={draft} title="One group per top-level shape in reading order, holding what is inside it; only elements not yet in a group">
-              Draft groups from ungrouped
-            </button>
-          </div>
-          {meta.base?.map((k) => (
-            <div className="base-item" key={k} data-testid="base-item">
-              <span>{describeKey(k, index)}</span>
-              <button className="small" aria-label={`Stop keeping ${describeKey(k, index)} always visible`} onClick={() => s.unmarkBase([k])}>×</button>
-            </div>
-          ))}
+      <div className="always-visible" data-testid="always-visible">
+        <h2>Group 0: always visible{meta.base?.length ? ` (${meta.base.length})` : ""}</h2>
+        <p className="hint">Elements here are on screen from the start, stay on screen at every step, and are not in any numbered group. Text and images can be pinned to a screen corner from the Props tab.</p>
+        <div className="create">
+          <button disabled={selection.length === 0} onClick={() => s.markBase(selection)} title="Show the selected elements from step 0, outside any group">
+            Add selection to Group 0 ({selection.length})
+          </button>
         </div>
-      )}
+        {sourceKind(meta) === "svg" && (
+          <>
+            <h2>Shortcuts</h2>
+            <div className="create">
+              <button disabled={selection.length === 0 || !index} data-testid="select-inside" onClick={selectInside} title="Add everything that lies inside the selected shapes (their labels and parts)">
+                Select inside ({selection.length})
+              </button>
+              <button disabled={!index || (recon?.ungrouped.length ?? 0) === 0} data-testid="draft-groups" onClick={draft} title="One group per top-level shape in reading order, holding what is inside it; only elements not yet in a group">
+                Draft groups from ungrouped
+              </button>
+            </div>
+          </>
+        )}
+        {(meta.props ?? []).filter(isPinned).map((p) => (
+          <div className="base-item" key={p.id} data-testid="pinned-item">
+            <span>{propKindWord(p)}: {propName(p, 24)} (pinned {p.pin.corner === "tl" ? "top left" : p.pin.corner === "tr" ? "top right" : p.pin.corner === "bl" ? "bottom left" : "bottom right"})</span>
+            <button className="small" aria-label={`Unpin ${propName(p, 24)}`} onClick={() => s.patchProp(p.id, { pin: undefined })}>×</button>
+          </div>
+        ))}
+        {meta.base?.map((k) => (
+          <div className="base-item" key={k} data-testid="base-item">
+            <span>{describeKey(k, index)}</span>
+            <button className="small" aria-label={`Stop keeping ${describeKey(k, index)} always visible`} onClick={() => s.unmarkBase([k])}>×</button>
+          </div>
+        ))}
+      </div>
       {emptyIds.length > 0 && (
         <div className="create">
           <button
@@ -122,6 +148,7 @@ export function GroupPanel({ meta, index, recon, warnings, thumbs = {} }: Props)
       {meta.groups.length === 0 && <p className="hint">Select elements in the diagram (click, shift-click, or drag a box), then create a group.</p>}
       {meta.groups.length > 1 && <p className="hint">Drag ⠿ to change the order groups appear in.</p>}
 
+      <div data-testid="drop-zone-pages" onDragOver={onListDragOver} onDrop={onListDrop}>
       <GroupSortContext meta={meta}>
         {meta.groups.map((g, i) => (
           <div key={g.id} className="group-block">
@@ -130,6 +157,8 @@ export function GroupPanel({ meta, index, recon, warnings, thumbs = {} }: Props)
           </div>
         ))}
       </GroupSortContext>
+      </div>
+      <PagesSection meta={meta} />
       <UnassignedProps meta={meta} thumbs={thumbs} />
     </div>
   );
@@ -208,6 +237,7 @@ function GroupCard({ group: g, index: i, missing, orderWarnings, open, onToggle,
       >⠿</button>
       {open !== null && <button className="disc" aria-label={`${open ? "Collapse" : "Expand"} the contents of group ${i + 1}`} aria-expanded={open} onClick={(e) => { e.stopPropagation(); onToggle(); }}>{open ? "▾" : "▸"}</button>}
       <span className="num">{i + 1}.</span>
+      {g.page && <span className="page-mark" title={`Shows the page "${g.page.name}"`} aria-hidden="true">▤</span>}
       <button className="gname" aria-label={`Edit group ${i + 1}: ${displayName(g, i)}`} onClick={() => s.setActive(g.id)}>{displayName(g, i)}</button>
       <span className="badges">
         {g.label?.trim() && <span className="badge" title={`Label: ${g.label}`} aria-label="Has a label">Aa</span>}
@@ -215,8 +245,15 @@ function GroupCard({ group: g, index: i, missing, orderWarnings, open, onToggle,
         {missing > 0 && <span className="badge bad" title={`${missing} missing element${missing > 1 ? "s" : ""}`}>⚠ {missing} missing</span>}
         {orderWarnings > 0 && <span className="badge warn" title="An edge or child appears before what it connects to">⚠ order</span>}
         {(g.children?.length || g.props?.length) ? <span className="count sub" title="Subgroups and props in this group">{countNodesBelow(g)} sub · {allProps(g).length} props</span> : null}
-        <span className="count" title="Elements in this group">{allElements(g).length}</span>
-        {allElements(g).length === 0 && (
+        {g.page ? (
+          <>
+            <span className="badge page" title={`Fades to the page "${g.page.name}"`}>page: {g.page.name}</span>
+            <button className="small" aria-label={`Delete page group ${i + 1}`} title="Remove this page group" onClick={(e) => { e.stopPropagation(); s.removeGroup(g.id); }}>×</button>
+          </>
+        ) : (
+          <span className="count" title="Elements in this group">{allElements(g).length}</span>
+        )}
+        {!g.page && allElements(g).length === 0 && (
           <button
             className="small"
             aria-label={`Delete empty group ${i + 1}`}
@@ -266,4 +303,35 @@ function useOpenState(name: string) {
       try { localStorage.setItem(key, JSON.stringify([...next])); } catch { /* not remembered */ }
     },
   };
+}
+
+/** The other presentations of the library, to drag into the sequence as page groups (Phase 41). */
+function PagesSection({ meta }: { meta: Meta }) {
+  const s = useSetup();
+  const entries = useLibrary((l) => l.entries);
+  const pages = entries.filter((e) => e.status === "ok" && e.name.toLowerCase() !== s.name.toLowerCase());
+  return (
+    <div className="pages-section" data-testid="pages-section">
+      <h2>Pages</h2>
+      <p className="hint">
+        A page group shows another presentation: the page on screen fades out and the other one fades in, then its own groups step in.
+        Drag one into the list below, or press Add.
+      </p>
+      {pages.length === 0 && <p className="hint">There are no other presentations in the library to use as pages.</p>}
+      {pages.map((e) => (
+        <div
+          key={e.name}
+          className="page-item"
+          data-testid="page-item"
+          draggable
+          onDragStart={(ev) => { ev.dataTransfer.setData(PAGE_MIME, e.name); ev.dataTransfer.setData("text/plain", e.name); ev.dataTransfer.effectAllowed = "copy"; }}
+        >
+          <span className="page-mark" aria-hidden="true">▤</span>
+          <span className="pname" title={e.name}>{e.name}</span>
+          <span className="count" title="Groups in this presentation">{e.groupCount}</span>
+          <button className="small" aria-label={`Add page group ${e.name}`} onClick={() => s.addPageGroup(e.name)} disabled={meta.groups.length >= 200}>Add</button>
+        </div>
+      ))}
+    </div>
+  );
 }

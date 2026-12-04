@@ -167,3 +167,9 @@ export async function writeNarration(page: Page, n: number, text: string) {
 
 /** The names of the groups in the list, in order. */
 export const groupNames = (page: Page) => page.locator('[data-testid^="group-"] .gname').evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()));
+
+/** Hides the "Go fullscreen" hint on the presentation window. The window opens in fullscreen by default, which has no hint, so this does nothing then. */
+export async function hideFullscreenHint(pres: Page) {
+  const hide = pres.getByRole("button", { name: "Hide this hint" });
+  if (await hide.count()) await hide.click();
+}

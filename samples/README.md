@@ -14,6 +14,8 @@ Mermaid flowcharts to try the app with. Each `.mmd` file is a valid library entr
 | `order-fulfilment.mmd` | Loops and a split path that rejoins. |
 | `sequence-login.mmd` | A UML sequence-diagram look: one lane (subgraph) per participant and numbered, labelled messages between them, dashed arrows for replies. The app renders flowcharts only, so a real `sequenceDiagram` is rejected; this imitates one. |
 | `colored-boxes.mmd` | The simplest example: four boxes in a row, each given a color with `classDef` (yellow, blue, blue, green). Use it to see how colors from the source look next to the app's own group colors. |
+| `revenue-leakage.mmd` | How the 2013 to 2015 fake-invoice scam on Google and Facebook worked, step by step, with image and text props (a look-alike company, a bank card, a forged invoice, an FBI badge) that appear with each step. Images are in `revenue-leakage.assets/`. |
+| `revenue-leakage-prevention-with-ai.mmd` | The same invoice meeting AI agents: a guard agent, three-way match, sender checks, bank-account check, a mailbox watch agent, and the human call-back that still matters. Images are in `revenue-leakage-prevention-with-ai.assets/`. |
 
 ## SVG samples
 

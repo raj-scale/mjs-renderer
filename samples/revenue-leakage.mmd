@@ -1,0 +1,22 @@
+flowchart TD
+    Crook([Scammer]) --> Shell[Register a shell company named Quanta Computer]
+    Shell --> Bank[Open bank accounts in Latvia and Cyprus]
+    Bank --> Target[Pick big spenders: Google and Facebook]
+    Target --> Invoice[Send forged invoices, contracts and signatures]
+    Invoice --> AP{Does accounts payable notice?}
+    AP -- No --> Wire[Wire the money to the fake accounts]
+    Wire --> Spread[Move the funds across banks worldwide]
+    Spread --> Caught([Google spots it and calls the FBI])
+
+    classDef crook fill:#fecaca,stroke:#b91c1c,color:#450a0a,stroke-width:2px
+    classDef setup fill:#fed7aa,stroke:#c2410c,color:#431407
+    classDef victim fill:#bfdbfe,stroke:#1d4ed8,color:#172554
+    classDef forged fill:#fde68a,stroke:#b45309,color:#451a03
+    classDef loss fill:#fbcfe8,stroke:#be185d,color:#500724
+    classDef caught fill:#bbf7d0,stroke:#15803d,color:#052e16,stroke-width:2px
+    class Crook crook
+    class Shell,Bank setup
+    class Target victim
+    class Invoice,AP forged
+    class Wire,Spread loss
+    class Caught caught

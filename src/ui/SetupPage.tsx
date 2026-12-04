@@ -26,6 +26,8 @@ import { orderWarnings, visibleKeys } from "../model/reveal";
 import { useLibrary } from "../storage/library";
 import { DiagramView, type Decoration } from "./DiagramView";
 import { GroupPanel } from "./GroupPanel";
+import { usePages } from "./usePages";
+import { describeProblem, flowProblems } from "../model/flow";
 import { GroupEditor } from "./GroupEditor";
 import { EditorSplitter, useEditorHeight } from "./EditorSplitter";
 import { GroupLabelLayer } from "./GroupLabelLayer";
@@ -76,12 +78,15 @@ export function SetupPage() {
   // Debounced render. The last good render stays on screen while the source is invalid.
   const source = s.source;
   const kind = s.meta ? sourceKind(s.meta) : "mermaid";
+  // Nodes moved on the control screen are saved for one layout; the editor shows that layout with them moved, as the presentation does.
+  const savedLayout = s.meta?.positions?.layout ?? "written";
+  const savedOffsets = s.meta?.positions?.offsets;
   useEffect(() => {
     if (s.status !== "ready") return;
     let stale = false;
     const t = setTimeout(
       () => {
-        renderDiagram(source, "written", kind).then(
+        renderDiagram(source, savedLayout, kind).then(
           (r) => !stale && (setRendered(r), setRenderError(null)),
           (e) => !stale && setRenderError(e instanceof Error ? e.message : String(e)),
         );
@@ -93,7 +98,7 @@ export function SetupPage() {
       clearTimeout(t);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source, s.status, kind]);
+  }, [source, s.status, kind, savedLayout]);
 
   // The badge menu closes on Escape or on any press outside it.
   useEffect(() => {
@@ -179,7 +184,9 @@ export function SetupPage() {
   const [asking, setAsking] = useState(false);
 
   // Presenting needs groups, and every element in one (the control screen would only say it cannot play it).
-  const presentWhyNot = !meta ? "Nothing is open" : meta.groups.length === 0 ? "Create groups first" : recon && !recon.playable ? "Not ready: every element must be in a group, and no group may have missing elements" : null;
+  const { pages: flowPages, loading: flowLoading } = usePages(meta, false);
+  const flowIssues = useMemo(() => (meta ? flowProblems(meta, s.name, new Map([...flowPages].map(([n, p]) => [n, p?.presentation.meta]))) : []), [meta, s.name, flowPages]);
+  const presentWhyNot = !meta ? "Nothing is open" : meta.groups.length === 0 ? "Create groups first" : recon && !recon.playable ? "Not ready: every element must be in a group, and no group may have missing elements" : flowLoading ? "Reading the pages…" : flowIssues.length ? describeProblem(flowIssues[0]) : null;
   const canPresent = presentWhyNot === null && !!meta;
 
   /** Opens the control screen, and the presentation window with it, for the version saved on disk. */
@@ -423,6 +430,7 @@ export function SetupPage() {
               {isSvg && <label className="inline-check" title="Draw an amber box around every element that is not in a group"> <input type="checkbox" data-testid="show-ungrouped" checked={showUngrouped} onChange={(e) => setShowUngrouped(e.target.checked)} /> Highlight</label>}
             </>}
             {impactedCount > 0 && <> · <span className="bad">{impactedCount} group{impactedCount > 1 ? "s" : ""} need fixing</span></>}
+            {flowIssues.length > 0 && <span className="blocked-note" data-testid="flow-issues"> · {flowIssues.map(describeProblem).join(" ")}</span>}
             {recon && !recon.playable && meta.groups.length > 0 && (
               <span className="blocked-note"> · Playback is blocked until every element is in a group and no group has missing elements.</span>
             )}
@@ -443,6 +451,7 @@ export function SetupPage() {
         {rendered ? (
           <DiagramView
             rendered={rendered}
+            offsets={savedOffsets}
             visible={visible}
             mode={meta.defaultRevealMode}
             decoration={decoration}

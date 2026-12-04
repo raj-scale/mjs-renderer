@@ -1,9 +1,9 @@
 import type { ElementKey, Meta } from "./presentation";
 import { allElements } from "./tree";
 
-/** Cumulative reveal: at step N, groups 1..N are visible, plus the always-visible base. Step 0 shows only the base. */
-export function visibleKeys(meta: Meta, step: number): Set<ElementKey> {
-  const out = new Set<ElementKey>(meta.base);
+/** Cumulative reveal: at step N, groups 1..N are visible, plus the always-visible base (Group 0). Step 0 shows only the base. */
+export function visibleKeys(meta: Meta, step: number, hideBase = false): Set<ElementKey> {
+  const out = new Set<ElementKey>(hideBase ? [] : meta.base); // `hideBase`: the presenter switched Group 0 off for now
   for (const g of meta.groups.slice(0, Math.max(0, step))) for (const k of allElements(g)) out.add(k);
   return out;
 }

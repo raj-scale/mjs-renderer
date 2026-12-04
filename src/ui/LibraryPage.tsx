@@ -106,6 +106,10 @@ function NewPresentation({ onClose, onCreated }: { onClose: () => void; onCreate
   const [svg, setSvg] = useState("");
   const [svgMsg, setSvgMsg] = useState<string | null>(null);
   const { checkName, createPresentation } = useLibrary();
+  const entries = useLibrary((l) => l.entries);
+  const pageChoices = entries.filter((e) => e.status === "ok");
+  const [pages, setPages] = useState<string[]>([]); // the pages to add as page groups, in the order they were ticked
+  const togglePage = (n: string) => setPages((p) => (p.includes(n) ? p.filter((x) => x !== n) : [...p, n]));
   const [draftOn, setDraftOn] = useState(() => getSettings().draftOnImport);
 
   const change = async (v: string) => {
@@ -135,7 +139,7 @@ function NewPresentation({ onClose, onCreated }: { onClose: () => void; onCreate
   const submit = async () => {
     const m = await checkName(name);
     if (m) return setMsg(m);
-    const err = await createPresentation(name, kind === "svg" ? { kind, source: svg } : undefined);
+    const err = await createPresentation(name, kind === "svg" ? { kind, source: svg, pages } : { pages });
     if (err) setMsg(err);
     else {
       if (kind === "svg" && draftOn) try { sessionStorage.setItem(draftFlag(name), "1"); } catch { /* the Draft button still works */ }
@@ -169,6 +173,20 @@ function NewPresentation({ onClose, onCreated }: { onClose: () => void; onCreate
             <input type="checkbox" data-testid="draft-on-import" checked={draftOn} onChange={(e) => { setDraftOn(e.target.checked); setSetting("draftOnImport", e.target.checked); }} /> Create draft groups when importing (one per top-level shape; you can edit them)
           </label>
         </div>
+      )}
+      {pageChoices.length > 0 && (
+        <fieldset className="kind new-pages" data-testid="new-pages">
+          <legend>Pages (optional)</legend>
+          <p className="hint">Add other presentations as page groups, in the order you tick them. You can add, remove and reorder them later.</p>
+          {pageChoices.map((e) => {
+            const at = pages.indexOf(e.name);
+            return (
+              <label key={e.name}>
+                <input type="checkbox" checked={at >= 0} onChange={() => togglePage(e.name)} aria-label={`Add page ${e.name}`} /> {e.name}{at >= 0 ? ` (page ${at + 1})` : ""}
+              </label>
+            );
+          })}
+        </fieldset>
       )}
       <div className="msg" role="alert">{msg}</div>
       <div className="buttons">

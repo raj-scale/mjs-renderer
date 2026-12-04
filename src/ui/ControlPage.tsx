@@ -5,7 +5,7 @@ import type { RevealMode } from "../diagram/apply";
 import { writtenLayout, type Layout } from "../diagram/direction";
 import { DEFAULT_PEN, type PenSettings } from "../model/drawing";
 import { PenControls } from "./PenControls";
-import { activeGroup, clampStep, groupStates } from "../model/playback";
+import { activeGroup, groupStates } from "../model/playback";
 import { displayName, roundZoom, setSavedPositions, setSavedZoom, sourceKind, type Meta, type Presentation } from "../model/presentation";
 import { BASE_ID, reconcile } from "../model/reconcile";
 import { visibleKeys } from "../model/reveal";
@@ -13,8 +13,13 @@ import { allEffects, allElements } from "../model/tree";
 import { FxStrip } from "./FxStrip";
 import { useObjectUrls } from "./useObjectUrls";
 import { useAssetBlobs } from "./useAssetBlobs";
+import { usePages } from "./usePages";
+import { effectiveAt } from "./useFlow";
+import { hostCursor, identity } from "../model/flow";
+import { describeProblem, flowProblems } from "../model/flow";
+import type { PageSnapshot } from "../sync/channel";
 import { useEffectView } from "./useEffectView";
-import { effectProblems, withReveals, withoutHidden } from "../model/effects";
+import { effectProblems, isPinned, withReveals, withoutHidden } from "../model/effects";
 import { useLibrary } from "../storage/library";
 import { PlaybackChannel } from "../sync/channel";
 import { colorOf } from "./colors";
@@ -22,6 +27,7 @@ import { describeKey } from "./describe";
 import type { FlowStyle } from "../sync/channel";
 import { ElementMenu } from "./ElementMenu";
 import { StaticDiagram } from "./StaticDiagram";
+import { PinnedProps } from "./PinnedProps";
 import { ExpandIcon, FullDiagramOverlay } from "./FullDiagramOverlay";
 import { useRendered } from "./useRendered";
 import { DEFAULT_CAPABILITIES } from "../diagram/sources";
@@ -59,16 +65,27 @@ export function ControlPage() {
 }
 
 function Control({ presentation: loaded }: { presentation: Presentation }) {
-  const [presentation, setPresentation] = useState(loaded); // the saved zoom changes it while presenting
+  const [host, setHost] = useState(loaded); // the saved zoom changes it while presenting
+  // A flow (Phase 41): `pos` is a flat position across the host's groups and its pages. `presentation`, `meta` and `step` below are
+  // those of what is on stage now (the host, or a page), so everything that follows works on one diagram as it always did.
+  const [pos, setPos] = useState(0);
+  const [reloadPages, setReloadPages] = useState(0);
+  const { pages, loading: pagesLoading } = usePages(host.meta, true, reloadPages);
+  const pagesObj = useMemo(() => Object.fromEntries([...pages].filter(([, p]) => p) as [string, PageSnapshot][]), [pages]);
+  const flowIssues = useMemo(() => flowProblems(host.meta, host.name, new Map([...pages].map(([n, p]) => [n, p?.presentation.meta]))), [host.meta, host.name, pages]);
+  const { blobs: hostAssets } = useAssetBlobs(host.name, host.meta.props);
+  const eff = useMemo(() => effectiveAt(host, hostAssets, pagesObj, pos), [host, hostAssets, pagesObj, pos]);
+  const presentation = eff.presentation;
   const { meta } = presentation;
+  const step = eff.step;
+  const stageId = identity(eff.stage);
   /** What the presentation window shows, so the audience view here can match it. */
   const [audienceView, setAudienceView] = useState<{ zoom: number; w: number; h: number; cx: number; cy: number } | null>(null);
   const partialFrame = useRef<HTMLDivElement>(null);
   const [frameW, setFrameW] = useState(0);
   const [audienceZoom, setAudienceZoom] = useState<number | null>(null); // what the presentation window is zoomed to now
   const [zoomError, setZoomError] = useState<string | null>(null);
-  const [step, setStep] = useState(0);
-  const [mode, setMode] = useState<RevealMode>(meta.defaultRevealMode);
+  const [mode, setMode] = useState<RevealMode>(loaded.meta.defaultRevealMode);
   const [layout, setLayout] = useState<Layout>("written");
   const [pen, setPen] = useState<PenSettings>(DEFAULT_PEN);
   const [fullOpen, setFullOpen] = useState(false);
@@ -109,15 +126,38 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   }, [flows, autoArrows, audienceIndex, newest.join("\n")]); // eslint-disable-line react-hooks/exhaustive-deps
   // Nodes the presenter dragged, in diagram units. Session only; a layout flip moves everything, so it clears them.
   const [positions, setPositions] = useState<Record<string, { dx: number; dy: number }>>({});
+  // Highlights, animated arrows and moved nodes belong to one page's elements, so they start afresh on another stage
+  useEffect(() => {
+    setHighlights([]);
+    setFlows({});
+    setPositions({});
+  }, [stageId]);
   const positionsRef = useRef(positions);
   positionsRef.current = positions;
   const { blobs: assets, missing: missingAssets } = useAssetBlobs(presentation.name, meta.props);
   const thumbs = useObjectUrls(assets);
   // Click-triggered effects the presenter has fired, remembered per step so that going back shows what was already done
   const [firedAt, setFiredAt] = useState<Record<number, string[]>>({});
-  const fired = useMemo(() => firedAt[step] ?? [], [firedAt, step]);
-  const state = useRef({ presentation, step, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions, assets, fired: firedAt });
-  state.current = { presentation, step, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions, assets, fired: firedAt };
+  const fired = useMemo(() => firedAt[pos] ?? [], [firedAt, pos]);
+  // Group 0 (always-visible elements and pinned props) can be switched off for now, during the presentation only; it is not saved.
+  const [group0Hidden, setGroup0Hidden] = useState(false);
+  // The sequence list is collapsed by default (the narration says where you are); the choice is remembered.
+  const [sequenceOpen, setSequenceOpen] = useState(() => {
+    try { return localStorage.getItem("dp-sequence-open") === "1"; } catch { return false; }
+  });
+  // The narration window can be hidden, for example when presenting to someone who can see this screen; remembered between sessions.
+  const [narrationHidden, setNarrationHidden] = useState(() => {
+    try { return localStorage.getItem("dp-narration-hidden") === "1"; } catch { return false; }
+  });
+  const changeNarrationHidden = (hidden: boolean) => {
+    setNarrationHidden(hidden);
+    try { if (hidden) localStorage.setItem("dp-narration-hidden", "1"); else localStorage.removeItem("dp-narration-hidden"); } catch { /* storage unavailable: it just is not remembered */ }
+  };
+  const state = useRef({ presentation: host, step: pos, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions, assets: hostAssets, fired: firedAt, group0Hidden, pages: pagesObj });
+  state.current = { presentation: host, step: pos, mode, layout, pen, highlights: effectiveHighlights, flows: effectiveFlows, positions, assets: hostAssets, fired: firedAt, group0Hidden, pages: pagesObj };
+  useEffect(() => {
+    channel.current?.send({ type: "group0", hidden: group0Hidden });
+  }, [group0Hidden]);
   useEffect(() => {
     channel.current?.send({ type: "positions", positions });
   }, [positions]);
@@ -168,18 +208,21 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
 
   // Pre-flight: every element grouped and no group pointing at missing elements.
   const recon = useMemo(() => (index ? reconcile(meta, new Set(index.elements.keys())) : null), [meta, index]);
-  const ready = recon?.playable ?? false;
+  // a page's own diagram is not checked until it is on stage; the host's is checked while the host is
+  const ready = (eff.stage.kind === "page" || (recon?.playable ?? false)) && !pagesLoading && flowIssues.length === 0;
 
   const go = useCallback(
     (to: number) => {
-      const next = clampStep(to, meta);
-      setStep(next);
+      const next = Math.max(0, Math.min(totalRef.current, Math.trunc(to) || 0));
+      setPos(next);
       channel.current?.send({ type: "step", step: next });
     },
-    [meta],
+    [],
   );
-  const stepRef = useRef(step);
-  stepRef.current = step;
+  const totalRef = useRef(eff.total);
+  totalRef.current = eff.total;
+  const stepRef = useRef(pos);
+  stepRef.current = pos;
   // an arrow key pressed in the presentation window moves the step, as on this screen (only once the presentation is playable)
   const navRef = useRef<(d: 1 | -1) => void>(() => undefined);
   navRef.current = (d) => ready && go(stepRef.current + d);
@@ -366,7 +409,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     try {
       const { presentation: latest, lastModified } = await repo.get(presentation.name);
       await repo.save({ ...latest, meta: change(latest.meta) }, lastModified);
-      setPresentation((p) => ({ ...p, meta: change(p.meta) }));
+      if (presentation.name === host.name) setHost((p) => ({ ...p, meta: change(p.meta) }));
+      else setReloadPages((n) => n + 1); // a page's zoom: read the pages again
     } catch (e) {
       setZoomError(`Could not save the ${what}: ${e instanceof Error ? e.message : String(e)}`);
     }
@@ -381,7 +425,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     return norm(positions) === norm(savedHere);
   })();
   // a window that reloads later asks for a snapshot, which must carry the zoom just saved
-  useEffect(() => snapshot(), [presentation, assets, snapshot]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => snapshot(), [host, hostAssets, pagesObj, snapshot]); // eslint-disable-line react-hooks/exhaustive-deps
   const percent = (z: number) => `${Math.round(z * 100)}%`;
   const canSaveZoom = windowOpen && audienceZoom !== null && roundZoom(audienceZoom) !== (savedZoom ?? 1);
 
@@ -408,14 +452,15 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   };
   const fire = (id: string) => {
     if (fired.includes(id)) return;
-    const next = { ...firedAt, [step]: [...fired, id] };
+    const next = { ...firedAt, [pos]: [...fired, id] };
     setFiredAt(next);
     channel.current?.send({ type: "fired", fired: next });
   };
   const stepEffects = activeRevealed ? allEffects(activeRevealed) : [];
   const fxState = useEffectView(meta, step, assets, mode === "instant", fxReplay, fired);
-  const visibleNow = useMemo(() => withoutHidden(visibleKeys(meta, step), fxState.hidden), [meta, step, fxState.hidden]);
-  const states = groupStates(meta, step);
+  const visibleNow = useMemo(() => withoutHidden(visibleKeys(meta, step, group0Hidden), fxState.hidden), [meta, step, fxState.hidden, group0Hidden]);
+  const hasGroup0 = !!meta.base?.length || (meta.props ?? []).some(isPinned);
+  const states = groupStates(host.meta, hostCursor(host.meta, Object.fromEntries(Object.entries(pagesObj).map(([n, p]) => [n, p.presentation.meta.groups.length])), pos));
   const active = activeGroup(meta, step);
 
   return (
@@ -424,8 +469,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
         <div className="ctl-zone ctl-id">
           <Link className="ctl-back" to="/library">← Library</Link>
           <div className="ctl-name">
-            <h1 title={presentation.name}>{presentation.name}</h1>
-            <Link className="ctl-edit" to={`/setup/${encodeURIComponent(presentation.name)}`} title="Back to editing this presentation">Edit</Link>
+            <h1 title={host.name}>{host.name}</h1>
+            <Link className="ctl-edit" to={`/setup/${encodeURIComponent(host.name)}`} title="Back to editing this presentation">Edit</Link>
           </div>
         </div>
 
@@ -476,6 +521,10 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
 
       {error && <div className="error" role="alert">{error}</div>}
 
+      {flowIssues.length > 0 && (
+        <div className="error" role="alert" data-testid="flow-problems">{flowIssues.map((p) => <p key={p.groupId}>{describeProblem(p)}</p>)}</div>
+      )}
+
       {(missingAssets.length > 0 || fxProblems.length > 0) && (
         <div className="fx-warning" role="status" data-testid="fx-warning">
           {missingAssets.length > 0 && <p>These images are not in the presentation's assets folder, so they are not shown: {missingAssets.join(", ")}.</p>}
@@ -485,7 +534,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
       {recon && !ready && (
         <div className="blocked" role="alert" data-testid="blocked">
           <strong>This presentation can't be played yet.</strong>
-          {meta.groups.length === 0 && <p>It has no groups. Create groups in the setup screen.</p>}
+          {host.meta.groups.length === 0 && <p>It has no groups. Create groups in the setup screen.</p>}
           {recon.ungrouped.length > 0 && (
             <p>Not in any group: {recon.ungrouped.map((k) => describeKey(k, index)).join(", ")}.</p>
           )}
@@ -516,6 +565,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
                 const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-dp-key]"); // not e.target: panning captures the pointer
                 setElementMenu(hit ? { key: hit.getAttribute("data-dp-key")!, x: e.clientX, y: e.clientY } : null);
               }} tabIndex={0} role="region" aria-label="What the audience sees (scrollable)">
+              <PinnedProps props={group0Hidden ? undefined : fxState.view?.props} urls={fxState.view?.urls ?? {}} />
               {rendered && <StaticDiagram rendered={rendered[1]} visible={visibleNow} fx={fxState.view} mode={mode} natural={matching} scale={scale} highlighted={highlightSet} flows={effectiveFlows} offsets={positions} onIndex={setAudienceIndex} />}
               <GroupLabelLayer index={audienceIndex} group={active} color={active ? colorOf(active, step - 1) : "#2563eb"} />
             </div>
@@ -547,16 +597,30 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
         </FullDiagramOverlay>
 
         <aside>
-          <NarrationWindow step={step} active={active} />
+          {narrationHidden ? (
+            <button className="show-narration" data-testid="show-narration" onClick={() => changeNarrationHidden(false)}>Show narration</button>
+          ) : (
+            <NarrationWindow step={pos} active={eff.narration} onHide={() => changeNarrationHidden(true)} />
+          )}
 
-          <h2>Sequence</h2>
+          <details className="sequence" data-testid="sequence" open={sequenceOpen}>
+            <summary
+              onClick={(e) => {
+                e.preventDefault(); // the state below decides, so the choice is saved at the moment of the click
+                const open = !sequenceOpen;
+                setSequenceOpen(open);
+                try { if (open) localStorage.setItem("dp-sequence-open", "1"); else localStorage.removeItem("dp-sequence-open"); } catch { /* not remembered */ }
+              }}
+            >
+              <h2>Sequence ({host.meta.groups.length})</h2></summary>
           <ol className="steps" data-testid="steps">
-            {meta.groups.map((g, i) => (
+            {host.meta.groups.map((g, i) => (
               <li key={g.id} className={states[i]} style={{ borderLeftColor: colorOf(g, i) }} data-state={states[i]}>
                 {displayName(g, i)}
               </li>
             ))}
           </ol>
+          </details>
 
           {meta.references.length > 0 && (
             <>
@@ -569,6 +633,16 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
             </>
           )}
           <PenControls pen={pen} onChange={changePen} onClear={clearDrawings} />
+
+          {hasGroup0 && (
+            <>
+              <h2>Group 0</h2>
+              <label className="check" title="Hide the always-visible elements and the pinned logos and text, in both windows, until you switch it on again">
+                <input type="checkbox" data-testid="group0-toggle" checked={!group0Hidden} onChange={(e) => setGroup0Hidden(!e.target.checked)} />
+                Show Group 0 (always visible)
+              </label>
+            </>
+          )}
 
           <h2>Emphasis</h2>
           <div className="auto-emphasis" role="group" aria-label="Automatic emphasis">
@@ -677,9 +751,9 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
         <FxStrip meta={revealed} group={activeRevealed} stepNumber={step} fired={fired} onFire={fire} onReplay={replayEffects} index={audienceIndex} thumbs={thumbs} />
       )}
       <footer>
-        <button disabled={!ready || step === 0} onClick={prev}>◀ Previous</button>
-        <span data-testid="step-label">{step === 0 ? "Not started" : `Step ${step} of ${meta.groups.length}`}</span>
-        <button className="primary" disabled={!ready || step >= meta.groups.length} onClick={next}>Next ▶</button>
+        <button disabled={!ready || pos === 0} onClick={prev}>◀ Previous</button>
+        <span data-testid="step-label">{pos === 0 ? "Not started" : `Step ${pos} of ${eff.total}`}</span>
+        <button className="primary" disabled={!ready || pos >= eff.total} onClick={next}>Next ▶</button>
       </footer>
     </div>
   );

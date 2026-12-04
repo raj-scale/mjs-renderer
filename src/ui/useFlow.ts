@@ -1,0 +1,81 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { identity, narrationGroup, stageAt, totalSteps, transitionBetween, type Stage } from "../model/flow";
+import type { Presentation } from "../model/presentation";
+import type { PageSnapshot } from "../sync/channel";
+
+export type PagesByName = Readonly<Record<string, PageSnapshot>>;
+
+/** What is on stage at a flat position (Phase 41): the presentation to draw, its images, and the step inside it. */
+export interface Effective {
+  stage: Stage;
+  presentation: Presentation;
+  assets: Record<string, Blob> | undefined;
+  /** The step inside `presentation`. */
+  step: number;
+  /** The last flat position. */
+  total: number;
+  /** Group whose narration to show. */
+  narration: ReturnType<typeof narrationGroup>;
+}
+
+const countsOf = (pages: PagesByName | undefined): Record<string, number> =>
+  Object.fromEntries(Object.entries(pages ?? {}).map(([n, p]) => [n, p.presentation.meta.groups.length]));
+
+/** The pure part of the flow player, used by both screens. A page that is not available shows the host at its start. */
+export function effectiveAt(host: Presentation, hostAssets: Record<string, Blob> | undefined, pages: PagesByName | undefined, pos: number): Effective {
+  const counts = countsOf(pages);
+  const stage = stageAt(host.meta, counts, pos);
+  const page = stage.kind === "page" ? pages?.[stage.name] ?? Object.entries(pages ?? {}).find(([n]) => n.toLowerCase() === stage.name.toLowerCase())?.[1] : undefined;
+  const base = { stage, total: totalSteps(host.meta, counts), narration: narrationGroup(host.meta, page?.presentation.meta, stage) };
+  if (stage.kind === "page" && page) return { ...base, presentation: page.presentation, assets: page.assets, step: stage.step };
+  return { ...base, presentation: host, assets: hostAssets, step: stage.kind === "host" ? stage.step : 0 };
+}
+
+/**
+ * The presentation window's position, delayed across a page change: when the target is on another stage the page on screen fades
+ * out first (half of the page group's seconds), then the position moves and the new page fades in (the other half). Within a
+ * stage the position follows at once. Instant mode never waits. Returns the position to draw and the opacity (and its duration).
+ */
+export function useStagedPosition(host: Presentation | null, pages: PagesByName | undefined, target: number, instant: boolean) {
+  const [shown, setShown] = useState(target);
+  const [fade, setFade] = useState({ opacity: 1, ms: 0 });
+  const latest = useRef({ host, pages, target, instant });
+  latest.current = { host, pages, target, instant };
+  const fading = useRef(false);
+  const arrivedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!host || fading.current) return;
+    if (arrivedFor.current !== host.name) {
+      // the first snapshot of a presentation (or a window opened mid-flow) goes straight to where the presenter is, with no fade
+      arrivedFor.current = host.name;
+      setShown(target);
+      return;
+    }
+    const counts = countsOf(pages);
+    const change = transitionBetween(host.meta, counts, shown, target);
+    if (!change || instant) {
+      if (shown !== target) setShown(target);
+      return;
+    }
+    const half = ((change.duration ?? 0.6) * 1000) / 2;
+    fading.current = true;
+    setFade({ opacity: 0, ms: half });
+    const t = setTimeout(() => {
+      setShown(latest.current.target);
+      setFade({ opacity: 1, ms: half });
+      fading.current = false;
+    }, half);
+    return () => {
+      clearTimeout(t);
+      fading.current = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target, shown, instant, host, pages]);
+  // the first snapshot is drawn at its own position in the same render, not one render later (which would look like arriving there)
+  return { pos: host && arrivedFor.current !== host.name ? target : shown, ...fade };
+}
+
+/** A stable key for the stage at `pos`, used to restart the entry animation on the control screen. */
+export const stageKey = (host: Presentation, pages: PagesByName | undefined, pos: number): string => identity(stageAt(host.meta, countsOf(pages), pos));
+
+export const useStageKey = (host: Presentation, pages: PagesByName | undefined, pos: number) => useMemo(() => stageKey(host, pages, pos), [host, pages, pos]);

@@ -1,5 +1,5 @@
 import type { Effect, Prop } from "../model/effects";
-import { isElementTarget } from "../model/effects";
+import { isElementTarget, isPinned } from "../model/effects";
 import { pathD } from "../model/drawing";
 import { strokeLength } from "../model/drawingProp";
 
@@ -179,6 +179,7 @@ export function drawProps(svg: SVGSVGElement, fx: EffectView, animate: boolean):
   layer.setAttribute("pointer-events", "none");
   const nodes = new Map<string, SVGGElement>();
   for (const p of fx.props) {
+    if (isPinned(p)) continue; // drawn by PinnedProps, in a corner of the window
     const g = draw(p, fx.urls);
     g.style.opacity = fx.shown.has(p.id) ? "1" : String(fx.ghost ?? 0);
     nodes.set(p.id, g);

@@ -2,7 +2,8 @@ import { create } from "zustand";
 import { FsRepository } from "./fsRepository";
 import type { LibraryEntry, LibraryRepository } from "./repository";
 import { LibraryError } from "./repository";
-import { emptyMeta, emptySvgMeta, validateName, type SourceKind } from "../model/presentation";
+import { insertPageGroup } from "../model/flow";
+import { emptyMeta, emptySvgMeta, validateName, type Meta, type SourceKind } from "../model/presentation";
 import { folderPermission, forgetFolder, isSupported, loadFolder, pickFolder, requestAccess, saveFolder } from "./folder";
 
 export type LibraryPhase = "loading" | "unsupported" | "no-folder" | "needs-permission" | "ready";
@@ -22,7 +23,7 @@ interface LibraryState {
   /** Returns null on success, or a message for the name field. */
   checkName(name: string): Promise<string | null>;
   /** Creates a Mermaid starter by default, or an SVG presentation from the given text. */
-  createPresentation(name: string, from?: { kind: SourceKind; source: string }): Promise<string | null>;
+  createPresentation(name: string, from?: { kind?: SourceKind; source?: string; /** Library names to add as page groups, in order (Phase 41). */ pages?: string[] }): Promise<string | null>;
   remove(name: string): Promise<void>;
 }
 
@@ -101,8 +102,9 @@ export const useLibrary = create<LibraryState>((set, get) => {
       const { repo } = get();
       if (!repo) return "No library folder.";
       try {
-        if (from?.kind === "svg") await repo.create({ name, source: from.source, meta: emptySvgMeta() });
-        else await repo.create({ name, source: from?.source ?? STARTER_SOURCE, meta: emptyMeta() });
+        const withPages = (m: Meta) => (from?.pages ?? []).reduce((acc, p) => insertPageGroup(acc, p), m);
+        if (from?.kind === "svg") await repo.create({ name, source: from.source ?? "", meta: withPages(emptySvgMeta()) });
+        else await repo.create({ name, source: from?.source ?? STARTER_SOURCE, meta: withPages(emptyMeta()) });
         await get().refresh();
         return null;
       } catch (e) {

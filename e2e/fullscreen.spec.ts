@@ -9,15 +9,27 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByTestId("step-label")).toHaveText("Not started");
 });
 
-async function openWindow(page: Page) {
+/** Opens the presentation window. It starts fullscreen when the browser allows it (it does in headless Chromium); these tests are about
+ * the window outside fullscreen, so by default it is left first (`leave: false` keeps what the window did by itself). */
+async function openWindow(page: Page, leave = true) {
   const [pres] = await Promise.all([page.context().waitForEvent("page"), page.getByRole("button", { name: /Open presentation window/ }).click()]);
   await pres.setViewportSize({ width: 1000, height: 700 });
   await expect(pres.getByTestId("presentation").locator(".static-diagram svg")).toBeVisible();
+  if (leave && (await isFullscreen(pres))) {
+    await pres.evaluate(() => document.exitFullscreen());
+    await expect.poll(() => isFullscreen(pres)).toBe(false);
+  }
   return pres;
 }
 const isFullscreen = (p: Page) => p.evaluate(() => !!document.fullscreenElement);
 const hint = (p: Page) => p.getByTestId("fullscreen-hint");
 const controls = (p: Page) => p.locator("button, input, textarea, select, a, header, nav").count();
+
+test("the presentation window opens in fullscreen by default, and the hint is not shown", async ({ page }) => {
+  const pres = await openWindow(page, false);
+  await expect.poll(() => isFullscreen(pres)).toBe(true);
+  await expect(hint(pres)).toHaveCount(0);
+});
 
 test("the window offers a clear fullscreen button, because Chrome shows an address bar on popups and a page cannot hide it", async ({ page }) => {
   const pres = await openWindow(page);
