@@ -178,6 +178,12 @@ A prop with no group is always on screen (its reveal style is not used) and is l
 - **Going back and jumping.** What is on screen at a step depends only on the step: going back, jumping, and opening or reloading the presentation window all show the right state at once. Animations play only when moving forward one step, never in instant mode, and never when the system asks for reduced motion.
 - **Problems** are warnings on the control screen and never block playback: an effect that points at a prop or element that does not exist, `type` on an image, or an image missing from the assets folder.
 
+## Multi-page flows
+
+A presentation can show other presentations as pages. In the setup screen, open **Pages** below the group list and drag a presentation into the sequence (or press its Add button), or tick pages in the *New presentation* dialog. A page group has no elements of its own: it names a page, a fade effect and a fade time (0.1 to 3 seconds, ignored in Instant mode).
+
+When you reach a page group the current page fades out and the page fades in empty. Each Next then reveals that page's own groups. Previous is the exact reverse. A page can appear more than once. A page that is missing, that itself contains pages, or that is the presentation itself, blocks playback and the setup screen says which. Try `samples/revenue-leakage-story`, which needs the two revenue-leakage samples beside it.
+
 ## Recording without the address bar
 
 The presentation window is a browser popup, and Chrome always shows a small address bar (with `localhost:…`) on popups. A web page cannot hide it; that is a browser security rule. What removes it is fullscreen:

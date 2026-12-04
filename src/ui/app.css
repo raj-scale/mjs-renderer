@@ -373,6 +373,8 @@ body.dragging-elements { cursor: grabbing; user-select: none; }
 
 /* Audience view on the control screen while it mirrors the presentation window: no scrollbars, drag pans, wheel zooms. */
 .control .frame.matching { overflow: hidden; cursor: grab; user-select: none; }
+/* Room to scroll the diagram's edges to the middle of the frame, as the presentation window can when zoomed in; without it the top and bottom elements cannot be reached. */
+.control .frame.matching .static-diagram { box-sizing: content-box; padding: 50vh 50vw; }
 .control main { grid-template-columns: minmax(0, 1fr) 340px; }
 .control .views, .control .view, .control .frame { min-width: 0; }
 

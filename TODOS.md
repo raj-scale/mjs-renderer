@@ -945,7 +945,7 @@ Do not start until the design is reviewed.
 - [x] 41.3 Setup: Pages list, drag a page into the group list or *Add page group*, page group card and page editor, status-bar reasons for blocked playback. Built as a *Pages* section in the Groups tab (not a separate tab); the page-frame preview in the setup canvas is not built. `e2e/pageGroups.spec.ts`, `tests/flow.test.ts`
 - [x] 41.3b The New presentation dialog has an optional *Pages* list (tick the presentations to add, in tick order) that creates the page groups with the new presentation (`createPresentation(name, { pages })`); `e2e/pageGroups.spec.ts`
 - [x] 41.4 Player: the flat position drives both screens (`stageAt`, `src/ui/useFlow.ts`); the presentation window fades the page out (half of the page group's seconds), swaps, and fades the new page in; Instant mode swaps at once; a window opened mid-flow goes straight to the page; per-page saved zoom, drawings (keyed by page group), Group 0 and pinned props; the control screen's narration, step label, Next/Previous and Sequence list follow the flat position (the Sequence list shows the host's groups with the current one marked; the inner groups of a page are not listed yet); `e2e/flowPlayback.spec.ts`
-- [ ] 41.5 E2E and a two-page sample (for example `revenue-leakage` then `revenue-leakage-prevention-with-ai`), README and samples README
+- [x] 41.5 E2E and a two-page sample (for example `revenue-leakage` then `revenue-leakage-prevention-with-ai`), README and samples README
 
 ---
 
