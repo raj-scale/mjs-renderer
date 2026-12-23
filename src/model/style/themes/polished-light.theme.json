@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "polished-light",
+    "description": "Soft light canvas, white rounded cards with gentle shadows, tinted zones and smooth connectors. More generous spacing and curved connectors than the other themes.",
+    "extends": "light-minimal"
+  },
+  "tokens": {
+    "color": { "bg": "#F4F6FB", "accent": "#3B5BFF", "neutralLine": "#6F7A92", "glowBlue": "#B8C4FF" },
+    "alpha": { "dots": 0.045 },
+    "radius": { "card": 22, "zone": 30 },
+    "stroke": { "node": 2, "edge": 3 }
+  },
+  "frame": {
+    "background": {
+      "fill": "{color.bg}",
+      "layers": [
+        { "type": "dots", "spacing": 48, "radius": 1.1, "color": "{color.white}", "alpha": "{alpha.dots}" }
+      ]
+    }
+  },
+  "layout": {
+    "spacing": { "layer": 110, "node": 80 },
+    "mermaid": { "curve": "basis", "wrappingWidth": 420, "padding": 32 }
+  },
+  "components": {
+    "card": {
+      "fill": "#FFFFFF", "fillAlpha": 1, "stroke": "#CCD3E3", "strokeAlpha": 1,
+      "shadow": { "dy": 6, "blur": 16, "color": "#1B2A55", "alpha": 0.14 },
+      "toneVariants": { "eval": { "fill": "#EEF1FF", "fillAlpha": 1, "stroke": "{color.accent}", "strokeAlpha": 0.8 } }
+    },
+    "reject": { "fill": "#FFF1EF", "fillAlpha": 1, "stroke": "{color.bad}", "strokeAlpha": 0.7, "shadow": { "dy": 4, "blur": 12, "color": "#7A1E10", "alpha": 0.12 } },
+    "chip": { "fill": "#FFFFFF", "strokeAlpha": 1 },
+    "zone": { "fill": "#E9EDF7", "fillAlpha": 0.75, "stroke": "#C9D1E4", "strokeAlpha": 1, "strokeWidth": 2 }
+  }
+}

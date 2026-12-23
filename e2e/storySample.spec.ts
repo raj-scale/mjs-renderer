@@ -14,10 +14,10 @@ test("revenue-leakage-story plays through the scam page then the prevention page
   await expect(page.getByTestId("flow-problems")).toHaveCount(0);
   const next = page.getByRole("button", { name: /Next/ });
   await expect(next).toBeEnabled();
-  // 2 groups + 2 page groups + 9 + 11 groups on the pages
-  for (let i = 1; i <= 24; i++) {
+  // the host's own diagram is Group 0 (always visible), so: 2 page groups + 9 + 11 groups on the pages
+  for (let i = 1; i <= 22; i++) {
     await next.click();
-    await expect(page.getByTestId("step-label")).toHaveText(`Step ${i} of 24`);
+    await expect(page.getByTestId("step-label")).toHaveText(`Step ${i} of 22`);
   }
   await expect(next).toBeDisabled();
 });

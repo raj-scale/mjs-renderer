@@ -1,0 +1,263 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "07",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "\u2014  LESSON COMPLETE",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 900
+    },
+    {
+      "id": "message-1",
+      "kind": "text",
+      "text": "Measure first.",
+      "x": 112,
+      "y": 238,
+      "fontSize": 200,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1700
+    },
+    {
+      "id": "message-2",
+      "kind": "text",
+      "text": "Then build.",
+      "x": 112,
+      "y": 463,
+      "fontSize": 200,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 1700
+    },
+    {
+      "id": "next-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 770,
+      "w": 1681,
+      "h": 190,
+      "fill": "#14161C",
+      "stroke": "#25272E",
+      "strokeWidth": 2,
+      "radius": 36,
+      "alt": ""
+    },
+    {
+      "id": "thumb",
+      "kind": "shape",
+      "form": "rect",
+      "x": 149,
+      "y": 796,
+      "w": 242,
+      "h": 136,
+      "fill": "#0F1116",
+      "stroke": "#2A2D36",
+      "strokeWidth": 2,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "play",
+      "kind": "shape",
+      "form": "polygon",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "x": 253,
+      "y": 844,
+      "w": 35,
+      "h": 41,
+      "fill": "#5B5F6B",
+      "alt": ""
+    },
+    {
+      "id": "up-next",
+      "kind": "text",
+      "text": "UP NEXT",
+      "x": 431,
+      "y": 820,
+      "fontSize": 24,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 400
+    },
+    {
+      "id": "next-title",
+      "kind": "text",
+      "text": "Building your first eval set",
+      "x": 431,
+      "y": 869,
+      "fontSize": 44,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 900
+    },
+    {
+      "id": "next-meta",
+      "kind": "text",
+      "text": "LESSON 04  \u00b7  06:15",
+      "x": 1037,
+      "y": 850,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 600,
+      "align": "right"
+    },
+    {
+      "id": "next-button",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1675,
+      "y": 821,
+      "w": 88,
+      "h": 88,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "next-arrow",
+      "kind": "drawing",
+      "x": 1699,
+      "y": 865,
+      "w": 40,
+      "h": 1,
+      "vw": 40,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#0A0B0F",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "PROMPT EVALS  \u00b7  LESSON 03",
+      "x": 900,
+      "y": 1003,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "tags": [
+    "evals",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Lesson complete",
+      "notes": "Say the lesson is done.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "line1",
+      "name": "Message 1",
+      "notes": "Say the first line.",
+      "elements": [],
+      "props": [
+        "message-1"
+      ]
+    },
+    {
+      "id": "line2",
+      "name": "Message 2",
+      "notes": "Say the second line.",
+      "elements": [],
+      "props": [
+        "message-2"
+      ]
+    },
+    {
+      "id": "next",
+      "name": "Up next",
+      "notes": "Point to the next lesson.",
+      "elements": [],
+      "props": [
+        "next-card",
+        "thumb",
+        "play",
+        "up-next",
+        "next-title",
+        "next-meta",
+        "next-button",
+        "next-arrow"
+      ]
+    }
+  ],
+  "references": []
+}

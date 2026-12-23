@@ -20,12 +20,14 @@ describe("diagram sources (Phase 19)", () => {
 
   it("reads edges and subgraphs from Mermaid's database", () => {
     const db = {
-      getEdges: () => [{ id: "L_A_B_0", start: "A", end: "B", text: "ignored" }],
+      getEdges: () => [{ id: "L_A_B_0", start: "A", end: "B", text: "yes", stroke: "dotted", length: "ignored" }],
       getSubGraphs: () => [{ id: "S1", nodes: ["A", "B"], title: "ignored" }],
+      getVertices: () => new Map([["A", { id: "A", text: "a", type: "diamond", classes: ["keep"], styles: "ignored" }]]),
     };
     expect(flowchartExtractor.readDb(db)).toEqual({
-      edges: [{ id: "L_A_B_0", start: "A", end: "B" }],
+      edges: [{ id: "L_A_B_0", start: "A", end: "B", text: "yes", stroke: "dotted" }],
       subgraphs: [{ id: "S1", nodes: ["A", "B"] }],
+      nodes: [{ id: "A", text: "a", shape: "diamond", classes: ["keep"] }],
     });
   });
 });

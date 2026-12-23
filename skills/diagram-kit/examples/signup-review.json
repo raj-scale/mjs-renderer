@@ -1,0 +1,123 @@
+{
+  "title": "Most sign-ups never wait for a person.",
+  "nodes": [
+    {
+      "id": "SU",
+      "title": "Sign up",
+      "eyebrow": "START",
+      "sub": "Email and password",
+      "icon": "users",
+      "tone": "indigo",
+      "col": 0
+    },
+    {
+      "id": "VE",
+      "title": "Verify email",
+      "eyebrow": "CHECK",
+      "sub": "One-time link",
+      "icon": "lock",
+      "tone": "indigo",
+      "col": 1
+    },
+    {
+      "id": "RK",
+      "title": "Risk check",
+      "eyebrow": "AUTOMATIC",
+      "sub": "Score in 200 ms",
+      "icon": "shield",
+      "tone": "purple",
+      "col": 2
+    },
+    {
+      "id": "AP",
+      "title": "Approved",
+      "eyebrow": "LOW RISK",
+      "sub": "Instant access",
+      "icon": "flag",
+      "tone": "green",
+      "col": 3,
+      "row": -0.8
+    },
+    {
+      "id": "MR",
+      "title": "Manual review",
+      "eyebrow": "HIGH RISK",
+      "sub": "A person decides",
+      "icon": "search",
+      "tone": "amber",
+      "col": 3,
+      "row": 0.8
+    },
+    {
+      "id": "WL",
+      "title": "Welcome",
+      "eyebrow": "ACTIVE",
+      "sub": "First-run tour",
+      "icon": "sparkle",
+      "tone": "pink",
+      "col": 4,
+      "accent": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "SU",
+      "to": "VE"
+    },
+    {
+      "from": "VE",
+      "to": "RK"
+    },
+    {
+      "from": "RK",
+      "to": "AP",
+      "label": "95%"
+    },
+    {
+      "from": "RK",
+      "to": "MR",
+      "label": "5%"
+    },
+    {
+      "from": "AP",
+      "to": "WL",
+      "type": "accent"
+    },
+    {
+      "from": "MR",
+      "to": "WL"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Sign up and verify",
+      "notes": "A person signs up and proves the email address is theirs.",
+      "nodes": [
+        "SU",
+        "VE"
+      ]
+    },
+    {
+      "name": "The risk check",
+      "notes": "An automatic score decides, in a fraction of a second, how much scrutiny this account needs.",
+      "nodes": [
+        "RK"
+      ]
+    },
+    {
+      "name": "Two outcomes",
+      "notes": "About 95 percent are approved instantly. The few high-risk ones go to a person.",
+      "nodes": [
+        "AP",
+        "MR"
+      ]
+    },
+    {
+      "name": "Welcome",
+      "notes": "Either way the account ends up active, with a short tour of the product.",
+      "nodes": [
+        "WL"
+      ]
+    }
+  ]
+}

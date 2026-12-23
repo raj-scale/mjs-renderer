@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "What is new in flows",
+      "notes": "A tour of what was built, played as a flow. Each section is its own presentation.",
+      "elements": [
+        "n:Start"
+      ]
+    },
+    {
+      "id": "p1",
+      "name": "Flows and page groups",
+      "notes": "First, what a flow is.",
+      "elements": [],
+      "page": {
+        "name": "flow-tour-pages",
+        "effect": "fade",
+        "duration": 1.4
+      }
+    },
+    {
+      "id": "g2",
+      "name": "Ways between pages",
+      "notes": "Three ways to leave a page, and a map of the whole flow.",
+      "elements": [
+        "e:L_Start_Trans_0",
+        "n:Trans"
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Transitions",
+      "notes": "Fade, thumbnail and fly.",
+      "elements": [],
+      "page": {
+        "name": "flow-tour-transitions",
+        "effect": "fade",
+        "duration": 1.4,
+        "out": {
+          "effect": "thumbnail"
+        }
+      }
+    },
+    {
+      "id": "p3",
+      "name": "The flow map",
+      "notes": "The map of the whole flow.",
+      "elements": [],
+      "page": {
+        "name": "flow-tour-map",
+        "effect": "fade",
+        "duration": 1.4,
+        "out": {
+          "effect": "fly"
+        }
+      }
+    },
+    {
+      "id": "g3",
+      "name": "Three.js, where it helps",
+      "notes": "Now the one optional layer that uses Three.js.",
+      "elements": [
+        "e:L_Trans_Three_0",
+        "n:Three"
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Three.js capabilities in use",
+      "notes": "Which Three.js pieces are used, and which were left out.",
+      "elements": [],
+      "page": {
+        "name": "flow-tour-threejs",
+        "effect": "fade",
+        "duration": 1.4
+      }
+    },
+    {
+      "id": "g4",
+      "name": "Wrap-up",
+      "notes": "Everything above works without Three.js except the glow, and the glow can be switched off.",
+      "elements": [
+        "e:L_Three_Wrap_0",
+        "n:Wrap"
+      ]
+    }
+  ],
+  "references": [],
+  "transitionOut": {
+    "effect": "fly"
+  }
+}

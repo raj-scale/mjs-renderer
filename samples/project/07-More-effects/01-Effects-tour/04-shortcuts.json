@@ -1,0 +1,353 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Shortcuts: swap, cover, stagger, path",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "before",
+      "kind": "shape",
+      "form": "rect",
+      "x": 82,
+      "y": 230,
+      "w": 420,
+      "h": 170,
+      "fill": "#7a2e2e",
+      "radius": 20,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "before-t",
+      "kind": "text",
+      "text": "Before: 12 manual steps",
+      "x": 112,
+      "y": 290,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 360,
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "after",
+      "kind": "shape",
+      "form": "rect",
+      "x": 82,
+      "y": 230,
+      "w": 420,
+      "h": 170,
+      "fill": "#1f8a57",
+      "radius": 20,
+      "alt": ""
+    },
+    {
+      "id": "after-t",
+      "kind": "text",
+      "text": "After: 3 steps",
+      "x": 112,
+      "y": 290,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 360
+    },
+    {
+      "id": "ans",
+      "kind": "text",
+      "text": "Answer: 42",
+      "x": 602,
+      "y": 280,
+      "fontSize": 64,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 582,
+      "y": 230,
+      "w": 440,
+      "h": 170,
+      "fill": "#3b4a7a",
+      "radius": 20,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "d1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 82,
+      "y": 490,
+      "w": 60,
+      "h": 60,
+      "fill": "#7ee0b5",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "d2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 162,
+      "y": 490,
+      "w": 60,
+      "h": 60,
+      "fill": "#7ee0b5",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "d3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 242,
+      "y": 490,
+      "w": 60,
+      "h": 60,
+      "fill": "#7ee0b5",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "d4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 322,
+      "y": 490,
+      "w": 60,
+      "h": 60,
+      "fill": "#7ee0b5",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "d5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 402,
+      "y": 490,
+      "w": 60,
+      "h": 60,
+      "fill": "#7ee0b5",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "d-label",
+      "kind": "text",
+      "text": "stagger: one click, five dots in order",
+      "x": 82,
+      "y": 580,
+      "fontSize": 28,
+      "color": "#cdd6f4",
+      "reveal": {
+        "style": "fade",
+        "delay": 1
+      }
+    },
+    {
+      "id": "ball",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 582,
+      "y": 710,
+      "w": 48,
+      "h": 48,
+      "fill": "#ffb547",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "path-label",
+      "kind": "text",
+      "text": "a curved path, not a straight slide",
+      "x": 582,
+      "y": 780,
+      "fontSize": 28,
+      "color": "#cdd6f4",
+      "reveal": {
+        "style": "fade"
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Before",
+      "notes": "The old way: twelve manual steps.",
+      "elements": [],
+      "props": [
+        "before",
+        "before-t"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Swap",
+      "notes": "Swap crossfades one card into another, in the same place. No positions to line up.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-swap-out",
+          "type": "hide",
+          "target": "before",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b2-1-swap-in",
+          "type": "show",
+          "target": "after",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b2-2-swap-out",
+          "type": "hide",
+          "target": "before-t",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b2-2-swap-in",
+          "type": "show",
+          "target": "after-t",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "3",
+      "name": "A hidden answer",
+      "notes": "The answer is behind a panel. Ask the room first.",
+      "elements": [],
+      "props": [
+        "ans",
+        "panel"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Uncover on a click",
+      "notes": "The panel waits for your click, then slides away.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-uncover",
+          "type": "move",
+          "target": "panel",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.7,
+          "trigger": "click",
+          "dx": 500,
+          "to": 0
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "5",
+      "name": "Stagger",
+      "notes": "Five dots arrive in order from a single click.",
+      "elements": [],
+      "props": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d-label"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "A curved path",
+      "notes": "When the route matters, give the move points to pass through. The ball arcs up and over.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b6-3-move",
+          "type": "move",
+          "target": "ball",
+          "timing": "after",
+          "delay": 0.3,
+          "duration": 1.8,
+          "dx": 700,
+          "dy": 0,
+          "via": [
+            [
+              200,
+              -220
+            ],
+            [
+              450,
+              -260
+            ]
+          ]
+        }
+      ],
+      "props": [
+        "ball",
+        "path-label"
+      ]
+    }
+  ],
+  "references": []
+}

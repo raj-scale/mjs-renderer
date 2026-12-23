@@ -1,0 +1,50 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "aws-logo-small.png":
+    description: "The AWS logo with its orange smile"
+    tags: ["amazon", "aws", "cloud", "tech"]
+  "aws-wordmark.png":
+    description: "The aws wordmark with its smile"
+    tags: ["amazon", "aws", "cloud", "tech"]
+  "azure-logo.png":
+    description: "The Azure logo"
+    tags: ["azure", "cloud", "microsoft", "tech"]
+  "colab-logo-orange.png":
+    description: "The orange Google Colab mark"
+    tags: ["colab", "google", "notebook", "tech"]
+  "colab-logo.png":
+    description: "The Google Colab mark"
+    tags: ["colab", "google", "notebook", "tech"]
+  "google-cloud-logo.png":
+    description: "The Google Cloud logo"
+    tags: ["cloud", "gcp", "google", "tech"]
+  "javascript-logo.png":
+    description: "The JS logo on yellow"
+    tags: ["javascript", "js", "language", "tech", "web"]
+  "jax-logo.png":
+    description: "The JAX logo"
+    tags: ["framework", "google", "jax", "tech"]
+  "langchain-parrot-link.png":
+    description: "A parrot and a chain link"
+    tags: ["chain", "framework", "langchain", "tech"]
+  "linux-tux.jpeg":
+    description: "Tux the Linux penguin"
+    tags: ["linux", "os", "penguin", "tech"]
+  "macos-finder.png":
+    description: "The macOS Finder face"
+    tags: ["apple", "finder", "macos", "os", "tech"]
+  "open-in-colab-badge.png":
+    description: "The Open in Colab button"
+    tags: ["badge", "button", "colab", "notebook", "tech"]
+  "python-logo.png":
+    description: "The two-snake Python logo"
+    tags: ["language", "python", "tech"]
+  "pytorch-logo.png":
+    description: "The PyTorch logo"
+    tags: ["framework", "meta", "pytorch", "tech"]
+  "tensorflow-logo.png":
+    description: "The TensorFlow logo"
+    tags: ["framework", "google", "tech", "tensorflow"]
+  "windows-logo.png":
+    description: "The blue Windows logo"
+    tags: ["microsoft", "os", "tech", "windows"]

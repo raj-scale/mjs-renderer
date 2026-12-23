@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 import { useNavigate } from "react-router-dom";
-import { useLibrary } from "../storage/library";
+import { looksLikeProject, useLibrary } from "../storage/library";
 import { Modal } from "./Modal";
 import type { LibraryEntry } from "../storage/repository";
 import { sanitizeSvg } from "../diagram/svg/sanitize";
@@ -12,6 +13,11 @@ const fmt = (t: number) => new Date(t).toLocaleString();
 export function LibraryPage() {
   const { phase, folderName, entries, error, init, chooseFolder, reconnect, refresh } = useLibrary();
   const [creating, setCreating] = useState(false);
+  const [isProject, setIsProject] = useState(false);
+  useEffect(() => {
+    if (phase === "ready" && entries.length === 0) void looksLikeProject().then(setIsProject);
+    else setIsProject(false);
+  }, [phase, entries.length, folderName]);
   const [deleting, setDeleting] = useState<LibraryEntry | null>(null);
   const navigate = useNavigate();
 
@@ -59,9 +65,14 @@ export function LibraryPage() {
             <span className="folder">Folder: <strong>{folderName}</strong></span>
             <button onClick={() => void chooseFolder()}>Change folder…</button>
             <button className="primary" onClick={() => setCreating(true)}>New presentation</button>
+            <ThemeToggle />
           </div>
           {entries.length === 0 ? (
-            <div className="empty">No presentations yet. Create one, or put a <code>.mmd</code> or <code>.svg</code> file in this folder.</div>
+            isProject ? (
+              <div className="empty" data-testid="library-is-project">
+                This folder is a project (it has a <code>project.yaml</code> or numbered section folders), so it opens on the project screen, not here. <a href="#/project">Open the project screen</a>, then choose this folder with "Choose project folder…".
+              </div>
+            ) : <div className="empty">No presentations yet. Create one, or put a <code>.mmd</code> or <code>.svg</code> file in this folder.</div>
           ) : (
             <table>
               <thead>

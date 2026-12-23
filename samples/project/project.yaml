@@ -1,0 +1,8 @@
+# Metadata. The app reads and writes it.
+title: "Sample project"
+description: "Two sections, one presentation of three slides."
+tags: ["sample", "tutorial"]
+images: "images"
+notes: |
+  Choose this folder with "Choose project folder…" to see how a project,
+  its sections and its presentations fit together.

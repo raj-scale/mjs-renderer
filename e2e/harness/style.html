@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>style harness</title></head>
+<body style="margin:0"><div id="out"></div>
+<script type="module">
+import mermaid from "mermaid";
+import { flowchartExtractor } from "/src/diagram/sources.ts";
+import { classify, optionsFromMapping } from "/src/model/style/classify.ts";
+import { loadBundledTheme } from "/src/model/style/themes/index.ts";
+import { applyDiagramStyle, styleInitDirective } from "/src/diagram/style/apply.ts";
+
+mermaid.initialize({ startOnLoad: false, securityLevel: "strict", maxEdges: 2000 });
+let n = 0;
+window.renderStyled = async (src, themeName) => {
+  const { theme } = loadBundledTheme(themeName);
+  const id = "hx" + n++;
+  const d = await mermaid.mermaidAPI.getDiagramFromText(src);
+  const { svg } = await mermaid.render(id, styleInitDirective(theme) + src);
+  const db = flowchartExtractor.readDb(d.db); // after the render, as the app does: the render parses again and the ids must match the SVG
+  const out = document.getElementById("out");
+  out.innerHTML = svg;
+  const el = out.querySelector("svg");
+  el.style.maxWidth = "none"; el.style.width = "1600px"; el.style.height = "auto";
+  const index = flowchartExtractor.buildIndex(el, id, db);
+  for (const [key, { els }] of index.elements) for (const e of els) e.dataset.dpKey = key;
+  const cls = classify(db, optionsFromMapping(theme.mapping));
+  applyDiagramStyle(el, index, cls, theme, { uid: String(n) });
+  return { keys: index.elements.size };
+};
+window.harnessReady = true;
+</script></body></html>

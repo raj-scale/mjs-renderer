@@ -1,5 +1,6 @@
+import { TransitionOutForm } from "./TransitionOutForm";
 import type { DiagramIndex } from "../diagram/elements";
-import { MAX_LABEL, displayName, type ElementKey, type Meta } from "../model/presentation";
+import { MAX_FOOTNOTE, MAX_LABEL, displayName, type ElementKey, type Meta } from "../model/presentation";
 import type { Reconciliation } from "../model/reconcile";
 import type { OrderWarning } from "../model/reveal";
 import { colorOf } from "./colors";
@@ -97,6 +98,19 @@ export function GroupEditor({ meta, index, recon, warnings, labelCovers = false,
             placeholder="What will you say at this step?"
             value={g.notes}
             onChange={(e) => s.editGroup(g.id, { notes: e.target.value })}
+          />
+        </section>
+        <section className="ed-card ed-footnote">
+          <h2 className="ed-h">Footnote</h2>
+          <p className="ed-sub">One line shown at the bottom of the slide at this step. The presenter can switch footnotes off.</p>
+          <input
+            type="text"
+            aria-label={`Footnote for ${displayName(g, i)}`}
+            data-testid="footnote-input"
+            maxLength={MAX_FOOTNOTE}
+            placeholder="A line for the audience to read"
+            value={g.footnote ?? ""}
+            onChange={(e) => s.editGroup(g.id, { footnote: e.target.value })}
           />
         </section>
 
@@ -200,7 +214,7 @@ function PageGroupEditor({ meta, index: i }: { meta: Meta; index: number }) {
         <div className="ed-side">
           <section className="ed-card">
             <h2 className="ed-h">Page</h2>
-            <p className="ed-sub">The presentation shown at this step. The page on screen fades out as it comes in.</p>
+            <p className="ed-sub">The presentation shown at this step. The page on screen goes out as set on that page (Transition out).</p>
             <label className="ed-field">
               Page{" "}
               <select aria-label="Page" value={page.name} onChange={(e) => s.editPage(g.id, { name: e.target.value })}>
@@ -209,9 +223,9 @@ function PageGroupEditor({ meta, index: i }: { meta: Meta; index: number }) {
               </select>
             </label>
             <label className="ed-field">
-              Effect{" "}
+              Transition in{" "}
               <select aria-label="Page effect" value={page.effect} onChange={(e) => s.editPage(g.id, { effect: e.target.value as "fade" })}>
-                <option value="fade">Fade</option>
+                <option value="fade">Fade in</option>
               </select>
             </label>
             <label className="ed-field">
@@ -222,6 +236,8 @@ function PageGroupEditor({ meta, index: i }: { meta: Meta; index: number }) {
                 onChange={(e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) s.editPage(g.id, { duration: v }); }}
               />
             </label>
+            <p className="ed-sub">When the flow moves on from this page, it can fade away, shrink into a thumbnail that you can bring back up while presenting, or the camera can fly to the next page (1.2 seconds unless you set Seconds, which belongs to the page group the flight goes to).</p>
+            <TransitionOutForm what="this page" value={page.out} onChange={(out) => s.editPage(g.id, { out })} />
             <p className="ed-sub">Ignored when the reveal style is Instant.</p>
             {problem && <p className="ed-alert bad" role="alert" data-testid="page-problem">⚠ {describeProblem(problem)}</p>}
           </section>

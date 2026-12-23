@@ -1,6 +1,7 @@
 {
   "formatVersion": 1,
   "diagramType": "flowchart",
+  "style": "polished-light",
   "defaultRevealMode": "animated",
   "props": [
     {

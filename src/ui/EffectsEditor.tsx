@@ -1,5 +1,5 @@
 import type { DiagramIndex } from "../diagram/elements";
-import { EFFECT_TYPES, MAX_EFFECTS_PER_GROUP, MAX_SECONDS, effectProblems, isElementTarget, type Effect, type EffectType, type Prop } from "../model/effects";
+import { BASIC_EFFECT_TYPES, EFFECT_TYPES, MAX_EFFECTS_PER_GROUP, MAX_SECONDS, effectProblems, isElementTarget, type Effect, type EffectType, type Prop } from "../model/effects";
 import { newEffectId, type Meta } from "../model/presentation";
 import { carriesEffects, type Container } from "../model/tree";
 import { describeKey } from "./describe";
@@ -8,8 +8,10 @@ import { penSeconds } from "../model/drawingProp";
 import { propKindWord, propName } from "./propText";
 import { useSetup } from "./useSetup";
 
-const TYPE_LABEL: Record<EffectType, string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing" };
+const TYPE_LABEL: Record<EffectType, string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing", move: "Move", dim: "Dim", undim: "Undim", settext: "Change words", recolor: "Change colour", pulse: "Pulse ring", scale: "Resize", count: "Count up", camera: "Camera", travel: "Travelling packet", rotate: "Rotate", fill: "Fill", strike: "Strike through", blur: "Blur", spotlight: "Spotlight", slide: "Slide in", encircle: "Circle it", stamp: "Stamp", mark: "Mark text" };
 /** What the Effects list adds: fading diagram elements (and props) in and out. How a prop appears is its Reveal style, in the Props tab. */
+/** What a motion effect does, in words (they are written in the template, so they are shown here, not edited). */
+const motionNote = (e: Effect): string => (e.type === "scale" ? `to ${e.scale ?? 1}x` : e.type === "count" ? `${e.from ?? 0} to ${e.to ?? 0}` : e.type === "camera" ? `${e.scale ?? 1}x` : e.type === "move" ? `by ${e.dx ?? 0}, ${e.dy ?? 0}` : e.type === "settext" ? `to "${e.text ?? ""}"` : e.type === "recolor" ? `to ${e.color ?? ""}` : (e.type === "encircle" || e.type === "stamp" || e.type === "mark") ? ((e.to ?? 1) > 0 ? (e.form ?? (e.type === "encircle" ? "ring" : e.type === "stamp" ? "check" : "marker")) : "removed") : e.type === "rotate" ? `to ${e.to ?? 0}°` : e.type === "fill" ? `to ${Math.round((e.to ?? 0) * 100)}%` : e.type === "blur" ? ((e.to ?? 12) > 0 ? `by ${e.to ?? 12}px` : "sharp") : e.type === "strike" ? ((e.to ?? 1) > 0 ? "line through" : "line removed") : e.type === "spotlight" ? ((e.to ?? 0.7) > 0 ? "darkens the rest" : "off") : e.type === "slide" ? `from the ${e.dir ?? "left"}` : e.type === "dim" ? "to 35%" : e.type === "undim" ? "to full strength" : e.type === "travel" ? "keeps running" : "");
 const ADD_TYPES = ["show", "hide"] as const;
 const propLabel = (p: Prop) => `${propKindWord(p)}: ${propName(p)}`;
 
@@ -76,13 +78,14 @@ export function EffectsEditor({ meta, node: group, index, onPlay, onPreviewProp 
           return (
             <li key={e.id} data-testid={`effect-${i}`}>
               <select aria-label={`Effect ${i + 1} type`} value={e.type} onChange={(ev) => s.patchEffect(group.id, e.id, { type: ev.target.value as EffectType })}>
-                {EFFECT_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
+                {EFFECT_TYPES.filter((t) => (BASIC_EFFECT_TYPES as readonly string[]).includes(t) || t === e.type).map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
               </select>
               <select aria-label={`Effect ${i + 1} target`} value={e.target} onChange={(ev) => s.patchEffect(group.id, e.id, { target: ev.target.value })}>
                 {!props.some((p) => p.id === e.target) && <option value={e.target}>{targetLabel(e.target)}</option>}
                 {props.map((p) => <option key={p.id} value={p.id}>{propLabel(p)}</option>)}
               </select>
               <button className="small" disabled={!selectedEl} title="Use the diagram element that is selected on the canvas" aria-label={`Effect ${i + 1} use selected element`} onClick={() => selectedEl && s.patchEffect(group.id, e.id, { target: selectedEl })}>Use selected element</button>
+              {motionNote(e) && <span className="hint" data-testid={`effect-${i}-motion`}>{motionNote(e)}</span>}
               <select aria-label={`Effect ${i + 1} timing`} value={e.timing} onChange={(ev) => s.patchEffect(group.id, e.id, { timing: ev.target.value as Effect["timing"] })}>
                 <option value="with">with the group</option>
                 <option value="after">after the group</option>

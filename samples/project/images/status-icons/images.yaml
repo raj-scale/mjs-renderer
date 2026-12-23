@@ -1,0 +1,35 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "alert-red-disc.png":
+    description: "A white exclamation mark on a red disc"
+    tags: ["alert", "error", "icon", "important"]
+  "check-circle-green.png":
+    description: "A green check mark in a ring"
+    tags: ["approved", "check", "done", "icon", "success"]
+  "check-mark-green.png":
+    description: "A bright green check mark"
+    tags: ["check", "done", "icon", "tick", "yes"]
+  "check-mark-olive.png":
+    description: "A bold olive-green check mark"
+    tags: ["check", "done", "icon", "tick", "yes"]
+  "feedback-thumbs-row.jpeg":
+    description: "A green thumbs-up, a yellow neutral hand and a red thumbs-down in a row"
+    tags: ["feedback", "icon", "rating", "thumbs"]
+  "neutral-yellow-ring.png":
+    description: "A yellow sideways hand in a ring"
+    tags: ["feedback", "icon", "neutral", "so-so"]
+  "prohibited-red.png":
+    description: "A red circle with a slash"
+    tags: ["allowed", "forbidden", "icon", "not", "prohibited", "stop"]
+  "thumbs-down-red-ring.png":
+    description: "A red thumbs-down in a ring"
+    tags: ["bad", "dislike", "down", "icon", "reject", "thumbs"]
+  "thumbs-up-green-disc.png":
+    description: "A green thumbs-up in a green ring"
+    tags: ["approve", "good", "icon", "like", "thumbs", "up"]
+  "thumbs-up-green-ring.png":
+    description: "A green thumbs-up in a thin ring"
+    tags: ["approve", "good", "icon", "like", "thumbs", "up"]
+  "warning-triangle-yellow.png":
+    description: "A yellow triangle with an exclamation mark"
+    tags: ["alert", "caution", "icon", "warning"]

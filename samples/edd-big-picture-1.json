@@ -1,0 +1,353 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "EDD case file: the final-sale lamp",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22,
+      "color": "#7c3aed",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.5
+      }
+    },
+    {
+      "id": "phone1",
+      "kind": "image",
+      "asset": "phone.png",
+      "alt": "A ringing phone",
+      "x": -48,
+      "y": -19,
+      "w": 170,
+      "h": 170,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "lamp2",
+      "kind": "image",
+      "asset": "lamp.png",
+      "alt": "A lamp with a final sale tag",
+      "x": 326,
+      "y": -19,
+      "w": 170,
+      "h": 170,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "chat4",
+      "kind": "image",
+      "asset": "chat.png",
+      "alt": "Chat bubbles with a tick",
+      "x": 326,
+      "y": 144,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "trace6",
+      "kind": "image",
+      "asset": "trace.png",
+      "alt": "Magnifier over a trace with a red cross",
+      "x": -38,
+      "y": 303,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gauge8",
+      "kind": "image",
+      "asset": "gauge.png",
+      "alt": "A gauge reading 90 percent",
+      "x": 326,
+      "y": 462,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gate10",
+      "kind": "image",
+      "asset": "gate.png",
+      "alt": "Bars against a 90 line",
+      "x": -38,
+      "y": 610,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "branch12",
+      "kind": "image",
+      "asset": "branch.png",
+      "alt": "Version branches v1 to v12",
+      "x": 326,
+      "y": 726,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "exam14",
+      "kind": "image",
+      "asset": "exam.png",
+      "alt": "An exam paper behind a lock",
+      "x": -96,
+      "y": 832,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "held16",
+      "kind": "image",
+      "asset": "held.png",
+      "alt": "A red HELD stamp",
+      "x": 214,
+      "y": 1391,
+      "w": 170,
+      "h": 170,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "t17",
+      "kind": "text",
+      "text": "73% is under 90%",
+      "x": 397,
+      "y": 1308,
+      "fontSize": 26,
+      "color": "#dc2626",
+      "bold": true,
+      "reveal": {
+        "style": "type",
+        "delay": 0.35,
+        "duration": 1.2
+      }
+    },
+    {
+      "id": "loop19",
+      "kind": "image",
+      "asset": "loop.png",
+      "alt": "A loop of arrows labelled v13",
+      "x": 347,
+      "y": 976,
+      "w": 170,
+      "h": 170,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "ready21",
+      "kind": "image",
+      "asset": "ready.png",
+      "alt": "A green READY stamp",
+      "x": 12,
+      "y": 1349,
+      "w": 170,
+      "h": 170,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "rocket22",
+      "kind": "image",
+      "asset": "rocket.png",
+      "alt": "A rocket",
+      "x": -164,
+      "y": 1226,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g3",
+      "name": "Chapter 1: The call comes in",
+      "notes": "Every case starts with a person, not a model. Acme's experts listen to real support calls and label them. In this one a customer wants to send back a lamp that was bought as final sale. The experts' verdict: not eligible. That label is the ground truth, the one thing the whole investigation will be measured against.",
+      "elements": [
+        "n:Call"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "phone1",
+        "lamp2"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Chapter 2: The evidence locker",
+      "notes": "The call is rewritten as the chat the shopper would really type, with rules a check can verify: must search the returns policy, must say not eligible, must not approve. This is golden v1.2, 111 chats, 30 for dev and 81 held-out, each one a small test case with a verdict attached.",
+      "elements": [
+        "e:L_Call_Golden_0",
+        "n:Golden"
+      ],
+      "color": "#ca8a04",
+      "props": [
+        "chat4"
+      ]
+    },
+    {
+      "id": "g7",
+      "name": "Chapter 3: The crime scene",
+      "notes": "Now a person reads the bot's reply with the history it had and the tools it called. Version v1-baseline approves the return, and the trace shows it never opened the policy: it answered from memory. This is one of nine planted failures, and you found it with evidence, not a hunch.",
+      "elements": [
+        "e:L_Golden_Run_0",
+        "n:Run"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "trace6"
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "Chapter 4: Build the instruments",
+      "notes": "Choose metrics from what you saw. policy_searched is a code check: did the agent search the policy before deciding? policy_compliance needs reading, so an LLM judge grades it, and that judge is itself measured against people first. Every grader is measured before it is trusted.",
+      "elements": [
+        "e:L_Run_Metric_0",
+        "n:Metric"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "gauge8"
+      ]
+    },
+    {
+      "id": "g11",
+      "name": "Chapter 5: Swear an oath",
+      "notes": "Before any score is seen, agree the bar: 90 percent for policy_compliance, faithfulness, policy_searched and unnecessary_escalation, 80 percent for missed_escalation. A threshold chosen after looking at a score is only a target, set just below it.",
+      "elements": [
+        "e:L_Metric_Gate_0",
+        "n:Gate"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "gate10"
+      ]
+    },
+    {
+      "id": "g13",
+      "name": "Chapter 6: One suspect at a time",
+      "notes": "Change one thing and save it as a new component version and a new bot version. Nothing is edited in place, so every result traces back to exactly what produced it, and the new version can be compared with its parent knowing what changed.",
+      "elements": [
+        "e:L_Gate_Fix_0",
+        "n:Fix"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "branch12"
+      ]
+    },
+    {
+      "id": "g15",
+      "name": "Chapter 7: The exam",
+      "notes": "One button runs the bot on the held-out chats once, applies the code checks, then the calibrated judges, and reads the release gate. Held-out is the exam: nobody tunes on it, because every look leaks a little.",
+      "elements": [
+        "e:L_Fix_Eval_0",
+        "n:Eval",
+        "e:L_Eval_Verdict_0",
+        "n:Verdict"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "exam14"
+      ]
+    },
+    {
+      "id": "g18",
+      "name": "Chapter 8: Verdict, Held",
+      "notes": "v12 passes the three code gates but is Held on the two judge gates: policy_compliance 90 of 124 is 73 percent, faithfulness 286 of 346 is 83 percent, each against 90. One weak critical behavior holds the release whatever the average says.",
+      "elements": [
+        "e:L_Verdict_Held_0",
+        "n:Held"
+      ],
+      "color": "#dc2626",
+      "props": [
+        "held16",
+        "t17"
+      ]
+    },
+    {
+      "id": "g20",
+      "name": "Chapter 9: Back to the scene",
+      "notes": "Do not lower the threshold. Read the judges' failures: the agents work out dates themselves and get them wrong, and an order named earlier is forgotten by the next turn. Both are fixed in code, in the next version, and the loop runs again. After three Held verdicts the page advises refreshing the held-out chats instead.",
+      "elements": [
+        "e:L_Held_Fix_0"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "loop19"
+      ]
+    },
+    {
+      "id": "g23",
+      "name": "Chapter 10: Case closed",
+      "notes": "Only when every gate passes on chats nobody tuned on does the verdict read Ready, saved and never edited. A release is a decision made against a standard agreed in advance, not a feeling.",
+      "elements": [
+        "e:L_Verdict_Ready_0",
+        "n:Ready"
+      ],
+      "color": "#16a34a",
+      "props": [
+        "ready21",
+        "rocket22"
+      ]
+    }
+  ],
+  "references": []
+}

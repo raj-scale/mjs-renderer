@@ -1,4 +1,4 @@
-import { MetaSchema, sameName, validateName, emptyMeta, emptySvgMeta, sourceKind, type Meta, type Presentation, type SourceKind } from "../model/presentation";
+import { MetaSchema, migrateMeta, sameName, validateName, emptyMeta, emptySvgMeta, sourceKind, type Meta, type Presentation, type SourceKind } from "../model/presentation";
 import { assetsFolder, checkAsset, mimeOf } from "./assets";
 import { LibraryError, type LibraryEntry, type LibraryRepository, type Loaded } from "./repository";
 
@@ -34,13 +34,18 @@ const ambiguous = (f: Found) => !!(f.mmd && f.svg);
 const ambiguousMessage = (f: Found) => `Both ${f.mmd} and ${f.svg} exist. Keep one of them.`;
 
 export class FsRepository implements LibraryRepository {
-  constructor(private dir: DirLike) {}
+  /** `reserved` are file names that belong to the folder, not to a slide (a project's `presentation.json`). */
+  constructor(private dir: DirLike, private opts: { reserved?: readonly string[] } = {}) {}
+
+  private isReserved(file: string) {
+    return !!this.opts.reserved?.some((r) => r.toLowerCase() === file.toLowerCase());
+  }
 
   /** Groups directory files into presentations by base name, case-insensitively. */
   private async scan(): Promise<Map<string, Found>> {
     const found = new Map<string, Found>();
     for await (const e of this.dir.values()) {
-      if (e.kind !== "file") continue;
+      if (e.kind !== "file" || this.isReserved(e.name)) continue;
       const ext = [MMD, SVG, JSON_EXT].find((x) => e.name.endsWith(x)) ?? null;
       if (!ext) continue;
       const base = e.name.slice(0, -ext.length);
@@ -65,7 +70,7 @@ export class FsRepository implements LibraryRepository {
   }
 
   private parseMeta(text: string): Meta {
-    return MetaSchema.parse(JSON.parse(text));
+    return MetaSchema.parse(migrateMeta(JSON.parse(text)));
   }
 
   async list(): Promise<LibraryEntry[]> {
@@ -98,7 +103,7 @@ export class FsRepository implements LibraryRepository {
       if (!json) out.push({ name: f.name, source: diagram.kind, status: "no-metadata", message: "No groups yet.", groupCount: 0, lastModified });
       else if (jsonError) out.push({ name: f.name, source: diagram.kind, status: "unreadable", message: jsonError, groupCount: 0, lastModified });
       else if (mismatch) out.push({ name: f.name, source: diagram.kind, status: "unreadable", message: mismatch, groupCount: 0, lastModified });
-      else out.push({ name: f.name, source: diagram.kind, status: "ok", groupCount: meta!.groups.length, lastModified });
+      else out.push({ name: f.name, source: diagram.kind, status: "ok", groupCount: meta!.groups.length, ...(meta!.tags?.length ? { tags: meta!.tags } : {}), lastModified });
     }
     return out.sort((a, b) => b.lastModified - a.lastModified || a.name.localeCompare(b.name));
   }
@@ -140,6 +145,7 @@ export class FsRepository implements LibraryRepository {
   async create(p: Presentation) {
     const bad = validateName(p.name);
     if (bad) throw new LibraryError("name-invalid", bad);
+    if (this.isReserved(`${p.name}.json`)) throw new LibraryError("name-invalid", `"${p.name}" is used by the folder itself. Choose another name.`);
     const existing = (await this.scan()).get(p.name.toLowerCase());
     if (existing && sameName(existing.name, p.name)) throw new LibraryError("name-taken", `"${existing.name}" already exists.`);
     return this.write(p);

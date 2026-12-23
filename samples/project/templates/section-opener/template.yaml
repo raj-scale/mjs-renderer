@@ -1,0 +1,207 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Section opener"
+"type": "title"
+"description": "A modern dark opener: a large white title and subtitle on the left, and a panel on the right listing up to four numbered topics. Each topic is one step."
+"when_to_use":
+  - "Opening a section of a longer talk and saying what it covers"
+  - "An agenda with up to four numbered topics"
+  - "Any slide that needs a bold title, a one-line description and a short outline"
+"tags": ["section", "opener", "agenda", "title", "outline", "modern"]
+"canvas":
+  "width": 1280
+  "height": 720
+  "background": "#0f172a"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 200
+    "w": 72
+    "h": 8
+    "fill": "#818cf8"
+    "radius": 4
+  "title":
+    "kind": "text"
+    "x": 64
+    "y": 236
+    "text": "Section title"
+    "fontSize": 64
+    "color": "#ffffff"
+    "bold": true
+    "w": 640
+  "subtitle":
+    "kind": "text"
+    "x": 64
+    "y": 420
+    "text": "A line about what this section covers"
+    "fontSize": 26
+    "color": "#94a3b8"
+    "w": 600
+  "icon-tile":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 72
+    "w": 96
+    "h": 96
+    "fill": "#1e293b"
+    "radius": 28
+  "picture":
+    "kind": "image"
+    "x": 86
+    "y": 94
+    "w": 52
+    "h": 45
+    "asset": "robot.png"
+    "alt": "Picture"
+  "panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 760
+    "y": 88
+    "w": 456
+    "h": 544
+    "fill": "#1e293b"
+    "radius": 32
+  "mark1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 796
+    "y": 140
+    "w": 56
+    "h": 56
+    "fill": "#4f46e5"
+  "num1":
+    "kind": "text"
+    "x": 796
+    "y": 153
+    "text": "1"
+    "fontSize": 28
+    "color": "#ffffff"
+    "bold": true
+    "w": 56
+    "align": "center"
+  "item1":
+    "kind": "text"
+    "x": 876
+    "y": 152
+    "text": "First topic"
+    "fontSize": 30
+    "color": "#e2e8f0"
+    "w": 310
+  "mark2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 796
+    "y": 256
+    "w": 56
+    "h": 56
+    "fill": "#4f46e5"
+  "num2":
+    "kind": "text"
+    "x": 796
+    "y": 269
+    "text": "2"
+    "fontSize": 28
+    "color": "#ffffff"
+    "bold": true
+    "w": 56
+    "align": "center"
+  "item2":
+    "kind": "text"
+    "x": 876
+    "y": 268
+    "text": "Second topic"
+    "fontSize": 30
+    "color": "#e2e8f0"
+    "w": 310
+  "mark3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 796
+    "y": 372
+    "w": 56
+    "h": 56
+    "fill": "#4f46e5"
+  "num3":
+    "kind": "text"
+    "x": 796
+    "y": 385
+    "text": "3"
+    "fontSize": 28
+    "color": "#ffffff"
+    "bold": true
+    "w": 56
+    "align": "center"
+  "item3":
+    "kind": "text"
+    "x": 876
+    "y": 384
+    "text": "Third topic"
+    "fontSize": 30
+    "color": "#e2e8f0"
+    "w": 310
+  "mark4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 796
+    "y": 488
+    "w": 56
+    "h": 56
+    "fill": "#4f46e5"
+  "num4":
+    "kind": "text"
+    "x": 796
+    "y": 501
+    "text": "4"
+    "fontSize": 28
+    "color": "#ffffff"
+    "bold": true
+    "w": 56
+    "align": "center"
+  "item4":
+    "kind": "text"
+    "x": 876
+    "y": 500
+    "text": "Fourth topic"
+    "fontSize": 30
+    "color": "#e2e8f0"
+    "w": 310
+groups:
+  "intro":
+    "name": "Section"
+    "notes": "Introduce the section."
+    "elements": ["accent", "title", "subtitle", "icon-tile", "picture", "panel"]
+  "item1":
+    "name": "Topic 1"
+    "notes": "Say a word about topic 1."
+    "elements": ["mark1", "num1", "item1"]
+  "item2":
+    "name": "Topic 2"
+    "notes": "Say a word about topic 2."
+    "elements": ["mark2", "num2", "item2"]
+  "item3":
+    "name": "Topic 3"
+    "notes": "Say a word about topic 3."
+    "elements": ["mark3", "num3", "item3"]
+  "item4":
+    "name": "Topic 4"
+    "notes": "Say a word about topic 4."
+    "elements": ["mark4", "num4", "item4"]
+extend:
+  "item":
+    "label": "Add an item"
+    "unit": ["mark4", "num4", "item4"]
+    "axis": "y"
+    "pitch": 116
+    "count": 4
+    "max": 6
+    "layout": "fit"
+    "span": [168, 516]
+    "family": ["mark1", "num1", "item1", "mark2", "num2", "item2", "mark3", "num3", "item3", "mark4", "num4", "item4"]
+    "text":
+      "item4": "Another topic"
+    "renumber": ["num4"]
+    "step_name": "Topic {n}"
+    "step_notes": "Introduce topic {n}."

@@ -1,0 +1,131 @@
+{
+  "title": "Publish once, many listen.",
+  "nodes": [
+    {
+      "id": "PR",
+      "title": "Order service",
+      "eyebrow": "PRODUCER",
+      "sub": "Emits order.placed",
+      "icon": "folder",
+      "tone": "indigo",
+      "col": 0
+    },
+    {
+      "id": "BUS",
+      "kind": "hub",
+      "title": "Event bus",
+      "eyebrow": "BROKER",
+      "icon": "layers",
+      "chips": [
+        "order.placed",
+        "payment.done",
+        "retry",
+        "dead letter"
+      ],
+      "col": 1
+    },
+    {
+      "id": "IN",
+      "title": "Inventory",
+      "eyebrow": "CONSUMER",
+      "sub": "Reserves stock",
+      "icon": "database",
+      "tone": "green",
+      "col": 2,
+      "row": -1
+    },
+    {
+      "id": "EM",
+      "title": "Email",
+      "eyebrow": "CONSUMER",
+      "sub": "Sends receipt",
+      "icon": "download",
+      "tone": "green",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "AN",
+      "title": "Analytics",
+      "eyebrow": "CONSUMER",
+      "sub": "Counts revenue",
+      "icon": "chart",
+      "tone": "green",
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "AR",
+      "title": "Archive",
+      "eyebrow": "STORAGE",
+      "sub": "Replay any day",
+      "icon": "database",
+      "tone": "amber",
+      "col": 3,
+      "accent": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "PR",
+      "to": "BUS",
+      "type": "accent"
+    },
+    {
+      "from": "BUS",
+      "to": "IN"
+    },
+    {
+      "from": "BUS",
+      "to": "EM"
+    },
+    {
+      "from": "BUS",
+      "to": "AN"
+    },
+    {
+      "from": "IN",
+      "to": "AR"
+    },
+    {
+      "from": "EM",
+      "to": "AR"
+    },
+    {
+      "from": "AN",
+      "to": "AR"
+    }
+  ],
+  "steps": [
+    {
+      "name": "One producer",
+      "notes": "The order service announces what happened, once, and does not know who is listening.",
+      "nodes": [
+        "PR"
+      ]
+    },
+    {
+      "name": "The bus",
+      "notes": "The event bus holds the event and delivers it, with retries and a dead-letter queue for the failures.",
+      "nodes": [
+        "BUS"
+      ]
+    },
+    {
+      "name": "Many consumers",
+      "notes": "Inventory, email and analytics each react on their own. Adding a fourth needs no change to the producer.",
+      "nodes": [
+        "IN",
+        "EM",
+        "AN"
+      ]
+    },
+    {
+      "name": "The archive",
+      "notes": "Everything is also kept, so any day can be replayed to rebuild a consumer.",
+      "nodes": [
+        "AR"
+      ]
+    }
+  ]
+}

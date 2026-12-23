@@ -1,0 +1,260 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Marks: judge the answers live",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "q",
+      "kind": "text",
+      "text": "Which statements are true?",
+      "x": 82,
+      "y": 200,
+      "fontSize": 44,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "r1",
+      "kind": "text",
+      "text": "A   The capital of France is Paris",
+      "x": 102,
+      "y": 320,
+      "fontSize": 40,
+      "color": "#e6ebff",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.25
+      }
+    },
+    {
+      "id": "r2",
+      "kind": "text",
+      "text": "B   The Sun orbits the Earth",
+      "x": 102,
+      "y": 430,
+      "fontSize": 40,
+      "color": "#e6ebff",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.5
+      }
+    },
+    {
+      "id": "r3",
+      "kind": "text",
+      "text": "C   Water boils at 100 degrees Celsius at sea level",
+      "x": 102,
+      "y": 540,
+      "fontSize": 40,
+      "color": "#e6ebff",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.75
+      }
+    },
+    {
+      "id": "r4",
+      "kind": "text",
+      "text": "D   Mermaid is a drawing format",
+      "x": 102,
+      "y": 650,
+      "fontSize": 40,
+      "color": "#e6ebff",
+      "reveal": {
+        "style": "fade",
+        "delay": 1
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Four statements",
+      "notes": "A quiz. Four statements, and the room decides.",
+      "elements": [],
+      "props": [
+        "q",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Marker",
+      "notes": "A marker behind the words picks out the one we start with.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-mark",
+          "type": "mark",
+          "target": "r1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.7,
+          "to": 1,
+          "form": "marker"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "3",
+      "name": "Check",
+      "notes": "The room says true. A check is stamped on the corner.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-stamp",
+          "type": "stamp",
+          "target": "r1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4,
+          "to": 1,
+          "form": "check"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "4",
+      "name": "Cross and strike",
+      "notes": "This one is wrong: a cross, and a line through it.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-stamp",
+          "type": "stamp",
+          "target": "r2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4,
+          "to": 1,
+          "form": "cross"
+        },
+        {
+          "id": "b4-2-strike",
+          "type": "strike",
+          "target": "r2",
+          "timing": "with",
+          "delay": 0.3,
+          "duration": 0.5,
+          "to": 1
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "5",
+      "name": "Encircle",
+      "notes": "Encircle points at one item among many. This one needs a closer look.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-encircle",
+          "type": "encircle",
+          "target": "r3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.7,
+          "to": 1,
+          "form": "box"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "6",
+      "name": "Underline a term",
+      "notes": "Underline the key term, then pass the verdict.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b6-1-mark",
+          "type": "mark",
+          "target": "r4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.7,
+          "to": 1,
+          "form": "underline"
+        },
+        {
+          "id": "b6-2-stamp",
+          "type": "stamp",
+          "target": "r4",
+          "timing": "with",
+          "delay": 0.5,
+          "duration": 0.4,
+          "to": 1,
+          "form": "cross"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "7",
+      "name": "Clear the marks",
+      "notes": "Marks stay until you take them away. Remove the first two, and the box.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b7-1-mark",
+          "type": "mark",
+          "target": "r1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.7,
+          "to": 0
+        },
+        {
+          "id": "b7-2-stamp",
+          "type": "stamp",
+          "target": "r1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4,
+          "to": 0
+        },
+        {
+          "id": "b7-3-encircle",
+          "type": "encircle",
+          "target": "r3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.7,
+          "to": 0
+        }
+      ],
+      "props": []
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,71 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "user.svg":
+    description: "A person, head and shoulders"
+    tags: ["user", "person", "customer", "account", "icon", "light-background"]
+  "users.svg":
+    description: "Two people side by side"
+    tags: ["users", "team", "group", "people", "icon", "light-background"]
+  "database.svg":
+    description: "A database cylinder"
+    tags: ["database", "storage", "data", "icon", "light-background"]
+  "server.svg":
+    description: "A rack server with two status lights"
+    tags: ["server", "compute", "infrastructure", "host", "icon", "light-background"]
+  "cloud.svg":
+    description: "A cloud"
+    tags: ["cloud", "hosting", "saas", "internet", "icon", "light-background"]
+  "gear.svg":
+    description: "A settings gear"
+    tags: ["gear", "settings", "configuration", "process", "icon", "light-background"]
+  "document.svg":
+    description: "A page of text"
+    tags: ["document", "file", "report", "page", "icon", "light-background"]
+  "folder.svg":
+    description: "A folder"
+    tags: ["folder", "directory", "files", "collection", "icon", "light-background"]
+  "chart.svg":
+    description: "A bar chart"
+    tags: ["chart", "analytics", "metrics", "report", "icon", "light-background"]
+  "lock.svg":
+    description: "A closed padlock"
+    tags: ["lock", "security", "private", "secure", "icon", "light-background"]
+  "shield.svg":
+    description: "A shield with a check mark"
+    tags: ["shield", "protection", "security", "compliance", "icon", "light-background"]
+  "mail.svg":
+    description: "A closed envelope"
+    tags: ["mail", "email", "message", "notification", "icon", "light-background"]
+  "bell.svg":
+    description: "A notification bell"
+    tags: ["bell", "alert", "notification", "reminder", "icon", "light-background"]
+  "search.svg":
+    description: "A magnifying glass"
+    tags: ["search", "find", "lookup", "discover", "icon", "light-background"]
+  "check-circle.svg":
+    description: "A circle with a check mark"
+    tags: ["check", "done", "success", "approved", "icon", "light-background"]
+  "warning.svg":
+    description: "A warning triangle"
+    tags: ["warning", "alert", "risk", "caution", "icon", "light-background"]
+  "globe.svg":
+    description: "A globe with meridians"
+    tags: ["globe", "world", "web", "international", "icon", "light-background"]
+  "clock.svg":
+    description: "A clock"
+    tags: ["clock", "time", "schedule", "duration", "icon", "light-background"]
+  "link.svg":
+    description: "Two linked chain links"
+    tags: ["link", "connection", "integration", "url", "icon", "light-background"]
+  "lightbulb.svg":
+    description: "A light bulb"
+    tags: ["idea", "lightbulb", "insight", "innovation", "icon", "light-background"]
+  "cart.svg":
+    description: "A shopping cart"
+    tags: ["cart", "shop", "order", "checkout", "icon", "light-background"]
+  "truck.svg":
+    description: "A delivery truck"
+    tags: ["truck", "delivery", "shipping", "logistics", "icon", "light-background"]
+  "arrow-right.svg":
+    description: "A right arrow"
+    tags: ["arrow", "next", "flow", "direction", "icon", "light-background"]

@@ -1,0 +1,17 @@
+flowchart TD
+    Glow[Glow: the one place Three.js is used] --> Lazy[Loaded on demand as its own 139 KB gzipped chunk]
+    Lazy --> Ren[WebGLRenderer: a transparent canvas over the page]
+    Ren --> Cam[PerspectiveCamera matched to the CSS camera]
+    Cam --> Line[Line2, LineGeometry, LineMaterial: a halo under a bright core]
+    Line --> Pulse[CircleGeometry pulses travelling along connectors]
+    Pulse --> Ring[RingGeometry entry ring where the new page lands]
+    Ring --> Fb[No WebGL: the glow is skipped, nothing breaks]
+    Glow --> SVGL[SVGLoader]
+    Glow --> CSS3D[CSS3DRenderer]
+    Glow --> Bloom[UnrealBloomPass]
+
+    classDef three fill:#ede9fe,stroke:#6d28d9,color:#2e1065,stroke-width:3px
+    classDef notused fill:#f3f4f6,stroke:#9ca3af,color:#4b5563,stroke-dasharray:4 3
+
+    class Glow,Lazy,Ren,Cam,Line,Pulse,Ring three
+    class SVGL,CSS3D,Bloom,Fb notused

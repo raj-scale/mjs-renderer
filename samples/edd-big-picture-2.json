@@ -1,0 +1,383 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The EDD tower: seven floors, one elevator",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22,
+      "color": "#7c3aed",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.5
+      }
+    },
+    {
+      "id": "pin-layers",
+      "kind": "image",
+      "asset": "layers.png",
+      "alt": "layers",
+      "x": 0,
+      "y": 0,
+      "w": 200,
+      "h": 200,
+      "pin": {
+        "corner": "tr",
+        "inset": 1.5,
+        "size": 5
+      }
+    },
+    {
+      "id": "pencil1",
+      "kind": "image",
+      "asset": "pencil.png",
+      "alt": "pencil",
+      "x": 248,
+      "y": 55,
+      "w": 190,
+      "h": 190,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "people2",
+      "kind": "image",
+      "asset": "people.png",
+      "alt": "people",
+      "x": -154,
+      "y": 75,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "convert4",
+      "kind": "image",
+      "asset": "convert.png",
+      "alt": "convert",
+      "x": 248,
+      "y": 391,
+      "w": 190,
+      "h": 190,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "chat5",
+      "kind": "image",
+      "asset": "chat.png",
+      "alt": "chat",
+      "x": -154,
+      "y": 411,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "trace7",
+      "kind": "image",
+      "asset": "trace.png",
+      "alt": "trace",
+      "x": 293,
+      "y": 700,
+      "w": 190,
+      "h": 190,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "loop8",
+      "kind": "image",
+      "asset": "loop.png",
+      "alt": "loop",
+      "x": -154,
+      "y": 720,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "db10",
+      "kind": "image",
+      "asset": "db.png",
+      "alt": "db",
+      "x": 308,
+      "y": 998,
+      "w": 190,
+      "h": 190,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gauge11",
+      "kind": "image",
+      "asset": "gauge.png",
+      "alt": "gauge",
+      "x": -94,
+      "y": 1018,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "code13",
+      "kind": "image",
+      "asset": "code.png",
+      "alt": "code",
+      "x": 251,
+      "y": 1358,
+      "w": 190,
+      "h": 190,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gate14",
+      "kind": "image",
+      "asset": "gate.png",
+      "alt": "gate",
+      "x": -158,
+      "y": 1378,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "scales16",
+      "kind": "image",
+      "asset": "scales.png",
+      "alt": "scales",
+      "x": 248,
+      "y": 1753,
+      "w": 190,
+      "h": 190,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "robot17",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "robot",
+      "x": -154,
+      "y": 1773,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "trophy19",
+      "kind": "image",
+      "asset": "trophy.png",
+      "alt": "trophy",
+      "x": 257,
+      "y": 2131,
+      "w": 190,
+      "h": 190,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "shield20",
+      "kind": "image",
+      "asset": "shield.png",
+      "alt": "shield",
+      "x": -164,
+      "y": 2151,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0.3
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g3",
+      "name": "Floor 1: Annotate",
+      "notes": "Tip: set View to Depth (3D layers) on the control screen and tick Packets, and this tower becomes seven layers you ride through, with dots carrying each handoff. Floor 1: people label real phone calls, an LLM is calibrated against them, and the reviewed result is golden v1.",
+      "elements": [
+        "s:Annotate",
+        "n:A1",
+        "n:A2",
+        "n:A3",
+        "e:L_A1_A2_0",
+        "e:L_A2_A3_0"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "pencil1",
+        "people2"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "Floor 2: Voice to Chat",
+      "notes": "Handed up: golden v1. The calls are rewritten as chats with should and should-not rules, the gaps the calls never covered are added on purpose, and out comes golden v1.2: 111 chats, 30 dev and 81 held-out.",
+      "elements": [
+        "s:VoiceToChat",
+        "n:V1",
+        "n:V2",
+        "n:V3",
+        "e:L_V1_V2_0",
+        "e:L_V2_V3_0",
+        "e:L_A3_V1_0"
+      ],
+      "color": "#db2777",
+      "props": [
+        "convert4",
+        "chat5"
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "Floor 3: Development",
+      "notes": "Handed up: the chats. Run a few, read every reply with its trace, rate it, name the failure and the component to blame, change one thing and run again. Nothing is scored; people judge. This is error analysis, and everything above comes from it.",
+      "elements": [
+        "s:Development",
+        "n:D1",
+        "n:D2",
+        "e:L_D1_D2_0",
+        "e:L_V3_D1_0"
+      ],
+      "color": "#dc2626",
+      "props": [
+        "trace7",
+        "loop8"
+      ]
+    },
+    {
+      "id": "g12",
+      "name": "Floor 4: Evals RAG",
+      "notes": "Several planted failures start in the search, so test the search on its own, with no answer model: labelled queries, five retrieval metrics, then a scored run per search version. Fast and cheap, and it says whether to fix the search or the agent.",
+      "elements": [
+        "s:Rag",
+        "n:R1",
+        "n:R2",
+        "n:R3",
+        "e:L_R1_R2_0",
+        "e:L_R2_R3_0",
+        "e:L_D2_R1_0"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "db10",
+        "gauge11"
+      ]
+    },
+    {
+      "id": "g15",
+      "name": "Floor 5: Evals Code",
+      "notes": "Handed up: the failures from Floor 3 (the dotted link) and a tuned search. Choose few metrics from evidence, agree the release gate before any run, let the bot answer once and save it, then score the saved run with code: instant, free, the same every time.",
+      "elements": [
+        "s:Code",
+        "n:C1",
+        "n:C2",
+        "n:C3",
+        "n:C4",
+        "e:L_C1_C2_0",
+        "e:L_C2_C3_0",
+        "e:L_C3_C4_0",
+        "e:L_R3_C1_0",
+        "e:L_D1_C1_0"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "code13",
+        "gate14"
+      ]
+    },
+    {
+      "id": "g18",
+      "name": "Floor 6: Evals Judges",
+      "notes": "Some failures only show when you read the reply. An LLM judge can, but a judge is a model that can be wrong. So write its rubric, agree how good it must be, measure it against people's ratings, and only then let it score the saved runs.",
+      "elements": [
+        "s:Judges",
+        "n:J1",
+        "n:J2",
+        "n:J3",
+        "n:J4",
+        "e:L_J1_J2_0",
+        "e:L_J2_J3_0",
+        "e:L_J3_J4_0",
+        "e:L_C4_J1_0"
+      ],
+      "color": "#0d9488",
+      "props": [
+        "scales16",
+        "robot17"
+      ]
+    },
+    {
+      "id": "g21",
+      "name": "Floor 7: EDD",
+      "notes": "The roof. Pick a version and the held-out split, press Evaluate, read the scores with their ranges, the release gate and what changed against another version reply by reply. The verdict is Ready or Held, saved and never edited. Then change one thing and ride the elevator again.",
+      "elements": [
+        "s:Edd",
+        "n:E1",
+        "n:E2",
+        "e:L_E1_E2_0",
+        "e:L_J4_E1_0"
+      ],
+      "color": "#16a34a",
+      "props": [
+        "trophy19",
+        "shield20"
+      ]
+    }
+  ],
+  "references": []
+}

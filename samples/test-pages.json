@@ -11,7 +11,12 @@
       "color": "#2563eb",
       "page": {
         "name": "revenue-leakage",
-        "effect": "fade"
+        "effect": "fade",
+        "out": {
+          "effect": "thumbnail",
+          "corner": "bl",
+          "size": 0.1
+        }
       }
     },
     {

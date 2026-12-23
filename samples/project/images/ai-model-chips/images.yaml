@@ -1,0 +1,74 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "chip-bart.png":
+    description: "A chip badge for Facebook BART"
+    tags: ["ai", "bart", "facebook", "meta", "model"]
+  "chip-bert-dark.png":
+    description: "A chip badge for BERT with a dark frame"
+    tags: ["ai", "bert", "google", "model"]
+  "chip-bert.png":
+    description: "A chip badge for Google BERT"
+    tags: ["ai", "bert", "encoder", "google", "model"]
+  "chip-blank.png":
+    description: "An empty chip badge to add your own label"
+    tags: ["ai", "blank", "chip", "model", "template"]
+  "chip-brain.png":
+    description: "A chip badge with a brain"
+    tags: ["ai", "brain", "intelligence", "model"]
+  "chip-claude.png":
+    description: "A chip badge for Anthropic Claude"
+    tags: ["ai", "anthropic", "claude", "model"]
+  "chip-command.png":
+    description: "A chip badge for Cohere Command"
+    tags: ["ai", "cohere", "command", "model"]
+  "chip-distilbert.png":
+    description: "A chip badge for DistilBERT"
+    tags: ["ai", "distilbert", "google", "model"]
+  "chip-flowchart.png":
+    description: "A chip badge with a flowchart"
+    tags: ["ai", "chip", "process", "workflow"]
+  "chip-gpt-2.png":
+    description: "A chip badge for GPT-2"
+    tags: ["ai", "gpt-2", "model", "openai"]
+  "chip-gpt-3.png":
+    description: "A chip badge for GPT-3"
+    tags: ["ai", "gpt-3", "model", "openai"]
+  "chip-gpt-j.png":
+    description: "A chip badge for GPT-J"
+    tags: ["ai", "eleutherai", "gpt-j", "model", "open"]
+  "chip-gpt3-plain.png":
+    description: "A chip badge labelled GPT3"
+    tags: ["ai", "gpt3", "model", "openai"]
+  "chip-hugging-face.png":
+    description: "A chip badge with the Hugging Face face"
+    tags: ["ai", "face", "hugging", "model"]
+  "chip-jurassic-2.png":
+    description: "A chip badge for AI21 Jurassic-2"
+    tags: ["ai", "ai21", "jurassic", "model"]
+  "chip-llama.png":
+    description: "A chip badge for Meta Llama"
+    tags: ["ai", "llama", "meta", "model"]
+  "chip-llm-large.png":
+    description: "A large chip badge labelled LLM"
+    tags: ["ai", "language", "large", "llm", "model"]
+  "chip-llm.png":
+    description: "A chip badge labelled LLM"
+    tags: ["ai", "language", "large", "llm", "model"]
+  "chip-locked.png":
+    description: "A chip badge with a padlock"
+    tags: ["ai", "closed", "locked", "model", "proprietary"]
+  "chip-open-source.png":
+    description: "A chip badge with the open source mark"
+    tags: ["ai", "licence", "model", "open", "source"]
+  "chip-roberta.png":
+    description: "A chip badge for RoBERTa"
+    tags: ["ai", "google", "model", "roberta"]
+  "chip-sentence-bert.png":
+    description: "A chip badge for Sentence-BERT"
+    tags: ["ai", "embeddings", "google", "model", "sentence-bert"]
+  "chip-t5.png":
+    description: "A chip badge for Google T5"
+    tags: ["ai", "google", "model", "t5"]
+  "chip-transformer.png":
+    description: "A chip badge labelled Tx"
+    tags: ["ai", "model", "transformer", "tx"]

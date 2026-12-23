@@ -1,0 +1,502 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Annotated text block"
+"type": "annotated"
+"description": "A midnight-navy 16:9 slide that takes a long text apart: five stacked colour-coded blocks (role, context, task, rules, format), each with a tag and two lines of text, and a connector from each block to a note on the right that says what the part is for. Key words inside a block take its colour."
+"when_to_use":
+  - "To teach how a structured text is built, such as a prompt, a contract clause, a spec, a config file or a policy"
+  - "When the learner needs to see the text itself and the reason for each part side by side"
+  - "For code use ED-code-terminal"
+"tags": ["v6", "annotated", "anatomy", "prompt", "text", "blocks", "notes", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "20"
+    "fontSize": 26
+    "color": "#FFB547"
+    "w": 60
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  ANATOMY"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 700
+    "font": "mono"
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 138
+    "text": "Anatomy of a prompt."
+    "fontSize": 116
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1011
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 900
+    "align": "right"
+    "font": "mono"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1500
+    "h": 6
+    "fill": "#FFB547"
+  "text-label":
+    "kind": "text"
+    "x": 120
+    "y": 285
+    "text": "THE TEXT"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 400
+    "font": "mono"
+  "notes-label":
+    "kind": "text"
+    "x": 1302
+    "y": 285
+    "text": "WHAT EACH PART IS FOR"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 500
+    "font": "mono"
+  "role-block":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 320
+    "w": 1061
+    "h": 120
+    "fill": "#141629"
+    "stroke": "#3D4175"
+    "strokeWidth": 2
+    "radius": 16
+  "role-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 138
+    "y": 337
+    "w": 5
+    "h": 86
+    "fill": "#7C8CFF"
+    "radius": 2
+  "role-tag":
+    "kind": "text"
+    "x": 168
+    "y": 338
+    "text": "ROLE"
+    "fontSize": 18
+    "color": "#7C8CFF"
+    "w": 300
+    "font": "mono"
+  "role-l1-1":
+    "kind": "text"
+    "x": 168
+    "y": 364
+    "text": "You are a careful reviewer who checks customer"
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "role-l2-1":
+    "kind": "text"
+    "x": 168
+    "y": 396
+    "text": "messages for tone and clarity."
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "role-link":
+    "kind": "line"
+    "points": [1186, 380, 1268, 380]
+    "color": "#7C8CFF"
+    "width": 3
+  "role-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1263
+    "y": 374
+    "w": 12
+    "h": 12
+    "fill": "#7C8CFF"
+  "role-note":
+    "kind": "text"
+    "x": 1302
+    "y": 343
+    "text": "Who is speaking"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 560
+  "role-note-sub":
+    "kind": "text"
+    "x": 1302
+    "y": 389
+    "text": "Sets the voice and the standard."
+    "fontSize": 26
+    "color": "#A9B0C5"
+    "w": 560
+  "context-block":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 450
+    "w": 1061
+    "h": 120
+    "fill": "#0E1C20"
+    "stroke": "#1F6B6A"
+    "strokeWidth": 2
+    "radius": 16
+  "context-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 138
+    "y": 467
+    "w": 5
+    "h": 86
+    "fill": "#3DDC97"
+    "radius": 2
+  "context-tag":
+    "kind": "text"
+    "x": 168
+    "y": 468
+    "text": "CONTEXT"
+    "fontSize": 18
+    "color": "#3DDC97"
+    "w": 300
+    "font": "mono"
+  "context-l1-1":
+    "kind": "text"
+    "x": 168
+    "y": 494
+    "text": "The messages come from an online store. Customers are"
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "context-l2-1":
+    "kind": "text"
+    "x": 168
+    "y": 526
+    "text": "often upset, and replies must follow the refund policy."
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "context-link":
+    "kind": "line"
+    "points": [1186, 510, 1268, 510]
+    "color": "#3DDC97"
+    "width": 3
+  "context-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1263
+    "y": 504
+    "w": 12
+    "h": 12
+    "fill": "#3DDC97"
+  "context-note":
+    "kind": "text"
+    "x": 1302
+    "y": 473
+    "text": "What it can't see"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 560
+  "context-note-sub":
+    "kind": "text"
+    "x": 1302
+    "y": 519
+    "text": "Gives the situation up front."
+    "fontSize": 26
+    "color": "#A9B0C5"
+    "w": 560
+  "task-block":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 580
+    "w": 1061
+    "h": 120
+    "fill": "#1F2133"
+    "stroke": "#4E6B1E"
+    "strokeWidth": 2
+    "radius": 16
+  "task-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 138
+    "y": 597
+    "w": 5
+    "h": 86
+    "fill": "#FFB547"
+    "radius": 2
+  "task-tag":
+    "kind": "text"
+    "x": 168
+    "y": 598
+    "text": "TASK"
+    "fontSize": 18
+    "color": "#FFB547"
+    "w": 300
+    "font": "mono"
+  "task-l1-1":
+    "kind": "text"
+    "x": 168
+    "y": 624
+    "text": "Read each message and label it "
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "task-l1-2":
+    "kind": "text"
+    "x": 580.5
+    "y": 624
+    "text": "Positive, Neutral or Negative"
+    "fontSize": 30
+    "color": "#FFB547"
+  "task-l1-3":
+    "kind": "text"
+    "x": 943.3
+    "y": 624
+    "text": "."
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "task-l2-1":
+    "kind": "text"
+    "x": 168
+    "y": 656
+    "text": "Give a one-sentence reason for the label."
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "task-link":
+    "kind": "line"
+    "points": [1186, 640, 1268, 640]
+    "color": "#FFB547"
+    "width": 3
+  "task-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1263
+    "y": 634
+    "w": 12
+    "h": 12
+    "fill": "#FFB547"
+  "task-note":
+    "kind": "text"
+    "x": 1302
+    "y": 603
+    "text": "The one job"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 560
+  "task-note-sub":
+    "kind": "text"
+    "x": 1302
+    "y": 649
+    "text": "Stated in plain, direct words."
+    "fontSize": 26
+    "color": "#A9B0C5"
+    "w": 560
+  "rules-block":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 710
+    "w": 1061
+    "h": 120
+    "fill": "#1D243E"
+    "stroke": "#555C74"
+    "strokeWidth": 2
+    "radius": 16
+  "rules-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 138
+    "y": 727
+    "w": 5
+    "h": 86
+    "fill": "#A9B0C5"
+    "radius": 2
+  "rules-tag":
+    "kind": "text"
+    "x": 168
+    "y": 728
+    "text": "RULES"
+    "fontSize": 18
+    "color": "#A9B0C5"
+    "w": 300
+    "font": "mono"
+  "rules-l1-1":
+    "kind": "text"
+    "x": 168
+    "y": 754
+    "text": "If the message is unclear, choose Neutral. Never guess"
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "rules-l2-1":
+    "kind": "text"
+    "x": 168
+    "y": 786
+    "text": "details that are not in the message."
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "rules-link":
+    "kind": "line"
+    "points": [1186, 770, 1268, 770]
+    "color": "#A9B0C5"
+    "width": 3
+  "rules-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1263
+    "y": 764
+    "w": 12
+    "h": 12
+    "fill": "#A9B0C5"
+  "rules-note":
+    "kind": "text"
+    "x": 1302
+    "y": 733
+    "text": "Edge cases"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 560
+  "rules-note-sub":
+    "kind": "text"
+    "x": 1302
+    "y": 779
+    "text": "Settles them before they occur."
+    "fontSize": 26
+    "color": "#A9B0C5"
+    "w": 560
+  "format-block":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 840
+    "w": 1061
+    "h": 120
+    "fill": "#1A1428"
+    "stroke": "#5B3E8C"
+    "strokeWidth": 2
+    "radius": 16
+  "format-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 138
+    "y": 857
+    "w": 5
+    "h": 86
+    "fill": "#C39BFF"
+    "radius": 2
+  "format-tag":
+    "kind": "text"
+    "x": 168
+    "y": 858
+    "text": "FORMAT"
+    "fontSize": 18
+    "color": "#C39BFF"
+    "w": 300
+    "font": "mono"
+  "format-l1-1":
+    "kind": "text"
+    "x": 168
+    "y": 884
+    "text": "Reply as JSON: "
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "format-l1-2":
+    "kind": "text"
+    "x": 374.0
+    "y": 884
+    "text": "{\"label\": \"Negative\", \"reason\": \"...\"}"
+    "fontSize": 30
+    "color": "#C39BFF"
+  "format-l2-1":
+    "kind": "text"
+    "x": 168
+    "y": 916
+    "text": "Do not add any other text."
+    "fontSize": 30
+    "color": "#F3EEE4"
+  "format-link":
+    "kind": "line"
+    "points": [1186, 900, 1268, 900]
+    "color": "#C39BFF"
+    "width": 3
+  "format-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1263
+    "y": 894
+    "w": 12
+    "h": 12
+    "fill": "#C39BFF"
+  "format-note":
+    "kind": "text"
+    "x": 1302
+    "y": 863
+    "text": "The shape of the answer"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 560
+  "format-note-sub":
+    "kind": "text"
+    "x": 1302
+    "y": 909
+    "text": "Easy to check and to parse."
+    "fontSize": 26
+    "color": "#A9B0C5"
+    "w": 560
+groups:
+  "frame":
+    "name": "Anatomy"
+    "notes": "Say what text is being taken apart."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "Anatomy of a prompt"
+    "notes": "Name the kind of text."
+    "elements": ["title", "text-label", "notes-label"]
+  "role":
+    "name": "Role"
+    "notes": "Read the role part, then what it is for."
+    "elements": ["role-block", "role-bar", "role-tag", "role-l1-1", "role-l2-1", "role-link", "role-dot", "role-note", "role-note-sub"]
+  "context":
+    "name": "Context"
+    "notes": "Read the context part, then what it is for."
+    "elements": ["context-block", "context-bar", "context-tag", "context-l1-1", "context-l2-1", "context-link", "context-dot", "context-note", "context-note-sub"]
+  "task":
+    "name": "Task"
+    "notes": "Read the task part, then what it is for."
+    "elements": ["task-block", "task-bar", "task-tag", "task-l1-1", "task-l1-2", "task-l1-3", "task-l2-1", "task-link", "task-dot", "task-note", "task-note-sub"]
+  "rules":
+    "name": "Rules"
+    "notes": "Read the rules part, then what it is for."
+    "elements": ["rules-block", "rules-bar", "rules-tag", "rules-l1-1", "rules-l2-1", "rules-link", "rules-dot", "rules-note", "rules-note-sub"]
+  "format":
+    "name": "Format"
+    "notes": "Read the format part, then what it is for."
+    "elements": ["format-block", "format-bar", "format-tag", "format-l1-1", "format-l1-2", "format-l2-1", "format-link", "format-dot", "format-note", "format-note-sub"]

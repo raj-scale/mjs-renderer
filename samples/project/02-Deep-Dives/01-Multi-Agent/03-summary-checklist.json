@@ -1,0 +1,307 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "band-title",
+      "kind": "text",
+      "text": "Summary",
+      "x": 64,
+      "y": 72,
+      "fontSize": 48,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 800
+    },
+    {
+      "id": "check",
+      "kind": "image",
+      "asset": "check.png",
+      "alt": "Done",
+      "x": 1152,
+      "y": 52,
+      "w": 64,
+      "h": 64
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 170,
+      "w": 1152,
+      "h": 96,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 96,
+      "y": 186,
+      "w": 64,
+      "h": 64,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "pointer1",
+      "kind": "image",
+      "asset": "pointer.png",
+      "alt": "Point",
+      "x": 104,
+      "y": 194,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "id": "row1",
+      "kind": "text",
+      "text": "Point 1: say it in one line",
+      "x": 184,
+      "y": 200,
+      "fontSize": 32,
+      "color": "#0f172a",
+      "w": 980
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 286,
+      "w": 1152,
+      "h": 96,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 96,
+      "y": 302,
+      "w": 64,
+      "h": 64,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "pointer2",
+      "kind": "image",
+      "asset": "pointer.png",
+      "alt": "Point",
+      "x": 104,
+      "y": 310,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "id": "row2",
+      "kind": "text",
+      "text": "Point 2: say it in one line",
+      "x": 184,
+      "y": 316,
+      "fontSize": 32,
+      "color": "#0f172a",
+      "w": 980
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 402,
+      "w": 1152,
+      "h": 96,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 96,
+      "y": 418,
+      "w": 64,
+      "h": 64,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "pointer3",
+      "kind": "image",
+      "asset": "pointer.png",
+      "alt": "Point",
+      "x": 104,
+      "y": 426,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "id": "row3",
+      "kind": "text",
+      "text": "Point 3: say it in one line",
+      "x": 184,
+      "y": 432,
+      "fontSize": 32,
+      "color": "#0f172a",
+      "w": 980
+    },
+    {
+      "id": "card4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 518,
+      "w": 1152,
+      "h": 96,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 96,
+      "y": 534,
+      "w": 64,
+      "h": 64,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "pointer4",
+      "kind": "image",
+      "asset": "pointer.png",
+      "alt": "Point",
+      "x": 104,
+      "y": 542,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "id": "row4",
+      "kind": "text",
+      "text": "Point 4: say it in one line",
+      "x": 184,
+      "y": 548,
+      "fontSize": 32,
+      "color": "#0f172a",
+      "w": 980
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "header",
+      "name": "Summary",
+      "notes": "Recap the section.",
+      "elements": [],
+      "props": [
+        "accent",
+        "band-title",
+        "check"
+      ]
+    },
+    {
+      "id": "row1",
+      "name": "Point 1",
+      "notes": "Make point 1.",
+      "elements": [],
+      "props": [
+        "card1",
+        "dot1",
+        "pointer1",
+        "row1"
+      ]
+    },
+    {
+      "id": "row2",
+      "name": "Point 2",
+      "notes": "Make point 2.",
+      "elements": [],
+      "props": [
+        "card2",
+        "dot2",
+        "pointer2",
+        "row2"
+      ]
+    },
+    {
+      "id": "row3",
+      "name": "Point 3",
+      "notes": "Make point 3.",
+      "elements": [],
+      "props": [
+        "card3",
+        "dot3",
+        "pointer3",
+        "row3"
+      ]
+    },
+    {
+      "id": "row4",
+      "name": "Point 4",
+      "notes": "Make point 4.",
+      "elements": [],
+      "props": [
+        "card4",
+        "dot4",
+        "pointer4",
+        "row4"
+      ]
+    }
+  ],
+  "references": []
+}

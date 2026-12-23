@@ -1,0 +1,178 @@
+{
+ "title": "Before and after",
+ "layers": [
+  {
+   "id": "panel",
+   "kind": "shape",
+   "form": "rect",
+   "x": 288,
+   "y": 40,
+   "w": 900,
+   "h": 540,
+   "fill": "#3a1620",
+   "radius": 24
+  },
+  {
+   "id": "alert",
+   "kind": "image",
+   "asset": "images/status-icons/alert-red-disc.png",
+   "x": 638,
+   "y": 80,
+   "w": 200,
+   "h": 200,
+   "alt": "alert"
+  },
+  {
+   "id": "good",
+   "kind": "image",
+   "asset": "images/status-icons/check-circle-green.png",
+   "x": 638,
+   "y": 80,
+   "w": 200,
+   "h": 200,
+   "alt": "resolved"
+  },
+  {
+   "id": "state",
+   "kind": "text",
+   "text": "Incident open",
+   "x": 288,
+   "y": 330,
+   "fontSize": 64,
+   "color": "#ff9aa8",
+   "bold": true,
+   "font": "serif",
+   "w": 900,
+   "align": "center"
+  },
+  {
+   "id": "timer",
+   "kind": "text",
+   "text": "0",
+   "x": 288,
+   "y": 430,
+   "fontSize": 56,
+   "color": "#ffffff",
+   "w": 900,
+   "align": "center",
+   "bold": true
+  },
+  {
+   "id": "note",
+   "kind": "text",
+   "text": "Pager fired. Error rate above threshold.",
+   "x": 288,
+   "y": 515,
+   "fontSize": 30,
+   "color": "#e6c3ca",
+   "w": 900,
+   "align": "center"
+  }
+ ],
+ "beats": [
+  {
+   "name": "Something is wrong",
+   "narration": "An alert fires and the incident opens.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "panel",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "alert",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "state",
+     "how": "type"
+    },
+    {
+     "do": "enter",
+     "layer": "timer",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "note",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Time passes",
+   "narration": "The clock runs while the team works the problem.",
+   "moves": [
+    {
+     "do": "highlight",
+     "layer": "alert",
+     "color": "#ff5a6e"
+    },
+    {
+     "do": "count",
+     "layer": "timer",
+     "from": 0,
+     "to": 12,
+     "text": "{n} minutes open",
+     "duration": 2.5,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "name": "Fix applied",
+   "narration": "A fix goes out. The alert icon leaves, the resolved icon arrives, and the panel changes colour.",
+   "moves": [
+    {
+     "do": "exit",
+     "layer": "alert"
+    },
+    {
+     "do": "enter",
+     "layer": "good",
+     "how": "pop",
+     "delay": 0.3
+    },
+    {
+     "do": "recolor",
+     "layer": "panel",
+     "color": "#12372a"
+    },
+    {
+     "do": "recolor",
+     "layer": "state",
+     "color": "#7ee0b5"
+    },
+    {
+     "do": "text",
+     "layer": "state",
+     "text": "Resolved"
+    },
+    {
+     "do": "text",
+     "layer": "note",
+     "text": "Error rate back to normal."
+    },
+    {
+     "do": "text",
+     "layer": "timer",
+     "text": "Closed after 12 minutes"
+    }
+   ]
+  },
+  {
+   "name": "Close in",
+   "narration": "The camera closes in on the result.",
+   "moves": [
+    {
+     "do": "camera",
+     "layer": "state",
+     "zoom": 1.25,
+     "duration": 1.2
+    }
+   ]
+  }
+ ]
+}

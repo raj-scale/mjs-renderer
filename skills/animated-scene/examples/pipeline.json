@@ -1,0 +1,371 @@
+{
+ "title": "A pipeline that plays",
+ "layers": [
+  {
+   "id": "c0",
+   "kind": "shape",
+   "form": "rect",
+   "x": 0,
+   "y": 120,
+   "w": 300,
+   "h": 340,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "ic0",
+   "kind": "image",
+   "asset": "images/general-icons/books-blue.png",
+   "x": 70,
+   "y": 150,
+   "w": 160,
+   "h": 160,
+   "alt": "Question"
+  },
+  {
+   "id": "t0",
+   "kind": "text",
+   "text": "Question",
+   "x": 50,
+   "y": 360,
+   "fontSize": 40,
+   "color": "#111111",
+   "bold": true
+  },
+  {
+   "id": "ar0",
+   "kind": "shape",
+   "form": "chevron",
+   "x": 322,
+   "y": 260,
+   "w": 50,
+   "h": 70,
+   "fill": "#8fb8ff"
+  },
+  {
+   "id": "c1",
+   "kind": "shape",
+   "form": "rect",
+   "x": 392,
+   "y": 120,
+   "w": 300,
+   "h": 340,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "ic1",
+   "kind": "image",
+   "asset": "images/general-icons/database-gear-network.png",
+   "x": 462,
+   "y": 150,
+   "w": 160,
+   "h": 160,
+   "alt": "Retrieve"
+  },
+  {
+   "id": "t1",
+   "kind": "text",
+   "text": "Retrieve",
+   "x": 442,
+   "y": 360,
+   "fontSize": 40,
+   "color": "#111111",
+   "bold": true
+  },
+  {
+   "id": "ar1",
+   "kind": "shape",
+   "form": "chevron",
+   "x": 714,
+   "y": 260,
+   "w": 50,
+   "h": 70,
+   "fill": "#8fb8ff"
+  },
+  {
+   "id": "c2",
+   "kind": "shape",
+   "form": "rect",
+   "x": 784,
+   "y": 120,
+   "w": 300,
+   "h": 340,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "ic2",
+   "kind": "image",
+   "asset": "images/ai-model-chips/chip-claude.png",
+   "x": 854,
+   "y": 150,
+   "w": 160,
+   "h": 160,
+   "alt": "Generate"
+  },
+  {
+   "id": "t2",
+   "kind": "text",
+   "text": "Generate",
+   "x": 834,
+   "y": 360,
+   "fontSize": 40,
+   "color": "#111111",
+   "bold": true
+  },
+  {
+   "id": "ar2",
+   "kind": "shape",
+   "form": "chevron",
+   "x": 1106,
+   "y": 260,
+   "w": 50,
+   "h": 70,
+   "fill": "#8fb8ff"
+  },
+  {
+   "id": "c3",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1176,
+   "y": 120,
+   "w": 300,
+   "h": 340,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "ic3",
+   "kind": "image",
+   "asset": "images/status-icons/check-circle-green.png",
+   "x": 1246,
+   "y": 150,
+   "w": 160,
+   "h": 160,
+   "alt": "Answer"
+  },
+  {
+   "id": "t3",
+   "kind": "text",
+   "text": "Answer",
+   "x": 1226,
+   "y": 360,
+   "fontSize": 40,
+   "color": "#111111",
+   "bold": true
+  },
+  {
+   "id": "pkt",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 130,
+   "y": 70,
+   "w": 40,
+   "h": 40,
+   "fill": "#ffb547"
+  },
+  {
+   "id": "status",
+   "kind": "text",
+   "text": "Waiting for a question",
+   "x": 0,
+   "y": 520,
+   "fontSize": 44,
+   "color": "#9fb3ff",
+   "bold": true
+  }
+ ],
+ "beats": [
+  {
+   "name": "Four stages",
+   "narration": "A question goes through four stages.",
+   "stagger": 0.3,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "c0",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "ic0",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "t0",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "ar0",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "ic1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "t1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "ar1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "ic2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "t2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "ar2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "ic3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "t3",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "status",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Question asked",
+   "narration": "The learner asks a question. A packet starts at the first stage.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "pkt",
+     "how": "pop"
+    },
+    {
+     "do": "highlight",
+     "layer": "c0",
+     "color": "#ffb547"
+    },
+    {
+     "do": "text",
+     "layer": "status",
+     "text": "Question received"
+    }
+   ]
+  },
+  {
+   "name": "Retrieve",
+   "narration": "Relevant material is retrieved from the library.",
+   "moves": [
+    {
+     "do": "move",
+     "layer": "pkt",
+     "dx": 392,
+     "duration": 0.9
+    },
+    {
+     "do": "highlight",
+     "layer": "c1",
+     "color": "#ffb547",
+     "delay": 0.7
+    },
+    {
+     "do": "text",
+     "layer": "status",
+     "text": "Retrieving sources..."
+    }
+   ]
+  },
+  {
+   "name": "Generate",
+   "narration": "The model writes an answer from those sources.",
+   "moves": [
+    {
+     "do": "move",
+     "layer": "pkt",
+     "dx": 392,
+     "duration": 0.9
+    },
+    {
+     "do": "highlight",
+     "layer": "c2",
+     "color": "#ffb547",
+     "delay": 0.7
+    },
+    {
+     "do": "text",
+     "layer": "status",
+     "text": "Writing the answer..."
+    }
+   ]
+  },
+  {
+   "name": "Answer",
+   "narration": "The answer goes back to the learner.",
+   "moves": [
+    {
+     "do": "move",
+     "layer": "pkt",
+     "dx": 392,
+     "duration": 0.9
+    },
+    {
+     "do": "scale",
+     "layer": "c3",
+     "to": 1.1,
+     "delay": 0.7
+    },
+    {
+     "do": "scale",
+     "layer": "ic3",
+     "to": 1.1,
+     "delay": 0.7
+    },
+    {
+     "do": "recolor",
+     "layer": "status",
+     "color": "#7ee0b5",
+     "delay": 0.7
+    },
+    {
+     "do": "text",
+     "layer": "status",
+     "text": "Answer delivered",
+     "delay": 0.7
+    }
+   ]
+  }
+ ]
+}

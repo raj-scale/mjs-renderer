@@ -1,0 +1,104 @@
+/* Presenter screen: a cue desk (control screen only). Loaded last; every colour is a token so light and dark share the rules. */
+.control {
+  --desk: #e9edf1;
+  --paper: #ffffff;
+  --paper-edge: #d5dce3;
+  --ink: #171c22;
+  --ink-2: #56606b;
+  --live: #0a6b4d;
+  --live-tint: #dff3ec;
+  --script: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+  background: var(--desk);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .control {
+  --desk: #14181c;
+  --paper: #1f252b;
+  --paper-edge: #343d46;
+  --ink: #eceff2;
+  --ink-2: #a2adb8;
+  --live: #3dd0a0;
+  --live-tint: #153b30;
+}
+
+/* ---- header: quiet, one row, sentence-case labels ---- */
+.control .ctl-head { background: var(--paper); border-bottom: 1px solid var(--paper-edge); box-shadow: none; padding: 8px 18px; gap: 14px; }
+.control .ctl-name h1 { color: var(--ink); font-size: 18px; letter-spacing: -0.01em; }
+.control .ctl-back { color: var(--ink-2); }
+.control .ctl-field { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.control .ctl-select { font-size: 13px; color: var(--ink); background-color: var(--paper); border-color: var(--paper-edge); }
+.control .ctl-zone + .ctl-zone { border-color: var(--paper-edge); }
+.control .ctl-btn { font-size: 13px; }
+.control .ctl-btn:not(.primary):not(.danger) { background: var(--paper); color: var(--ink); border-color: var(--paper-edge); }
+.control .ctl-status { background: transparent; color: var(--ink-2); padding: 0; font-weight: 600; }
+.control .ctl-status.open { background: transparent; color: var(--live); }
+.control .ctl-status.closed { background: transparent; color: var(--ink-2); }
+.control .ctl-status.open .ctl-dot { background: var(--live); box-shadow: 0 0 0 4px var(--live-tint); }
+
+/* ---- the audience view is a monitor: an inset frame on the desk ---- */
+.control main { gap: 16px; padding: 16px 18px; }
+.control .view-head h2, .control h2 { color: var(--ink-2); font-size: 12.5px; font-weight: 600; }
+.control .frame { border: 1px solid var(--paper-edge); border-radius: 4px; box-shadow: inset 0 0 0 6px var(--desk), 0 1px 0 var(--paper-edge); }
+
+/* ---- narration: a page of script ---- */
+.control .narration, .narration-window { background: var(--paper); border: 1px solid var(--paper-edge); color: var(--ink); border-radius: 6px; box-shadow: 0 1px 0 var(--paper-edge); }
+.control .narration { padding: 18px 20px 20px; }
+.control .narration h2 { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 0 0 10px; letter-spacing: 0; }
+.control .notes-text { font-family: var(--script); font-size: 24px; line-height: 1.55; max-width: 58ch; color: var(--ink); text-wrap: pretty; }
+.control .narration .hint { font-family: var(--script); font-size: 18px; line-height: 1.5; color: var(--ink-2); font-style: italic; }
+.nw-bar { background: var(--desk); border-bottom: 1px solid var(--paper-edge); }
+.nw-handle, .nw-dock, .nw-hide { color: var(--ink-2); }
+
+/* ---- transport: Previous, where you are, Next ---- */
+.control footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 12px 22px; background: var(--paper); border-top: 1px solid var(--paper-edge); }
+.control footer button { font-size: 15px; font-weight: 600; padding: 0 22px; height: 52px; border-radius: 8px; }
+.control footer .cue-prev { background: transparent; border: 1px solid var(--paper-edge); color: var(--ink); }
+.control footer .cue-next { min-width: 220px; height: 60px; font-size: 18px; letter-spacing: 0.01em; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+.control footer .cue-next:disabled { box-shadow: none; }
+/* the progress area: the slides as thumbnails (75%), and where you are in this one with what comes next (25%) */
+.control .cue-progress { display: grid; grid-template-columns: 3fr 1fr; gap: 18px; align-items: stretch; min-width: 0; }
+.control .cue-slides { min-width: 0; }
+.control .slide-strip { --card-min: 132px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr)); gap: 8px 10px; margin: 0; padding: 4px 4px 6px; list-style: none; max-height: 232px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.control .slide-card { min-width: 0; max-width: 210px; }
+.control .slide-card a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-2); }
+.control .slide-pic { display: block; aspect-ratio: 16 / 9; border: 1px solid var(--paper-edge); border-radius: 4px; background: var(--desk); overflow: hidden; opacity: 0.72; }
+.control .slide-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.control .slide-blank { display: grid; place-items: center; height: 100%; font-size: 20px; font-weight: 700; color: var(--ink-2); }
+.control .slide-cap { font-size: 11.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.control .slide-cap b { font-variant-numeric: tabular-nums; margin-right: 2px; }
+.control .slide-card a:hover .slide-pic { opacity: 1; }
+.control .slide-card.current .slide-pic { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.control .slide-card.current .slide-cap { color: var(--ink); font-weight: 700; }
+.control .slide-strip.single { padding-bottom: 4px; }
+.control .slide-strip.single { display: block; }
+.control .slide-strip.single .slide-card { display: inline-block; width: auto; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; box-shadow: 0 0 0 2px var(--accent); }
+.control .cue-where { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding-left: 16px; border-left: 1px solid var(--paper-edge); }
+.control .cue-label { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.control .cue-next-up { display: flex; flex-direction: column; gap: 1px; min-width: 0; color: var(--ink-2); font-size: 13px; }
+.control .cue-next-up small { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.control .cue-next-up b { color: var(--ink); font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.control .cue-items { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+@media (max-width: 1100px) { .control .cue-progress { grid-template-columns: 1fr; } .control .cue-where { padding: 6px 0 0; border-left: 0; border-top: 1px solid var(--paper-edge); flex-direction: row; align-items: baseline; gap: 14px; } }
+@media (max-width: 760px) { .control footer { grid-template-columns: 1fr 1fr; } .control .cue-progress { grid-column: 1 / -1; order: -1; } .control footer .cue-next { min-width: 0; } }
+
+/* the monitor shows the audience's surface */
+.control { --glass: #ffffff; }
+:root[data-theme="dark"] .control { --glass: #111111; }
+.control .frame { background: var(--glass); }
+
+/* header: identity left, settings after it, the window controls pushed right; it only wraps when it has to */
+.control .ctl-head { gap: 12px 18px; }
+.control .ctl-id { flex: 0 1 auto; min-width: 150px; }
+.control .ctl-settings { flex: 1 1 auto; flex-wrap: wrap; }
+.control .ctl-window { margin-left: auto; flex-wrap: nowrap; }
+.control .ctl-end { flex: none; }
+.control .ctl-btn.danger { background: var(--paper); }
+.setup > .titlebar .theme-toggle { background: rgba(0, 0, 0, 0.28); }
+.setup > .titlebar .theme-toggle:hover:not(:disabled) { background: rgba(0, 0, 0, 0.4); }
+
+/* previous / next slide of the presentation (project mode) */
+.control .ctl-slides { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 12.5px; }
+.control .ctl-slides a { color: var(--accent-strong); text-decoration: none; font-weight: 600; }
+.control .ctl-slides a:hover { text-decoration: underline; }
+.control .ctl-slides .off { color: var(--ink-2); opacity: 0.45; }
+.control .ctl-slide-pos { color: var(--ink-2); font-variant-numeric: tabular-nums; }

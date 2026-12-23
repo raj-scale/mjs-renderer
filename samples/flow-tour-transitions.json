@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Fade",
+      "notes": "The default: the old page fades out while the new one fades in.",
+      "elements": [
+        "n:Fade"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Thumbnail",
+      "notes": "The finished page shrinks into a thumbnail, and only gets its border once it has fully shrunk.",
+      "elements": [
+        "e:L_Fade_Thumb_0",
+        "n:Thumb"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Fly",
+      "notes": "The camera flies from the old page to the new one over a white backdrop. Default 1.2 seconds, set per page.",
+      "elements": [
+        "e:L_Thumb_Fly_0",
+        "n:Fly"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "How it is drawn",
+      "notes": "Plain CSS 3D: one perspective and a camera that only translates, so it matches the model exactly and is flat at rest.",
+      "elements": [
+        "e:L_Fly_Cam_0",
+        "n:Cam"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Safe fallbacks",
+      "notes": "Instant mode, a reduced-motion setting, or pressing Next mid-flight all fall back to a quick fade.",
+      "elements": [
+        "e:L_Cam_Fall_0",
+        "n:Fall"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "Going back",
+      "notes": "If you left a page by a fly, Previous flies back.",
+      "elements": [
+        "e:L_Fall_BackFly_0",
+        "n:BackFly"
+      ]
+    }
+  ],
+  "references": []
+}

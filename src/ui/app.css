@@ -110,6 +110,24 @@ td.actions button { margin-left: 6px; }
 .control .steps { list-style: none; margin: 0 0 12px; padding: 0; }
 .control .steps li { border-left: 6px solid; padding: 4px 8px; margin-bottom: 4px; background: #fff; font-size: 13px; border-radius: 0 4px 4px 0; }
 .control .steps li.done { opacity: 0.55; }
+.flow-runs { list-style: none; margin: 0 0 12px; padding: 0; }
+.flow-run { background: #fff; border: 1px solid #d6dae1; border-radius: 6px; padding: 6px 8px; margin-bottom: 2px; }
+.flow-run.current { border-color: #2563eb; box-shadow: 0 0 0 1px #2563eb; }
+.flow-run-title { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; font-size: 12px; font-weight: 700; color: #374151; margin: 0 0 4px; padding: 0; cursor: pointer; }
+.flow-run-title:hover:not(:disabled) { color: #1d4ed8; text-decoration: underline; }
+.flow-run-title:disabled { cursor: default; }
+.flow-map-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.flow-map-toggle { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #b8bec8; border-radius: 6px; background: #fff; cursor: pointer; }
+.flow-map-toggle[aria-pressed="true"] { background: #dbeafe; border-color: #2563eb; }
+.flow-map-toggle kbd { font: inherit; font-size: 11px; border: 1px solid #b8bec8; border-radius: 3px; padding: 0 4px; background: #f3f4f6; }
+.flow-map-bar .hint { font-size: 12px; color: #4b5563; margin: 0; }
+.flow-items { list-style: none; margin: 0; padding: 0; }
+.flow-item { color: #111827; display: block; width: 100%; text-align: left; border: 0; border-left: 6px solid #cbd5e1; background: #f8fafc; font: inherit; font-size: 13px; padding: 3px 8px; margin-bottom: 3px; border-radius: 0 4px 4px 0; cursor: pointer; }
+.flow-item:hover:not(:disabled) { background: #eef2ff; }
+.flow-item:disabled { cursor: default; opacity: 0.6; }
+.flow-item.done { color: #4b5563; } /* a solid grey, not opacity: dimmed text fails the AA contrast check */
+.flow-item.here { background: #dbeafe; font-weight: 700; }
+.flow-transition { font-size: 11px; color: #6b7280; text-align: center; margin: 2px 0 -2px; }
 .control .steps li.done::before { content: "✓ "; }
 .control .steps li.active { background: var(--accent-tint); font-weight: 700; }
 .control .steps li.active::before { content: "▶ "; }
@@ -121,13 +139,22 @@ td.actions button { margin-left: 6px; }
 kbd { background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 0 4px; font-size: 12px; }
 
 /* ---- presentation screen ---- */
-body:has(.present) { background: #fff; overflow: auto; }
-.present { min-height: 100vh; min-width: 100vw; background: #fff; }
+body:has(.present) { background: var(--dp-page-bg, #fff); overflow: auto; }
+/* --dp-zoom is the half-scale page zoom (1 when none): vw/vh are in the page's own px, so divide to cover the whole window and keep the padding 24px on screen. */
+.present { min-height: calc(100vh / var(--dp-zoom, 1)); min-width: calc(100vw / var(--dp-zoom, 1)); background: var(--dp-page-bg, #fff); }
+.present.transparent, body:has(.present.transparent), html:has(.present.transparent) { background: transparent; }
+/* the slide's own backdrop (the full-size rectangle a canvas slide starts with) is left out too */
+.present.transparent .static-diagram svg > rect:first-child[x="0"][y="0"] { fill: none; }
+/* and so is the backdrop a diagram style (theme) paints: its solid fill, dots and glows */
+.present.transparent .static-diagram svg .dp-bg { display: none; }
+.present.transparent .static-diagram svg { background: transparent; }
 .present.no-cursor, .present.no-cursor * { cursor: none; }
 /* The diagram is centred in the window. */
-.present .canvas { display: flex; box-sizing: border-box; min-width: 100vw; min-height: 100vh; width: max-content; padding: 24px; }
+.present .canvas { display: flex; box-sizing: border-box; min-width: calc(100vw / var(--dp-zoom, 1)); min-height: calc(100vh / var(--dp-zoom, 1)); width: max-content; padding: calc(24px / var(--dp-zoom, 1)); }
+.present .canvas.fitted { padding: 0; }
 .present .stack { position: relative; margin: auto; } /* centres the diagram; when it is bigger than the window it simply overflows and scrolls */
 .present .static-diagram svg { margin: 0; }
+.present .footnote { position: fixed; left: 0; right: 0; bottom: 3vh; padding: 0 6vw; text-align: center; font-size: clamp(16px, 2.6vw, 44px); line-height: 1.25; color: #cbd5e1; text-shadow: 0 1px 6px rgba(0,0,0,0.5); pointer-events: none; z-index: 5; }
 .present .waiting { color: #666; padding: 24px; font-size: 14px; }
 
 /* ---- keyboard focus ---- */
@@ -142,7 +169,8 @@ body:has(.present) { background: #fff; overflow: auto; }
 .group .handle { cursor: grab; border: none; background: none; padding: 0 4px; font-size: 18px; touch-action: none; }
 
 /* presentation window: drag to pan, no scrollbars in recordings */
-html:has(.present) { scrollbar-width: none; }
+html:has(.present) { scrollbar-width: none; overflow-anchor: none; } /* the viewport code places the scroll itself: the browser must not adjust it when the diagram resizes */
+.present, .present * { overflow-anchor: none; }
 .present { cursor: grab; user-select: none; touch-action: none; }
 .present.dragging, .present.dragging * { cursor: grabbing; }
 .present.no-cursor, .present.no-cursor * { cursor: none; }
@@ -388,6 +416,10 @@ body.dragging-elements { cursor: grabbing; user-select: none; }
 @keyframes dp-flow { to { stroke-dashoffset: -16; } }
 .static-diagram :is(path, line, polyline)[data-flow="dashed"] { stroke-dasharray: 9 7 !important; animation: dp-flow .7s linear infinite; }
 .static-diagram .dp-flow-dots { fill: none; stroke: var(--accent); stroke-width: 5px; stroke-linecap: round; stroke-dasharray: 0.1 15.9 !important; animation: dp-flow .8s linear infinite; pointer-events: none; }
+/* a line drawn as a prop: its strokes are pathLength=1, so the dash is a fraction of the stroke */
+@keyframes dp-flow-prop { to { stroke-dashoffset: -0.04; } }
+.static-diagram [data-prop-flow="dashed"] path:not([data-dp-arrowhead]) { stroke-dasharray: 0.025 0.015 !important; animation: dp-flow-prop .7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .static-diagram [data-prop-flow="dashed"] path { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .static-diagram :is(path, line, polyline)[data-flow="dashed"], .static-diagram .dp-flow-dots { animation: none; } }
 .control .auto-emphasis { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; font-size: 13px; }
 
@@ -541,3 +573,117 @@ button.fx-chip.primary:disabled { opacity: 0.6; }
 .page-item .count { font-size: 12px; color: #444; }
 .page-mark { color: #475569; font-size: 14px; }
 .group .badge.page { background: #eef2ff; color: #3730a3; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- the previous page as a thumbnail (Phase 42) ---- */
+.stage-thumb { position: fixed; z-index: 30; background: #fff; border: 2px solid var(--accent, #b7472a); border-radius: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); overflow: hidden; cursor: pointer; animation: thumb-shrink 520ms cubic-bezier(.2, .7, .2, 1), thumb-edge 160ms ease-out 520ms backwards; }
+.stage-thumb.corner-tl { transform-origin: top left; }
+.stage-thumb.corner-tr { transform-origin: top right; }
+.stage-thumb.corner-bl { transform-origin: bottom left; }
+.stage-thumb.corner-br { transform-origin: bottom right; }
+.stage-thumb.open { animation: none; border-width: 3px; z-index: 41; }
+.stage-thumb.inline { position: static; width: 100%; animation: none; box-shadow: none; cursor: default; border-width: 1px; }
+.stage-thumb .static-diagram svg { margin: 0; width: 100%; max-width: none; height: auto; pointer-events: none; }
+.stage-thumb:focus-visible { outline: 3px solid var(--accent, #b7472a); outline-offset: 2px; }
+.stage-thumb-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(15, 23, 42, 0.55); }
+@keyframes thumb-shrink { from { transform: scale(var(--k, 4)); opacity: 0.9; } to { transform: scale(1); opacity: 1; } }
+/* no border or shadow while it shrinks (scaled up they look thick and heavy); they fade in once it has arrived (the 520ms delay equals the shrink) */
+@keyframes thumb-edge { from { border-color: transparent; box-shadow: 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .stage-thumb { animation: none; } }
+.thumb-panel { margin: 4px 0 8px; }
+.thumb-panel .stage-thumb.inline { max-height: 180px; }
+.thumb-actions { display: flex; gap: 8px; margin: 8px 0; }
+.thumb-size { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+/* the same thumbnail inside the control screen's audience view: positioned in the frame, not the window */
+.frame-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.frame-wrap > .frame { flex: 1; }
+.thumb-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 6px; }
+.stage-thumb.contained { position: absolute; pointer-events: auto; z-index: 5; }
+.stage-thumb.contained.open { z-index: 7; }
+.stage-thumb-backdrop.contained { position: absolute; z-index: 6; pointer-events: auto; }
+
+/* The fly transition (Phase 43.4): two frozen copies of the window in a CSS 3D scene. The first copy fills the window at rest. */
+.flight { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #fff; cursor: default; }
+.flight-scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+/* the backdrop is white like the pages, so each page is told apart by a thin edge and a soft shadow */
+.flight-box { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18), 0 12px 40px rgba(15, 23, 42, 0.22); backface-visibility: hidden; }
+.flight-plane { position: relative; width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: hidden; cursor: default; }
+.flight-flow { position: absolute; left: 0; top: 0; width: max-content; min-width: calc(100vw / var(--dp-zoom, 1)); }
+.flight-plane * { pointer-events: none; }
+
+/* The flow map (Phase 43.5): every stage of the flow side by side in the presentation window. Sizes inside a plane are in plane pixels
+   (the plane is as large as the window and shrinks with the camera), so the captions are large. */
+.flowmap { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #fff; cursor: default; opacity: 0; }
+.flowmap-scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.flowmap-plane { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18), 0 12px 40px rgba(15, 23, 42, 0.22); backface-visibility: hidden; display: flex; flex-direction: column; }
+.flowmap-plane:not(.current) { filter: saturate(0.6); }
+.flowmap-plane:not(.current) .flowmap-body { opacity: 0.55; }
+.flowmap-plane.current { box-shadow: 0 0 0 0.04em #2563eb, 0 12px 40px rgba(37, 99, 235, 0.35); }
+.flowmap-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0.4em 0.6em; }
+.flowmap-body .stage-thumb.inline { border: 0; border-radius: 0; box-shadow: none; max-height: 100%; background: transparent; }
+.flowmap-body .stage-thumb.inline .static-diagram svg { max-height: calc(100vh - 3.4em); margin: 0 auto; }
+.flowmap-body .stage-thumb.inline .static-diagram { display: flex; justify-content: center; }
+.flowmap-caption { position: absolute; top: 0; left: 0; right: 0; padding: 0.3em 0.6em; font-weight: 700; color: #111827; background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flowmap-num { display: inline-block; min-width: 1.3em; text-align: center; border-radius: 50%; background: #111827; color: #fff; margin-right: 0.3em; }
+.flowmap-plane.current .flowmap-num { background: #2563eb; }
+.flowmap-out { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.25em 0.6em; font-size: 0.62em; color: #374151; background: rgba(255, 255, 255, 0.92); border-top: 1px solid #e5e7eb; }
+
+/* The glow (Phase 43.6): the WebGL layer sits over the CSS scene and takes no input. */
+.flowfx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.depth-overlay { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.depth-legend { position: absolute; left: 16px; bottom: 14px; display: flex; gap: 14px; font: 600 13px system-ui, sans-serif; color: #334155; background: #ffffffd9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 14px; }
+.depth-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.depthview { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.present.depth-on .canvas { visibility: hidden; } /* the flat diagram stays laid out (labels, obstacles) but is not drawn; a fly clones it from a plane without this class */
+.entry-pulse { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.flow-glow { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+
+
+.flowmap-plane.hl { box-shadow: 0 0 0 0.05em #f59e0b, 0 0 0.6em 0.2em rgba(245, 158, 11, 0.7); }
+.flowmap-plane.hl:not(.current) { filter: none; }
+.flowmap-plane.hl:not(.current) .flowmap-body { opacity: 1; }
+.flowmap[data-interactive="true"] .flowmap-plane { cursor: context-menu; }
+.map-bar { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #111827; color: #fff; border-radius: 8px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+.map-bar button { background: #fff; color: #111827; border-color: transparent; }
+.map-menu { position: fixed; z-index: 130; min-width: 190px; background: #fff; color: #111827; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: 4px; display: flex; flex-direction: column; }
+.map-menu button { text-align: left; border: 0; background: none; padding: 6px 10px; border-radius: 4px; color: inherit; }
+.map-menu button:hover { background: #eef2ff; }
+:root[data-theme="dark"] .map-menu { background: #292929; color: #ececec; border-color: #444; }
+:root[data-theme="dark"] .map-menu button:hover { background: #3a3a3a; }
+
+/* the presenter's copy of the map fills the main view area only, so the strip and controls stay usable */
+.control .views { position: relative; }
+.control .views .flowmap { position: absolute; inset: 0; z-index: 5; border-radius: 6px; }
+.control .views .map-bar { position: absolute; z-index: 20; top: 8px; }
+.control .views .map-menu { position: fixed; }
+
+.flowmap-handle { position: absolute; right: 0; bottom: 0; width: 1.1em; height: 1.1em; cursor: nwse-resize; z-index: 3; touch-action: none; background: linear-gradient(135deg, transparent 50%, #2563eb 50%); opacity: 0.55; }
+.flowmap-plane:hover .flowmap-handle { opacity: 1; }
+
+.inplace-text { box-sizing: border-box; margin: 0; padding: 0; resize: none; overflow: hidden; border: 0; border-radius: 0; box-shadow: none; outline: 1.5px dashed #2563eb; outline-offset: 3px; white-space: pre-wrap; }
+.inplace-text:focus, .inplace-text:focus-visible { outline: 1.5px dashed #2563eb; outline-offset: 3px; }
+
+/* ---- diagram kit page (Phase 57.4) ---- */
+.kit-page { max-width: 860px; padding: 8px 4px 40px; }
+.kit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.kit-card { display: flex; gap: 16px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line, #cbd5e1); border-radius: 12px; background: var(--card, #fff); }
+.kit-preview { flex: none; width: 170px; display: flex; justify-content: center; padding-top: 4px; }
+.kit-body { flex: 1; min-width: 0; }
+.kit-body h4 { margin: 0 0 4px; font-size: 1rem; }
+.kit-type { display: inline-block; font: 600 0.7rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; background: var(--accent-tint, #fde8e1); color: var(--accent-strong, #9a3412); margin-right: 6px; }
+.kit-reason { margin: 0 0 4px; }
+.kit-note { flex: 1; min-width: 160px; }
+.kit-swatch { display: inline-block; width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.25); }
+.kit-swatch.small { width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+.kit-feature { font-size: 2rem; line-height: 44px; }
+.kit-decided ul { padding-left: 1.2em; }
+.kit-tones { display: flex; flex-wrap: wrap; gap: 14px; }
+.kit-edges { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.kit-edges li { display: flex; align-items: center; gap: 10px; }
+.kit-edge { background: #0a0f1f; border-radius: 6px; }
+.kit-icon { background: #0a0f1f; border-radius: 10px; }
+.kit-icons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+.kit-icons li { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.8rem; text-align: center; }
+
+/* the click-effect buttons of a step (Phase 62) */
+.control .fx-clicks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.control .fx-clicks .fx-clicks-label { flex: 0 0 auto; min-width: 0; font-weight: 600; font-size: 13px; }

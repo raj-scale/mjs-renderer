@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "One door in front of every service.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "Who calls us",
+      "notes": "Three kinds of caller: our mobile app, our web app, and partners with signed requests.",
+      "elements": [
+        "g:n-MA",
+        "g:n-WA",
+        "g:n-PA"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "The gateway",
+      "notes": "They all come through one door. Authentication, rate limits, routing and logging live here, once, instead of in every service.",
+      "elements": [
+        "g:n-GW",
+        "g:e-MA-GW",
+        "g:e-WA-GW",
+        "g:e-PA-GW"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "The services",
+      "notes": "Behind the gateway, small services own one job each: orders, payments, the catalog.",
+      "elements": [
+        "g:n-OR",
+        "g:n-PY",
+        "g:n-CA",
+        "g:e-GW-OR",
+        "g:e-GW-PY",
+        "g:e-GW-CA"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "The data lake",
+      "notes": "Every service writes its events to the data lake, which is what analytics and reporting read from.",
+      "elements": [
+        "g:n-DL",
+        "g:e-OR-DL",
+        "g:e-PY-DL",
+        "g:e-CA-DL"
+      ],
+      "color": "#35D39A"
+    }
+  ],
+  "references": []
+}

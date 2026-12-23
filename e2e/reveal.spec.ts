@@ -39,9 +39,9 @@ test("the form offers the styles of the prop's kind, keeps the settings, and Ins
   await open(page, "effects-demo", (m) => { m.groups.forEach((g: any) => { delete g.effects; }); m.groups[0].props = ["caption", "badge"]; return m; });
   await propTab(page);
   await page.getByTestId("prop-item-caption").click(); // a text
-  await expect(page.getByTestId("reveal-style").locator("option")).toHaveText(["Appears with its group", "Fade in", "Pop up", "Type out"]);
+  await expect(page.getByTestId("reveal-style").locator("option")).toHaveText(["Appears with its group", "Fade in", "Pop up", "Slide in", "Type out"]);
   await page.getByTestId("prop-item-badge").click(); // an image
-  await expect(page.getByTestId("reveal-style").locator("option")).toHaveText(["Appears with its group", "Fade in", "Pop up"]);
+  await expect(page.getByTestId("reveal-style").locator("option")).toHaveText(["Appears with its group", "Fade in", "Pop up", "Slide in"]);
   await page.getByTestId("reveal-style").selectOption("pop");
   await page.getByLabel("Reveal delay in seconds").fill("1.5");
   await page.getByLabel("Reveal waits for a click").check();

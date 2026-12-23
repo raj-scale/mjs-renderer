@@ -1,0 +1,4 @@
+# Metadata. The app reads and writes it.
+title: "Diagram kit"
+description: "A retrieval flow as plain Mermaid and drawn from the diagram kit, then eight kit diagrams from short specs: a data pipeline, delivery with a feedback loop, a gateway hub, incident response with branches, a model lifecycle loop, sign-up with two outcomes, and an event bus."
+tags: ["mermaid", "diagram kit", "samples"]

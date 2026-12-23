@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The last mile, in three steps.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#1b2440",
+      "bold": true,
+      "font": "serif"
+    }
+  ],
+  "tags": [
+    "shipping",
+    "carrier"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "On the way",
+      "notes": "The carrier collects the box.",
+      "elements": [
+        "n:Ship",
+        "e:L_Ship_Transit_0",
+        "n:Transit"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "At the door",
+      "notes": "The customer receives the order.",
+      "elements": [
+        "e:L_Transit_Door_0",
+        "n:Door"
+      ]
+    }
+  ],
+  "references": []
+}

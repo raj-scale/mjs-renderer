@@ -128,7 +128,7 @@ test("an effect that points at nothing is reported, and does not block playback"
 
 test("a file with props and effects that is not valid is refused with a message", async ({ page }) => {
   await seedDemo(page, { json: (m) => { m.props[1].asset = "../secret.png"; return m; } });
-  await page.goto("/#/");
+  await page.goto("/#/library");
   await expect(page.getByRole("row", { name: /demo/ })).toContainText(/asset|png|Invalid/i);
 });
 

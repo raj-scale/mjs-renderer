@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Answers that come from your documents.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#1b2440",
+      "bold": true,
+      "font": "serif"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ask",
+      "name": "The question",
+      "notes": "Everything starts with a user's question, in their own words.",
+      "elements": [
+        "n:Q"
+      ]
+    },
+    {
+      "id": "embed",
+      "name": "Embed it",
+      "notes": "We turn the question into a vector, so we can search by meaning rather than by keywords.",
+      "elements": [
+        "e:L_Q_E_0",
+        "n:E"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "notes": "The vector store returns the three closest chunks of our documents.",
+      "elements": [
+        "e:L_E_S_0",
+        "n:S"
+      ]
+    },
+    {
+      "id": "prompt",
+      "name": "Build the prompt",
+      "notes": "The prompt combines the retrieved chunks with the original question.",
+      "elements": [
+        "e:L_S_P_0",
+        "e:L_Q_P_0",
+        "n:P"
+      ]
+    },
+    {
+      "id": "answer",
+      "name": "Generate the answer",
+      "notes": "The language model answers from the chunks it was given, not from memory.",
+      "elements": [
+        "e:L_P_L_0",
+        "n:L",
+        "e:L_L_A_0",
+        "n:A"
+      ]
+    }
+  ],
+  "references": []
+}

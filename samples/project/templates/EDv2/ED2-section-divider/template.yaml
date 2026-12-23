@@ -1,0 +1,185 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Section divider"
+"type": "title"
+"description": "Opens a section of the course. A soft navy-and-amber light-wash picture fills the slide; a big outlined section number sits behind a two-line serif title (the second line in amber), with a one-line description and up to three pills that name the lessons in the section. Style v6: no grid on this slide, the picture provides the atmosphere."
+"when_to_use":
+  - "Between sections of a course, to say where the learner is and what is coming"
+  - "At the start of a module, with the lessons it holds"
+  - "When a break in pace helps: this is a picture slide, so use it sparingly"
+"tags": ["v6", "section", "divider", "opener", "title", "course", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "hero-divider.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "SECTION 02"
+    "fontSize": 26
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 260
+  "eyebrow-label":
+    "kind": "text"
+    "x": 330
+    "y": 98
+    "text": "—  OF 05"
+    "fontSize": 26
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 400
+  "section-number":
+    "kind": "text"
+    "x": 1130
+    "y": 170
+    "text": "02"
+    "fontSize": 500
+    "color": "#202533"
+    "bold": true
+    "w": 900
+  "title-1":
+    "kind": "text"
+    "x": 112
+    "y": 215
+    "text": "Measuring"
+    "fontSize": 150
+    "color": "#F3EEE4"
+    "bold": true
+    "font": "serif"
+    "w": 1500
+  "title-2":
+    "kind": "text"
+    "x": 112
+    "y": 375
+    "text": "what matters."
+    "fontSize": 150
+    "color": "#FFB547"
+    "bold": true
+    "font": "serif"
+    "w": 1700
+  "description":
+    "kind": "text"
+    "x": 120
+    "y": 590
+    "text": "What good looks like, and how to tell."
+    "fontSize": 40
+    "color": "#A9B0C5"
+    "w": 1300
+  "pills-label":
+    "kind": "text"
+    "x": 120
+    "y": 700
+    "text": "IN THIS SECTION"
+    "fontSize": 20
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 500
+  "pill-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 740
+    "w": 440
+    "h": 72
+    "fill": "#0A0F1F"
+    "stroke": "#45495E"
+    "strokeWidth": 2
+    "radius": 36
+  "pill-text-1":
+    "kind": "text"
+    "x": 120
+    "y": 762
+    "text": "04  ·  Choosing metrics"
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "font": "mono"
+    "w": 440
+    "align": "center"
+  "pill-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 590
+    "y": 740
+    "w": 440
+    "h": 72
+    "fill": "#0A0F1F"
+    "stroke": "#45495E"
+    "strokeWidth": 2
+    "radius": 36
+  "pill-text-2":
+    "kind": "text"
+    "x": 590
+    "y": 762
+    "text": "05  ·  Setting thresholds"
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "font": "mono"
+    "w": 440
+    "align": "center"
+  "pill-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1060
+    "y": 740
+    "w": 440
+    "h": 72
+    "fill": "#0A0F1F"
+    "stroke": "#45495E"
+    "strokeWidth": 2
+    "radius": 36
+  "pill-text-3":
+    "kind": "text"
+    "x": 1060
+    "y": 762
+    "text": "06  ·  Reading the results"
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "font": "mono"
+    "w": 440
+    "align": "center"
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 992
+    "text": "COURSE NAME  ·  3 LESSONS  ·  18:40"
+    "fontSize": 22
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 900
+    "align": "right"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 720
+    "h": 6
+    "fill": "#FFB547"
+groups:
+  "frame":
+    "name": "Section"
+    "notes": "Say which section this is."
+    "elements": ["eyebrow-number", "eyebrow-label", "section-number", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "Section title"
+    "notes": "Say what the section is about."
+    "elements": ["title-1", "title-2"]
+  "description":
+    "name": "What it covers"
+    "notes": "Give the one-line promise of the section."
+    "elements": ["description"]
+  "lessons":
+    "name": "In this section"
+    "notes": "Name the lessons in this section."
+    "elements": ["pills-label", "pill-1", "pill-text-1", "pill-2", "pill-text-2", "pill-3", "pill-text-3"]

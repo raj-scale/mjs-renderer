@@ -1,0 +1,454 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "05",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "\u2014  THE PAYOFF",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "stat",
+      "kind": "text",
+      "text": "91%",
+      "x": 112,
+      "y": 232,
+      "fontSize": 380,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 1000
+    },
+    {
+      "id": "stat-label",
+      "kind": "text",
+      "text": "pass rate on 200 test cases",
+      "x": 120,
+      "y": 662,
+      "fontSize": 44,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 900
+    },
+    {
+      "id": "stat-note",
+      "kind": "text",
+      "text": "six iterations, one change at a time",
+      "x": 120,
+      "y": 733,
+      "fontSize": 32,
+      "color": "#9AA0AE",
+      "w": 900
+    },
+    {
+      "id": "bar-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1061,
+      "y": 532,
+      "w": 90,
+      "h": 359,
+      "fill": "#3B3D42",
+      "radius": 12,
+      "alt": ""
+    },
+    {
+      "id": "value-1",
+      "kind": "text",
+      "text": "62",
+      "x": 1061,
+      "y": 551,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "bar-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1193,
+      "y": 499,
+      "w": 90,
+      "h": 392,
+      "fill": "#3B3D42",
+      "radius": 12,
+      "alt": ""
+    },
+    {
+      "id": "value-2",
+      "kind": "text",
+      "text": "68",
+      "x": 1193,
+      "y": 518,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "bar-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1325,
+      "y": 465,
+      "w": 90,
+      "h": 426,
+      "fill": "#3B3D42",
+      "radius": 12,
+      "alt": ""
+    },
+    {
+      "id": "value-3",
+      "kind": "text",
+      "text": "74",
+      "x": 1325,
+      "y": 484,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "bar-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1457,
+      "y": 426,
+      "w": 90,
+      "h": 465,
+      "fill": "#3B3D42",
+      "radius": 12,
+      "alt": ""
+    },
+    {
+      "id": "value-4",
+      "kind": "text",
+      "text": "81",
+      "x": 1457,
+      "y": 445,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "bar-5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1589,
+      "y": 392,
+      "w": 90,
+      "h": 499,
+      "fill": "#3B3D42",
+      "radius": 12,
+      "alt": ""
+    },
+    {
+      "id": "value-5",
+      "kind": "text",
+      "text": "87",
+      "x": 1589,
+      "y": 411,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "bar-6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1721,
+      "y": 370,
+      "w": 90,
+      "h": 521,
+      "fill": "#B6FF3B",
+      "radius": 12,
+      "alt": ""
+    },
+    {
+      "id": "value-6",
+      "kind": "text",
+      "text": "91",
+      "x": 1721,
+      "y": 389,
+      "fontSize": 32,
+      "color": "#0A0B0F",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "axis-cover",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1040,
+      "y": 880,
+      "w": 800,
+      "h": 24,
+      "fill": "#0A0B0F",
+      "alt": ""
+    },
+    {
+      "id": "axis",
+      "kind": "drawing",
+      "x": 1040,
+      "y": 880,
+      "w": 800,
+      "h": 1,
+      "vw": 800,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#4A4D55",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              800,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "axis-1",
+      "kind": "text",
+      "text": "v1",
+      "x": 1061,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "axis-2",
+      "kind": "text",
+      "text": "v2",
+      "x": 1193,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "axis-3",
+      "kind": "text",
+      "text": "v3",
+      "x": 1325,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "axis-4",
+      "kind": "text",
+      "text": "v4",
+      "x": 1457,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "axis-5",
+      "kind": "text",
+      "text": "v5",
+      "x": 1589,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "axis-6",
+      "kind": "text",
+      "text": "v6",
+      "x": 1721,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 90,
+      "align": "center"
+    },
+    {
+      "id": "target-line",
+      "kind": "drawing",
+      "x": 1040,
+      "y": 376,
+      "w": 800,
+      "h": 1,
+      "vw": 800,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#8A90A0",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              800,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "target-label",
+      "kind": "text",
+      "text": "TARGET 90%",
+      "x": 1040,
+      "y": 335,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 400
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "PROMPT EVALS  \u00b7  LESSON 03",
+      "x": 900,
+      "y": 992,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1440,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "tags": [
+    "evals",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Payoff",
+      "notes": "Name the moment.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "number",
+      "name": "The number",
+      "notes": "Say the result.",
+      "elements": [],
+      "props": [
+        "stat",
+        "stat-label",
+        "stat-note"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "Iterations",
+      "notes": "Walk through the earlier versions.",
+      "elements": [],
+      "props": [
+        "axis-cover",
+        "axis",
+        "axis-1",
+        "axis-2",
+        "axis-3",
+        "axis-4",
+        "axis-5",
+        "axis-6",
+        "bar-1",
+        "bar-2",
+        "bar-3",
+        "bar-4",
+        "bar-5",
+        "value-1",
+        "value-2",
+        "value-3",
+        "value-4",
+        "value-5"
+      ]
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "notes": "Show the goal.",
+      "elements": [],
+      "props": [
+        "target-line",
+        "target-label"
+      ]
+    },
+    {
+      "id": "result",
+      "name": "Result",
+      "notes": "Show the last bar beating the target.",
+      "elements": [],
+      "props": [
+        "bar-6",
+        "value-6"
+      ]
+    }
+  ],
+  "references": []
+}

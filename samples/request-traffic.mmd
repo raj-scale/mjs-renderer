@@ -1,0 +1,16 @@
+flowchart LR
+    Shoppers(["Shoppers"]) -->|"1000 requests a minute"| GW["API gateway"]
+    GW -->|"check the token"| Auth["Auth"]
+    Auth -->|"allowed"| Orders["Orders service"]
+    Orders -->|"save the order"| DB[("Orders database")]
+    Orders -->|"charge the card"| Pay["Payments service"]
+    Pay -->|"over the internet"| Bank(["Card network"])
+    classDef people fill:#fb923c,stroke:#c2410c,color:#431407,stroke-width:3px
+    classDef svc fill:#3b82f6,stroke:#1e3a8a,color:#ffffff,stroke-width:3px
+    classDef store fill:#fde047,stroke:#a16207,color:#422006,stroke-width:3px
+    classDef ext fill:#a78bfa,stroke:#4c1d95,color:#ffffff,stroke-width:3px
+    linkStyle default stroke:#475569,stroke-width:3px
+    class Shoppers people
+    class GW,Auth,Orders,Pay svc
+    class DB store
+    class Bank ext

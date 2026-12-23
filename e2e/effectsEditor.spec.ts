@@ -220,7 +220,7 @@ test("saving keeps the props and effects of the file unchanged when nothing was 
   expect(m.groups[0].name).toBe("The start, renamed");
 });
 
-test("the control screen lists the step's effects and Replay and Skip reach the presentation window", async ({ page }) => {
+test("the control screen has no effects list, and the step's effects still play in the presentation window", async ({ page }) => {
   await openDemo(page);
   await page.goto("/#/control/demo");
   await expect(page.getByTestId("step-label")).toHaveText("Not started");
@@ -229,14 +229,8 @@ test("the control screen lists the step's effects and Replay and Skip reach the 
   await expect(pres.getByTestId("presentation").locator(".static-diagram svg")).toBeVisible();
   await page.getByRole("button", { name: "Next ▶" }).click();
   await page.getByRole("button", { name: "Next ▶" }).click();
-  await expect(page.getByTestId("fx-strip")).toContainText("type out");
-  await expect(page.getByTestId("fx-strip")).toContainText("Effects make a step");
+  await expect(page.getByTestId("fx-strip")).toHaveCount(0); // the panel that listed the step's effects is gone; only click effects get buttons
   const text = (p: Page) => p.evaluate(() => [...(document.querySelector('.static-diagram [data-prop-id="caption"]')?.querySelectorAll("tspan") ?? [])].map((t) => t.textContent).join("\n"));
-  await expect.poll(() => text(pres)).toBe("Effects make a step\nfeel alive");
-  // Replay retypes it in both windows (catch it part-way), and Skip finishes at once
-  await page.getByTestId("fx-replay").click();
-  await expect.poll(async () => (await text(pres)).length, { timeout: 4000 }).toBeLessThan("Effects make a step\nfeel alive".length);
-  await page.getByTestId("fx-skip").click();
   await expect.poll(() => text(pres)).toBe("Effects make a step\nfeel alive");
   await expect.poll(() => text(page)).toBe("Effects make a step\nfeel alive");
 });

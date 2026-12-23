@@ -14,3 +14,6 @@ samples/svg/vecteezy_*
 # customer material, kept local
 samples/wa-scale-partnership.*
 samples/svg/wa-scale-partnership.*
+
+# built by scripts/build-skills.mjs
+public/ai-skills

@@ -1,0 +1,4 @@
+flowchart LR
+    Cart([Cart]) --> Pay{Payment}
+    Pay -->|approved| Order([Order placed])
+    Pay -->|declined| Retry([Try again])

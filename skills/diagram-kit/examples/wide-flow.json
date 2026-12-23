@@ -1,0 +1,149 @@
+{
+  "title": "A flow longer than the window.",
+  "nodes": [
+    {
+      "id": "SRC",
+      "title": "Source control",
+      "eyebrow": "STAGE 01",
+      "sub": "A change is pushed",
+      "icon": "folder",
+      "tone": "indigo",
+      "col": 0
+    },
+    {
+      "id": "BLD",
+      "title": "Build and package",
+      "eyebrow": "STAGE 02",
+      "sub": "Compile, container image",
+      "icon": "gear",
+      "tone": "purple",
+      "col": 1
+    },
+    {
+      "id": "UT",
+      "title": "Unit and integration",
+      "eyebrow": "STAGE 03",
+      "sub": "Fast checks, real services",
+      "icon": "target",
+      "tone": "green",
+      "col": 2
+    },
+    {
+      "id": "SEC",
+      "title": "Security scanning",
+      "eyebrow": "STAGE 04",
+      "sub": "Dependencies and secrets",
+      "icon": "shield",
+      "tone": "pink",
+      "col": 3
+    },
+    {
+      "id": "STG",
+      "title": "Staging rehearsal",
+      "eyebrow": "STAGE 05",
+      "sub": "A full copy of production",
+      "icon": "upload",
+      "tone": "purple",
+      "col": 4
+    },
+    {
+      "id": "CAN",
+      "title": "Canary release",
+      "eyebrow": "STAGE 06",
+      "sub": "Five percent of traffic",
+      "icon": "bolt",
+      "tone": "amber",
+      "col": 5
+    },
+    {
+      "id": "PRD",
+      "title": "Production rollout",
+      "eyebrow": "STAGE 07",
+      "sub": "Everyone, gradually",
+      "icon": "globe",
+      "tone": "indigo",
+      "col": 6,
+      "accent": true
+    },
+    {
+      "id": "MON",
+      "title": "Monitoring and alerts",
+      "eyebrow": "STAGE 08",
+      "sub": "Errors, latency, cost",
+      "icon": "chart",
+      "tone": "pink",
+      "col": 7
+    }
+  ],
+  "edges": [
+    {
+      "from": "SRC",
+      "to": "BLD"
+    },
+    {
+      "from": "BLD",
+      "to": "UT"
+    },
+    {
+      "from": "UT",
+      "to": "SEC"
+    },
+    {
+      "from": "SEC",
+      "to": "STG"
+    },
+    {
+      "from": "STG",
+      "to": "CAN"
+    },
+    {
+      "from": "CAN",
+      "to": "PRD",
+      "type": "accent"
+    },
+    {
+      "from": "PRD",
+      "to": "MON"
+    },
+    {
+      "from": "MON",
+      "to": "SRC",
+      "type": "feedback",
+      "label": "learn, then repeat"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Build it",
+      "notes": "Test slide: a flow as wide as the kit allows (8 columns), to see how the presentation window shows a long diagram. Left end first: source and build.",
+      "nodes": [
+        "SRC",
+        "BLD"
+      ]
+    },
+    {
+      "name": "Check it",
+      "notes": "Tests and security scanning.",
+      "nodes": [
+        "UT",
+        "SEC"
+      ]
+    },
+    {
+      "name": "Rehearse and canary",
+      "notes": "Staging, then a canary release to a small share of traffic.",
+      "nodes": [
+        "STG",
+        "CAN"
+      ]
+    },
+    {
+      "name": "Ship and watch",
+      "notes": "Full rollout and monitoring, which loops back to the start. This is the right-hand end of the diagram.",
+      "nodes": [
+        "PRD",
+        "MON"
+      ]
+    }
+  ]
+}

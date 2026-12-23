@@ -1,0 +1,350 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Numbers that count up",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 250,
+      "w": 440,
+      "h": 300,
+      "fill": "#16203d",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "num1",
+      "kind": "text",
+      "text": "0",
+      "x": 102,
+      "y": 325,
+      "fontSize": 88,
+      "color": "#7ee0b5",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.25
+      }
+    },
+    {
+      "id": "lab1",
+      "kind": "text",
+      "text": "learners reached",
+      "x": 102,
+      "y": 480,
+      "fontSize": 34,
+      "color": "#cdd6f4",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.5
+      }
+    },
+    {
+      "id": "bar1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 102,
+      "y": 590,
+      "w": 360,
+      "h": 16,
+      "fill": "#2a3560",
+      "radius": 8,
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.75
+      }
+    },
+    {
+      "id": "fill1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 102,
+      "y": 590,
+      "w": 360,
+      "h": 16,
+      "fill": "#7ee0b5",
+      "radius": 8,
+      "alt": "",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 580,
+      "y": 250,
+      "w": 440,
+      "h": 300,
+      "fill": "#16203d",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 1
+      }
+    },
+    {
+      "id": "num2",
+      "kind": "text",
+      "text": "0",
+      "x": 620,
+      "y": 325,
+      "fontSize": 88,
+      "color": "#ffb547",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade",
+        "delay": 1.25
+      }
+    },
+    {
+      "id": "lab2",
+      "kind": "text",
+      "text": "avg. response time",
+      "x": 620,
+      "y": 480,
+      "fontSize": 34,
+      "color": "#cdd6f4",
+      "reveal": {
+        "style": "fade",
+        "delay": 1.5
+      }
+    },
+    {
+      "id": "bar2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 620,
+      "y": 590,
+      "w": 360,
+      "h": 16,
+      "fill": "#2a3560",
+      "radius": 8,
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 1.75
+      }
+    },
+    {
+      "id": "fill2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 620,
+      "y": 590,
+      "w": 360,
+      "h": 16,
+      "fill": "#ffb547",
+      "radius": 8,
+      "alt": "",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1098,
+      "y": 250,
+      "w": 440,
+      "h": 300,
+      "fill": "#16203d",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 2
+      }
+    },
+    {
+      "id": "num3",
+      "kind": "text",
+      "text": "0",
+      "x": 1138,
+      "y": 325,
+      "fontSize": 88,
+      "color": "#8fb8ff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade",
+        "delay": 2.25
+      }
+    },
+    {
+      "id": "lab3",
+      "kind": "text",
+      "text": "uptime",
+      "x": 1138,
+      "y": 480,
+      "fontSize": 34,
+      "color": "#cdd6f4",
+      "reveal": {
+        "style": "fade",
+        "delay": 2.5
+      }
+    },
+    {
+      "id": "bar3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1138,
+      "y": 590,
+      "w": 360,
+      "h": 16,
+      "fill": "#2a3560",
+      "radius": 8,
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 2.75
+      }
+    },
+    {
+      "id": "fill3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1138,
+      "y": 590,
+      "w": 360,
+      "h": 16,
+      "fill": "#8fb8ff",
+      "radius": 8,
+      "alt": "",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "foot",
+      "kind": "text",
+      "text": "Counting, resizing and highlight are moves in the spec.",
+      "x": 62,
+      "y": 710,
+      "fontSize": 34,
+      "color": "#9fb3ff",
+      "reveal": {
+        "style": "type"
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Three cards",
+      "notes": "Three headline numbers.",
+      "elements": [],
+      "props": [
+        "card1",
+        "num1",
+        "lab1",
+        "bar1",
+        "card2",
+        "num2",
+        "lab2",
+        "bar2",
+        "card3",
+        "num3",
+        "lab3",
+        "bar3"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Count up",
+      "notes": "Each number counts up from zero to its value.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-count",
+          "type": "count",
+          "target": "num1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1.8,
+          "from": 0,
+          "to": 12400
+        },
+        {
+          "id": "b2-2-count",
+          "type": "count",
+          "target": "num2",
+          "timing": "with",
+          "delay": 0.3,
+          "duration": 1.8,
+          "text": "{n} ms",
+          "from": 0,
+          "to": 120,
+          "ease": "linear"
+        },
+        {
+          "id": "b2-3-count",
+          "type": "count",
+          "target": "num3",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 1.8,
+          "text": "{n}%",
+          "from": 0,
+          "to": 99.9,
+          "decimals": 1
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "3",
+      "name": "Bars grow",
+      "notes": "The bars fill to match.",
+      "elements": [],
+      "props": [
+        "fill1",
+        "fill2",
+        "fill3"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Caption",
+      "notes": "Counting, resizing and highlighting are all moves in the spec.",
+      "elements": [],
+      "props": [
+        "foot"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,114 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED-Lesson opener"
+"type": "title"
+"description": "A dark 16:9 opener for a lesson in a course: a small module and lesson label, a huge three-line title whose middle line is lime, a one-sentence promise, a faint lesson number behind the title, and a footer with the course name, the duration and a progress bar."
+"when_to_use":
+  - "Opening a lesson or video in a course or a series"
+  - "Naming the module and lesson number, with a one-sentence promise of what the viewer will be able to do"
+  - "A bold title card for a talk, with the course name and length in the footer"
+"tags": ["lesson", "opener", "course", "title", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0B0F"
+elements:
+  "lesson-number":
+    "kind": "text"
+    "x": 440
+    "y": 340
+    "text": "03"
+    "fontSize": 500
+    "color": "#14161D"
+    "bold": true
+    "w": 1400
+    "align": "right"
+  "eyebrow-module":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "MODULE 02"
+    "fontSize": 26
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 300
+  "eyebrow-lesson":
+    "kind": "text"
+    "x": 310
+    "y": 98
+    "text": "\u2014  LESSON 03"
+    "fontSize": 26
+    "color": "#8A90A0"
+    "w": 600
+  "title-1":
+    "kind": "text"
+    "x": 112
+    "y": 250
+    "text": "Your Lesson"
+    "fontSize": 200
+    "color": "#F4F5F7"
+    "bold": true
+    "w": 1700
+  "title-2":
+    "kind": "text"
+    "x": 112
+    "y": 440
+    "text": "Title Goes"
+    "fontSize": 200
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 1700
+  "title-3":
+    "kind": "text"
+    "x": 112
+    "y": 630
+    "text": "Here"
+    "fontSize": 200
+    "color": "#F4F5F7"
+    "bold": true
+    "w": 1700
+  "subtitle":
+    "kind": "text"
+    "x": 120
+    "y": 895
+    "text": "One sentence on what the viewer will be able to do after this lesson."
+    "fontSize": 46
+    "color": "#9AA0AE"
+    "w": 1500
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 992
+    "text": "COURSE NAME  \u00b7  04:30"
+    "fontSize": 22
+    "color": "#8A90A0"
+    "w": 900
+    "align": "right"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A1C22"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 480
+    "h": 6
+    "fill": "#B6FF3B"
+groups:
+  "lesson":
+    "name": "Lesson"
+    "notes": "Name the module and the lesson."
+    "elements": ["lesson-number", "eyebrow-module", "eyebrow-lesson", "progress-track", "progress-fill"]
+  "title":
+    "name": "Title"
+    "notes": "Say the title of the lesson."
+    "elements": ["title-1", "title-2", "title-3"]
+  "promise":
+    "name": "Promise"
+    "notes": "Say what the viewer will be able to do."
+    "elements": ["subtitle", "footer"]

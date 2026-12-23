@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emptyMeta, MetaSchema, parseMeta, type Meta } from "../src/model/presentation";
-import { hostCursor, narrationGroup, describeProblem, fadeSeconds, flowProblems, insertPageGroup, updatePage, groupCost, newPageGroup, stageAt, totalSteps, transitionBetween } from "../src/model/flow";
+import { hostCursor, narrationGroup, describeProblem, fadeSeconds, flowProblems, insertPageGroup, updatePage, groupCost, newPageGroup, stageAt, totalSteps, transitionBetween, entryPosition, thumbnailFor, setHostOut, flySeconds, DEFAULT_FLY_SECONDS, cleanOut } from "../src/model/flow";
 
 const plain = (id: string) => ({ id, name: id, notes: "", elements: ["n:" + id] });
 const host = (...gs: Meta["groups"]): Meta => ({ ...emptyMeta(), groups: gs });
@@ -160,3 +160,116 @@ describe("cursor and narration", () => {
     expect(at(5)).toBe("b");
   });
 });
+
+describe("transition out: a page shrinks to a thumbnail when it is left (Phase 42)", () => {
+  type G = Meta["groups"][number];
+  const out = (g: G, o: NonNullable<NonNullable<G["page"]>["out"]>): G => ({ ...g, page: { ...g.page!, out: o } });
+  const THUMB = { effect: "thumbnail", corner: "tr", size: 0.3 } as const;
+  // a, [B: entry + 2], b, [C: entry + 1]; the host and page B go out as thumbnails, C as the default
+  const tflow: Meta = { ...host(plain("a"), out(newPageGroup("pB", "B", "B"), THUMB), plain("b"), newPageGroup("pC", "C", "C")), transitionOut: { effect: "thumbnail" } };
+
+  it("the schema takes transitionOut on the host and out on a page group, and rejects bad ones", () => {
+    const m = MetaSchema.parse(tflow);
+    expect(m.transitionOut).toEqual({ effect: "thumbnail" });
+    expect(m.groups[1].page?.out).toEqual(THUMB);
+    expect(MetaSchema.parse(flow).transitionOut).toBeUndefined(); // old files
+    const g = newPageGroup("p", "P", "B");
+    expect(() => MetaSchema.parse(host(out(g, { effect: "thumbnail", corner: "middle" as never })))).toThrow();
+    expect(() => MetaSchema.parse(host(out(g, { effect: "thumbnail", size: 0.9 })))).toThrow();
+    expect(() => MetaSchema.parse(host(out(g, { effect: "spin" as never })))).toThrow();
+    expect(() => MetaSchema.parse({ ...host(g), transitionOut: { effect: "thumbnail", size: 0.01 } })).toThrow();
+  });
+
+  it("entryPosition is the entry step of a page group", () => {
+    expect(entryPosition(tflow, counts, "pB")).toBe(2);
+    expect(entryPosition(tflow, counts, "pC")).toBe(1 + 3 + 1 + 1);
+    expect(entryPosition(tflow, counts, "a")).toBeNull(); // not a page group
+    expect(entryPosition(tflow, counts, "nope")).toBeNull();
+  });
+
+  it("the thumbnail is the stage that was left, as it was left, when that stage goes out as a thumbnail", () => {
+    expect(thumbnailFor(tflow, counts, 0)).toBeNull(); // on the host
+    expect(thumbnailFor(tflow, counts, 1)).toBeNull();
+    // B came in after the host, whose transition out is a thumbnail (default corner and size)
+    for (const p of [2, 3, 4]) expect(thumbnailFor(tflow, counts, p)).toEqual({ pos: 1, groupId: "pB", corner: "br", size: 0.22 });
+    expect(thumbnailFor(tflow, counts, 5)).toBeNull(); // plain group b: back on the host
+    // C came in after the host again (group b), so the host is its thumbnail, not page B
+    expect(thumbnailFor(tflow, counts, 6)).toEqual({ pos: 5, groupId: "pC", corner: "br", size: 0.22 });
+  });
+
+  it("a page's own setting applies to that page, even when the host's does not", () => {
+    const two = host(newPageGroup("pB", "B", "B"), newPageGroup("pC", "C", "C")); // B: entry 1, steps 2-3; C: entry 4
+    expect(thumbnailFor(two, counts, 4)).toBeNull(); // B goes out as a fade
+    const set = { ...two, groups: [out(two.groups[0], THUMB), two.groups[1]] };
+    expect(thumbnailFor(set, counts, 4)).toEqual({ pos: 3, groupId: "pC", corner: "tr", size: 0.3 });
+    expect(thumbnailFor(set, counts, 5)).toMatchObject({ pos: 3 });
+    expect(thumbnailFor(set, counts, 1)).toBeNull(); // B itself came in after the host, which fades
+    expect(stageAt(set, counts, 3)).toEqual({ kind: "page", groupId: "pB", name: "B", step: 2 });
+  });
+
+  it("transitionBetween names how the stage being left goes out, and going back is a fade", () => {
+    expect(transitionBetween(tflow, counts, 1, 2)?.effect).toBe("thumbnail"); // the host goes out
+    expect(transitionBetween(tflow, counts, 2, 1)?.effect).toBe("fade"); // back
+    expect(transitionBetween(tflow, counts, 4, 5)?.effect).toBe("thumbnail"); // page B goes out to the host
+    expect(transitionBetween(flow, counts, 1, 2)?.effect).toBe("fade"); // nothing set
+  });
+
+  it("updatePage and setHostOut keep the setting clean and within limits", () => {
+    let m = updatePage(flow, "pB", { out: { effect: "thumbnail", corner: "tl", size: 5 } });
+    expect(m.groups[1].page?.out).toEqual({ effect: "thumbnail", corner: "tl", size: 0.5 });
+    m = updatePage(m, "pB", { out: { effect: "fade", corner: "tl" } });
+    expect(m.groups[1].page?.out).toEqual({ effect: "fade" });
+    m = updatePage(m, "pB", { out: null });
+    expect(m.groups[1].page?.out).toBeUndefined();
+    expect(setHostOut(flow, { effect: "thumbnail", size: 0.2 }).transitionOut).toEqual({ effect: "thumbnail", size: 0.2 });
+    expect(setHostOut(setHostOut(flow, { effect: "thumbnail" }), null).transitionOut).toBeUndefined();
+    expect(setHostOut(flow, { effect: "fade" }).transitionOut).toBeUndefined();
+  });
+});
+
+describe("files from the first thumbnail design still load (Phase 42)", () => {
+  const legacy = (page: object) => ({ id: "p", name: "P", notes: "", elements: [], page: { name: "B", effect: "thumbnail", ...page } });
+  it("moves the effect from the page entered to the stage before it", () => {
+    const raw = { ...host(plain("a")), groups: [plain("a"), legacy({ corner: "tr", thumbSize: 0.3 }), { ...legacy({}), id: "q", page: { name: "C", effect: "thumbnail" } }] };
+    const m = parseMeta(JSON.stringify(raw));
+    expect(m.transitionOut).toEqual({ effect: "thumbnail", corner: "tr", size: 0.3 }); // the host went before the first page
+    expect(m.groups[1].page).toEqual({ name: "B", effect: "fade", out: { effect: "thumbnail" } }); // page B went before page C
+    expect(m.groups[2].page).toEqual({ name: "C", effect: "fade" });
+  });
+  it("leaves current files alone", () => {
+    const raw = JSON.stringify(flow);
+    expect(parseMeta(raw)).toEqual(MetaSchema.parse(flow));
+  });
+});
+
+describe("transition out: the camera flies to the next page (Phase 43.4)", () => {
+  const flyHost = setHostOut(flow, { effect: "fly" });
+  it("is a setting that the schema keeps, and nothing else comes with it", () => {
+    expect(MetaSchema.parse(flyHost).transitionOut).toEqual({ effect: "fly" });
+    expect(cleanOut({ effect: "fly", corner: "tl", size: 0.4 })).toEqual({ effect: "fly" });
+    expect(MetaSchema.parse(updatePage(flow, "pB", { out: { effect: "fly" } })).groups[1].page?.out).toEqual({ effect: "fly" });
+    expect(() => MetaSchema.parse({ ...flow, transitionOut: { effect: "spin" } })).toThrow();
+  });
+  it("going forward out of a stage that flies is a fly, and the page being entered carries the length", () => {
+    const h = updatePage(flyHost, "pB", { duration: 2 });
+    expect(transitionBetween(h, counts, 1, 2)).toMatchObject({ effect: "fly", duration: 2 }); // host -> page B
+    expect(transitionBetween(h, counts, 4, 5)?.effect).toBe("fade"); // page B -> host: B's own setting is the default
+  });
+  it("going back flies back when the stage we return to was left by a fly, and is a fade otherwise", () => {
+    expect(transitionBetween(flyHost, counts, 2, 1)?.effect).toBe("fly"); // page B -> back to the host, which flew out
+    expect(transitionBetween(flow, counts, 2, 1)?.effect).toBe("fade");
+    const h = updatePage(flow, "pB", { out: { effect: "fly" } });
+    expect(transitionBetween(h, counts, 4, 5)?.effect).toBe("fly"); // page B flies out to the host
+    expect(transitionBetween(h, counts, 5, 4)?.effect).toBe("fly"); // and the host flies back to it
+  });
+  it("a thumbnail still goes back as a fade", () => {
+    expect(transitionBetween(setHostOut(flow, { effect: "thumbnail" }), counts, 2, 1)?.effect).toBe("fade");
+  });
+  it("takes longer than a fade unless the page says otherwise, and no time in Instant mode", () => {
+    expect(flySeconds(undefined, false)).toBe(DEFAULT_FLY_SECONDS);
+    expect(flySeconds({ name: "B", effect: "fade", duration: 2 }, false)).toBe(2);
+    expect(flySeconds({ name: "B", effect: "fade", duration: 2 }, true)).toBe(0);
+    expect(DEFAULT_FLY_SECONDS).toBeGreaterThan(fadeSeconds(undefined, false));
+  });
+});
+

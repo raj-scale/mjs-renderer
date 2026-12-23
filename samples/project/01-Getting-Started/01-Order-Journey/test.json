@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "gmxp21k930",
+      "name": "Group 1",
+      "notes": "",
+      "elements": [
+        "n:A"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "gmxp21x631",
+      "name": "Group 2",
+      "notes": "",
+      "elements": [
+        "e:L_A_B_0",
+        "n:B"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "gmxp222v92",
+      "name": "Group 3",
+      "notes": "",
+      "elements": [
+        "e:L_B_X_0",
+        "n:X"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "gmxp226bu3",
+      "name": "Group 4",
+      "notes": "",
+      "elements": [
+        "e:L_B_C_0",
+        "n:C"
+      ],
+      "color": "#db2777"
+    }
+  ],
+  "references": []
+}

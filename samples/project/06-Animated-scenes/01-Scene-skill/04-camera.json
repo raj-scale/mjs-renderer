@@ -1,0 +1,392 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "A camera that moves",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "card0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 200,
+      "w": 440,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "aws",
+      "kind": "image",
+      "asset": "aws-logo-small.png",
+      "alt": "Amazon Web Services",
+      "x": 132,
+      "y": 220,
+      "w": 300,
+      "h": 180,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "cap0",
+      "kind": "text",
+      "text": "Cloud: AWS",
+      "x": 197,
+      "y": 420,
+      "fontSize": 34,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 580,
+      "y": 200,
+      "w": 440,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "gcp",
+      "kind": "image",
+      "asset": "google-cloud-logo.png",
+      "alt": "Google Cloud",
+      "x": 690,
+      "y": 221,
+      "w": 220,
+      "h": 177,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "cap1",
+      "kind": "text",
+      "text": "Cloud: Google Cloud",
+      "x": 638,
+      "y": 420,
+      "fontSize": 34,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 1
+      }
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1098,
+      "y": 200,
+      "w": 440,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 1.2000000000000002
+      }
+    },
+    {
+      "id": "az",
+      "kind": "image",
+      "asset": "azure-logo.png",
+      "alt": "Microsoft Azure",
+      "x": 1138,
+      "y": 258,
+      "w": 360,
+      "h": 103,
+      "reveal": {
+        "style": "fade",
+        "delay": 1.4000000000000001
+      }
+    },
+    {
+      "id": "cap2",
+      "kind": "text",
+      "text": "Cloud: Azure",
+      "x": 1216,
+      "y": 420,
+      "fontSize": 34,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 1.6
+      }
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 530,
+      "w": 440,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 1.8
+      }
+    },
+    {
+      "id": "claude",
+      "kind": "image",
+      "asset": "chip-claude.png",
+      "alt": "Claude",
+      "x": 192,
+      "y": 550,
+      "w": 180,
+      "h": 180,
+      "reveal": {
+        "style": "fade",
+        "delay": 2
+      }
+    },
+    {
+      "id": "cap3",
+      "kind": "text",
+      "text": "Model: Claude",
+      "x": 171,
+      "y": 750,
+      "fontSize": 34,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 2.2
+      }
+    },
+    {
+      "id": "card4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 580,
+      "y": 530,
+      "w": 440,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 2.4000000000000004
+      }
+    },
+    {
+      "id": "gpt",
+      "kind": "image",
+      "asset": "chip-gpt-3.png",
+      "alt": "GPT-3",
+      "x": 710,
+      "y": 550,
+      "w": 180,
+      "h": 180,
+      "reveal": {
+        "style": "fade",
+        "delay": 2.6
+      }
+    },
+    {
+      "id": "cap4",
+      "kind": "text",
+      "text": "Model: GPT-3",
+      "x": 698,
+      "y": 750,
+      "fontSize": 34,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 2.8000000000000003
+      }
+    },
+    {
+      "id": "card5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1098,
+      "y": 530,
+      "w": 440,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 3
+      }
+    },
+    {
+      "id": "bert",
+      "kind": "image",
+      "asset": "chip-bert.png",
+      "alt": "BERT",
+      "x": 1228,
+      "y": 550,
+      "w": 180,
+      "h": 180,
+      "reveal": {
+        "style": "fade",
+        "delay": 3.2
+      }
+    },
+    {
+      "id": "cap5",
+      "kind": "text",
+      "text": "Model: BERT",
+      "x": 1224,
+      "y": 750,
+      "fontSize": 34,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 3.4000000000000004
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "The landscape",
+      "notes": "Six things a platform team has to choose between: three clouds and three models.",
+      "elements": [],
+      "props": [
+        "card0",
+        "aws",
+        "cap0",
+        "card1",
+        "gcp",
+        "cap1",
+        "card2",
+        "az",
+        "cap2",
+        "card3",
+        "claude",
+        "cap3",
+        "card4",
+        "gpt",
+        "cap4",
+        "card5",
+        "bert",
+        "cap5"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Zoom on AWS",
+      "notes": "The camera flies in on one card.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-camera",
+          "type": "camera",
+          "target": "card0",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1.2,
+          "scale": 1.7
+        },
+        {
+          "id": "b2-2-highlight",
+          "type": "pulse",
+          "target": "card0",
+          "timing": "with",
+          "delay": 1.2,
+          "duration": 0.6,
+          "color": "#ffb547"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "3",
+      "name": "Zoom on Claude",
+      "notes": "Then across to a model.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-camera",
+          "type": "camera",
+          "target": "card3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1.4,
+          "scale": 1.7
+        },
+        {
+          "id": "b3-2-highlight",
+          "type": "pulse",
+          "target": "card3",
+          "timing": "with",
+          "delay": 1.4,
+          "duration": 0.6,
+          "color": "#ffb547"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "4",
+      "name": "Back to the wide shot",
+      "notes": "And back out to the whole picture.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-camera",
+          "type": "camera",
+          "target": "card0",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1.2,
+          "scale": 1
+        }
+      ],
+      "props": []
+    }
+  ],
+  "references": []
+}

@@ -3,8 +3,11 @@ import type { ElementKey } from "../model/presentation";
 
 /** Edge and subgraph facts that are not in the SVG, taken from Mermaid's diagram database. */
 export interface DbInfo {
-  edges: { id: string; start: string; end: string }[];
+  /** `text` and `stroke` (normal, dotted, thick) are read for diagram styles (Phase 50). */
+  edges: { id: string; start: string; end: string; text?: string; stroke?: string }[];
   subgraphs: { id: string; nodes: string[] }[];
+  /** Node text, Mermaid's shape name (`square`, `diamond`, `cylinder`, ...) and `:::` classes, in source order (Phase 50). */
+  nodes?: { id: string; text: string; shape: string; classes: string[] }[];
 }
 
 export type ElementKind = "node" | "edge" | "subgraph";

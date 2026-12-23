@@ -1,0 +1,10 @@
+%% Fixture A: data funnel. Reconstructed from Template 10 (see spec Appendix A).
+%% Replace with your original script if it differs; expected results stay the same.
+flowchart LR
+  C[("200 cleaned calls")] -->|"− 9 abandoned"| A["191"]
+  A -->|"− 10 transferred_other_dept"| B["181"]
+  B -->|"− 3 no_customer_id"| D["178"]
+  D -->|"− 2 too_long"| E["176"]
+  E -->|"− 0 near_duplicate"| F["176"]
+  F -->|"− 104 over quota<br/>(max 7 per reason)"| K[("72 kept")]
+  K --> S["Human sample: 29<br/>LLM: 43"]

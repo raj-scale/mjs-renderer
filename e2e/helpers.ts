@@ -25,7 +25,7 @@ export async function stubPicker(page: Page) {
 
 export async function freshLibrary(page: Page) {
   await stubPicker(page);
-  await page.goto("/");
+  await page.goto("/#/library"); // the older flat library; the project home is /#/project
   await page.evaluate(async () => {
     const root = await navigator.storage.getDirectory();
     await root.removeEntry("e2e-library", { recursive: true }).catch(() => {});

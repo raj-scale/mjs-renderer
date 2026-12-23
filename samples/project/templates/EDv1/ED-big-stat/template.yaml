@@ -1,0 +1,308 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED-Big stat"
+"type": "comparison"
+"description": "A dark 16:9 slide for a result: a huge lime number with a label and a quieter line under it, and a bar chart on the right with a dashed target line and the last bar in lime. Same footer and progress bar as the other lesson slides. Delete the chart for a plain single stat."
+"when_to_use":
+  - "The result or proof moment of a lesson, such as \"62% to 91%\" or \"3x faster\""
+  - "Progress over several iterations or versions, which the bars show well"
+  - "A before and after payoff after a process or loop screen"
+  - "A plain single stat, with the chart deleted and the number moved to the middle"
+"tags": ["stat", "big-stat", "chart", "result", "payoff", "bars", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0B0F"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "04"
+    "fontSize": 26
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 60
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "\u2014  THE PAYOFF"
+    "fontSize": 26
+    "color": "#8A90A0"
+    "w": 700
+  "stat":
+    "kind": "text"
+    "x": 112
+    "y": 232
+    "text": "91%"
+    "fontSize": 380
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 1000
+  "stat-label":
+    "kind": "text"
+    "x": 120
+    "y": 662
+    "text": "pass rate on 200 test cases"
+    "fontSize": 44
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 900
+  "stat-note":
+    "kind": "text"
+    "x": 120
+    "y": 733
+    "text": "six iterations, one change at a time"
+    "fontSize": 32
+    "color": "#9AA0AE"
+    "w": 900
+  "bar-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1061
+    "y": 532
+    "w": 90
+    "h": 359
+    "fill": "#3B3D42"
+    "radius": 12
+  "value-1":
+    "kind": "text"
+    "x": 1061
+    "y": 551
+    "text": "62"
+    "fontSize": 32
+    "color": "#FFFFFF"
+    "w": 90
+    "align": "center"
+  "bar-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1193
+    "y": 499
+    "w": 90
+    "h": 392
+    "fill": "#3B3D42"
+    "radius": 12
+  "value-2":
+    "kind": "text"
+    "x": 1193
+    "y": 518
+    "text": "68"
+    "fontSize": 32
+    "color": "#FFFFFF"
+    "w": 90
+    "align": "center"
+  "bar-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1325
+    "y": 465
+    "w": 90
+    "h": 426
+    "fill": "#3B3D42"
+    "radius": 12
+  "value-3":
+    "kind": "text"
+    "x": 1325
+    "y": 484
+    "text": "74"
+    "fontSize": 32
+    "color": "#FFFFFF"
+    "w": 90
+    "align": "center"
+  "bar-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1457
+    "y": 426
+    "w": 90
+    "h": 465
+    "fill": "#3B3D42"
+    "radius": 12
+  "value-4":
+    "kind": "text"
+    "x": 1457
+    "y": 445
+    "text": "81"
+    "fontSize": 32
+    "color": "#FFFFFF"
+    "w": 90
+    "align": "center"
+  "bar-5":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1589
+    "y": 392
+    "w": 90
+    "h": 499
+    "fill": "#3B3D42"
+    "radius": 12
+  "value-5":
+    "kind": "text"
+    "x": 1589
+    "y": 411
+    "text": "87"
+    "fontSize": 32
+    "color": "#FFFFFF"
+    "w": 90
+    "align": "center"
+  "bar-6":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1721
+    "y": 370
+    "w": 90
+    "h": 521
+    "fill": "#B6FF3B"
+    "radius": 12
+  "value-6":
+    "kind": "text"
+    "x": 1721
+    "y": 389
+    "text": "91"
+    "fontSize": 32
+    "color": "#0A0B0F"
+    "w": 90
+    "align": "center"
+  "axis-cover":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1040
+    "y": 880
+    "w": 800
+    "h": 24
+    "fill": "#0A0B0F"
+  "axis":
+    "kind": "line"
+    "points": [1040, 880, 1840, 880]
+    "color": "#4A4D55"
+    "width": 2
+  "axis-1":
+    "kind": "text"
+    "x": 1061
+    "y": 906
+    "text": "v1"
+    "fontSize": 28
+    "color": "#8A90A0"
+    "w": 90
+    "align": "center"
+  "axis-2":
+    "kind": "text"
+    "x": 1193
+    "y": 906
+    "text": "v2"
+    "fontSize": 28
+    "color": "#8A90A0"
+    "w": 90
+    "align": "center"
+  "axis-3":
+    "kind": "text"
+    "x": 1325
+    "y": 906
+    "text": "v3"
+    "fontSize": 28
+    "color": "#8A90A0"
+    "w": 90
+    "align": "center"
+  "axis-4":
+    "kind": "text"
+    "x": 1457
+    "y": 906
+    "text": "v4"
+    "fontSize": 28
+    "color": "#8A90A0"
+    "w": 90
+    "align": "center"
+  "axis-5":
+    "kind": "text"
+    "x": 1589
+    "y": 906
+    "text": "v5"
+    "fontSize": 28
+    "color": "#8A90A0"
+    "w": 90
+    "align": "center"
+  "axis-6":
+    "kind": "text"
+    "x": 1721
+    "y": 906
+    "text": "v6"
+    "fontSize": 28
+    "color": "#8A90A0"
+    "w": 90
+    "align": "center"
+  "target-line":
+    "kind": "line"
+    "points": [1040, 376, 1840, 376]
+    "color": "#8A90A0"
+    "width": 2
+    "dash": [10, 8]
+  "target-label":
+    "kind": "text"
+    "x": 1040
+    "y": 335
+    "text": "TARGET 90%"
+    "fontSize": 22
+    "color": "#8A90A0"
+    "w": 400
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 992
+    "text": "COURSE NAME  \u00b7  LESSON 03"
+    "fontSize": 22
+    "color": "#8A90A0"
+    "w": 900
+    "align": "right"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A1C22"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1280
+    "h": 6
+    "fill": "#B6FF3B"
+groups:
+  "frame":
+    "name": "Payoff"
+    "notes": "Name the moment."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "number":
+    "name": "The number"
+    "notes": "Say the result."
+    "elements": ["stat", "stat-label", "stat-note"]
+  "history":
+    "name": "Iterations"
+    "notes": "Walk through the earlier versions."
+    "elements": ["axis-cover", "axis", "axis-1", "axis-2", "axis-3", "axis-4", "axis-5", "axis-6", "bar-1", "bar-2", "bar-3", "bar-4", "bar-5", "value-1", "value-2", "value-3", "value-4", "value-5"]
+  "target":
+    "name": "Target"
+    "notes": "Show the goal."
+    "elements": ["target-line", "target-label"]
+  "result":
+    "name": "Result"
+    "notes": "Show the last bar beating the target."
+    "elements": ["bar-6", "value-6"]
+extend:
+  "bar":
+    "label": "Add a bar"
+    "unit": ["bar-6", "value-6", "axis-6"]
+    "axis": "x"
+    "pitch": 132
+    "count": 6
+    "max": 8
+    "layout": "fit"
+    "span": [1106, 1766]
+    "family": ["bar-1", "value-1", "axis-1", "bar-2", "value-2", "axis-2", "bar-3", "value-3", "axis-3", "bar-4", "value-4", "axis-4", "bar-5", "value-5", "axis-5", "bar-6", "value-6", "axis-6"]
+    "squeeze": ["bar-1", "value-1", "axis-1", "bar-2", "value-2", "axis-2", "bar-3", "value-3", "axis-3", "bar-4", "value-4", "axis-4", "bar-5", "value-5", "axis-5", "bar-6", "value-6", "axis-6"]
+    "renumber": ["axis-6"]
+    "step_name": "Bar {n}"
+    "step_notes": "Say what bar {n} shows."

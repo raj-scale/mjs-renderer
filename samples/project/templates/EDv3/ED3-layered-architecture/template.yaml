@@ -1,0 +1,1083 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED3-Layered architecture (animated)"
+"type": "hierarchy"
+"description": "An animated layered diagram. The question: what are the layers, and what depends on what? The four layers arrive bottom-up (Platform, Data, Logic, Experience) because the upper ones depend on the lower ones; then everything but Logic dims to 35% to focus on it; then the dependencies fade in and small packets run up along them while the focus is released. Motion sheet: start = title and chrome; steps = 4 layers, focus, flow; end state = the static layered diagram with the probe showing. Style v6 with the v7 teaching mechanics."
+"when_to_use":
+  - "To explain how a system is layered and what depends on what"
+  - "When the order in which the layers arrive should teach the dependency order"
+  - "Rename the layers, nodes and icons; keep four nodes per layer or remove a card and its badge"
+"tags": ["animated", "architecture", "layers", "dependencies", "packets", "focus", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 150
+    "text": "How the platform fits together."
+    "fontSize": 96
+    "color": "#F3EEE4"
+    "bold": true
+    "font": "serif"
+    "w": 1700
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "33"
+    "fontSize": 26
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 56
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  ARCHITECTURE · LAYERS"
+    "fontSize": 26
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 1000
+  "ladder-0":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1396
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-0":
+    "kind": "text"
+    "x": 1396
+    "y": 91
+    "text": "L0 OVERVIEW"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1534
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#373135"
+    "stroke": "#AC7E40"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-1":
+    "kind": "text"
+    "x": 1534
+    "y": 91
+    "text": "L1 PARTS"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1672
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-2":
+    "kind": "text"
+    "x": 1672
+    "y": 91
+    "text": "L2 DETAIL"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1034
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 900
+    "align": "right"
+  "rail-text":
+    "kind": "text"
+    "x": 120
+    "y": 1028
+    "text": "STEP 00 / 06"
+    "fontSize": 19
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 220
+  "rail-dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 360
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-1":
+    "kind": "line"
+    "points": [382, 1039, 416, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 422
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-2":
+    "kind": "line"
+    "points": [444, 1039, 478, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 484
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-3":
+    "kind": "line"
+    "points": [506, 1039, 540, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 546
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-4":
+    "kind": "line"
+    "points": [568, 1039, 602, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-5":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 608
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-5":
+    "kind": "line"
+    "points": [630, 1039, 664, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-6":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 670
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "experience-band":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 300
+    "w": 1680
+    "h": 112
+    "fill": "#171F3E"
+    "stroke": "#36417A"
+    "strokeWidth": 2
+    "radius": 32
+  "experience-tag":
+    "kind": "text"
+    "x": 160
+    "y": 316
+    "text": "LAYER 01"
+    "fontSize": 17
+    "color": "#7C8CFF"
+    "font": "mono"
+    "w": 300
+  "experience-name":
+    "kind": "text"
+    "x": 160
+    "y": 338
+    "text": "Experience"
+    "fontSize": 40
+    "color": "#F3EEE4"
+    "bold": true
+    "font": "serif"
+    "w": 300
+  "experience-sub":
+    "kind": "text"
+    "x": 160
+    "y": 384
+    "text": "Who uses it"
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 300
+  "experience-card-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 500
+    "y": 324
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#465298"
+    "strokeWidth": 2
+    "radius": 16
+  "experience-badge-1":
+    "kind": "image"
+    "x": 510
+    "y": 334
+    "w": 44
+    "h": 44
+    "asset": "badge-monitor-process.png"
+    "alt": "monitor icon"
+  "experience-name-1":
+    "kind": "text"
+    "x": 564
+    "y": 341
+    "text": "Web app"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "experience-card-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 800
+    "y": 324
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#465298"
+    "strokeWidth": 2
+    "radius": 16
+  "experience-badge-2":
+    "kind": "image"
+    "x": 810
+    "y": 334
+    "w": 44
+    "h": 44
+    "asset": "badge-phone-process.png"
+    "alt": "phone icon"
+  "experience-name-2":
+    "kind": "text"
+    "x": 864
+    "y": 341
+    "text": "Mobile app"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "experience-card-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1100
+    "y": 324
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#465298"
+    "strokeWidth": 2
+    "radius": 16
+  "experience-badge-3":
+    "kind": "image"
+    "x": 1110
+    "y": 334
+    "w": 44
+    "h": 44
+    "asset": "badge-users-process.png"
+    "alt": "users icon"
+  "experience-name-3":
+    "kind": "text"
+    "x": 1164
+    "y": 341
+    "text": "Admin console"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "experience-card-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1400
+    "y": 324
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#465298"
+    "strokeWidth": 2
+    "radius": 16
+  "experience-badge-4":
+    "kind": "image"
+    "x": 1410
+    "y": 334
+    "w": 44
+    "h": 44
+    "asset": "badge-plug-process.png"
+    "alt": "plug icon"
+  "experience-name-4":
+    "kind": "text"
+    "x": 1464
+    "y": 341
+    "text": "Partner API"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "logic-band":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 468
+    "w": 1680
+    "h": 112
+    "fill": "#1C203E"
+    "stroke": "#4F467A"
+    "strokeWidth": 2
+    "radius": 32
+  "logic-tag":
+    "kind": "text"
+    "x": 160
+    "y": 484
+    "text": "LAYER 02"
+    "fontSize": 17
+    "color": "#C39BFF"
+    "font": "mono"
+    "w": 300
+  "logic-name":
+    "kind": "text"
+    "x": 160
+    "y": 506
+    "text": "Logic"
+    "fontSize": 40
+    "color": "#F3EEE4"
+    "bold": true
+    "font": "serif"
+    "w": 300
+  "logic-sub":
+    "kind": "text"
+    "x": 160
+    "y": 552
+    "text": "What it does"
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 300
+  "logic-card-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 500
+    "y": 492
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#6A5A98"
+    "strokeWidth": 2
+    "radius": 16
+  "logic-badge-1":
+    "kind": "image"
+    "x": 510
+    "y": 502
+    "w": 44
+    "h": 44
+    "asset": "badge-globe-ai.png"
+    "alt": "globe icon"
+  "logic-name-1":
+    "kind": "text"
+    "x": 564
+    "y": 509
+    "text": "API gateway"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "logic-card-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 800
+    "y": 492
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#6A5A98"
+    "strokeWidth": 2
+    "radius": 16
+  "logic-badge-2":
+    "kind": "image"
+    "x": 810
+    "y": 502
+    "w": 44
+    "h": 44
+    "asset": "badge-cart-ai.png"
+    "alt": "cart icon"
+  "logic-name-2":
+    "kind": "text"
+    "x": 864
+    "y": 509
+    "text": "Orders"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "logic-card-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1100
+    "y": 492
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#6A5A98"
+    "strokeWidth": 2
+    "radius": 16
+  "logic-badge-3":
+    "kind": "image"
+    "x": 1110
+    "y": 502
+    "w": 44
+    "h": 44
+    "asset": "badge-key-ai.png"
+    "alt": "key icon"
+  "logic-name-3":
+    "kind": "text"
+    "x": 1164
+    "y": 509
+    "text": "Auth"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "logic-card-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1400
+    "y": 492
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#6A5A98"
+    "strokeWidth": 2
+    "radius": 16
+  "logic-badge-4":
+    "kind": "image"
+    "x": 1410
+    "y": 502
+    "w": 44
+    "h": 44
+    "asset": "badge-bell-ai.png"
+    "alt": "bell icon"
+  "logic-name-4":
+    "kind": "text"
+    "x": 1464
+    "y": 509
+    "text": "Notifier"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "data-band":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 636
+    "w": 1680
+    "h": 112
+    "fill": "#1F2133"
+    "stroke": "#644F39"
+    "strokeWidth": 2
+    "radius": 32
+  "data-tag":
+    "kind": "text"
+    "x": 160
+    "y": 652
+    "text": "LAYER 03"
+    "fontSize": 17
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 300
+  "data-name":
+    "kind": "text"
+    "x": 160
+    "y": 674
+    "text": "Data"
+    "fontSize": 40
+    "color": "#F3EEE4"
+    "bold": true
+    "font": "serif"
+    "w": 300
+  "data-sub":
+    "kind": "text"
+    "x": 160
+    "y": 720
+    "text": "What it remembers"
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 300
+  "data-card-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 500
+    "y": 660
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "data-badge-1":
+    "kind": "image"
+    "x": 510
+    "y": 670
+    "w": 44
+    "h": 44
+    "asset": "badge-bolt-data.png"
+    "alt": "bolt icon"
+  "data-name-1":
+    "kind": "text"
+    "x": 564
+    "y": 677
+    "text": "Cache"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "data-card-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 800
+    "y": 660
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "data-badge-2":
+    "kind": "image"
+    "x": 810
+    "y": 670
+    "w": 44
+    "h": 44
+    "asset": "badge-database-data.png"
+    "alt": "database icon"
+  "data-name-2":
+    "kind": "text"
+    "x": 864
+    "y": 677
+    "text": "Database"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "data-card-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1100
+    "y": 660
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "data-badge-3":
+    "kind": "image"
+    "x": 1110
+    "y": 670
+    "w": 44
+    "h": 44
+    "asset": "badge-search-data.png"
+    "alt": "search icon"
+  "data-name-3":
+    "kind": "text"
+    "x": 1164
+    "y": 677
+    "text": "Search"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "data-card-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1400
+    "y": 660
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "data-badge-4":
+    "kind": "image"
+    "x": 1410
+    "y": 670
+    "w": 44
+    "h": 44
+    "asset": "badge-folder-data.png"
+    "alt": "folder icon"
+  "data-name-4":
+    "kind": "text"
+    "x": 1464
+    "y": 677
+    "text": "File storage"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "platform-band":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 804
+    "w": 1680
+    "h": 112
+    "fill": "#142438"
+    "stroke": "#205D55"
+    "strokeWidth": 2
+    "radius": 32
+  "platform-tag":
+    "kind": "text"
+    "x": 160
+    "y": 820
+    "text": "LAYER 04"
+    "fontSize": 17
+    "color": "#3DDC97"
+    "font": "mono"
+    "w": 300
+  "platform-name":
+    "kind": "text"
+    "x": 160
+    "y": 842
+    "text": "Platform"
+    "fontSize": 40
+    "color": "#F3EEE4"
+    "bold": true
+    "font": "serif"
+    "w": 300
+  "platform-sub":
+    "kind": "text"
+    "x": 160
+    "y": 888
+    "text": "What it runs on"
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 300
+  "platform-card-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 500
+    "y": 828
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#277A64"
+    "strokeWidth": 2
+    "radius": 16
+  "platform-badge-1":
+    "kind": "image"
+    "x": 510
+    "y": 838
+    "w": 44
+    "h": 44
+    "asset": "badge-layers-good.png"
+    "alt": "layers icon"
+  "platform-name-1":
+    "kind": "text"
+    "x": 564
+    "y": 845
+    "text": "Containers"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "platform-card-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 800
+    "y": 828
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#277A64"
+    "strokeWidth": 2
+    "radius": 16
+  "platform-badge-2":
+    "kind": "image"
+    "x": 810
+    "y": 838
+    "w": 44
+    "h": 44
+    "asset": "badge-link-good.png"
+    "alt": "link icon"
+  "platform-name-2":
+    "kind": "text"
+    "x": 864
+    "y": 845
+    "text": "Network"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "platform-card-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1100
+    "y": 828
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#277A64"
+    "strokeWidth": 2
+    "radius": 16
+  "platform-badge-3":
+    "kind": "image"
+    "x": 1110
+    "y": 838
+    "w": 44
+    "h": 44
+    "asset": "badge-eye-good.png"
+    "alt": "eye icon"
+  "platform-name-3":
+    "kind": "text"
+    "x": 1164
+    "y": 845
+    "text": "Monitoring"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "platform-card-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1400
+    "y": 828
+    "w": 270
+    "h": 64
+    "fill": "#111832"
+    "stroke": "#277A64"
+    "strokeWidth": 2
+    "radius": 16
+  "platform-badge-4":
+    "kind": "image"
+    "x": 1410
+    "y": 838
+    "w": 44
+    "h": 44
+    "asset": "badge-lock-good.png"
+    "alt": "lock icon"
+  "platform-name-4":
+    "kind": "text"
+    "x": 1464
+    "y": 845
+    "text": "Secrets"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 200
+  "flow-logic-1":
+    "kind": "line"
+    "points": [935, 468, 935, 416]
+    "color": "#6C77A4"
+    "width": 3
+    "arrow": true
+  "flow-logic-2":
+    "kind": "line"
+    "points": [1535, 468, 1535, 416]
+    "color": "#6C77A4"
+    "width": 3
+    "arrow": true
+  "flow-data-1":
+    "kind": "line"
+    "points": [935, 636, 935, 584]
+    "color": "#6C77A4"
+    "width": 3
+    "arrow": true
+  "flow-data-2":
+    "kind": "line"
+    "points": [1535, 636, 1535, 584]
+    "color": "#6C77A4"
+    "width": 3
+    "arrow": true
+  "flow-platform-1":
+    "kind": "line"
+    "points": [935, 804, 935, 752]
+    "color": "#6C77A4"
+    "width": 3
+    "arrow": true
+  "flow-platform-2":
+    "kind": "line"
+    "points": [1535, 804, 1535, 752]
+    "color": "#6C77A4"
+    "width": 3
+    "arrow": true
+  "probe-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 760
+    "y": 930
+    "w": 1040
+    "h": 66
+    "fill": "#222333"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "probe-icon":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 776
+    "y": 947
+    "w": 32
+    "h": 32
+    "fill": "#111832"
+    "stroke": "#FFB547"
+    "strokeWidth": 2
+  "probe-q":
+    "kind": "text"
+    "x": 776
+    "y": 949
+    "text": "?"
+    "fontSize": 22
+    "color": "#FFB547"
+    "bold": true
+    "w": 32
+    "align": "center"
+  "probe-label":
+    "kind": "text"
+    "x": 824
+    "y": 939
+    "text": "PROBE"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 200
+  "probe-text":
+    "kind": "text"
+    "x": 824
+    "y": 959
+    "text": "What would stop working if the Data layer went down?"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "w": 960
+groups:
+  "platform":
+    "name": "Layer: Platform"
+    "notes": "The base: everything else runs on it."
+    "elements": ["platform-band", "platform-tag", "platform-name", "platform-sub", "platform-card-1", "platform-badge-1", "platform-name-1", "platform-card-2", "platform-badge-2", "platform-name-2", "platform-card-3", "platform-badge-3", "platform-name-3", "platform-card-4", "platform-badge-4", "platform-name-4"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 01 / 06"
+        "duration": 0.05
+  "data":
+    "name": "Layer: Data"
+    "notes": "Data sits on the platform."
+    "elements": ["data-band", "data-tag", "data-name", "data-sub", "data-card-1", "data-badge-1", "data-name-1", "data-card-2", "data-badge-2", "data-name-2", "data-card-3", "data-badge-3", "data-name-3", "data-card-4", "data-badge-4", "data-name-4"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 02 / 06"
+        "duration": 0.05
+  "logic":
+    "name": "Layer: Logic"
+    "notes": "Logic reads and writes the data."
+    "elements": ["logic-band", "logic-tag", "logic-name", "logic-sub", "logic-card-1", "logic-badge-1", "logic-name-1", "logic-card-2", "logic-badge-2", "logic-name-2", "logic-card-3", "logic-badge-3", "logic-name-3", "logic-card-4", "logic-badge-4", "logic-name-4"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 03 / 06"
+        "duration": 0.05
+  "experience":
+    "name": "Layer: Experience"
+    "notes": "The experiences depend on the logic."
+    "elements": ["experience-band", "experience-tag", "experience-name", "experience-sub", "experience-card-1", "experience-badge-1", "experience-name-1", "experience-card-2", "experience-badge-2", "experience-name-2", "experience-card-3", "experience-badge-3", "experience-name-3", "experience-card-4", "experience-badge-4", "experience-name-4"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 04 / 06"
+        "duration": 0.05
+  "focus":
+    "name": "Focus on Logic"
+    "notes": "Say what the logic layer does, and what it depends on."
+    "elements": []
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-5"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 05 / 06"
+        "duration": 0.05
+      "dim-experience":
+        "type": "dim"
+        "target": "@experience"
+        "duration": 0.6
+      "dim-data":
+        "type": "dim"
+        "target": "@data"
+        "duration": 0.6
+      "dim-platform":
+        "type": "dim"
+        "target": "@platform"
+        "duration": 0.6
+  "flow":
+    "name": "Flow between layers"
+    "notes": "Calls and data travel up through the layers."
+    "elements": ["flow-logic-1", "flow-logic-2", "flow-data-1", "flow-data-2", "flow-platform-1", "flow-platform-2", "probe-panel", "probe-icon", "probe-q", "probe-label", "probe-text"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-6"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-5"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 06 / 06"
+        "duration": 0.05
+      "undim-experience":
+        "type": "undim"
+        "target": "@experience"
+        "duration": 0.6
+      "undim-data":
+        "type": "undim"
+        "target": "@data"
+        "duration": 0.6
+      "undim-platform":
+        "type": "undim"
+        "target": "@platform"
+        "duration": 0.6
+      "draw-1":
+        "type": "show"
+        "target": "flow-logic-1"
+        "delay": 0.4
+        "duration": 0.8
+      "draw-2":
+        "type": "show"
+        "target": "flow-logic-2"
+        "delay": 0.5
+        "duration": 0.8
+      "draw-3":
+        "type": "show"
+        "target": "flow-data-1"
+        "delay": 0.6
+        "duration": 0.8
+      "draw-4":
+        "type": "show"
+        "target": "flow-data-2"
+        "delay": 0.7
+        "duration": 0.8
+      "draw-5":
+        "type": "show"
+        "target": "flow-platform-1"
+        "delay": 0.8
+        "duration": 0.8
+      "draw-6":
+        "type": "show"
+        "target": "flow-platform-2"
+        "delay": 0.9
+        "duration": 0.8
+      "travel-1":
+        "type": "travel"
+        "target": "flow-logic-1"
+        "delay": 1.4
+        "color": "#FFB547"
+      "travel-2":
+        "type": "travel"
+        "target": "flow-logic-2"
+        "delay": 1.4
+        "color": "#FFB547"
+      "travel-3":
+        "type": "travel"
+        "target": "flow-data-1"
+        "delay": 1.4
+        "color": "#FFB547"
+      "travel-4":
+        "type": "travel"
+        "target": "flow-data-2"
+        "delay": 1.4
+        "color": "#FFB547"
+      "travel-5":
+        "type": "travel"
+        "target": "flow-platform-1"
+        "delay": 1.4
+        "color": "#FFB547"
+      "travel-6":
+        "type": "travel"
+        "target": "flow-platform-2"
+        "delay": 1.4
+        "color": "#FFB547"

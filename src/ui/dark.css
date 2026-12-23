@@ -1,0 +1,82 @@
+/* Dark mode: token overrides plus the few hard-coded surfaces in app.css. The diagram canvas stays light so diagram colours are unchanged. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #e0694a;
+  --accent-hover: #ea7d60;
+  --accent-strong: #f09a80;
+  --accent-tint: #4a2a22;
+  --accent-tint-2: #6a3a2e;
+  --chrome: #1f1f1f;
+  --chrome-2: #2e2e2e;
+  --surface: #292929;
+  --canvas: #141414;
+  --line: #444;
+  --text: #ececec;
+  --text-2: #a8a8a8;
+  --title-bar: #7a2e1a;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  color: var(--text);
+}
+:root[data-theme="dark"] body { background: var(--chrome); color: var(--text); }
+:root[data-theme="dark"] button { background: var(--surface); border-color: var(--line); color: var(--text); }
+:root[data-theme="dark"] button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] button.danger { color: #ff8a80; border-color: #6b3a37; }
+:root[data-theme="dark"] input[type="text"],
+:root[data-theme="dark"] input:not([type]),
+:root[data-theme="dark"] input[type="number"],
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea { background: #1a1a1a; color: var(--text); border-color: #666; }
+:root[data-theme="dark"] table,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .group,
+:root[data-theme="dark"] .empty,
+:root[data-theme="dark"] .notice { background: var(--surface); color: var(--text); border-color: var(--line); }
+:root[data-theme="dark"] th, :root[data-theme="dark"] td { border-color: var(--line); }
+:root[data-theme="dark"] th { background: var(--chrome-2); }
+:root[data-theme="dark"] .group.impacted { background: #3a2422; border-color: #6b3a37; }
+:root[data-theme="dark"] .bar .folder, :root[data-theme="dark"] .lib-main .bar .folder { color: var(--text-2); }
+:root[data-theme="dark"] .setup > .titlebar button.primary,
+:root[data-theme="dark"] .setup > .titlebar button.present-btn { background: #fff; color: #7a2e1a; }
+:root[data-theme="dark"] * { scrollbar-color: #666 transparent; }
+.theme-toggle { white-space: nowrap; }
+
+/* ---- presenter view (control screen) ---- */
+:root[data-theme="dark"] .flow-run-title,
+:root[data-theme="dark"] .flow-item,
+:root[data-theme="dark"] .flow-item.done,
+:root[data-theme="dark"] .flow-map-bar .hint,
+:root[data-theme="dark"] .flow-transition,
+:root[data-theme="dark"] .control .sequence > summary::before { color: var(--text-2); }
+:root[data-theme="dark"] .flow-run,
+:root[data-theme="dark"] .control .steps li,
+:root[data-theme="dark"] .pen .pen-preview { background: var(--surface); color: var(--text); border-color: var(--line); }
+:root[data-theme="dark"] .control .steps li.active { background: var(--accent-tint); }
+:root[data-theme="dark"] .flow-item { background: var(--chrome-2); color: var(--text); border-left-color: #666; }
+:root[data-theme="dark"] .flow-item:hover:not(:disabled) { background: #3a3a3a; }
+:root[data-theme="dark"] .flow-item.here,
+:root[data-theme="dark"] .flow-map-toggle[aria-pressed="true"] { background: #1e3a6b; }
+:root[data-theme="dark"] .flow-map-toggle { background: var(--surface); border-color: #666; color: var(--text); }
+:root[data-theme="dark"] .flow-map-toggle kbd,
+:root[data-theme="dark"] kbd { background: var(--chrome-2); border-color: #666; color: var(--text); }
+:root[data-theme="dark"] .control .blocked { background: #3a2422; border-color: #6b3a37; color: #ffb4a8; }
+
+/* ---- presentation window ---- */
+:root[data-theme="dark"] body:has(.present),
+:root[data-theme="dark"] .present { background: #111; }
+:root[data-theme="dark"] .present .waiting { color: #aaa; }
+
+/* ---- flow map: dark surround; each page stays a light card so the diagram's colours are unchanged ---- */
+:root[data-theme="dark"] .flowmap { background: #111; }
+:root[data-theme="dark"] .flowmap-plane { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 40px rgba(0, 0, 0, 0.6); }
+:root[data-theme="dark"] .flowmap-plane.current { box-shadow: 0 0 0 0.04em #60a5fa, 0 12px 40px rgba(37, 99, 235, 0.45); }
+:root[data-theme="dark"] .flowmap-plane.hl { box-shadow: 0 0 0 0.05em #f59e0b, 0 0 0.6em 0.2em rgba(245, 158, 11, 0.7); }
+
+/* ---- the diagram on a dark surface: nodes keep their own fills and text; what is drawn straight on the surface (arrows, edge labels, subgraph titles) is lightened ---- */
+:root[data-theme="dark"] .static-diagram svg :is(.flowchart-link, .edge-pattern-solid, .edge-pattern-dashed, .edge-pattern-dotted, path.path) { stroke: #d4d4d4 !important; }
+:root[data-theme="dark"] .static-diagram svg :is(marker path, .arrowMarkerPath, .marker) { fill: #d4d4d4 !important; stroke: #d4d4d4 !important; }
+:root[data-theme="dark"] .static-diagram svg :is(.edgeLabel, .edgeLabel p, .edgeLabel span, .edgeLabel div, .labelBkg) { background-color: #1f1f1f !important; color: #e5e5e5 !important; }
+:root[data-theme="dark"] .static-diagram svg .edgeLabel rect { fill: #1f1f1f !important; opacity: 1; }
+:root[data-theme="dark"] .static-diagram svg .edgeLabel :is(text, tspan) { fill: #e5e5e5 !important; }
+
+:root[data-theme="dark"] :is(.flow-run-title, .flow-item, .flow-item.done, .flow-map-bar .hint, .flow-transition) { color: var(--text-2); }
+:root[data-theme="dark"] .flow-run, :root[data-theme="dark"] .control .steps li, :root[data-theme="dark"] .pen .pen-preview { background: var(--surface); color: var(--text); border-color: var(--line); }

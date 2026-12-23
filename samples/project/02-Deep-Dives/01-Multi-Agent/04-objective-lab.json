@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Exercise title",
+      "x": 64,
+      "y": 72,
+      "fontSize": 56,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 860
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "A line describing the exercise",
+      "x": 64,
+      "y": 152,
+      "fontSize": 24,
+      "color": "#64748b",
+      "w": 860
+    },
+    {
+      "id": "frame",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1016,
+      "y": 48,
+      "w": 200,
+      "h": 200,
+      "fill": "#eef2ff",
+      "radius": 48,
+      "alt": ""
+    },
+    {
+      "id": "flask",
+      "kind": "image",
+      "asset": "flask.png",
+      "alt": "Exercise",
+      "x": 1056,
+      "y": 88,
+      "w": 120,
+      "h": 120
+    },
+    {
+      "id": "card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 290,
+      "w": 1152,
+      "h": 230,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 32,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "objective-head",
+      "kind": "text",
+      "text": "Objective",
+      "x": 104,
+      "y": 324,
+      "fontSize": 24,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 600
+    },
+    {
+      "id": "objective",
+      "kind": "text",
+      "text": "Describe in a few sentences what the audience will build or achieve.",
+      "x": 104,
+      "y": 372,
+      "fontSize": 34,
+      "color": "#0f172a",
+      "w": 1070
+    },
+    {
+      "id": "note-pill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 560,
+      "w": 1152,
+      "h": 84,
+      "fill": "#ccfbf1",
+      "radius": 42,
+      "alt": ""
+    },
+    {
+      "id": "note",
+      "kind": "text",
+      "text": "Requirement: say what is needed to complete it",
+      "x": 104,
+      "y": 586,
+      "fontSize": 26,
+      "color": "#0f766e",
+      "bold": true,
+      "w": 1080
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "intro",
+      "name": "Exercise",
+      "notes": "Introduce the exercise.",
+      "elements": [],
+      "props": [
+        "accent",
+        "title",
+        "subtitle",
+        "frame",
+        "flask"
+      ]
+    },
+    {
+      "id": "objective",
+      "name": "Objective",
+      "notes": "State the objective.",
+      "elements": [],
+      "props": [
+        "card",
+        "objective-head",
+        "objective"
+      ]
+    },
+    {
+      "id": "note",
+      "name": "Requirement",
+      "notes": "Mention any requirement.",
+      "elements": [],
+      "props": [
+        "note-pill",
+        "note"
+      ]
+    }
+  ],
+  "references": []
+}

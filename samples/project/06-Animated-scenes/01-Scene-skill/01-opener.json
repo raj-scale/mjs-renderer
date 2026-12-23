@@ -1,0 +1,271 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Animated scenes from a description",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "line1",
+      "kind": "text",
+      "text": "An instructor describes a scene.",
+      "x": 102,
+      "y": 230,
+      "fontSize": 56,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "type"
+      }
+    },
+    {
+      "id": "line2",
+      "kind": "text",
+      "text": "The AI picks the pieces and writes a spec.",
+      "x": 102,
+      "y": 320,
+      "fontSize": 44,
+      "color": "#9fb3ff",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "line3",
+      "kind": "text",
+      "text": "dp checks it and builds the slide.",
+      "x": 102,
+      "y": 395,
+      "fontSize": 44,
+      "color": "#7ee0b5",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 102,
+      "y": 550,
+      "w": 300,
+      "h": 220,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 462,
+      "y": 550,
+      "w": 300,
+      "h": 220,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 1.0499999999999998
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 822,
+      "y": 550,
+      "w": 300,
+      "h": 220,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 2.0999999999999996
+      }
+    },
+    {
+      "id": "i1",
+      "kind": "image",
+      "asset": "books-blue.png",
+      "alt": "library",
+      "x": 182,
+      "y": 575,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.35
+      }
+    },
+    {
+      "id": "i2",
+      "kind": "image",
+      "asset": "ai-chip-black.png",
+      "alt": "AI",
+      "x": 542,
+      "y": 575,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 1.4
+      }
+    },
+    {
+      "id": "i3",
+      "kind": "image",
+      "asset": "database-gear-network.png",
+      "alt": "build",
+      "x": 902,
+      "y": 575,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 2.4499999999999997
+      }
+    },
+    {
+      "id": "l1",
+      "kind": "text",
+      "text": "Describe",
+      "x": 162,
+      "y": 728,
+      "fontSize": 32,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.7
+      }
+    },
+    {
+      "id": "l2",
+      "kind": "text",
+      "text": "Spec",
+      "x": 562,
+      "y": 728,
+      "fontSize": 32,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 1.75
+      }
+    },
+    {
+      "id": "l3",
+      "kind": "text",
+      "text": "Build",
+      "x": 922,
+      "y": 728,
+      "fontSize": 32,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 2.8
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Describe",
+      "notes": "The instructor describes the scene in plain words. There is no code to write.",
+      "elements": [],
+      "props": [
+        "line1"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "The AI writes a spec",
+      "notes": "The AI chooses images from the library and templates, and writes a short spec of layers and steps.",
+      "elements": [],
+      "props": [
+        "line2"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "dp builds the slide",
+      "notes": "The dp tool checks the spec and builds the slide: props, steps and effects.",
+      "elements": [],
+      "props": [
+        "line3"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Three stages",
+      "notes": "Three stages: describe, spec, build.",
+      "elements": [],
+      "props": [
+        "c1",
+        "c2",
+        "c3",
+        "i1",
+        "i2",
+        "i3",
+        "l1",
+        "l2",
+        "l3"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Highlight the middle",
+      "notes": "The spec is the part the AI writes.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-highlight",
+          "type": "pulse",
+          "target": "c2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "color": "#ffb547"
+        },
+        {
+          "id": "b5-2-scale",
+          "type": "scale",
+          "target": "c2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "scale": 1.12
+        }
+      ],
+      "props": []
+    }
+  ],
+  "references": []
+}

@@ -2,6 +2,19 @@
   "formatVersion": 1,
   "diagramType": "flowchart",
   "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "A login, message by message.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#1b2440",
+      "bold": true,
+      "font": "serif"
+    }
+  ],
   "groups": [
     {
       "id": "seq1",

@@ -1,0 +1,108 @@
+{
+  "title": "A model is never finished.",
+  "nodes": [
+    {
+      "id": "DS",
+      "title": "Labelled data",
+      "eyebrow": "INPUT",
+      "sub": "Versioned dataset",
+      "icon": "database",
+      "tone": "indigo",
+      "col": 0
+    },
+    {
+      "id": "TRN",
+      "title": "Train",
+      "eyebrow": "FIT",
+      "sub": "Tune on the train split",
+      "icon": "gear",
+      "tone": "purple",
+      "col": 1
+    },
+    {
+      "id": "EV",
+      "title": "Evaluate",
+      "eyebrow": "MEASURE",
+      "sub": "Held-out test set",
+      "icon": "target",
+      "tone": "green",
+      "col": 2
+    },
+    {
+      "id": "DP",
+      "title": "Deploy",
+      "eyebrow": "SHIP",
+      "sub": "Gradual rollout",
+      "icon": "upload",
+      "tone": "amber",
+      "col": 3,
+      "accent": true
+    },
+    {
+      "id": "MN",
+      "title": "Monitor",
+      "eyebrow": "WATCH",
+      "sub": "Drift and quality",
+      "icon": "chart",
+      "tone": "pink",
+      "col": 4
+    }
+  ],
+  "edges": [
+    {
+      "from": "DS",
+      "to": "TRN"
+    },
+    {
+      "from": "TRN",
+      "to": "EV"
+    },
+    {
+      "from": "EV",
+      "to": "DP",
+      "type": "accent",
+      "label": "passes"
+    },
+    {
+      "from": "DP",
+      "to": "MN"
+    },
+    {
+      "from": "MN",
+      "to": "DS",
+      "type": "feedback",
+      "label": "new data"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Data",
+      "notes": "Everything starts from a labelled, versioned dataset, so any result can be reproduced.",
+      "nodes": [
+        "DS"
+      ]
+    },
+    {
+      "name": "Train and evaluate",
+      "notes": "We train on one split and measure on data the model has never seen.",
+      "nodes": [
+        "TRN",
+        "EV"
+      ]
+    },
+    {
+      "name": "Deploy",
+      "notes": "Only a model that passes the evaluation is rolled out, gradually.",
+      "nodes": [
+        "DP"
+      ]
+    },
+    {
+      "name": "Monitor and loop back",
+      "notes": "In production we watch for drift. What we learn becomes new data, and the loop starts again.",
+      "nodes": [
+        "MN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Diagram on dark"
+"type": "diagram"
+"description": "A title on top and a space for a diagram from the diagram kit, on a dark background with a white title. `dp new-diagram-slide` fills it; the title text and the diagram change per slide."
+"when_to_use": ["Every slide drawn by the diagram kit (a process, pipeline or data flow)", "Choose this one when the rest of the deck is dark"]
+"tags": ["diagram", "kit", "dark"]
+"canvas":
+  "width": 1600
+  "height": 900
+  "background": "#0b1020"
+"diagram":
+  "x": 62
+  "y": 190
+  "w": 1476
+  "h": 640
+elements:
+  "title":
+    "kind": "text"
+    "x": 0
+    "y": 0
+    "text": "Title"
+    "fontSize": 60
+    "color": "#ffffff"
+    "bold": true
+    "font": "serif"
+    "pin":
+      "corner": "tl"
+      "inset": 3.9
+      "size": 3.75

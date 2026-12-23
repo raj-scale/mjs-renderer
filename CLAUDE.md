@@ -24,6 +24,8 @@ npm run build          # typecheck + vite build
 npm run gen:fixture    # re-render tests/fixtures/*.mmd to .svg + .db.json + MERMAID_VERSION (needs Playwright Chromium)
 ```
 
+`skills/` holds the skills an AI follows to build presentations (start at `skills/README.md`), and `node skills/tools/dp.mjs` is the command line they use (templates, images, new slides, `validate`); update the matching skill when a format in `src/model/` changes. `npm run build:skills` (run before `dev` and `build`) bundles them into the untracked `public/ai-skills/`, which the app's AI skills page (`/skills`, `SkillsPage`) installs into a project folder under `.claude/`; see `DESIGN.md` section 35. `tests/skillsDocs.test.ts` fails when a skill names a `dp` command or option that does not exist. The diagram kit (`src/model/kit/`, `skills/diagram-kit/`, `/kit` page `KitPage`, `src/storage/kitStore.ts`; `DESIGN.md` section 36) draws designed process-diagram slides from a spec as SVG slides and holds the AI's accept-or-decline suggestions; `dp` can only draw, suggest and list, a person accepts or declines.
+
 No linter is configured. `rtk` may swallow Vitest's reporter output; use `rtk proxy npx vitest run` to see the raw results.
 
 ## Architecture

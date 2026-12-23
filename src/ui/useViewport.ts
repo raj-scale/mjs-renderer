@@ -6,7 +6,8 @@ import {
 /** Padding around the diagram on the canvas, which does not scale with zoom. Matches `.present .canvas` in app.css. */
 const PAD = 24;
 
-const svgOf = () => document.querySelector<SVGSVGElement>(".present .static-diagram svg");
+/** The page's own diagram (not the thumbnail of the previous page, which is also a `.static-diagram` in the window). */
+const svgOf = () => document.querySelector<SVGSVGElement>(".present .canvas .static-diagram svg");
 /** The diagram's size in pixels at a given zoom. The SVG is drawn at its natural size times the zoom. */
 const sizeAt = (svg: SVGSVGElement, zoom: number) => ({ w: svg.viewBox.baseVal.width * zoom, h: svg.viewBox.baseVal.height * zoom });
 /** Where the page must be scrolled to show the diagram's middle in the middle of the window. */
@@ -47,6 +48,8 @@ export function useViewport(canPan: (e: PointerEvent) => boolean = () => true, h
   const goal = useRef<number | null>(null); // where a running zoom animation is heading
   const raf = useRef<number | null>(null);
   const pendingScroll = useRef<{ x: number; y: number } | null>(null);
+  /** Where the content under a zoom point should end up on screen, as fractions of the diagram and a window position, checked once the new size is laid out. */
+  const pendingAnchor = useRef<{ fx: number; fy: number; x: number; y: number } | null>(null);
   if (raf.current === null) zoomRef.current = zoom;
 
   /** Stops a running animation where it is and makes React agree with what is on screen. */
@@ -111,12 +114,16 @@ export function useViewport(canPan: (e: PointerEvent) => boolean = () => true, h
     if (z === old) return;
     const svg = svgOf();
     const at = svg ? anchoredScroll(svg, { x: window.scrollX, y: window.scrollY, zoom: old }, z, { px, py }) : null;
+    const r = svg?.getBoundingClientRect();
     // Zooming in also draws the point under the pointer toward the middle of the window, so repeated wheel
     // steps end up centred on it. Zooming out keeps the point fixed.
     const f = z > old ? WHEEL_CENTER_PULL : 0;
     pendingScroll.current = at
       ? { x: at.x + (px - window.innerWidth / 2) * f, y: at.y + (py - window.innerHeight / 2) * f }
       : { x: window.scrollX, y: window.scrollY };
+    pendingAnchor.current = r && r.width > 0 && r.height > 0
+      ? { fx: (px - r.left) / r.width, fy: (py - r.top) / r.height, x: px - (px - window.innerWidth / 2) * f, y: py - (py - window.innerHeight / 2) * f }
+      : null;
     zoomRef.current = z;
     setZoom(z);
   };
@@ -125,6 +132,18 @@ export function useViewport(canPan: (e: PointerEvent) => boolean = () => true, h
     const p = pendingScroll.current;
     if (p) window.scrollTo({ left: Math.max(0, p.x), top: Math.max(0, p.y), behavior: "instant" });
     pendingScroll.current = null;
+    // The scroll above comes from a model of the canvas layout (padding, centring, the fitted state, a half-scaled page). Measure instead of trusting it:
+    // where did the content under the pointer land, and how far is that from where it should be? Scrolling by the difference puts it there (the browser clamps at the ends).
+    const a = pendingAnchor.current;
+    pendingAnchor.current = null;
+    const correct = () => {
+      const r = svgOf()?.getBoundingClientRect();
+      if (!a || !r || r.width === 0 || r.height === 0) return;
+      const dx = r.left + a.fx * r.width - a.x, dy = r.top + a.fy * r.height - a.y;
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) window.scrollTo({ left: Math.max(0, window.scrollX + dx), top: Math.max(0, window.scrollY + dy), behavior: "instant" });
+    };
+    correct();
+    if (a) requestAnimationFrame(correct); // once more after the browser has laid the page out
   }, [zoom]);
 
   const api = useRef({
@@ -138,6 +157,28 @@ export function useViewport(canPan: (e: PointerEvent) => boolean = () => true, h
       }
       const base = goal.current ?? zoomRef.current; // pressing again while animating adds to the goal
       animate({ zoom: action === "in" ? base * ZOOM_STEP : base / ZOOM_STEP }, ZOOM_ANIMATION_MS, centre);
+    },
+    /**
+     * The camera (Phase 58): glides and zooms so `rect` (a viewport box, or null for the whole slide) is in the middle of the window,
+     * `mult` times as big as the whole-slide view. A multiple of 1 or less is the wide shot, the same as reset.
+     */
+    camera(rect: { left: number; top: number; width: number; height: number } | null, mult: number, ms: number, el?: Element | null) {
+      const svg = svgOf();
+      const home = clampZoom(homeRef.current());
+      if (!svg || !rect || mult <= 1) {
+        const c = svg ? centerAt(svg, home) : { x: 0, y: 0 };
+        return animate({ x: c.x, y: c.y, zoom: home }, ms);
+      }
+      const z = clampZoom(home * mult);
+      const px = rect.left + rect.width / 2, py = rect.top + rect.height / 2;
+      const at = anchoredScroll(svg, { x: window.scrollX, y: window.scrollY, zoom: zoomRef.current }, z, { px, py });
+      animate({ x: Math.max(0, at.x + px - window.innerWidth / 2), y: Math.max(0, at.y + py - window.innerHeight / 2), zoom: z }, ms);
+      // The scroll above comes from a model of the canvas (padding, centring); once the glide ends, measure where the prop really landed and close the gap with a short glide.
+      if (el) window.setTimeout(() => {
+        const r = el.getBoundingClientRect();
+        const dx = r.left + r.width / 2 - window.innerWidth / 2, dy = r.top + r.height / 2 - window.innerHeight / 2;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) animate({ x: Math.max(0, window.scrollX + dx), y: Math.max(0, window.scrollY + dy) }, 250);
+      }, ms + 60);
     },
     glideTo(x: number, y: number) {
       animate({ x, y }, glideDuration(Math.hypot(x - window.scrollX, y - window.scrollY)));

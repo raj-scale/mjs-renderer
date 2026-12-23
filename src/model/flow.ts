@@ -1,6 +1,6 @@
 // Page groups (Phase 41, DESIGN.md section 28): a presentation's sequence may contain groups that show another
 // presentation. Everything here is pure: what is on stage is a function of the flat position in the combined sequence.
-import { MAX_PAGE_FADE, MIN_PAGE_FADE, nextColor, newId, sameName, validateName, type Meta, type PageRef } from "./presentation";
+import { DEFAULT_THUMB_CORNER, DEFAULT_THUMB_SIZE, MAX_PAGE_FADE, MAX_THUMB_SIZE, MIN_PAGE_FADE, MIN_THUMB_SIZE, nextColor, newId, sameName, validateName, type Meta, type PageRef, type ThumbCorner, type TransitionOut } from "./presentation";
 
 /** How many groups each page (by library name, case-insensitive) has. A page that is missing is absent or undefined. */
 export type PageCounts = ReadonlyMap<string, number> | Record<string, number | undefined>;
@@ -46,21 +46,61 @@ export function stageAt(host: Meta, counts: PageCounts, p: number): Stage {
   return stage; // a plain group after a page group set `stage` back to the host above
 }
 
+/** The flat position at which the page group `groupId` is entered (its entry step), or null when there is no such group. */
+export function entryPosition(host: Meta, counts: PageCounts, groupId: string): number | null {
+  let p = 0;
+  for (const g of host.groups) {
+    if (g.id === groupId) return g.page ? p + 1 : null;
+    p += groupCost(g, counts);
+  }
+  return null;
+}
+
+/** How a stage goes out: a page's setting is on its page group, the host's is `Meta.transitionOut`. Fade when nothing is set. */
+export function outOf(host: Meta, st: Stage): TransitionOut {
+  const set = st.kind === "host" ? host.transitionOut : host.groups.find((g) => g.id === st.groupId)?.page?.out;
+  return set ?? { effect: "fade" };
+}
+
+/**
+ * The thumbnail on screen at flat position `p` (Phase 42): when the stage is a page that came in after a stage whose transition out is
+ * the thumbnail, that earlier stage as it was left (`pos` is that flat position), with its corner and width. Shown at every step of the
+ * page, so it is a function of the position like everything else.
+ */
+export function thumbnailFor(host: Meta, counts: PageCounts, p: number): { pos: number; groupId: string; corner: ThumbCorner; size: number } | null {
+  const st = stageAt(host, counts, p);
+  if (st.kind !== "page") return null;
+  const entry = entryPosition(host, counts, st.groupId);
+  if (entry === null) return null;
+  const out = outOf(host, stageAt(host, counts, entry - 1));
+  if (out.effect !== "thumbnail") return null;
+  return { pos: Math.max(0, entry - 1), groupId: st.groupId, corner: out.corner ?? DEFAULT_THUMB_CORNER, size: out.size ?? DEFAULT_THUMB_SIZE };
+}
+
 export const identity = (s: Stage) => (s.kind === "host" ? "host" : `page:${s.groupId}`);
 
-/** The change of stage between two positions, or null when both are on the same stage (then nothing fades). */
-export function transitionBetween(host: Meta, counts: PageCounts, a: number, b: number): { from: Stage; to: Stage; effect: PageRef["effect"]; duration?: number } | null {
+/**
+ * The change of stage between two positions, or null when both are on the same stage (then nothing fades). `effect` is how the stage
+ * being left goes out when moving forward (fade, or shrinking into a thumbnail); going back is always a fade.
+ */
+export function transitionBetween(host: Meta, counts: PageCounts, a: number, b: number): { from: Stage; to: Stage; effect: TransitionOut["effect"]; duration?: number } | null {
   const from = stageAt(host, counts, a);
   const to = stageAt(host, counts, b);
   if (identity(from) === identity(to)) return null;
-  // the page group that is being entered (going forward) or left (going back) carries the effect
+  // the page group that is being entered (going forward) or left (going back) carries the length
   const carrier = to.kind === "page" ? to : from.kind === "page" ? from : null;
   const page = carrier ? host.groups.find((g) => g.id === carrier.groupId)?.page : undefined;
-  return { from, to, effect: page?.effect ?? "fade", duration: page?.duration };
+  // going back is a fade, except that a fly is flown backwards: Back is the exact inverse of Next, and a fly was how the stage we return to was left
+  const effect: TransitionOut["effect"] = b > a ? outOf(host, from).effect : outOf(host, to).effect === "fly" ? "fly" : "fade";
+  return { from, to, effect, duration: page?.duration };
 }
 
 /** Seconds a page change takes (0 in Instant mode). */
 export const fadeSeconds = (page: PageRef | undefined, instant: boolean): number => (instant ? 0 : page?.duration ?? 0.6);
+
+/** Seconds a fly between pages takes when the page group sets none (the camera has further to go than a fade has to fade). */
+export const DEFAULT_FLY_SECONDS = 1.2;
+export const flySeconds = (page: PageRef | undefined, instant: boolean): number => (instant ? 0 : page?.duration ?? DEFAULT_FLY_SECONDS);
 
 export type FlowProblem = { groupId: string; name: string; kind: "missing" | "nested" | "cycle" };
 
@@ -101,7 +141,7 @@ export function insertPageGroup(meta: Meta, pageName: string, at: number = meta.
 }
 
 /** Changes a page group's page, effect or duration (`duration: null` goes back to the default). Anything else returns the same object. */
-export function updatePage(meta: Meta, groupId: string, patch: { name?: string; effect?: PageRef["effect"]; duration?: number | null }): Meta {
+export function updatePage(meta: Meta, groupId: string, patch: { name?: string; effect?: PageRef["effect"]; duration?: number | null; out?: TransitionOut | null }): Meta {
   const g = meta.groups.find((x) => x.id === groupId);
   if (!g?.page) return meta;
   if (patch.name !== undefined && validateName(patch.name) !== null) return meta;
@@ -110,8 +150,27 @@ export function updatePage(meta: Meta, groupId: string, patch: { name?: string; 
   if (patch.effect !== undefined) page.effect = patch.effect;
   if (patch.duration === null) delete page.duration;
   else if (patch.duration !== undefined) page.duration = Math.max(MIN_PAGE_FADE, Math.min(MAX_PAGE_FADE, patch.duration));
+  if (patch.out === null) delete page.out;
+  else if (patch.out !== undefined) page.out = cleanOut(patch.out);
   return { ...meta, groups: meta.groups.map((x) => (x.id === groupId ? { ...x, page } : x)) };
 }
+
+/** A transition out with its size inside the limits and nothing set that the effect does not use. Fade with nothing else is the default and is kept as is. */
+export function cleanOut(out: TransitionOut): TransitionOut {
+  if (out.effect !== "thumbnail") return { effect: out.effect };
+  const r: TransitionOut = { effect: "thumbnail" };
+  if (out.corner) r.corner = out.corner;
+  if (out.size !== undefined) r.size = Math.max(MIN_THUMB_SIZE, Math.min(MAX_THUMB_SIZE, out.size));
+  return r;
+}
+
+/** Sets how the host goes out (null for the default, fade). */
+export const setHostOut = (meta: Meta, out: TransitionOut | null): Meta => {
+  const next = { ...meta };
+  if (!out || (out.effect === "fade")) delete next.transitionOut;
+  else next.transitionOut = cleanOut(out);
+  return next;
+};
 
 /** A sentence for the status bar and the page editor. */
 export const describeProblem = (p: FlowProblem): string =>

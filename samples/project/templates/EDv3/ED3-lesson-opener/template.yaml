@@ -1,0 +1,526 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED3-Lesson opener (animated)"
+"type": "title"
+"description": "An animated lesson opener. The question: what is the shape of this lesson? The headline, the lesson number and the orbit are there from the start; the four beats Why, How, Try and Check appear on the orbit one at a time, in the order the lesson will deliver them, each with a single pulse ring, and the probe question comes last. Motion sheet: start = title, subtitle, number and empty orbit; steps = 4 beats and the probe; end state = the static opener with all beats and the probe. Style v6 over the light-wash picture, with the v7 teaching mechanics."
+"when_to_use":
+  - "At the start of a lesson, to show its shape before it begins"
+  - "When the lesson always follows the same four beats"
+  - "Rename the beats in the group names, the labels and the notes"
+"tags": ["animated", "opener", "lesson", "orbit", "beats", "title", "course", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "hero-opener.jpg"
+elements:
+  "title-1":
+    "kind": "text"
+    "x": 112
+    "y": 250
+    "text": "Your Lesson"
+    "fontSize": 180
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "title-2":
+    "kind": "text"
+    "x": 112
+    "y": 421
+    "text": "Title Goes"
+    "fontSize": 180
+    "color": "#FFB547"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "title-3":
+    "kind": "text"
+    "x": 112
+    "y": 592
+    "text": "Here"
+    "fontSize": 180
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "subtitle":
+    "kind": "text"
+    "x": 120
+    "y": 790
+    "text": "One sentence on what the viewer will be able to do after this lesson."
+    "fontSize": 46
+    "color": "#A9B0C5"
+    "w": 1500
+  "ring-outer":
+    "kind": "line"
+    "points": [1800, 520, 1798, 549, 1793, 577, 1783, 604, 1771, 630, 1755, 654, 1736, 676, 1714, 695, 1690, 711, 1664, 723, 1637, 733, 1609, 738, 1580, 740, 1551, 738, 1523, 733, 1496, 723, 1470, 711, 1446, 695, 1424, 676, 1405, 654, 1389, 630, 1377, 604, 1367, 577, 1362, 549, 1360, 520, 1362, 491, 1367, 463, 1377, 436, 1389, 410, 1405, 386, 1424, 364, 1446, 345, 1470, 329, 1496, 317, 1523, 307, 1551, 302, 1580, 300, 1609, 302, 1637, 307, 1664, 317, 1690, 329, 1714, 345, 1736, 364, 1755, 386, 1771, 410, 1783, 436, 1793, 463, 1798, 491, 1800, 520]
+    "color": "#393C46"
+    "width": 2
+    "smooth": true
+  "ring-inner":
+    "kind": "line"
+    "points": [1730, 520, 1729, 540, 1725, 559, 1719, 577, 1710, 595, 1699, 611, 1686, 626, 1671, 639, 1655, 650, 1637, 659, 1619, 665, 1600, 669, 1580, 670, 1560, 669, 1541, 665, 1523, 659, 1505, 650, 1489, 639, 1474, 626, 1461, 611, 1450, 595, 1441, 577, 1435, 559, 1431, 540, 1430, 520, 1431, 500, 1435, 481, 1441, 463, 1450, 445, 1461, 429, 1474, 414, 1489, 401, 1505, 390, 1523, 381, 1541, 375, 1560, 371, 1580, 370, 1600, 371, 1619, 375, 1637, 381, 1655, 390, 1671, 401, 1686, 414, 1699, 429, 1710, 445, 1719, 463, 1725, 481, 1729, 500, 1730, 520]
+    "color": "#2B2E3B"
+    "width": 2
+    "smooth": true
+    "dash": [4, 10]
+  "number-disc":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1490
+    "y": 430
+    "w": 180
+    "h": 180
+    "fill": "#182162"
+    "stroke": "#67686E"
+    "strokeWidth": 3
+  "lesson-number":
+    "kind": "text"
+    "x": 1480
+    "y": 442
+    "text": "03"
+    "fontSize": 130
+    "color": "#F3EEE4"
+    "w": 200
+    "align": "center"
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "MODULE 02"
+    "fontSize": 26
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 152
+  "eyebrow-label":
+    "kind": "text"
+    "x": 276
+    "y": 98
+    "text": "—  LESSON 03"
+    "fontSize": 26
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 1000
+  "ladder-0":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1396
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#373135"
+    "stroke": "#AC7E40"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-0":
+    "kind": "text"
+    "x": 1396
+    "y": 91
+    "text": "L0 OVERVIEW"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1534
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-1":
+    "kind": "text"
+    "x": 1534
+    "y": 91
+    "text": "L1 PARTS"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1672
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-2":
+    "kind": "text"
+    "x": 1672
+    "y": 91
+    "text": "L2 DETAIL"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1034
+    "text": "COURSE NAME  ·  04:30"
+    "fontSize": 22
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 900
+    "align": "right"
+  "rail-text":
+    "kind": "text"
+    "x": 120
+    "y": 1028
+    "text": "STEP 00 / 05"
+    "fontSize": 19
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 220
+  "rail-dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 360
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-1":
+    "kind": "line"
+    "points": [382, 1039, 416, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 422
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-2":
+    "kind": "line"
+    "points": [444, 1039, 478, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 484
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-3":
+    "kind": "line"
+    "points": [506, 1039, 540, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 546
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-4":
+    "kind": "line"
+    "points": [568, 1039, 602, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-5":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 608
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "beat-why":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1440
+    "y": 326
+    "w": 28
+    "h": 28
+    "fill": "#111832"
+    "stroke": "#7C8CFF"
+    "strokeWidth": 5
+  "beat-why-core":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1449
+    "y": 335
+    "w": 10
+    "h": 10
+    "fill": "#7C8CFF"
+  "beat-why-label":
+    "kind": "text"
+    "x": 1288
+    "y": 328
+    "text": "WHY"
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "font": "mono"
+    "w": 140
+    "align": "right"
+  "beat-how":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1707
+    "y": 337
+    "w": 28
+    "h": 28
+    "fill": "#111832"
+    "stroke": "#3DDC97"
+    "strokeWidth": 5
+  "beat-how-core":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1716
+    "y": 346
+    "w": 10
+    "h": 10
+    "fill": "#3DDC97"
+  "beat-how-label":
+    "kind": "text"
+    "x": 1747
+    "y": 339
+    "text": "HOW"
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "font": "mono"
+    "w": 140
+    "align": "left"
+  "beat-try":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1773
+    "y": 581
+    "w": 28
+    "h": 28
+    "fill": "#111832"
+    "stroke": "#FFB547"
+    "strokeWidth": 5
+  "beat-try-core":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1782
+    "y": 590
+    "w": 10
+    "h": 10
+    "fill": "#FFB547"
+  "beat-try-label":
+    "kind": "text"
+    "x": 1813
+    "y": 583
+    "text": "TRY"
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "font": "mono"
+    "w": 140
+    "align": "left"
+  "beat-check":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1456
+    "y": 697
+    "w": 28
+    "h": 28
+    "fill": "#111832"
+    "stroke": "#FF6B81"
+    "strokeWidth": 5
+  "beat-check-core":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1465
+    "y": 706
+    "w": 10
+    "h": 10
+    "fill": "#FF6B81"
+  "beat-check-label":
+    "kind": "text"
+    "x": 1304
+    "y": 699
+    "text": "CHECK"
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "font": "mono"
+    "w": 140
+    "align": "right"
+  "probe-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 900
+    "w": 700
+    "h": 66
+    "fill": "#222333"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "probe-icon":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 136
+    "y": 917
+    "w": 32
+    "h": 32
+    "fill": "#111832"
+    "stroke": "#FFB547"
+    "strokeWidth": 2
+  "probe-q":
+    "kind": "text"
+    "x": 136
+    "y": 919
+    "text": "?"
+    "fontSize": 22
+    "color": "#FFB547"
+    "bold": true
+    "w": 32
+    "align": "center"
+  "probe-label":
+    "kind": "text"
+    "x": 184
+    "y": 909
+    "text": "PROBE"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 200
+  "probe-text":
+    "kind": "text"
+    "x": 184
+    "y": 929
+    "text": "What will you be able to explain at the end?"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "w": 620
+groups:
+  "why":
+    "name": "Beat 1: Why"
+    "notes": "Why this lesson exists."
+    "elements": ["beat-why", "beat-why-core", "beat-why-label"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 01 / 05"
+        "duration": 0.05
+      "pulse":
+        "type": "pulse"
+        "target": "beat-why"
+        "delay": 0.5
+        "duration": 0.6
+        "color": "#7C8CFF"
+  "how":
+    "name": "Beat 2: How"
+    "notes": "How it works, step by step."
+    "elements": ["beat-how", "beat-how-core", "beat-how-label"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 02 / 05"
+        "duration": 0.05
+      "pulse":
+        "type": "pulse"
+        "target": "beat-how"
+        "delay": 0.5
+        "duration": 0.6
+        "color": "#3DDC97"
+  "try":
+    "name": "Beat 3: Try"
+    "notes": "What you will try yourself."
+    "elements": ["beat-try", "beat-try-core", "beat-try-label"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 03 / 05"
+        "duration": 0.05
+      "pulse":
+        "type": "pulse"
+        "target": "beat-try"
+        "delay": 0.5
+        "duration": 0.6
+        "color": "#FFB547"
+  "check":
+    "name": "Beat 4: Check"
+    "notes": "How you will know it worked."
+    "elements": ["beat-check", "beat-check-core", "beat-check-label"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 04 / 05"
+        "duration": 0.05
+      "pulse":
+        "type": "pulse"
+        "target": "beat-check"
+        "delay": 0.5
+        "duration": 0.6
+        "color": "#FF6B81"
+  "probe":
+    "name": "The probe"
+    "notes": "End on the question the learner should be able to answer."
+    "elements": ["probe-panel", "probe-icon", "probe-q", "probe-label", "probe-text"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-5"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 05 / 05"
+        "duration": 0.05

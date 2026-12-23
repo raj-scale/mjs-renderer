@@ -1,0 +1,104 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Key statement"
+"type": "list"
+"description": "One bold sentence under a small heading, with a quote mark and a dark takeaway pill. For the idea you want remembered."
+"when_to_use":
+  - "Stating the motivation, the principle or the claim of a section in one sentence"
+  - "Pulling out a definition or a quotation"
+  - "Closing a point with a one-line takeaway"
+"tags": ["statement", "quote", "takeaway", "definition", "modern"]
+"canvas":
+  "width": 1280
+  "height": 720
+  "background": "#f8fafc"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 48
+    "w": 72
+    "h": 8
+    "fill": "#4f46e5"
+    "radius": 4
+  "heading":
+    "kind": "text"
+    "x": 64
+    "y": 72
+    "text": "Heading"
+    "fontSize": 30
+    "color": "#4f46e5"
+    "bold": true
+    "w": 1000
+  "context":
+    "kind": "text"
+    "x": 64
+    "y": 118
+    "text": "A line of context"
+    "fontSize": 24
+    "color": "#64748b"
+    "w": 1000
+  "quote-tile":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 220
+    "w": 120
+    "h": 120
+    "fill": "#eef2ff"
+    "radius": 36
+  "quote":
+    "kind": "image"
+    "x": 88
+    "y": 250
+    "w": 72
+    "h": 45
+    "asset": "quote.png"
+    "alt": "Quote mark"
+  "statement":
+    "kind": "text"
+    "x": 64
+    "y": 372
+    "text": "State the one idea you want the audience to remember in a sentence or two."
+    "fontSize": 52
+    "color": "#0f172a"
+    "bold": true
+    "w": 1060
+  "banner":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 616
+    "w": 1152
+    "h": 72
+    "fill": "#0f172a"
+    "radius": 36
+  "banner-icon":
+    "kind": "image"
+    "x": 96
+    "y": 632
+    "w": 40
+    "h": 40
+    "asset": "warning.png"
+    "alt": "Note"
+  "banner-text":
+    "kind": "text"
+    "x": 156
+    "y": 637
+    "text": "The takeaway in one line"
+    "fontSize": 28
+    "color": "#ffffff"
+    "w": 1020
+groups:
+  "intro":
+    "name": "Heading"
+    "notes": "Introduce the point."
+    "elements": ["accent", "heading", "context"]
+  "statement":
+    "name": "Statement"
+    "notes": "Say the sentence slowly."
+    "elements": ["quote-tile", "quote", "statement"]
+  "takeaway":
+    "name": "Takeaway"
+    "notes": "End on the takeaway."
+    "elements": ["banner", "banner-icon", "banner-text"]

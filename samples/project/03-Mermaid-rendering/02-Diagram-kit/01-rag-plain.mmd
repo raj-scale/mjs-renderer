@@ -1,0 +1,7 @@
+flowchart LR
+    Q([User question]) --> E[Embed the question]
+    E --> S[(Vector store)]
+    S -- top 3 chunks --> P[Build the prompt]
+    Q --> P
+    P --> L[Language model]
+    L --> A([Answer])

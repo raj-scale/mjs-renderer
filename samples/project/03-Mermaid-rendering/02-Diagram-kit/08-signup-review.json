@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Most sign-ups never wait for a person.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#111111",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-light"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "Sign up and verify",
+      "notes": "A person signs up and proves the email address is theirs.",
+      "elements": [
+        "g:n-SU",
+        "g:n-VE",
+        "g:e-SU-VE"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "The risk check",
+      "notes": "An automatic score decides, in a fraction of a second, how much scrutiny this account needs.",
+      "elements": [
+        "g:n-RK",
+        "g:e-VE-RK"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Two outcomes",
+      "notes": "About 95 percent are approved instantly. The few high-risk ones go to a person.",
+      "elements": [
+        "g:n-AP",
+        "g:n-MR",
+        "g:e-RK-AP",
+        "g:l-RK-AP",
+        "g:e-RK-MR",
+        "g:l-RK-MR"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Welcome",
+      "notes": "Either way the account ends up active, with a short tour of the product.",
+      "elements": [
+        "g:n-WL",
+        "g:e-AP-WL",
+        "g:e-MR-WL"
+      ],
+      "color": "#35D39A"
+    }
+  ],
+  "references": []
+}

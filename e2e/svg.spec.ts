@@ -383,7 +383,7 @@ test("a gradient background that is not a rectangle does not block playback on t
   const keys = await page.locator(".diagram [data-dp-key]").evaluateAll((els) => els.map((e) => (e as SVGElement).dataset.dpKey!));
   const meta = { formatVersion: 1, diagramType: "svg", source: "svg", defaultRevealMode: "animated", references: [], groups: keys.map((k, i) => ({ id: `g${i}`, name: `S${i}`, notes: "", elements: [k] })) };
   await writeOnDisk(page, "clipped.json", JSON.stringify(meta));
-  await page.goto("/#/");
+  await page.goto("/#/library");
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await page.goto("/#/control/clipped");
   await expect(page.getByTestId("partial-view").locator("svg")).toBeVisible();

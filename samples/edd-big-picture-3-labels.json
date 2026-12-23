@@ -1,0 +1,193 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "zoom": 1.208,
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Rung 1: how labels are earned",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22,
+      "color": "#ea580c",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.5
+      }
+    },
+    {
+      "id": "people1",
+      "kind": "image",
+      "asset": "people.png",
+      "alt": "people",
+      "x": 18,
+      "y": -154,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "robot3",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "robot",
+      "x": 210,
+      "y": 125,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "exam5",
+      "kind": "image",
+      "asset": "exam.png",
+      "alt": "exam",
+      "x": 402,
+      "y": -154,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "db7",
+      "kind": "image",
+      "asset": "db.png",
+      "alt": "db",
+      "x": 594,
+      "y": 115,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "clipboard9",
+      "kind": "image",
+      "asset": "clipboard.png",
+      "alt": "clipboard",
+      "x": 786,
+      "y": -143,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "doc11",
+      "kind": "image",
+      "asset": "doc.png",
+      "alt": "doc",
+      "x": 988,
+      "y": 104,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g2",
+      "name": "People first",
+      "notes": "Acme's experts label about 40 percent of the calls by hand: the customer's intent and the right outcome. These labels are ground truth, and they become worked examples, a calibration set and a test set.",
+      "elements": [
+        "n:Human"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "people1"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Calibrate the labeller",
+      "notes": "An LLM can label hundreds of calls, but only if it labels the way the experts do. Run it on the calibration calls without showing it their answers, measure agreement, change the prompt or model and run again, then adopt the best.",
+      "elements": [
+        "e:L_Human_Calib_0",
+        "n:Calib"
+      ],
+      "color": "#0d9488",
+      "props": [
+        "robot3"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "One honest test",
+      "notes": "A setup tuned on the calibration calls looks better on them than it is. Run it once on test calls nobody tuned on. Same idea as held-out chats later.",
+      "elements": [
+        "e:L_Calib_Test_0",
+        "n:Test"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "exam5"
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "Scale it",
+      "notes": "The trusted setup annotates the other 60 percent. Each label is marked pending review.",
+      "elements": [
+        "e:L_Test_Rest_0",
+        "n:Rest"
+      ],
+      "color": "#0d9488",
+      "props": [
+        "db7"
+      ]
+    },
+    {
+      "id": "g10",
+      "name": "A person checks",
+      "notes": "Nothing reaches the golden set unless a person accepted it or corrected it. Reviewing is much faster than labelling from scratch.",
+      "elements": [
+        "e:L_Rest_Review_0",
+        "n:Review"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "clipboard9"
+      ]
+    },
+    {
+      "id": "g12",
+      "name": "Golden v1",
+      "notes": "One versioned reference, every label saying who made it. Everything later is measured against it.",
+      "elements": [
+        "e:L_Review_Gold_0",
+        "n:Gold"
+      ],
+      "color": "#ca8a04",
+      "props": [
+        "doc11"
+      ]
+    }
+  ],
+  "references": []
+}

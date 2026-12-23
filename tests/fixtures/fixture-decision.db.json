@@ -1,0 +1,210 @@
+{
+  "edges": [
+    {
+      "id": "L_IN_R1_0",
+      "start": "IN",
+      "end": "R1",
+      "text": "",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R1_D1_0",
+      "start": "R1",
+      "end": "D1",
+      "text": "YES",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R1_R2_0",
+      "start": "R1",
+      "end": "R2",
+      "text": "NO",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R2_D2_0",
+      "start": "R2",
+      "end": "D2",
+      "text": "YES",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R2_R3_0",
+      "start": "R2",
+      "end": "R3",
+      "text": "NO",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R3_D3_0",
+      "start": "R3",
+      "end": "D3",
+      "text": "YES",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R3_R4_0",
+      "start": "R3",
+      "end": "R4",
+      "text": "NO",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R4_D4_0",
+      "start": "R4",
+      "end": "D4",
+      "text": "YES",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R4_R5_0",
+      "start": "R4",
+      "end": "R5",
+      "text": "NO",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R5_D5_0",
+      "start": "R5",
+      "end": "D5",
+      "text": "YES",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R5_R6_0",
+      "start": "R5",
+      "end": "R6",
+      "text": "NO",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R6_D6_0",
+      "start": "R6",
+      "end": "D6",
+      "text": "NO",
+      "stroke": "normal"
+    },
+    {
+      "id": "L_R6_K_0",
+      "start": "R6",
+      "end": "K",
+      "text": "YES",
+      "stroke": "normal"
+    }
+  ],
+  "subgraphs": [
+    {
+      "id": "P1",
+      "nodes": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "P2",
+      "nodes": [
+        "R5",
+        "D5"
+      ]
+    },
+    {
+      "id": "P3",
+      "nodes": [
+        "R6",
+        "D6"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "IN",
+      "text": "200 cleaned calls",
+      "shape": "cylinder",
+      "classes": []
+    },
+    {
+      "id": "R1",
+      "text": "Caller hung up?",
+      "shape": "diamond",
+      "classes": []
+    },
+    {
+      "id": "R2",
+      "text": "Sent to another department?",
+      "shape": "diamond",
+      "classes": []
+    },
+    {
+      "id": "R3",
+      "text": "No customer id?",
+      "shape": "diamond",
+      "classes": []
+    },
+    {
+      "id": "R4",
+      "text": "More than 12 customer turns?",
+      "shape": "diamond",
+      "classes": []
+    },
+    {
+      "id": "D1",
+      "text": "abandoned<br>− 9",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "D2",
+      "text": "transferred_other_dept<br>− 10",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "D3",
+      "text": "no_customer_id<br>− 3",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "D4",
+      "text": "too_long<br>− 2",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "R5",
+      "text": "Almost the same words<br>as a call already kept?<br>(similarity above 0.95)",
+      "shape": "diamond",
+      "classes": []
+    },
+    {
+      "id": "D5",
+      "text": "near_duplicate<br>− 0",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "R6",
+      "text": "One of the 7 picked at random<br>for its contact reason?",
+      "shape": "diamond",
+      "classes": []
+    },
+    {
+      "id": "D6",
+      "text": "over_quota<br>− 104",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "K",
+      "text": "Kept: 72",
+      "shape": "cylinder",
+      "classes": []
+    }
+  ]
+}

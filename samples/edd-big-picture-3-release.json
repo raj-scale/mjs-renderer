@@ -1,0 +1,192 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Rung 3: how the bot is judged",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22,
+      "color": "#2563eb",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.5
+      }
+    },
+    {
+      "id": "code1",
+      "kind": "image",
+      "asset": "code.png",
+      "alt": "code",
+      "x": 18,
+      "y": -91,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gate3",
+      "kind": "image",
+      "asset": "gate.png",
+      "alt": "gate",
+      "x": 210,
+      "y": 178,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "exam5",
+      "kind": "image",
+      "asset": "exam.png",
+      "alt": "exam",
+      "x": 402,
+      "y": -91,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "scales7",
+      "kind": "image",
+      "asset": "scales.png",
+      "alt": "scales",
+      "x": 614,
+      "y": 230,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "ready9",
+      "kind": "image",
+      "asset": "ready.png",
+      "alt": "READY",
+      "x": 904,
+      "y": -113,
+      "w": 130,
+      "h": 130,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "held11",
+      "kind": "image",
+      "asset": "held.png",
+      "alt": "HELD",
+      "x": 894,
+      "y": 199,
+      "w": 130,
+      "h": 130,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g2",
+      "name": "Work on dev",
+      "notes": "Dev chats are for working: read failures, try fixes, run again. Held-out chats are the exam, so nobody tunes on them.",
+      "elements": [
+        "n:Dev"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "code1"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "The bar comes first",
+      "notes": "One critical behavior per gate, a threshold, and the minimum number of scored replies the rate must rest on. Agreed by the business and technical owners before any run is seen.",
+      "elements": [
+        "e:L_Dev_Bar_0",
+        "n:Bar"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "gate3"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "One look at the exam",
+      "notes": "Run the held-out chats once. Every look leaks a little, which is why held-out attempts are counted.",
+      "elements": [
+        "e:L_Bar_Run_0",
+        "n:Run"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "exam5"
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "Every gate, not the average",
+      "notes": "A missing measurement is never a pass, and one weak behavior holds the release.",
+      "elements": [
+        "e:L_Run_Pass_0",
+        "n:Pass"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "scales7"
+      ]
+    },
+    {
+      "id": "g10",
+      "name": "Ready",
+      "notes": "Saved as a verdict and never edited.",
+      "elements": [
+        "e:L_Pass_Ready_0",
+        "n:Ready"
+      ],
+      "color": "#16a34a",
+      "props": [
+        "ready9"
+      ]
+    },
+    {
+      "id": "g12",
+      "name": "Held",
+      "notes": "After three Held verdicts the advice is to refresh the held-out chats, not to lower a threshold.",
+      "elements": [
+        "e:L_Pass_Held_0",
+        "n:Held"
+      ],
+      "color": "#dc2626",
+      "props": [
+        "held11"
+      ]
+    }
+  ],
+  "references": []
+}

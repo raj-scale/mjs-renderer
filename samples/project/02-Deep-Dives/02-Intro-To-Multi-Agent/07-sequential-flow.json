@@ -1,0 +1,450 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Sequential handoffs",
+      "x": 64,
+      "y": 72,
+      "fontSize": 48,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 1000
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "Communication pattern",
+      "x": 64,
+      "y": 140,
+      "fontSize": 24,
+      "color": "#64748b",
+      "w": 1000
+    },
+    {
+      "id": "input-tile",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 64,
+      "y": 300,
+      "w": 120,
+      "h": 120,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "input",
+      "kind": "image",
+      "asset": "in.png",
+      "alt": "Input",
+      "x": 96,
+      "y": 324,
+      "w": 56,
+      "h": 72
+    },
+    {
+      "id": "arrow0",
+      "kind": "drawing",
+      "x": 196,
+      "y": 360,
+      "w": 62,
+      "h": 1,
+      "vw": 62,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              62,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 270,
+      "y": 250,
+      "w": 190,
+      "h": 220,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent1",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 1",
+      "x": 317,
+      "y": 290,
+      "w": 96,
+      "h": 82
+    },
+    {
+      "id": "cap1",
+      "kind": "text",
+      "text": "Research",
+      "x": 280,
+      "y": 396,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 170,
+      "align": "center"
+    },
+    {
+      "id": "arrow1",
+      "kind": "drawing",
+      "x": 468,
+      "y": 360,
+      "w": 54,
+      "h": 1,
+      "vw": 54,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              54,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 530,
+      "y": 250,
+      "w": 190,
+      "h": 220,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent2",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 2",
+      "x": 577,
+      "y": 290,
+      "w": 96,
+      "h": 82
+    },
+    {
+      "id": "cap2",
+      "kind": "text",
+      "text": "Writer",
+      "x": 540,
+      "y": 396,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 170,
+      "align": "center"
+    },
+    {
+      "id": "arrow2",
+      "kind": "drawing",
+      "x": 728,
+      "y": 360,
+      "w": 54,
+      "h": 1,
+      "vw": 54,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              54,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 790,
+      "y": 250,
+      "w": 190,
+      "h": 220,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent3",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 3",
+      "x": 837,
+      "y": 290,
+      "w": 96,
+      "h": 82
+    },
+    {
+      "id": "cap3",
+      "kind": "text",
+      "text": "Styling",
+      "x": 800,
+      "y": 396,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 170,
+      "align": "center"
+    },
+    {
+      "id": "arrow3",
+      "kind": "drawing",
+      "x": 988,
+      "y": 360,
+      "w": 60,
+      "h": 1,
+      "vw": 60,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "output-tile",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1060,
+      "y": 300,
+      "w": 120,
+      "h": 120,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "output",
+      "kind": "image",
+      "asset": "out.png",
+      "alt": "Output",
+      "x": 1092,
+      "y": 324,
+      "w": 56,
+      "h": 72
+    },
+    {
+      "id": "note1",
+      "kind": "text",
+      "text": "Global state  |  Blackboard for state management",
+      "x": 64,
+      "y": 506,
+      "fontSize": 24,
+      "color": "#475569",
+      "w": 1100
+    },
+    {
+      "id": "note2",
+      "kind": "text",
+      "text": "OR the state passes from agent to agent",
+      "x": 64,
+      "y": 548,
+      "fontSize": 24,
+      "color": "#475569",
+      "w": 1100
+    },
+    {
+      "id": "banner",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 616,
+      "w": 1152,
+      "h": 72,
+      "fill": "#0f172a",
+      "radius": 36,
+      "alt": ""
+    },
+    {
+      "id": "banner-icon",
+      "kind": "image",
+      "asset": "pointer.png",
+      "alt": "Note",
+      "x": 96,
+      "y": 632,
+      "w": 40,
+      "h": 40
+    },
+    {
+      "id": "banner-text",
+      "kind": "text",
+      "text": "Each agent builds on the previous result",
+      "x": 156,
+      "y": 637,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "w": 1020
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "input",
+      "name": "Input",
+      "notes": "Work comes in.",
+      "elements": [],
+      "props": [
+        "accent",
+        "title",
+        "subtitle",
+        "input-tile",
+        "input"
+      ]
+    },
+    {
+      "id": "agent1",
+      "name": "Agent 1",
+      "notes": "The first agent works, then hands over.",
+      "elements": [],
+      "props": [
+        "arrow0",
+        "card1",
+        "agent1",
+        "cap1"
+      ]
+    },
+    {
+      "id": "agent2",
+      "name": "Agent 2",
+      "notes": "The second agent builds on it.",
+      "elements": [],
+      "props": [
+        "arrow1",
+        "card2",
+        "agent2",
+        "cap2"
+      ]
+    },
+    {
+      "id": "agent3",
+      "name": "Agent 3",
+      "notes": "The third agent finishes.",
+      "elements": [],
+      "props": [
+        "arrow2",
+        "card3",
+        "agent3",
+        "cap3"
+      ]
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "notes": "The result leaves.",
+      "elements": [],
+      "props": [
+        "arrow3",
+        "output-tile",
+        "output"
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "notes": "Where the state lives.",
+      "elements": [],
+      "props": [
+        "note1",
+        "note2",
+        "banner",
+        "banner-icon",
+        "banner-text"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -24,6 +24,10 @@ interface Props {
   storageKey: string;
   /** Changes whenever "clear all" is pressed. */
   clearToken: number;
+  /** The depth view (Phase 46.2): read the pointer through the camera instead of the flat diagram. */
+  project?(e: PointerEvent): { p: Point; scale: number } | null;
+  /** The depth view draws the strokes itself; they are handed over whenever they change. */
+  sink?(strokes: readonly Stroke[], live: Stroke | null): void;
 }
 
 /**
@@ -31,7 +35,7 @@ interface Props {
  * diagram's viewBox, so they pan and zoom with it. Pointer events come from the window because the diagram
  * view already owns them; this layer only acts while the pen or eraser is chosen (and Alt is not held, which pans).
  */
-export function DrawingLayer({ box, pen, storageKey, clearToken }: Props) {
+export function DrawingLayer({ box, pen, storageKey, clearToken, project, sink }: Props) {
   const [strokes, setStrokes] = useState<Stroke[]>(() => parseStrokes(sessionStorage.getItem(storageKey)));
   const [live, setLive] = useState<Stroke | null>(null);
   const strokesRef = useRef(strokes);
@@ -43,6 +47,11 @@ export function DrawingLayer({ box, pen, storageKey, clearToken }: Props) {
   const boxRef = useRef(box);
   boxRef.current = box;
   const idCounter = useRef(0);
+  const projectRef = useRef(project);
+  projectRef.current = project;
+  useEffect(() => {
+    sink?.(strokes, live);
+  }, [strokes, live, sink]);
 
   // A different presentation or layout has its own drawings.
   const loadedKey = useRef(storageKey);
@@ -80,8 +89,9 @@ export function DrawingLayer({ box, pen, storageKey, clearToken }: Props) {
 
     /** Page pointer position in the diagram's units, plus how many screen pixels one unit covers. */
     const toDiagram = (e: PointerEvent) => {
+      if (projectRef.current) return projectRef.current(e);
       const box = boxRef.current;
-      const svg = document.querySelector<SVGSVGElement>(".static-diagram svg");
+      const svg = document.querySelector<SVGSVGElement>(".canvas .static-diagram svg");
       if (!svg) return null;
       const r = svg.getBoundingClientRect();
       const scale = r.width / box.w;

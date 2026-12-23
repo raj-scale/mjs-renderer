@@ -1,0 +1,5 @@
+# Metadata. The app reads and writes it.
+title: "Diagram styles"
+description: "The same decision flow in the presentation style, a light style, plain Mermaid, the polished light style, a dark group-coloured style, and a data-pipeline slide drawn from the diagram kit."
+tags: ["mermaid", "styles"]
+style: modern-dark-lime

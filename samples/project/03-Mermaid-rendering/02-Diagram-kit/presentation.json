@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "01-rag-plain",
+    "02-rag-kit",
+    "03-data-pipeline",
+    "04-delivery",
+    "05-platform",
+    "06-incident-response",
+    "07-ml-loop",
+    "08-signup-review",
+    "09-event-bus",
+    "10-test-wide-flow"
+  ]
+}

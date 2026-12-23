@@ -1,0 +1,304 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED-Pitfall alert"
+"type": "warning"
+"description": "A dark 16:9 warning slide for one common mistake, in three cards joined by chevrons: a red card for the mistake (warning icon), a grey card for why it happens (question mark) and a lime card for the fix (check mark). A thin red strip along the bottom gives one red flag sentence that helps the learner spot the mistake. The eyebrow number is red, which marks it as a caution slide."
+"when_to_use":
+  - "At the point in a lesson where learners typically go wrong"
+  - "To teach by contrast: the wrong move, the reason behind it and the right move in one view"
+  - "One mistake per slide; for several, use one slide each or a key takeaways list"
+"tags": ["pitfall", "warning", "mistake", "fix", "caution", "contrast", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0B0F"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "27"
+    "fontSize": 26
+    "color": "#FF5C5C"
+    "bold": true
+    "w": 60
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "\u2014  PITFALL"
+    "fontSize": 26
+    "color": "#8A90A0"
+    "w": 700
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 183
+    "text": "Averages can lie."
+    "fontSize": 120
+    "color": "#F4F5F7"
+    "bold": true
+    "w": 1600
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1011
+    "text": "COURSE NAME  \u00b7  LESSON 03"
+    "fontSize": 22
+    "color": "#8A90A0"
+    "w": 900
+    "align": "right"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A1C22"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1400
+    "h": 6
+    "fill": "#B6FF3B"
+  "mistake-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 320
+    "w": 522
+    "h": 560
+    "fill": "#1F1114"
+    "stroke": "#B0434A"
+    "strokeWidth": 3
+    "radius": 26
+  "mistake-label":
+    "kind": "text"
+    "x": 160
+    "y": 355
+    "text": "THE MISTAKE"
+    "fontSize": 22
+    "color": "#FF5C5C"
+    "bold": true
+    "w": 440
+  "mistake-title":
+    "kind": "text"
+    "x": 160
+    "y": 549
+    "text": "Judging by the\naverage"
+    "fontSize": 46
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 460
+  "mistake-body":
+    "kind": "text"
+    "x": 160
+    "y": 697
+    "text": "You report one average and\nassume it describes every\ncase in the data."
+    "fontSize": 28
+    "color": "#9AA0AE"
+    "w": 460
+  "icon":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 156
+    "y": 423
+    "w": 94
+    "h": 94
+    "fill": "#3A1519"
+    "stroke": "#E5484D"
+    "strokeWidth": 3
+  "icon-triangle":
+    "kind": "shape"
+    "form": "triangle"
+    "x": 179
+    "y": 449
+    "w": 48
+    "h": 42
+    "fill": "#3A1519"
+    "stroke": "#FF5C5C"
+    "strokeWidth": 4
+  "icon-mark":
+    "kind": "text"
+    "x": 179
+    "y": 462
+    "text": "!"
+    "fontSize": 24
+    "color": "#FF5C5C"
+    "bold": true
+    "w": 48
+    "align": "center"
+  "why-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 699
+    "y": 320
+    "w": 522
+    "h": 560
+    "fill": "#131519"
+    "stroke": "#33353D"
+    "strokeWidth": 3
+    "radius": 26
+  "why-label":
+    "kind": "text"
+    "x": 740
+    "y": 355
+    "text": "WHY IT HAPPENS"
+    "fontSize": 22
+    "color": "#8A90A0"
+    "bold": true
+    "w": 440
+  "why-title":
+    "kind": "text"
+    "x": 740
+    "y": 549
+    "text": "Extreme values\nskew it"
+    "fontSize": 46
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 460
+  "why-body":
+    "kind": "text"
+    "x": 740
+    "y": 697
+    "text": "A handful of very large or\nvery small values drag the\naverage away from what is\ntypical, hiding the spread."
+    "fontSize": 28
+    "color": "#9AA0AE"
+    "w": 460
+  "icon-why":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 736
+    "y": 423
+    "w": 94
+    "h": 94
+    "fill": "#23252C"
+    "stroke": "#5B5F6B"
+    "strokeWidth": 3
+  "icon-why-mark":
+    "kind": "text"
+    "x": 736
+    "y": 440
+    "text": "?"
+    "fontSize": 56
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 94
+    "align": "center"
+  "fix-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1279
+    "y": 320
+    "w": 522
+    "h": 560
+    "fill": "#1B2312"
+    "stroke": "#7FA52A"
+    "strokeWidth": 3
+    "radius": 26
+  "fix-label":
+    "kind": "text"
+    "x": 1320
+    "y": 355
+    "text": "THE FIX"
+    "fontSize": 22
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 440
+  "fix-title":
+    "kind": "text"
+    "x": 1320
+    "y": 549
+    "text": "Look at the\nwhole picture"
+    "fontSize": 46
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 460
+  "fix-body":
+    "kind": "text"
+    "x": 1320
+    "y": 697
+    "text": "Also check the median and\nthe spread, and read a\nsample of the raw values."
+    "fontSize": 28
+    "color": "#9AA0AE"
+    "w": 460
+  "icon-fix":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1316
+    "y": 423
+    "w": 94
+    "h": 94
+    "fill": "#2D4416"
+    "stroke": "#B6FF3B"
+    "strokeWidth": 3
+  "icon-fix-check":
+    "kind": "line"
+    "points": [1345, 471, 1357, 483, 1381, 456]
+    "color": "#B6FF3B"
+    "width": 7
+  "chevron-1":
+    "kind": "line"
+    "points": [657, 568, 681, 598, 657, 628]
+    "color": "#5B5F6B"
+    "width": 4
+  "chevron-2":
+    "kind": "line"
+    "points": [1237, 568, 1261, 598, 1237, 628]
+    "color": "#5B5F6B"
+    "width": 4
+  "flag-strip":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 910
+    "w": 1681
+    "h": 74
+    "fill": "#1A1014"
+    "stroke": "#7A3038"
+    "strokeWidth": 2
+    "radius": 30
+  "flag-label":
+    "kind": "text"
+    "x": 160
+    "y": 936
+    "text": "RED FLAG"
+    "fontSize": 22
+    "color": "#FF5C5C"
+    "bold": true
+    "w": 200
+  "flag-text":
+    "kind": "text"
+    "x": 360
+    "y": 928
+    "text": "One number is summarizing a lopsided set of values."
+    "fontSize": 30
+    "color": "#FFFFFF"
+    "w": 1400
+groups:
+  "frame":
+    "name": "Pitfall"
+    "notes": "Say this is a caution slide."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "The pitfall"
+    "notes": "Name the mistake in a few words."
+    "elements": ["title"]
+  "mistake":
+    "name": "The mistake"
+    "notes": "Show what people do wrong."
+    "elements": ["mistake-card", "mistake-label", "icon", "icon-triangle", "icon-mark", "mistake-title", "mistake-body"]
+  "why":
+    "name": "Why it happens"
+    "notes": "Explain why it is tempting."
+    "elements": ["chevron-1", "why-card", "why-label", "icon-why", "icon-why-mark", "why-title", "why-body"]
+  "fix":
+    "name": "The fix"
+    "notes": "Give the right move."
+    "elements": ["chevron-2", "fix-card", "fix-label", "icon-fix", "icon-fix-check", "fix-title", "fix-body"]
+  "flag":
+    "name": "Red flag"
+    "notes": "One sentence that helps spot the mistake."
+    "elements": ["flag-strip", "flag-label", "flag-text"]

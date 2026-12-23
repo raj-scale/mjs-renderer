@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "04",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "\u2014  THE IDEA",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "highlight",
+      "kind": "shape",
+      "form": "rect",
+      "x": 112,
+      "y": 650,
+      "w": 860,
+      "h": 46,
+      "fill": "#B6FF3B",
+      "opacity": 0.38,
+      "alt": ""
+    },
+    {
+      "id": "statement-1",
+      "kind": "text",
+      "text": "Meaning becomes",
+      "x": 112,
+      "y": 311,
+      "fontSize": 200,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1700
+    },
+    {
+      "id": "statement-2",
+      "kind": "text",
+      "text": "distance.",
+      "x": 112,
+      "y": 541,
+      "fontSize": 200,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1700
+    },
+    {
+      "id": "support",
+      "kind": "text",
+      "text": "Texts that mean the same land close together in vector space.",
+      "x": 120,
+      "y": 791,
+      "fontSize": 48,
+      "color": "#9AA0AE",
+      "w": 1600
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "SEMANTIC SEARCH  \u00b7  LESSON 03",
+      "x": 900,
+      "y": 992,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 960,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "tags": [
+    "lesson",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Idea",
+      "notes": "Name the idea.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "statement",
+      "name": "Statement",
+      "notes": "Say the statement.",
+      "elements": [],
+      "props": [
+        "highlight",
+        "statement-1",
+        "statement-2"
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "notes": "Back it up in plain words.",
+      "elements": [],
+      "props": [
+        "support"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,11 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "database.svg":
+    description: "A blue database cylinder"
+    tags: ["database", "storage", "data"]
+  "server.svg":
+    description: "A rack server with two green status lights"
+    tags: ["server", "compute", "infrastructure"]
+  "user.svg":
+    description: "A person, head and shoulders"
+    tags: ["user", "person", "customer"]

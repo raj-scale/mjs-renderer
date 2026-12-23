@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "01-opener",
+    "02-counters",
+    "03-pipeline",
+    "04-camera",
+    "05-incident",
+    "06-scam-setup",
+    "07-scam-invoice",
+    "08-scam-caught",
+    "09-fix-checks",
+    "10-fix-human"
+  ]
+}

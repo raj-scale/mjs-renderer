@@ -1,0 +1,262 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED-Key takeaways"
+"type": "list"
+"description": "A dark 16:9 recap slide: a one-line headline and three numbered rows, each with a large lime numeral, a bold one-line title, a one-sentence description and a check mark at the right edge, with thin dividers between the rows. Each row is one step."
+"when_to_use":
+  - "The end of a lesson, to repeat the three ideas to keep"
+  - "The end of a module, to summarise the lessons"
+  - "A checklist, such as \"Before you ship, confirm these three things\""
+  - "Once per lesson, near the end, just before the lesson outro"
+"tags": ["takeaways", "recap", "summary", "checklist", "numbered", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0B0F"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "08"
+    "fontSize": 26
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 60
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "\u2014  RECAP"
+    "fontSize": 26
+    "color": "#8A90A0"
+    "w": 700
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 163
+    "text": "Three things to remember."
+    "fontSize": 100
+    "color": "#F4F5F7"
+    "bold": true
+    "w": 1700
+  "divider-0":
+    "kind": "line"
+    "points": [119, 320, 1800, 320]
+    "color": "#1E2028"
+    "width": 2
+  "numeral-1":
+    "kind": "text"
+    "x": 114
+    "y": 355
+    "text": "1"
+    "fontSize": 125
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 150
+  "point-title-1":
+    "kind": "text"
+    "x": 300
+    "y": 370
+    "text": "Write the evals first."
+    "fontSize": 54
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 1300
+  "point-text-1":
+    "kind": "text"
+    "x": 300
+    "y": 441
+    "text": "Turn the behavior you want into test cases before you touch the prompt."
+    "fontSize": 34
+    "color": "#9AA0AE"
+    "w": 1400
+  "check-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1743
+    "y": 391
+    "w": 58
+    "h": 58
+    "fill": "#1F2A12"
+    "stroke": "#6E9A22"
+    "strokeWidth": 2
+  "check-glyph-1":
+    "kind": "text"
+    "x": 1743
+    "y": 404
+    "text": "\u2713"
+    "fontSize": 32
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 58
+    "align": "center"
+  "divider-1":
+    "kind": "line"
+    "points": [119, 520, 1800, 520]
+    "color": "#1E2028"
+    "width": 2
+  "numeral-2":
+    "kind": "text"
+    "x": 114
+    "y": 555
+    "text": "2"
+    "fontSize": 125
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 150
+  "point-title-2":
+    "kind": "text"
+    "x": 300
+    "y": 570
+    "text": "Change one thing at a time."
+    "fontSize": 54
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 1300
+  "point-text-2":
+    "kind": "text"
+    "x": 300
+    "y": 641
+    "text": "Re-run the score after every change so you know what helped."
+    "fontSize": 34
+    "color": "#9AA0AE"
+    "w": 1400
+  "check-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1743
+    "y": 591
+    "w": 58
+    "h": 58
+    "fill": "#1F2A12"
+    "stroke": "#6E9A22"
+    "strokeWidth": 2
+  "check-glyph-2":
+    "kind": "text"
+    "x": 1743
+    "y": 604
+    "text": "\u2713"
+    "fontSize": 32
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 58
+    "align": "center"
+  "divider-2":
+    "kind": "line"
+    "points": [119, 720, 1800, 720]
+    "color": "#1E2028"
+    "width": 2
+  "numeral-3":
+    "kind": "text"
+    "x": 114
+    "y": 755
+    "text": "3"
+    "fontSize": 125
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 150
+  "point-title-3":
+    "kind": "text"
+    "x": 300
+    "y": 770
+    "text": "Let the score decide."
+    "fontSize": 54
+    "color": "#FFFFFF"
+    "bold": true
+    "w": 1300
+  "point-text-3":
+    "kind": "text"
+    "x": 300
+    "y": 841
+    "text": "If the number goes up, keep it. If it drops, revert."
+    "fontSize": 34
+    "color": "#9AA0AE"
+    "w": 1400
+  "check-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1743
+    "y": 791
+    "w": 58
+    "h": 58
+    "fill": "#1F2A12"
+    "stroke": "#6E9A22"
+    "strokeWidth": 2
+  "check-glyph-3":
+    "kind": "text"
+    "x": 1743
+    "y": 804
+    "text": "\u2713"
+    "fontSize": 32
+    "color": "#B6FF3B"
+    "bold": true
+    "w": 58
+    "align": "center"
+  "divider-3":
+    "kind": "line"
+    "points": [119, 920, 1800, 920]
+    "color": "#1E2028"
+    "width": 2
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1003
+    "text": "COURSE NAME  \u00b7  LESSON 03"
+    "fontSize": 22
+    "color": "#8A90A0"
+    "w": 900
+    "align": "right"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A1C22"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1700
+    "h": 6
+    "fill": "#B6FF3B"
+groups:
+  "frame":
+    "name": "Recap"
+    "notes": "Name the recap."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "Headline"
+    "notes": "Say the headline."
+    "elements": ["title", "divider-0"]
+  "point1":
+    "name": "Point 1"
+    "notes": "Make point 1."
+    "elements": ["numeral-1", "point-title-1", "point-text-1", "check-1", "check-glyph-1", "divider-1"]
+  "point2":
+    "name": "Point 2"
+    "notes": "Make point 2."
+    "elements": ["numeral-2", "point-title-2", "point-text-2", "check-2", "check-glyph-2", "divider-2"]
+  "point3":
+    "name": "Point 3"
+    "notes": "Make point 3."
+    "elements": ["numeral-3", "point-title-3", "point-text-3", "check-3", "check-glyph-3", "divider-3"]
+extend:
+  "point":
+    "label": "Add a point"
+    "unit": ["numeral-3", "point-title-3", "point-text-3", "check-3", "check-glyph-3", "divider-3"]
+    "axis": "y"
+    "pitch": 200
+    "count": 3
+    "max": 4
+    "layout": "fit"
+    "span": [420, 820]
+    "family": ["numeral-1", "point-title-1", "point-text-1", "check-1", "check-glyph-1", "numeral-2", "point-title-2", "point-text-2", "check-2", "check-glyph-2", "numeral-3", "point-title-3", "point-text-3", "check-3", "check-glyph-3", "divider-1", "divider-2", "divider-3"]
+    "text":
+      "point-title-3": "A new point"
+      "point-text-3": "Say what this point means."
+    "renumber": ["numeral-3"]
+    "step_name": "Point {n}"
+    "step_notes": "Say point {n}."

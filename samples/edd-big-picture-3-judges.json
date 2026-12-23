@@ -1,0 +1,191 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Rung 2: how judges are earned",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22,
+      "color": "#0d9488",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.5
+      }
+    },
+    {
+      "id": "clipboard1",
+      "kind": "image",
+      "asset": "clipboard.png",
+      "alt": "clipboard",
+      "x": 282,
+      "y": -20,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gate3",
+      "kind": "image",
+      "asset": "gate.png",
+      "alt": "gate",
+      "x": -164,
+      "y": 108,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "scales5",
+      "kind": "image",
+      "asset": "scales.png",
+      "alt": "scales",
+      "x": 190,
+      "y": 245,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gauge7",
+      "kind": "image",
+      "asset": "gauge.png",
+      "alt": "gauge",
+      "x": -92,
+      "y": 435,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "loop9",
+      "kind": "image",
+      "asset": "loop.png",
+      "alt": "loop",
+      "x": 364,
+      "y": 198,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "shield11",
+      "kind": "image",
+      "asset": "shield.png",
+      "alt": "shield",
+      "x": 291,
+      "y": 654,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g2",
+      "name": "A rubric",
+      "notes": "A judge with a vague rubric grades inconsistently. Write what a pass and a fail look like, each with real replies, and save it as a judge version: prompt, answer format, model.",
+      "elements": [
+        "n:Rubric"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "clipboard1"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "The bar for the judge",
+      "notes": "Before measuring the judge, agree how good it must be: agreement with people beyond chance, and how many of the real failures it catches. A judge that misses failures makes a bad bot look good.",
+      "elements": [
+        "e:L_Rubric_Gate_0",
+        "n:Gate"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "gate3"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "Judge against people",
+      "notes": "The judge grades the dev replies that people rated in Sample runs, and code compares its verdicts with theirs.",
+      "elements": [
+        "e:L_Gate_Calib_0",
+        "n:Calib"
+      ],
+      "color": "#0d9488",
+      "props": [
+        "scales5"
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "Good enough?",
+      "notes": "Compare the result with the bar that was agreed first.",
+      "elements": [
+        "e:L_Calib_Meets_0",
+        "n:Meets"
+      ],
+      "color": "#0d9488",
+      "props": [
+        "gauge7"
+      ]
+    },
+    {
+      "id": "g10",
+      "name": "Not yet",
+      "notes": "Change one thing in the rubric, save the next version, and run again. The faithfulness judge went through four versions.",
+      "elements": [
+        "e:L_Meets_Rubric_0"
+      ],
+      "color": "#dc2626",
+      "props": [
+        "loop9"
+      ]
+    },
+    {
+      "id": "g12",
+      "name": "Trusted",
+      "notes": "Only now does the judge score the bot. A pass rate from an uncalibrated judge is a number nobody has checked.",
+      "elements": [
+        "e:L_Meets_Trusted_0",
+        "n:Trusted"
+      ],
+      "color": "#16a34a",
+      "props": [
+        "shield11"
+      ]
+    }
+  ],
+  "references": []
+}

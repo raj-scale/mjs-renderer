@@ -1,0 +1,371 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Isometric stack"
+"type": "stack"
+"description": "Eight raised platforms in a descending staircase on a dark gradient, each with a white icon, a leader line and a label. Each platform is one step: a layered technology stack, a maturity path or a set of capabilities."
+"when_to_use": ["Showing the layers of a technology or capability stack, from foundation to outcome", "A progression of eight stages or levels, each with a short name", "Replace the icons and labels with your own, and delete platforms you do not need"]
+"tags": ["stack", "layers", "isometric", "technology", "dark", "modern"]
+"canvas":
+  "width": 1600
+  "height": 850
+  "background": "transparent"
+  "image": "background.png"
+elements:
+  "title-a":
+    "kind": "text"
+    "x": 485
+    "y": 40
+    "text": "AI Technology"
+    "fontSize": 64
+    "color": "#b4a7ff"
+    "bold": true
+    "w": 500
+  "title-b":
+    "kind": "text"
+    "x": 925
+    "y": 40
+    "text": "Stack"
+    "fontSize": 64
+    "color": "#e8e6f5"
+    "bold": true
+    "w": 300
+  "s1-slab":
+    "kind": "image"
+    "x": 136
+    "y": 237
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s1-icon":
+    "kind": "image"
+    "x": 249
+    "y": 249
+    "w": 84
+    "h": 84
+    "asset": "icon-1.png"
+    "alt": "Database"
+  "s1-line":
+    "kind": "line"
+    "points": [154, 331, 154, 423]
+    "color": "#ffffff"
+    "width": 1.5
+  "s1-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 150.5
+    "y": 419.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s1-label":
+    "kind": "text"
+    "x": 54
+    "y": 433
+    "text": "Data Storage\n& Organizational"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+  "s2-slab":
+    "kind": "image"
+    "x": 265
+    "y": 324
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s2-icon":
+    "kind": "image"
+    "x": 378
+    "y": 336
+    "w": 84
+    "h": 84
+    "asset": "icon-2.png"
+    "alt": "Document with gear"
+  "s2-line":
+    "kind": "line"
+    "points": [283, 418, 283, 510]
+    "color": "#ffffff"
+    "width": 1.5
+  "s2-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 279.5
+    "y": 506.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s2-label":
+    "kind": "text"
+    "x": 183
+    "y": 520
+    "text": "Data Preprocessing\n& Feature\nIdentification"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+  "s3-slab":
+    "kind": "image"
+    "x": 396
+    "y": 411
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s3-icon":
+    "kind": "image"
+    "x": 509
+    "y": 423
+    "w": 84
+    "h": 84
+    "asset": "icon-3.png"
+    "alt": "Gear with arrows"
+  "s3-line":
+    "kind": "line"
+    "points": [414, 505, 414, 597]
+    "color": "#ffffff"
+    "width": 1.5
+  "s3-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 410.5
+    "y": 593.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s3-label":
+    "kind": "text"
+    "x": 314
+    "y": 607
+    "text": "Supervised &\nUnsupervised\nAlgorithms"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+  "s4-slab":
+    "kind": "image"
+    "x": 524
+    "y": 498
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s4-icon":
+    "kind": "image"
+    "x": 637
+    "y": 510
+    "w": 84
+    "h": 84
+    "asset": "icon-4.png"
+    "alt": "Neural network"
+  "s4-line":
+    "kind": "line"
+    "points": [542, 592, 542, 684]
+    "color": "#ffffff"
+    "width": 1.5
+  "s4-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 538.5
+    "y": 680.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s4-label":
+    "kind": "text"
+    "x": 442
+    "y": 694
+    "text": "Transition to\nDeep Learning"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+  "s5-slab":
+    "kind": "image"
+    "x": 744
+    "y": 455
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s5-icon":
+    "kind": "image"
+    "x": 857
+    "y": 467
+    "w": 84
+    "h": 84
+    "asset": "icon-5.png"
+    "alt": "Gear with org chart"
+  "s5-line":
+    "kind": "line"
+    "points": [794, 499, 794, 407]
+    "color": "#ffffff"
+    "width": 1.5
+  "s5-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 790.5
+    "y": 403.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s5-label":
+    "kind": "text"
+    "x": 694
+    "y": 315
+    "text": "Natural Language\nUnderstanding &\nSentiment Analysis"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+  "s6-slab":
+    "kind": "image"
+    "x": 929
+    "y": 467
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s6-icon":
+    "kind": "image"
+    "x": 1042
+    "y": 479
+    "w": 84
+    "h": 84
+    "asset": "icon-6.png"
+    "alt": "Head with database"
+  "s6-line":
+    "kind": "line"
+    "points": [1122, 477, 1122, 385]
+    "color": "#ffffff"
+    "width": 1.5
+  "s6-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1118.5
+    "y": 381.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s6-label":
+    "kind": "text"
+    "x": 1022
+    "y": 293
+    "text": "Visual Data\nInterpretation &\nRecognition"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+  "s7-slab":
+    "kind": "image"
+    "x": 1017
+    "y": 546
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s7-icon":
+    "kind": "image"
+    "x": 1130
+    "y": 558
+    "w": 84
+    "h": 84
+    "asset": "icon-7.png"
+    "alt": "Robot arm"
+  "s7-line":
+    "kind": "line"
+    "points": [1284, 589, 1284, 497]
+    "color": "#ffffff"
+    "width": 1.5
+  "s7-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1280.5
+    "y": 493.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s7-label":
+    "kind": "text"
+    "x": 1184
+    "y": 405
+    "text": "Robotics &\nAutonomous\nSystems"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+  "s8-slab":
+    "kind": "image"
+    "x": 1149
+    "y": 625
+    "w": 311
+    "h": 150
+    "asset": "slab.png"
+    "alt": ""
+  "s8-icon":
+    "kind": "image"
+    "x": 1262
+    "y": 637
+    "w": 84
+    "h": 84
+    "asset": "icon-8.png"
+    "alt": "Cloud with circuits"
+  "s8-line":
+    "kind": "line"
+    "points": [1426, 672, 1426, 580]
+    "color": "#ffffff"
+    "width": 1.5
+  "s8-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1422.5
+    "y": 576.5
+    "w": 7
+    "h": 7
+    "fill": "#ffffff"
+  "s8-label":
+    "kind": "text"
+    "x": 1326
+    "y": 514
+    "text": "Cloud & Scalable\nInfrastructure"
+    "fontSize": 22
+    "color": "#ffffff"
+    "w": 200
+    "align": "center"
+groups:
+  "intro":
+    "name": "Overview"
+    "notes": "Introduce the stack: eight layers, from data at the base to cloud infrastructure."
+    "elements": ["title-a", "title-b"]
+  "step1":
+    "name": "Data Storage & Organizational"
+    "notes": "The base: where the data lives and how it is organised."
+    "elements": ["s1-slab", "s1-icon", "s1-line", "s1-dot", "s1-label"]
+  "step2":
+    "name": "Data Preprocessing & Feature Identification"
+    "notes": "Cleaning the data and finding the features that matter."
+    "elements": ["s2-slab", "s2-icon", "s2-line", "s2-dot", "s2-label"]
+  "step3":
+    "name": "Supervised & Unsupervised Algorithms"
+    "notes": "Learning from labelled and unlabelled data."
+    "elements": ["s3-slab", "s3-icon", "s3-line", "s3-dot", "s3-label"]
+  "step4":
+    "name": "Transition to Deep Learning"
+    "notes": "Moving from classic algorithms to deep neural networks."
+    "elements": ["s4-slab", "s4-icon", "s4-line", "s4-dot", "s4-label"]
+  "step5":
+    "name": "Natural Language Understanding & Sentiment Analysis"
+    "notes": "Understanding language, meaning and sentiment."
+    "elements": ["s5-slab", "s5-icon", "s5-line", "s5-dot", "s5-label"]
+  "step6":
+    "name": "Visual Data Interpretation & Recognition"
+    "notes": "Seeing: interpreting and recognising images and video."
+    "elements": ["s6-slab", "s6-icon", "s6-line", "s6-dot", "s6-label"]
+  "step7":
+    "name": "Robotics & Autonomous Systems"
+    "notes": "Acting in the world: robots and autonomous systems."
+    "elements": ["s7-slab", "s7-icon", "s7-line", "s7-dot", "s7-label"]
+  "step8":
+    "name": "Cloud & Scalable Infrastructure"
+    "notes": "The foundation that lets it all scale: cloud infrastructure."
+    "elements": ["s8-slab", "s8-icon", "s8-line", "s8-dot", "s8-label"]

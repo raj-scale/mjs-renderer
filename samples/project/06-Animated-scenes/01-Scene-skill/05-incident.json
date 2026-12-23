@@ -1,0 +1,243 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Before and after",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 350,
+      "y": 230,
+      "w": 900,
+      "h": 540,
+      "fill": "#3a1620",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "alert",
+      "kind": "image",
+      "asset": "alert-red-disc.png",
+      "alt": "alert",
+      "x": 700,
+      "y": 270,
+      "w": 200,
+      "h": 200,
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "good",
+      "kind": "image",
+      "asset": "check-circle-green.png",
+      "alt": "resolved",
+      "x": 700,
+      "y": 270,
+      "w": 200,
+      "h": 200,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "state",
+      "kind": "text",
+      "text": "Incident open",
+      "x": 350,
+      "y": 520,
+      "fontSize": 64,
+      "color": "#ff9aa8",
+      "bold": true,
+      "font": "serif",
+      "w": 900,
+      "align": "center",
+      "reveal": {
+        "style": "type"
+      }
+    },
+    {
+      "id": "timer",
+      "kind": "text",
+      "text": "0",
+      "x": 350,
+      "y": 620,
+      "fontSize": 56,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 900,
+      "align": "center",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "note",
+      "kind": "text",
+      "text": "Pager fired. Error rate above threshold.",
+      "x": 350,
+      "y": 705,
+      "fontSize": 30,
+      "color": "#e6c3ca",
+      "w": 900,
+      "align": "center",
+      "reveal": {
+        "style": "fade"
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Something is wrong",
+      "notes": "An alert fires and the incident opens.",
+      "elements": [],
+      "props": [
+        "panel",
+        "alert",
+        "state",
+        "timer",
+        "note"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Time passes",
+      "notes": "The clock runs while the team works the problem.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-highlight",
+          "type": "pulse",
+          "target": "alert",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "color": "#ff5a6e"
+        },
+        {
+          "id": "b2-2-count",
+          "type": "count",
+          "target": "timer",
+          "timing": "with",
+          "delay": 0,
+          "duration": 2.5,
+          "text": "{n} minutes open",
+          "from": 0,
+          "to": 12,
+          "ease": "linear"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "3",
+      "name": "Fix applied",
+      "notes": "A fix goes out. The alert icon leaves, the resolved icon arrives, and the panel changes colour.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-exit",
+          "type": "hide",
+          "target": "alert",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "b3-3-recolor",
+          "type": "recolor",
+          "target": "panel",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#12372a"
+        },
+        {
+          "id": "b3-4-recolor",
+          "type": "recolor",
+          "target": "state",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#7ee0b5"
+        },
+        {
+          "id": "b3-5-text",
+          "type": "settext",
+          "target": "state",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "Resolved"
+        },
+        {
+          "id": "b3-6-text",
+          "type": "settext",
+          "target": "note",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "Error rate back to normal."
+        },
+        {
+          "id": "b3-7-text",
+          "type": "settext",
+          "target": "timer",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "Closed after 12 minutes"
+        }
+      ],
+      "props": [
+        "good"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Close in",
+      "notes": "The camera closes in on the result.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-camera",
+          "type": "camera",
+          "target": "state",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1.2,
+          "scale": 1.25
+        }
+      ],
+      "props": []
+    }
+  ],
+  "references": []
+}

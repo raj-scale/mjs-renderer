@@ -2,7 +2,7 @@ import { useState } from "react";
 import { DrawingThumb } from "./DrawingThumb";
 import { propKindWord, propName } from "./propText";
 import type { DiagramIndex } from "../diagram/elements";
-import { withReveals, type Effect, type Prop } from "../model/effects";
+import { shapePoints, withReveals, type Effect, type Prop } from "../model/effects";
 import type { Group, Meta } from "../model/presentation";
 import { allEffects, numbering, type Container, type Numbers, type SubNode } from "../model/tree";
 import { colorOf } from "./colors";
@@ -22,7 +22,7 @@ export interface Highlight {
 export const UNASSIGNED = "__unassigned";
 export const NO_HIGHLIGHT: Highlight = { owner: new Set(), refs: new Set(), anc: new Set() };
 
-const TYPE_WORD: Record<Effect["type"], string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing" };
+const TYPE_WORD: Record<Effect["type"], string> = { type: "Type out", pop: "Pop up", show: "Fade in", hide: "Fade out", draw: "Pen drawing", move: "Move", dim: "Dim", undim: "Undim", settext: "Change words", recolor: "Change colour", pulse: "Pulse ring", scale: "Resize", count: "Count up", camera: "Camera", travel: "Travelling packet", rotate: "Rotate", fill: "Fill", strike: "Strike through", blur: "Blur", spotlight: "Spotlight", slide: "Slide in", encircle: "Circle it", stamp: "Stamp", mark: "Mark text" };
 const snippet = (p: Prop) => propName(p);
 
 interface Ctx {
@@ -58,11 +58,18 @@ function Chip({ e, ctx }: { e: Effect; ctx: Ctx }) {
 }
 
 /** A prop as a small preview: an image as its thumbnail, a text as a boxed T with its first words. */
+/** A swatch of a polygon-like shape is cut to its outline (the border goes with the cut, which is fine at swatch size). */
+function clipOf(p: Extract<Prop, { kind: "shape" }>): string | undefined {
+  const pts = shapePoints(p.form, p.points);
+  return pts ? `polygon(${pts.map(([x, y]) => `${x * 100}% ${y * 100}%`).join(",")})` : undefined;
+}
+
 export function PropPreview({ p, thumbs, big = false }: { p: Prop; thumbs: Readonly<Record<string, string>>; big?: boolean }) {
   return <Preview p={p} ctx={{ thumbs } as Ctx} big={big} />;
 }
 function Preview({ p, ctx, big = false }: { p: Prop; ctx: Ctx; big?: boolean }) {
   if (p.kind === "drawing") return <DrawingThumb p={p} className={`thumb draw${big ? " big" : ""}`} size={big ? 34 : 28} />;
+  if (p.kind === "shape") return <span className={`thumb shape${big ? " big" : ""}`} aria-hidden="true" style={{ background: p.fill, borderRadius: p.form === "ellipse" ? "50%" : 3, clipPath: clipOf(p), border: p.stroke ? `1px solid ${p.stroke}` : "1px solid rgba(0,0,0,.15)" }} />;
   return p.kind === "image" ? (
     ctx.thumbs[p.asset] ? <img className={`thumb${big ? " big" : ""}`} src={ctx.thumbs[p.asset]} alt="" draggable={false} onDragStart={(e) => e.preventDefault()} /> : <span className="thumb none" aria-hidden="true">▣</span>
   ) : (

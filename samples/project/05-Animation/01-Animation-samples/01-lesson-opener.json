@@ -1,0 +1,1250 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "why",
+      "name": "Beat 1: Why",
+      "notes": "Why this lesson exists.",
+      "elements": [],
+      "props": [
+        "beat-why",
+        "beat-why-core",
+        "beat-why-label"
+      ],
+      "effects": [
+        {
+          "id": "why-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "why-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 01 / 05"
+        },
+        {
+          "id": "why-pulse",
+          "type": "pulse",
+          "target": "beat-why",
+          "timing": "with",
+          "delay": 0.5,
+          "duration": 0.6,
+          "color": "#7C8CFF"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "name": "Beat 2: How",
+      "notes": "How it works, step by step.",
+      "elements": [],
+      "props": [
+        "beat-how",
+        "beat-how-core",
+        "beat-how-label"
+      ],
+      "effects": [
+        {
+          "id": "how-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "how-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "how-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 02 / 05"
+        },
+        {
+          "id": "how-pulse",
+          "type": "pulse",
+          "target": "beat-how",
+          "timing": "with",
+          "delay": 0.5,
+          "duration": 0.6,
+          "color": "#3DDC97"
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "name": "Beat 3: Try",
+      "notes": "What you will try yourself.",
+      "elements": [],
+      "props": [
+        "beat-try",
+        "beat-try-core",
+        "beat-try-label"
+      ],
+      "effects": [
+        {
+          "id": "try-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "try-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "try-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 03 / 05"
+        },
+        {
+          "id": "try-pulse",
+          "type": "pulse",
+          "target": "beat-try",
+          "timing": "with",
+          "delay": 0.5,
+          "duration": 0.6,
+          "color": "#FFB547"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "name": "Beat 4: Check",
+      "notes": "How you will know it worked.",
+      "elements": [],
+      "props": [
+        "beat-check",
+        "beat-check-core",
+        "beat-check-label"
+      ],
+      "effects": [
+        {
+          "id": "check-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "check-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "check-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 04 / 05"
+        },
+        {
+          "id": "check-pulse",
+          "type": "pulse",
+          "target": "beat-check",
+          "timing": "with",
+          "delay": 0.5,
+          "duration": 0.6,
+          "color": "#FF6B81"
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "name": "The probe",
+      "notes": "End on the question the learner should be able to answer.",
+      "elements": [],
+      "props": [
+        "probe-panel",
+        "probe-icon",
+        "probe-q",
+        "probe-label",
+        "probe-text"
+      ],
+      "effects": [
+        {
+          "id": "probe-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-5",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "probe-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "probe-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 05 / 05"
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "background-image",
+      "kind": "image",
+      "asset": "hero-opener.jpg",
+      "alt": "",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "id": "title-1",
+      "kind": "text",
+      "text": "Your Lesson",
+      "x": 112,
+      "y": 250,
+      "fontSize": 180,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 1700
+    },
+    {
+      "id": "title-2",
+      "kind": "text",
+      "text": "Title Goes",
+      "x": 112,
+      "y": 421,
+      "fontSize": 180,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "serif",
+      "w": 1700
+    },
+    {
+      "id": "title-3",
+      "kind": "text",
+      "text": "Here",
+      "x": 112,
+      "y": 592,
+      "fontSize": 180,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 1700
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "One sentence on what the viewer will be able to do after this lesson.",
+      "x": 120,
+      "y": 790,
+      "fontSize": 46,
+      "color": "#A9B0C5",
+      "w": 1500
+    },
+    {
+      "id": "ring-outer",
+      "kind": "drawing",
+      "x": 1360,
+      "y": 300,
+      "w": 440,
+      "h": 440,
+      "vw": 440,
+      "vh": 440,
+      "strokes": [
+        {
+          "color": "#393C46",
+          "width": 2,
+          "points": [
+            [
+              440,
+              220
+            ],
+            [
+              438,
+              249
+            ],
+            [
+              433,
+              277
+            ],
+            [
+              423,
+              304
+            ],
+            [
+              411,
+              330
+            ],
+            [
+              395,
+              354
+            ],
+            [
+              376,
+              376
+            ],
+            [
+              354,
+              395
+            ],
+            [
+              330,
+              411
+            ],
+            [
+              304,
+              423
+            ],
+            [
+              277,
+              433
+            ],
+            [
+              249,
+              438
+            ],
+            [
+              220,
+              440
+            ],
+            [
+              191,
+              438
+            ],
+            [
+              163,
+              433
+            ],
+            [
+              136,
+              423
+            ],
+            [
+              110,
+              411
+            ],
+            [
+              86,
+              395
+            ],
+            [
+              64,
+              376
+            ],
+            [
+              45,
+              354
+            ],
+            [
+              29,
+              330
+            ],
+            [
+              17,
+              304
+            ],
+            [
+              7,
+              277
+            ],
+            [
+              2,
+              249
+            ],
+            [
+              0,
+              220
+            ],
+            [
+              2,
+              191
+            ],
+            [
+              7,
+              163
+            ],
+            [
+              17,
+              136
+            ],
+            [
+              29,
+              110
+            ],
+            [
+              45,
+              86
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              86,
+              45
+            ],
+            [
+              110,
+              29
+            ],
+            [
+              136,
+              17
+            ],
+            [
+              163,
+              7
+            ],
+            [
+              191,
+              2
+            ],
+            [
+              220,
+              0
+            ],
+            [
+              249,
+              2
+            ],
+            [
+              277,
+              7
+            ],
+            [
+              304,
+              17
+            ],
+            [
+              330,
+              29
+            ],
+            [
+              354,
+              45
+            ],
+            [
+              376,
+              64
+            ],
+            [
+              395,
+              86
+            ],
+            [
+              411,
+              110
+            ],
+            [
+              423,
+              136
+            ],
+            [
+              433,
+              163
+            ],
+            [
+              438,
+              191
+            ],
+            [
+              440,
+              220
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "smooth": true
+    },
+    {
+      "id": "ring-inner",
+      "kind": "drawing",
+      "x": 1430,
+      "y": 370,
+      "w": 300,
+      "h": 300,
+      "vw": 300,
+      "vh": 300,
+      "strokes": [
+        {
+          "color": "#2B2E3B",
+          "width": 2,
+          "points": [
+            [
+              300,
+              150
+            ],
+            [
+              299,
+              170
+            ],
+            [
+              295,
+              189
+            ],
+            [
+              289,
+              207
+            ],
+            [
+              280,
+              225
+            ],
+            [
+              269,
+              241
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              241,
+              269
+            ],
+            [
+              225,
+              280
+            ],
+            [
+              207,
+              289
+            ],
+            [
+              189,
+              295
+            ],
+            [
+              170,
+              299
+            ],
+            [
+              150,
+              300
+            ],
+            [
+              130,
+              299
+            ],
+            [
+              111,
+              295
+            ],
+            [
+              93,
+              289
+            ],
+            [
+              75,
+              280
+            ],
+            [
+              59,
+              269
+            ],
+            [
+              44,
+              256
+            ],
+            [
+              31,
+              241
+            ],
+            [
+              20,
+              225
+            ],
+            [
+              11,
+              207
+            ],
+            [
+              5,
+              189
+            ],
+            [
+              1,
+              170
+            ],
+            [
+              0,
+              150
+            ],
+            [
+              1,
+              130
+            ],
+            [
+              5,
+              111
+            ],
+            [
+              11,
+              93
+            ],
+            [
+              20,
+              75
+            ],
+            [
+              31,
+              59
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              59,
+              31
+            ],
+            [
+              75,
+              20
+            ],
+            [
+              93,
+              11
+            ],
+            [
+              111,
+              5
+            ],
+            [
+              130,
+              1
+            ],
+            [
+              150,
+              0
+            ],
+            [
+              170,
+              1
+            ],
+            [
+              189,
+              5
+            ],
+            [
+              207,
+              11
+            ],
+            [
+              225,
+              20
+            ],
+            [
+              241,
+              31
+            ],
+            [
+              256,
+              44
+            ],
+            [
+              269,
+              59
+            ],
+            [
+              280,
+              75
+            ],
+            [
+              289,
+              93
+            ],
+            [
+              295,
+              111
+            ],
+            [
+              299,
+              130
+            ],
+            [
+              300,
+              150
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        4,
+        10
+      ],
+      "smooth": true
+    },
+    {
+      "id": "number-disc",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1490,
+      "y": 430,
+      "w": 180,
+      "h": 180,
+      "fill": "#182162",
+      "alt": "",
+      "stroke": "#67686E",
+      "strokeWidth": 3
+    },
+    {
+      "id": "lesson-number",
+      "kind": "text",
+      "text": "03",
+      "x": 1480,
+      "y": 442,
+      "fontSize": 130,
+      "color": "#F3EEE4",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "MODULE 02",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 152
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "—  LESSON 03",
+      "x": 276,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 1000
+    },
+    {
+      "id": "ladder-0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1396,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#373135",
+      "alt": "",
+      "stroke": "#AC7E40",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-0",
+      "kind": "text",
+      "text": "L0 OVERVIEW",
+      "x": 1396,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1534,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-1",
+      "kind": "text",
+      "text": "L1 PARTS",
+      "x": 1534,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1672,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-2",
+      "kind": "text",
+      "text": "L2 DETAIL",
+      "x": 1672,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "COURSE NAME  ·  04:30",
+      "x": 900,
+      "y": 1034,
+      "fontSize": 22,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "rail-text",
+      "kind": "text",
+      "text": "STEP 00 / 05",
+      "x": 120,
+      "y": 1028,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 220
+    },
+    {
+      "id": "rail-dot-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 360,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-1",
+      "kind": "drawing",
+      "x": 382,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 422,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-2",
+      "kind": "drawing",
+      "x": 444,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 484,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-3",
+      "kind": "drawing",
+      "x": 506,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 546,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-4",
+      "kind": "drawing",
+      "x": 568,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 608,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "beat-why",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1440,
+      "y": 326,
+      "w": 28,
+      "h": 28,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#7C8CFF",
+      "strokeWidth": 5
+    },
+    {
+      "id": "beat-why-core",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1449,
+      "y": 335,
+      "w": 10,
+      "h": 10,
+      "fill": "#7C8CFF",
+      "alt": ""
+    },
+    {
+      "id": "beat-why-label",
+      "kind": "text",
+      "text": "WHY",
+      "x": 1288,
+      "y": 328,
+      "fontSize": 24,
+      "color": "#F3EEE4",
+      "font": "mono",
+      "w": 140,
+      "align": "right"
+    },
+    {
+      "id": "beat-how",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1707,
+      "y": 337,
+      "w": 28,
+      "h": 28,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#3DDC97",
+      "strokeWidth": 5
+    },
+    {
+      "id": "beat-how-core",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1716,
+      "y": 346,
+      "w": 10,
+      "h": 10,
+      "fill": "#3DDC97",
+      "alt": ""
+    },
+    {
+      "id": "beat-how-label",
+      "kind": "text",
+      "text": "HOW",
+      "x": 1747,
+      "y": 339,
+      "fontSize": 24,
+      "color": "#F3EEE4",
+      "font": "mono",
+      "w": 140,
+      "align": "left"
+    },
+    {
+      "id": "beat-try",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1773,
+      "y": 581,
+      "w": 28,
+      "h": 28,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#FFB547",
+      "strokeWidth": 5
+    },
+    {
+      "id": "beat-try-core",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1782,
+      "y": 590,
+      "w": 10,
+      "h": 10,
+      "fill": "#FFB547",
+      "alt": ""
+    },
+    {
+      "id": "beat-try-label",
+      "kind": "text",
+      "text": "TRY",
+      "x": 1813,
+      "y": 583,
+      "fontSize": 24,
+      "color": "#F3EEE4",
+      "font": "mono",
+      "w": 140,
+      "align": "left"
+    },
+    {
+      "id": "beat-check",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1456,
+      "y": 697,
+      "w": 28,
+      "h": 28,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#FF6B81",
+      "strokeWidth": 5
+    },
+    {
+      "id": "beat-check-core",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1465,
+      "y": 706,
+      "w": 10,
+      "h": 10,
+      "fill": "#FF6B81",
+      "alt": ""
+    },
+    {
+      "id": "beat-check-label",
+      "kind": "text",
+      "text": "CHECK",
+      "x": 1304,
+      "y": 699,
+      "fontSize": 24,
+      "color": "#F3EEE4",
+      "font": "mono",
+      "w": 140,
+      "align": "right"
+    },
+    {
+      "id": "probe-panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 900,
+      "w": 700,
+      "h": 66,
+      "fill": "#222333",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "probe-icon",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 136,
+      "y": 917,
+      "w": 32,
+      "h": 32,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#FFB547",
+      "strokeWidth": 2
+    },
+    {
+      "id": "probe-q",
+      "kind": "text",
+      "text": "?",
+      "x": 136,
+      "y": 919,
+      "fontSize": 22,
+      "color": "#FFB547",
+      "bold": true,
+      "w": 32,
+      "align": "center"
+    },
+    {
+      "id": "probe-label",
+      "kind": "text",
+      "text": "PROBE",
+      "x": 184,
+      "y": 909,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 200
+    },
+    {
+      "id": "probe-text",
+      "kind": "text",
+      "text": "What will you be able to explain at the end?",
+      "x": 184,
+      "y": 929,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "w": 620
+    }
+  ],
+  "template": {
+    "name": "EDv3/ED3-lesson-opener"
+  }
+}

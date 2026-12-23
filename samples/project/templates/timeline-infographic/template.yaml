@@ -1,0 +1,372 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Timeline infographic"
+"type": "flow"
+"description": "A tall dark timeline: a title and five cards with icons joined by dotted arrows. Each card is one step."
+"when_to_use":
+  - "Showing how something developed over time, one milestone per step"
+  - "A short history, a roadmap or a project plan with five stages"
+  - "Any sequence where each step has a date, a title and a sentence of detail"
+"tags": ["timeline", "infographic", "history"]
+"canvas":
+  "width": 640
+  "height": 1600
+  "background": "transparent"
+elements:
+  "title":
+    "kind": "text"
+    "x": 40
+    "y": 36
+    "text": "EVOLUTION OF\nTECHNOLOGY"
+    "fontSize": 54
+    "color": "#ffffff"
+    "bold": true
+    "w": 560
+    "align": "right"
+  "subtitle":
+    "kind": "text"
+    "x": 40
+    "y": 176
+    "text": "A timeline of technological advances over the years"
+    "fontSize": 22
+    "color": "#e5e5e5"
+    "w": 560
+    "align": "right"
+  "c1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 40
+    "y": 280
+    "w": 280
+    "h": 210
+    "fill": "#ffffff"
+    "radius": 14
+    "shadow":
+      "dx": 12
+      "dy": 12
+      "color": "#9a9a9a"
+  "c1-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 210
+    "y": 228
+    "w": 96
+    "h": 96
+    "fill": "#dedbd2"
+  "c1-icon":
+    "kind": "image"
+    "x": 230
+    "y": 248
+    "w": 56
+    "h": 56
+    "asset": "server.png"
+    "alt": "First electronic computer"
+  "c1-year":
+    "kind": "text"
+    "x": 56
+    "y": 326
+    "text": "1950"
+    "fontSize": 40
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c1-title":
+    "kind": "text"
+    "x": 56
+    "y": 378
+    "text": "First electronic computer"
+    "fontSize": 20
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c1-body":
+    "kind": "text"
+    "x": 56
+    "y": 407.43
+    "text": "The first electronic computer, ENIAC, was built in 1950 at the University of Pennsylvania."
+    "fontSize": 14
+    "color": "#3a3a3a"
+    "w": 248
+    "align": "right"
+  "c2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 320
+    "y": 542
+    "w": 280
+    "h": 210
+    "fill": "#ffffff"
+    "radius": 14
+    "shadow":
+      "dx": 12
+      "dy": 12
+      "color": "#9a9a9a"
+  "c2-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 340
+    "y": 490
+    "w": 96
+    "h": 96
+    "fill": "#dedbd2"
+  "c2-icon":
+    "kind": "image"
+    "x": 360
+    "y": 510
+    "w": 56
+    "h": 56
+    "asset": "network.png"
+    "alt": "First message sent"
+  "c2-year":
+    "kind": "text"
+    "x": 336
+    "y": 588
+    "text": "1969"
+    "fontSize": 40
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c2-title":
+    "kind": "text"
+    "x": 336
+    "y": 640
+    "text": "First message sent"
+    "fontSize": 20
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c2-body":
+    "kind": "text"
+    "x": 336
+    "y": 670
+    "text": "The first message was sent over ARPANET from one computer to another."
+    "fontSize": 14
+    "color": "#3a3a3a"
+    "w": 248
+    "align": "right"
+  "link1":
+    "kind": "line"
+    "points": [320, 350, 440, 350, 440, 482]
+    "color": "#ffffff"
+    "width": 3
+    "dash": [0.1, 9]
+    "arrow": true
+  "c3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 40
+    "y": 804
+    "w": 280
+    "h": 210
+    "fill": "#ffffff"
+    "radius": 14
+    "shadow":
+      "dx": 12
+      "dy": 12
+      "color": "#9a9a9a"
+  "c3-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 210
+    "y": 752
+    "w": 96
+    "h": 96
+    "fill": "#dedbd2"
+  "c3-icon":
+    "kind": "image"
+    "x": 230
+    "y": 772
+    "w": 56
+    "h": 56
+    "asset": "laptop.png"
+    "alt": "First personal computer"
+  "c3-year":
+    "kind": "text"
+    "x": 56
+    "y": 850
+    "text": "1975"
+    "fontSize": 40
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c3-title":
+    "kind": "text"
+    "x": 56
+    "y": 902
+    "text": "First personal computer"
+    "fontSize": 20
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c3-body":
+    "kind": "text"
+    "x": 56
+    "y": 932
+    "text": "The Altair 8800 was released in 1975 and started the home computer era."
+    "fontSize": 14
+    "color": "#3a3a3a"
+    "w": 248
+    "align": "right"
+  "link2":
+    "kind": "line"
+    "points": [320, 612, 190, 612, 190, 744]
+    "color": "#ffffff"
+    "width": 3
+    "dash": [0.1, 9]
+    "arrow": true
+  "c4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 320
+    "y": 1066
+    "w": 280
+    "h": 210
+    "fill": "#ffffff"
+    "radius": 14
+    "shadow":
+      "dx": 12
+      "dy": 12
+      "color": "#9a9a9a"
+  "c4-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 340
+    "y": 1014
+    "w": 96
+    "h": 96
+    "fill": "#dedbd2"
+  "c4-icon":
+    "kind": "image"
+    "x": 360
+    "y": 1034
+    "w": 56
+    "h": 56
+    "asset": "globe.png"
+    "alt": "World Wide Web invented"
+  "c4-year":
+    "kind": "text"
+    "x": 336
+    "y": 1112
+    "text": "1989"
+    "fontSize": 40
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c4-title":
+    "kind": "text"
+    "x": 336
+    "y": 1164
+    "text": "World Wide Web invented"
+    "fontSize": 20
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c4-body":
+    "kind": "text"
+    "x": 336
+    "y": 1194
+    "text": "Tim Berners-Lee invented the web, changing how people share information."
+    "fontSize": 14
+    "color": "#3a3a3a"
+    "w": 248
+    "align": "right"
+  "link3":
+    "kind": "line"
+    "points": [320, 874, 440, 874, 440, 1006]
+    "color": "#ffffff"
+    "width": 3
+    "dash": [0.1, 9]
+    "arrow": true
+  "c5":
+    "kind": "shape"
+    "form": "rect"
+    "x": 40
+    "y": 1328
+    "w": 280
+    "h": 210
+    "fill": "#ffffff"
+    "radius": 14
+    "shadow":
+      "dx": 12
+      "dy": 12
+      "color": "#9a9a9a"
+  "c5-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 210
+    "y": 1276
+    "w": 96
+    "h": 96
+    "fill": "#dedbd2"
+  "c5-icon":
+    "kind": "image"
+    "x": 230
+    "y": 1296
+    "w": 56
+    "h": 56
+    "asset": "phone.png"
+    "alt": "First iPhone released"
+  "c5-year":
+    "kind": "text"
+    "x": 56
+    "y": 1374
+    "text": "2007"
+    "fontSize": 40
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c5-title":
+    "kind": "text"
+    "x": 56
+    "y": 1426
+    "text": "First iPhone released"
+    "fontSize": 20
+    "color": "#111111"
+    "bold": true
+    "w": 248
+    "align": "right"
+  "c5-body":
+    "kind": "text"
+    "x": 56
+    "y": 1456
+    "text": "Apple released the first iPhone, which put a touchscreen computer in every pocket."
+    "fontSize": 14
+    "color": "#3a3a3a"
+    "w": 248
+    "align": "right"
+  "link4":
+    "kind": "line"
+    "points": [320, 1136, 190, 1136, 190, 1268]
+    "color": "#ffffff"
+    "width": 3
+    "dash": [0.1, 9]
+    "arrow": true
+groups:
+  "step1":
+    "name": "1950"
+    "notes": "First electronic computer. The first electronic computer, ENIAC, was built in 1950 at the University of Pennsylvania."
+    "elements": ["c1", "c1-dot", "c1-icon", "c1-year", "c1-title", "c1-body"]
+  "step2":
+    "name": "1969"
+    "notes": "First message sent. The first message was sent over ARPANET from one computer to another."
+    "elements": ["link1", "c2", "c2-dot", "c2-icon", "c2-year", "c2-title", "c2-body"]
+  "step3":
+    "name": "1975"
+    "notes": "First personal computer. The Altair 8800 was released in 1975 and started the home computer era."
+    "elements": ["link2", "c3", "c3-dot", "c3-icon", "c3-year", "c3-title", "c3-body"]
+  "step4":
+    "name": "1989"
+    "notes": "World Wide Web invented. Tim Berners-Lee invented the web, changing how people share information."
+    "elements": ["link3", "c4", "c4-dot", "c4-icon", "c4-year", "c4-title", "c4-body"]
+  "step5":
+    "name": "2007"
+    "notes": "First iPhone released. Apple released the first iPhone, which put a touchscreen computer in every pocket."
+    "elements": ["link4", "c5", "c5-dot", "c5-icon", "c5-year", "c5-title", "c5-body"]

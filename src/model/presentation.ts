@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { MAX_ZOOM, MIN_ZOOM } from "./view";
 import { SubNodeSchema, addNodeEffect, allElements, findNode, moveItem, moveNodeEffect, removeEffectsTargeting, removeItem, removeNodeEffect, treeProblem, updateNodeEffect } from "./tree";
+import { StyleNameSchema, STYLE_NONE } from "./style/resolve";
 import { EffectSchema, MAX_EFFECTS_PER_GROUP, MAX_PROPS, PropSchema, type Effect, type Prop } from "./effects";
 
 /** "n:A" node, "e:L_A_B_0" edge (Mermaid data-id), "s:S1" subgraph. */
@@ -9,11 +10,30 @@ export type ElementKey = string;
 /** Labels are one line of text, so they are kept short. */
 export const MAX_LABEL = 60;
 
-/** Effects a page change can use. One for now; more can be added without a format change. */
+/** How a page comes in. One for now; more can be added without a format change. */
 export const PAGE_EFFECTS = ["fade"] as const;
+/**
+ * How a page goes out (Phase 42), set on the page being left: it `fade`s away as the next page fades in, or it shrinks to a small,
+ * clickable `thumbnail` in a corner that the presenter can bring back up.
+ */
+export const OUT_EFFECTS = ["fade", "thumbnail", "fly"] as const;
+export const THUMB_CORNERS = ["tl", "tr", "bl", "br"] as const;
+export type ThumbCorner = (typeof THUMB_CORNERS)[number];
+export const MIN_THUMB_SIZE = 0.1;
+export const MAX_THUMB_SIZE = 0.5;
+export const DEFAULT_THUMB_SIZE = 0.22;
+export const DEFAULT_THUMB_CORNER: ThumbCorner = "br";
 export const MIN_PAGE_FADE = 0.1;
 export const MAX_PAGE_FADE = 3;
 export const DEFAULT_PAGE_FADE = 0.6;
+
+/** What happens to a page when it is left. The corner (default bottom right) and `size` (a fraction of the window width, default 0.22) are for the thumbnail. */
+export const TransitionOutSchema = z.object({
+  effect: z.enum(OUT_EFFECTS),
+  corner: z.enum(THUMB_CORNERS).optional(),
+  size: z.number().min(MIN_THUMB_SIZE).max(MAX_THUMB_SIZE).optional(),
+});
+export type TransitionOut = z.infer<typeof TransitionOutSchema>;
 
 export const PageRefSchema = z.object({
   /** Library name of the presentation shown (its base file name). */
@@ -21,8 +41,12 @@ export const PageRefSchema = z.object({
   effect: z.enum(PAGE_EFFECTS).default("fade"),
   /** Seconds the change takes; ignored in Instant reveal mode. */
   duration: z.number().min(MIN_PAGE_FADE).max(MAX_PAGE_FADE).optional(),
+  /** How this page goes out when the flow moves on from it. Absent means fade. */
+  out: TransitionOutSchema.optional(),
 });
 export type PageRef = z.infer<typeof PageRefSchema>;
+
+export const MAX_FOOTNOTE = 200;
 
 export const GroupSchema = z.object({
   id: z.string(),
@@ -41,6 +65,8 @@ export const GroupSchema = z.object({
   effects: z.array(EffectSchema).max(MAX_EFFECTS_PER_GROUP).optional(),
   /** Ids of the props this group owns: they appear with the group (Phase 28). A prop that nothing owns is always visible. */
   props: z.array(z.string()).optional(),
+  /** One line shown at the bottom of the presentation window while this step is current (Phase 66); the presenter can switch footnotes off. Absent means none. */
+  footnote: z.string().max(MAX_FOOTNOTE).optional(),
   /** Subgroups (Phase 28), a tree up to four numbers deep. Absent means none. */
   children: z.array(SubNodeSchema).optional(),
   /** A page group (Phase 41): instead of elements it shows another presentation, fading the previous page out. */
@@ -64,6 +90,31 @@ export const ReferenceSchema = z.object({
   label: z.string(),
   url: z.string().refine((u) => validateUrl(u) === null, "Only http and https links are allowed."),
 });
+/**
+ * What the traffic in the depth view means (Phase 48). Keyed by element: on a connector (`e:...`) `load` (how many packets, 1 is the usual),
+ * `speed` (1 is the usual; low is a slow link) and `errors` (the share of packets that fail on the way); on a node (`n:...`) `service`
+ * (packets it can handle per second: more arriving than that and they wait in a pile in front of it) and `limit` (how long the pile can
+ * get before packets are dropped). Anything absent is the plain default.
+ */
+export const TrafficSpecSchema = z.object({
+  load: z.number().min(0.1).max(6).optional(),
+  speed: z.number().min(0.1).max(6).optional(),
+  errors: z.number().min(0).max(1).optional(),
+  service: z.number().min(0.05).max(100).optional(),
+  limit: z.number().int().min(1).max(60).optional(),
+});
+export type TrafficSpec = z.infer<typeof TrafficSpecSchema>;
+export const MAX_TRAFFIC_KEYS = 400;
+
+export const SLIDE_TRANSITIONS = ["morph", "none"] as const;
+export const DEFAULT_MORPH_SECONDS = 0.8;
+export const SlideTransitionSchema = z.object({
+  effect: z.enum(SLIDE_TRANSITIONS),
+  /** How long it takes. Absent means `DEFAULT_MORPH_SECONDS`. */
+  seconds: z.number().min(0.2).max(3).optional(),
+});
+export type SlideTransition = z.infer<typeof SlideTransitionSchema>;
+
 export const MetaSchema = z.object({
   formatVersion: z.literal(1),
   diagramType: z.enum(["flowchart", "svg"]),
@@ -81,8 +132,20 @@ export const MetaSchema = z.object({
       offsets: z.record(z.string(), z.object({ dx: z.number().min(-1e5).max(1e5), dy: z.number().min(-1e5).max(1e5) })),
     })
     .optional(),
+  /** How this presentation goes out when it is the host of a flow and the flow moves on to a page (Phase 42). Absent means fade. A page's own setting is on its page group. */
+  transitionOut: TransitionOutSchema.optional(),
+  /** How this slide comes in from the slide before it (Phase 65). `morph` glides what both slides share and fades the rest; absent (or `none`) is a plain cut. The presenter can switch every slide transition off. */
+  transition: SlideTransitionSchema.optional(),
+  /** What the packets in the depth view stand for (Phase 48). Absent means plain traffic everywhere. */
+  traffic: z.record(z.string().max(120), TrafficSpecSchema).refine((t) => Object.keys(t).length <= MAX_TRAFFIC_KEYS, "Too many traffic entries.").optional(),
   /** Text and images the author put on the canvas (Phase 24). Absent means none. */
   props: z.array(PropSchema).max(MAX_PROPS).optional(),
+  /** The diagram style for this slide (Phase 50.5): a style name, or `none` for plain Mermaid. Absent means the presentation's. */
+  style: StyleNameSchema.or(z.literal(STYLE_NONE)).optional(),
+  /** The template this slide was made from (Phase 51), and how many of each thing it can add were added. Absent for a slide that did not start from a template. */
+  template: z.object({ name: z.string().min(1).max(100), added: z.record(z.string(), z.number().int().min(0).max(100)).optional() }).optional(),
+  /** Keywords for finding the slide in the project's search (Phase 49). Absent means none. */
+  tags: z.array(z.string().max(40)).max(30).optional(),
   groups: z.array(GroupSchema),
   references: z.array(ReferenceSchema),
 }).superRefine((m, ctx) => {
@@ -121,7 +184,32 @@ export const emptyMeta = (): Meta => ({
 
 /** Parses the contents of a <name>.json file. Throws on invalid data or unknown version. */
 export function parseMeta(json: string): Meta {
-  return MetaSchema.parse(JSON.parse(json));
+  return MetaSchema.parse(migrateMeta(JSON.parse(json)));
+}
+
+/**
+ * Files written while the thumbnail was set on the page being entered (`page.effect: "thumbnail"` with `corner` and `thumbSize`) become
+ * a transition out on the stage before it: the previous page group's `page.out`, or the host's `transitionOut` (Phase 42).
+ * Anything else is returned as it is.
+ */
+export function migrateMeta(raw: unknown): unknown {
+  const m = raw as { groups?: { page?: Record<string, unknown> }[]; transitionOut?: unknown } | null;
+  if (!m || !Array.isArray(m.groups) || !m.groups.some((g) => g?.page?.effect === "thumbnail")) return raw;
+  const next = { ...m, groups: m.groups.map((g) => (g?.page ? { ...g, page: { ...g.page } } : g)) };
+  next.groups.forEach((g, i) => {
+    const page = g?.page;
+    if (!page || page.effect !== "thumbnail") return;
+    const out: Record<string, unknown> = { effect: "thumbnail" };
+    if (page.corner !== undefined) out.corner = page.corner;
+    if (page.thumbSize !== undefined) out.size = page.thumbSize;
+    page.effect = "fade";
+    delete page.corner;
+    delete page.thumbSize;
+    const before = next.groups[i - 1]?.page;
+    if (before) before.out = out;
+    else next.transitionOut = out;
+  });
+  return next;
 }
 
 const NAME_RE = /^[A-Za-z0-9_-][A-Za-z0-9 _.-]{0,99}$/;
@@ -224,6 +312,8 @@ export const labelVisible = (g: Pick<Group, "label" | "showLabel">) => !!g.label
 export interface GroupPatch {
   name?: string;
   notes?: string;
+  /** The footnote; an empty one is removed. */
+  footnote?: string;
   label?: string;
   showLabel?: boolean;
   /** An offset to place the label by hand, or null to go back to automatic placement. */
@@ -241,8 +331,9 @@ export function updateGroup(meta: Meta, groupId: string, patch: GroupPatch): Met
     ...meta,
     groups: meta.groups.map((g) => {
       if (g.id !== groupId) return g;
-      const { label, showLabel, labelOffset, ...plain } = patch;
+      const { label, showLabel, labelOffset, footnote, ...plain } = patch;
       const next: Group = { ...g, ...plain };
+      if (footnote !== undefined) { const f = footnote.replace(/[\r\n]+/g, " ").slice(0, MAX_FOOTNOTE); if (f.trim()) next.footnote = f; else delete next.footnote; }
       if (label !== undefined) {
         const one = label.replace(/[\r\n]+/g, " ").slice(0, MAX_LABEL);
         if (one.trim() === "") delete next.label;
@@ -296,6 +387,12 @@ export const removeReference = (meta: Meta, id: string): Meta => ({
   ...meta,
   references: meta.references.filter((r) => r.id !== id),
 });
+
+/** Sets a slide's own diagram style (a name, or `none`), or removes it so the slide follows its presentation. */
+export const setSlideStyle = (meta: Meta, style: string | undefined): Meta => {
+  const { style: _old, ...rest } = meta;
+  return style === undefined ? rest : { ...rest, style };
+};
 
 export const setRevealMode = (meta: Meta, mode: Meta["defaultRevealMode"]): Meta => ({ ...meta, defaultRevealMode: mode });
 

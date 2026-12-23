@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Publish once, many listen.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "One producer",
+      "notes": "The order service announces what happened, once, and does not know who is listening.",
+      "elements": [
+        "g:n-PR"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "The bus",
+      "notes": "The event bus holds the event and delivers it, with retries and a dead-letter queue for the failures.",
+      "elements": [
+        "g:n-BUS",
+        "g:e-PR-BUS"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Many consumers",
+      "notes": "Inventory, email and analytics each react on their own. Adding a fourth needs no change to the producer.",
+      "elements": [
+        "g:n-IN",
+        "g:n-EM",
+        "g:n-AN",
+        "g:e-BUS-IN",
+        "g:e-BUS-EM",
+        "g:e-BUS-AN"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "The archive",
+      "notes": "Everything is also kept, so any day can be replayed to rebuild a consumer.",
+      "elements": [
+        "g:n-AR",
+        "g:e-IN-AR",
+        "g:e-EM-AR",
+        "g:e-AN-AR"
+      ],
+      "color": "#35D39A"
+    }
+  ],
+  "references": []
+}

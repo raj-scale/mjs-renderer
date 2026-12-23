@@ -1,0 +1,395 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Focus: blur, spotlight and dim",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "q",
+      "kind": "text",
+      "text": "Which region grew fastest?",
+      "x": 82,
+      "y": 210,
+      "fontSize": 48,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 82,
+      "y": 330,
+      "w": 440,
+      "h": 300,
+      "fill": "#16203d",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "t1",
+      "kind": "text",
+      "text": "EMEA",
+      "x": 122,
+      "y": 370,
+      "fontSize": 44,
+      "color": "#7ee0b5",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.15
+      }
+    },
+    {
+      "id": "n1",
+      "kind": "text",
+      "text": "18%",
+      "x": 122,
+      "y": 470,
+      "fontSize": 90,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 582,
+      "y": 330,
+      "w": 440,
+      "h": 300,
+      "fill": "#16203d",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.44999999999999996
+      }
+    },
+    {
+      "id": "t2",
+      "kind": "text",
+      "text": "APAC",
+      "x": 622,
+      "y": 370,
+      "fontSize": 44,
+      "color": "#ffb547",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6
+      }
+    },
+    {
+      "id": "n2",
+      "kind": "text",
+      "text": "31%",
+      "x": 622,
+      "y": 470,
+      "fontSize": 90,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.75
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1082,
+      "y": 330,
+      "w": 440,
+      "h": 300,
+      "fill": "#16203d",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.8999999999999999
+      }
+    },
+    {
+      "id": "t3",
+      "kind": "text",
+      "text": "LATAM",
+      "x": 1122,
+      "y": 370,
+      "fontSize": 44,
+      "color": "#ff8fa3",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 1.05
+      }
+    },
+    {
+      "id": "n3",
+      "kind": "text",
+      "text": "47%",
+      "x": 1122,
+      "y": 470,
+      "fontSize": 90,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade",
+        "delay": 1.2
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "The question",
+      "notes": "Start with the question, before anyone sees the numbers.",
+      "elements": [],
+      "props": [
+        "q"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Three regions",
+      "notes": "Three regions, three growth numbers.",
+      "elements": [],
+      "props": [
+        "c1",
+        "t1",
+        "n1",
+        "c2",
+        "t2",
+        "n2",
+        "c3",
+        "t3",
+        "n3"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Blur the answer",
+      "notes": "The numbers are on screen but unreadable. Ask the room to guess. Blur only hides them visually; the words are still in the file.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-blur",
+          "type": "blur",
+          "target": "n1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 16
+        },
+        {
+          "id": "b3-2-blur",
+          "type": "blur",
+          "target": "n2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 16
+        },
+        {
+          "id": "b3-3-blur",
+          "type": "blur",
+          "target": "n3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 16
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "4",
+      "name": "Spotlight on EMEA",
+      "notes": "Spotlight darkens everything outside one card, with no camera move.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-spotlight",
+          "type": "spotlight",
+          "target": "c1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 0.75
+        },
+        {
+          "id": "b4-2-blur",
+          "type": "blur",
+          "target": "n1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 0
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "5",
+      "name": "Spotlight on APAC",
+      "notes": "Moving it to the next card replaces the first spotlight.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-spotlight",
+          "type": "spotlight",
+          "target": "c2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 0.75
+        },
+        {
+          "id": "b5-2-blur",
+          "type": "blur",
+          "target": "n2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 0
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "6",
+      "name": "The answer",
+      "notes": "Switch the spotlight off and reveal the last number.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b6-1-spotlight",
+          "type": "spotlight",
+          "target": "c3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 0
+        },
+        {
+          "id": "b6-2-blur",
+          "type": "blur",
+          "target": "n3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "to": 0
+        },
+        {
+          "id": "b6-3-dim",
+          "type": "dim",
+          "target": "c1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b6-4-dim",
+          "type": "dim",
+          "target": "n1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b6-5-dim",
+          "type": "dim",
+          "target": "c2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b6-6-dim",
+          "type": "dim",
+          "target": "n2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "7",
+      "name": "Everything back",
+      "notes": "Undim to see the whole picture again.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b7-1-undim",
+          "type": "undim",
+          "target": "c1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b7-2-undim",
+          "type": "undim",
+          "target": "n1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b7-3-undim",
+          "type": "undim",
+          "target": "c2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "id": "b7-4-undim",
+          "type": "undim",
+          "target": "n2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8
+        }
+      ],
+      "props": []
+    }
+  ],
+  "references": []
+}

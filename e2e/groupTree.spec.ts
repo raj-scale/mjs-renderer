@@ -319,12 +319,7 @@ test("playback follows the tree: a subgroup's delay holds back its effects, and 
   const next = () => page.getByRole("button", { name: /^Next/ }).click();
   await next();
   await next(); // group 2: the badge subgroup starts 3 seconds late
-  const strip = page.getByTestId("fx-strip");
-  await expect(strip).toBeVisible();
-  await expect(strip.getByRole("treeitem")).toHaveCount(1); // only the subgroup that has something to show (the badge)
-  await expect(strip.locator(".fx-num-tag")).toHaveText("2.3");
-  await expect(strip.locator("img.fx-thumb")).toHaveCount(1);
-  await expect(strip).toContainText("pop up");
+  await expect(page.getByTestId("fx-strip")).toHaveCount(0); // no list of the step's effects on the presenter screen
   expect(await opacity("badge")).toBe(0);
   await page.waitForTimeout(1200);
   expect(await opacity("badge")).toBe(0); // still waiting for its delay

@@ -1,0 +1,306 @@
+{
+ "title": "Numbers that count up",
+ "layers": [
+  {
+   "id": "card1",
+   "kind": "shape",
+   "form": "rect",
+   "x": 0,
+   "y": 60,
+   "w": 440,
+   "h": 300,
+   "fill": "#16203d",
+   "radius": 24
+  },
+  {
+   "id": "num1",
+   "kind": "text",
+   "text": "0",
+   "x": 40,
+   "y": 135,
+   "fontSize": 88,
+   "color": "#7ee0b5",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "lab1",
+   "kind": "text",
+   "text": "learners reached",
+   "x": 40,
+   "y": 290,
+   "fontSize": 34,
+   "color": "#cdd6f4"
+  },
+  {
+   "id": "bar1",
+   "kind": "shape",
+   "form": "rect",
+   "x": 40,
+   "y": 400,
+   "w": 360,
+   "h": 16,
+   "fill": "#2a3560",
+   "radius": 8
+  },
+  {
+   "id": "fill1",
+   "kind": "shape",
+   "form": "rect",
+   "x": 40,
+   "y": 400,
+   "w": 360,
+   "h": 16,
+   "fill": "#7ee0b5",
+   "radius": 8
+  },
+  {
+   "id": "card2",
+   "kind": "shape",
+   "form": "rect",
+   "x": 518,
+   "y": 60,
+   "w": 440,
+   "h": 300,
+   "fill": "#16203d",
+   "radius": 24
+  },
+  {
+   "id": "num2",
+   "kind": "text",
+   "text": "0",
+   "x": 558,
+   "y": 135,
+   "fontSize": 88,
+   "color": "#ffb547",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "lab2",
+   "kind": "text",
+   "text": "avg. response time",
+   "x": 558,
+   "y": 290,
+   "fontSize": 34,
+   "color": "#cdd6f4"
+  },
+  {
+   "id": "bar2",
+   "kind": "shape",
+   "form": "rect",
+   "x": 558,
+   "y": 400,
+   "w": 360,
+   "h": 16,
+   "fill": "#2a3560",
+   "radius": 8
+  },
+  {
+   "id": "fill2",
+   "kind": "shape",
+   "form": "rect",
+   "x": 558,
+   "y": 400,
+   "w": 360,
+   "h": 16,
+   "fill": "#ffb547",
+   "radius": 8
+  },
+  {
+   "id": "card3",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1036,
+   "y": 60,
+   "w": 440,
+   "h": 300,
+   "fill": "#16203d",
+   "radius": 24
+  },
+  {
+   "id": "num3",
+   "kind": "text",
+   "text": "0",
+   "x": 1076,
+   "y": 135,
+   "fontSize": 88,
+   "color": "#8fb8ff",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "lab3",
+   "kind": "text",
+   "text": "uptime",
+   "x": 1076,
+   "y": 290,
+   "fontSize": 34,
+   "color": "#cdd6f4"
+  },
+  {
+   "id": "bar3",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1076,
+   "y": 400,
+   "w": 360,
+   "h": 16,
+   "fill": "#2a3560",
+   "radius": 8
+  },
+  {
+   "id": "fill3",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1076,
+   "y": 400,
+   "w": 360,
+   "h": 16,
+   "fill": "#8fb8ff",
+   "radius": 8
+  },
+  {
+   "id": "foot",
+   "kind": "text",
+   "text": "Counting, resizing and highlight are moves in the spec.",
+   "x": 0,
+   "y": 520,
+   "fontSize": 34,
+   "color": "#9fb3ff"
+  }
+ ],
+ "beats": [
+  {
+   "name": "Three cards",
+   "narration": "Three headline numbers.",
+   "stagger": 0.25,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "card1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "num1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "lab1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "bar1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "card2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "num2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "lab2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "bar2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "card3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "num3",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "lab3",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "bar3",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Count up",
+   "narration": "Each number counts up from zero to its value.",
+   "stagger": 0.3,
+   "moves": [
+    {
+     "do": "count",
+     "layer": "num1",
+     "from": 0,
+     "to": 12400,
+     "duration": 1.8
+    },
+    {
+     "do": "count",
+     "layer": "num2",
+     "from": 0,
+     "to": 120,
+     "text": "{n} ms",
+     "duration": 1.8,
+     "ease": "linear"
+    },
+    {
+     "do": "count",
+     "layer": "num3",
+     "from": 0,
+     "to": 99.9,
+     "text": "{n}%",
+     "decimals": 1,
+     "duration": 1.8
+    }
+   ]
+  },
+  {
+   "name": "Bars grow",
+   "narration": "The bars fill to match.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "fill1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "fill2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "fill3",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Caption",
+   "narration": "Counting, resizing and highlighting are all moves in the spec.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "foot",
+     "how": "type"
+    }
+   ]
+  }
+ ]
+}

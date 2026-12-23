@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Open the map",
+      "notes": "Press M in either window, or use Show the map in the Flow section. Esc closes it.",
+      "elements": [
+        "n:Key"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "A grid of runs",
+      "notes": "Each stretch of one presentation is a plane in a flat grid; the layout picks the columns that fit best.",
+      "elements": [
+        "e:L_Key_Grid_0",
+        "n:Grid"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Where you are",
+      "notes": "The current run is outlined, and each caption says how it leaves, for example Next: fades 1.4s.",
+      "elements": [
+        "e:L_Grid_Cur_0",
+        "n:Cur"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Jump",
+      "notes": "Click a card, or an item in the Flow strip, to jump there. The window changes page instantly while the map is up.",
+      "elements": [
+        "e:L_Cur_Jump_0",
+        "n:Jump"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "The dive",
+      "notes": "Closing the map dives the camera onto the page, and a ring pulses at the entry point.",
+      "elements": [
+        "e:L_Jump_Dive_0",
+        "n:Dive"
+      ]
+    }
+  ],
+  "references": []
+}

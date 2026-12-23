@@ -1,0 +1,120 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Objective and exercise"
+"type": "list"
+"description": "A bold title with a flask tile, an Objective card with a paragraph, and a mint pill for a requirement. For introducing a hands-on exercise or a goal."
+"when_to_use":
+  - "Introducing a lab, exercise or demo and what it should achieve"
+  - "Stating a project objective"
+  - "Any slide with a goal in a paragraph plus a requirement"
+"tags": ["objective", "exercise", "lab", "goal", "modern"]
+"canvas":
+  "width": 1280
+  "height": 720
+  "background": "#f8fafc"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 48
+    "w": 72
+    "h": 8
+    "fill": "#4f46e5"
+    "radius": 4
+  "title":
+    "kind": "text"
+    "x": 64
+    "y": 72
+    "text": "Exercise title"
+    "fontSize": 56
+    "color": "#0f172a"
+    "bold": true
+    "w": 860
+  "subtitle":
+    "kind": "text"
+    "x": 64
+    "y": 152
+    "text": "A line describing the exercise"
+    "fontSize": 24
+    "color": "#64748b"
+    "w": 860
+  "frame":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1016
+    "y": 48
+    "w": 200
+    "h": 200
+    "fill": "#eef2ff"
+    "radius": 48
+  "flask":
+    "kind": "image"
+    "x": 1056
+    "y": 88
+    "w": 120
+    "h": 120
+    "asset": "flask.png"
+    "alt": "Exercise"
+  "card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 290
+    "w": 1152
+    "h": 230
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 32
+  "objective-head":
+    "kind": "text"
+    "x": 104
+    "y": 324
+    "text": "Objective"
+    "fontSize": 24
+    "color": "#4f46e5"
+    "bold": true
+    "w": 600
+  "objective":
+    "kind": "text"
+    "x": 104
+    "y": 372
+    "text": "Describe in a few sentences what the audience will build or achieve."
+    "fontSize": 34
+    "color": "#0f172a"
+    "w": 1070
+  "note-pill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 560
+    "w": 1152
+    "h": 84
+    "fill": "#ccfbf1"
+    "radius": 42
+  "note":
+    "kind": "text"
+    "x": 104
+    "y": 586
+    "text": "Requirement: say what is needed to complete it"
+    "fontSize": 26
+    "color": "#0f766e"
+    "bold": true
+    "w": 1080
+groups:
+  "intro":
+    "name": "Exercise"
+    "notes": "Introduce the exercise."
+    "elements": ["accent", "title", "subtitle", "frame", "flask"]
+  "objective":
+    "name": "Objective"
+    "notes": "State the objective."
+    "elements": ["card", "objective-head", "objective"]
+  "note":
+    "name": "Requirement"
+    "notes": "Mention any requirement."
+    "elements": ["note-pill", "note"]

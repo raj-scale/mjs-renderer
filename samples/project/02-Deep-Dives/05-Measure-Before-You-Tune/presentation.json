@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "01-opener",
+    "02-evals-are-the-spec",
+    "03-old-way-new-way",
+    "04-the-eval-loop",
+    "05-in-code",
+    "06-the-payoff",
+    "07-recap",
+    "08-outro"
+  ]
+}

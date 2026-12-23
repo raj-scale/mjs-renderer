@@ -1,0 +1,232 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Summary checklist"
+"type": "list"
+"description": "A heading with a check mark, then up to four rounded rows, each led by a pointing hand. For a recap or a list of conclusions. Each row is one step."
+"when_to_use":
+  - "Summing up a section in three or four points"
+  - "Conclusions, decisions or next steps"
+  - "A checklist the audience should leave with"
+"tags": ["summary", "checklist", "conclusions", "recap", "modern"]
+"canvas":
+  "width": 1280
+  "height": 720
+  "background": "#f8fafc"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 48
+    "w": 72
+    "h": 8
+    "fill": "#4f46e5"
+    "radius": 4
+  "band-title":
+    "kind": "text"
+    "x": 64
+    "y": 72
+    "text": "Summary"
+    "fontSize": 48
+    "color": "#0f172a"
+    "bold": true
+    "w": 800
+  "check":
+    "kind": "image"
+    "x": 1152
+    "y": 52
+    "w": 64
+    "h": 64
+    "asset": "check.png"
+    "alt": "Done"
+  "card1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 170
+    "w": 1152
+    "h": 96
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "dot1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 96
+    "y": 186
+    "w": 64
+    "h": 64
+    "fill": "#eef2ff"
+  "pointer1":
+    "kind": "image"
+    "x": 104
+    "y": 194
+    "w": 48
+    "h": 48
+    "asset": "pointer.png"
+    "alt": "Point"
+  "row1":
+    "kind": "text"
+    "x": 184
+    "y": 200
+    "text": "Point 1: say it in one line"
+    "fontSize": 32
+    "color": "#0f172a"
+    "w": 980
+  "card2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 286
+    "w": 1152
+    "h": 96
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "dot2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 96
+    "y": 302
+    "w": 64
+    "h": 64
+    "fill": "#eef2ff"
+  "pointer2":
+    "kind": "image"
+    "x": 104
+    "y": 310
+    "w": 48
+    "h": 48
+    "asset": "pointer.png"
+    "alt": "Point"
+  "row2":
+    "kind": "text"
+    "x": 184
+    "y": 316
+    "text": "Point 2: say it in one line"
+    "fontSize": 32
+    "color": "#0f172a"
+    "w": 980
+  "card3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 402
+    "w": 1152
+    "h": 96
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "dot3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 96
+    "y": 418
+    "w": 64
+    "h": 64
+    "fill": "#eef2ff"
+  "pointer3":
+    "kind": "image"
+    "x": 104
+    "y": 426
+    "w": 48
+    "h": 48
+    "asset": "pointer.png"
+    "alt": "Point"
+  "row3":
+    "kind": "text"
+    "x": 184
+    "y": 432
+    "text": "Point 3: say it in one line"
+    "fontSize": 32
+    "color": "#0f172a"
+    "w": 980
+  "card4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 518
+    "w": 1152
+    "h": 96
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "dot4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 96
+    "y": 534
+    "w": 64
+    "h": 64
+    "fill": "#eef2ff"
+  "pointer4":
+    "kind": "image"
+    "x": 104
+    "y": 542
+    "w": 48
+    "h": 48
+    "asset": "pointer.png"
+    "alt": "Point"
+  "row4":
+    "kind": "text"
+    "x": 184
+    "y": 548
+    "text": "Point 4: say it in one line"
+    "fontSize": 32
+    "color": "#0f172a"
+    "w": 980
+groups:
+  "header":
+    "name": "Summary"
+    "notes": "Recap the section."
+    "elements": ["accent", "band-title", "check"]
+  "row1":
+    "name": "Point 1"
+    "notes": "Make point 1."
+    "elements": ["card1", "dot1", "pointer1", "row1"]
+  "row2":
+    "name": "Point 2"
+    "notes": "Make point 2."
+    "elements": ["card2", "dot2", "pointer2", "row2"]
+  "row3":
+    "name": "Point 3"
+    "notes": "Make point 3."
+    "elements": ["card3", "dot3", "pointer3", "row3"]
+  "row4":
+    "name": "Point 4"
+    "notes": "Make point 4."
+    "elements": ["card4", "dot4", "pointer4", "row4"]
+extend:
+  "point":
+    "label": "Add a point"
+    "unit": ["card4", "dot4", "pointer4", "row4"]
+    "axis": "y"
+    "pitch": 116
+    "count": 4
+    "max": 5
+    "layout": "fit"
+    "span": [218, 566]
+    "family": ["card1", "dot1", "pointer1", "row1", "card2", "dot2", "pointer2", "row2", "card3", "dot3", "pointer3", "row3", "card4", "dot4", "pointer4", "row4"]
+    "squeeze": ["card1", "card2", "card3", "card4"]
+    "renumber": ["row4"]
+    "step_name": "Point {n}"
+    "step_notes": "Say point {n}."

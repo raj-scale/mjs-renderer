@@ -1,0 +1,262 @@
+{
+ "title": "The scam: a look-alike vendor",
+ "layers": [
+  {
+   "id": "fake",
+   "kind": "image",
+   "asset": "samples/revenue-leakage.assets/lookalike.png",
+   "x": 0,
+   "y": 20,
+   "w": 600,
+   "h": 245,
+   "alt": "look-alike company"
+  },
+  {
+   "id": "fakeCap",
+   "kind": "text",
+   "text": "A shell company in Latvia named Quanta Computer. Same name as the real vendor, different company.",
+   "x": 0,
+   "y": 280,
+   "fontSize": 28,
+   "color": "#ffd9a0",
+   "w": 620
+  },
+  {
+   "id": "bank",
+   "kind": "image",
+   "asset": "samples/revenue-leakage.assets/bank.png",
+   "x": 0,
+   "y": 420,
+   "w": 420,
+   "h": 189,
+   "alt": "bank"
+  },
+  {
+   "id": "bankCap",
+   "kind": "text",
+   "text": "Bank accounts in Latvia and Cyprus, in the shell company's name.",
+   "x": 450,
+   "y": 470,
+   "fontSize": 28,
+   "color": "#ffd9a0",
+   "w": 330
+  },
+  {
+   "id": "victims",
+   "kind": "shape",
+   "form": "rect",
+   "x": 830,
+   "y": 20,
+   "w": 646,
+   "h": 300,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "goog",
+   "kind": "image",
+   "asset": "samples/revenue-leakage-prevention-with-ai.assets/google-logo.png",
+   "x": 900,
+   "y": 45,
+   "w": 360,
+   "h": 115,
+   "alt": "Google"
+  },
+  {
+   "id": "fb",
+   "kind": "image",
+   "asset": "samples/revenue-leakage-prevention-with-ai.assets/facebook-logo.png",
+   "x": 900,
+   "y": 175,
+   "w": 360,
+   "h": 115,
+   "alt": "Facebook"
+  },
+  {
+   "id": "pick",
+   "kind": "text",
+   "text": "Big spenders",
+   "x": 1280,
+   "y": 150,
+   "fontSize": 30,
+   "color": "#111111",
+   "bold": true,
+   "w": 180
+  },
+  {
+   "id": "gAmt",
+   "kind": "text",
+   "text": "Google: $0M",
+   "x": 830,
+   "y": 345,
+   "fontSize": 56,
+   "color": "#ff9aa8",
+   "bold": true
+  },
+  {
+   "id": "fAmt",
+   "kind": "text",
+   "text": "Facebook: $0M",
+   "x": 830,
+   "y": 430,
+   "fontSize": 56,
+   "color": "#ff9aa8",
+   "bold": true
+  },
+  {
+   "id": "total",
+   "kind": "text",
+   "text": "Total: over $120M",
+   "x": 830,
+   "y": 530,
+   "fontSize": 48,
+   "color": "#ffb547",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "who",
+   "kind": "image",
+   "asset": "images/generated-icons/scammer.svg",
+   "x": 650,
+   "y": 40,
+   "w": 150,
+   "h": 150,
+   "alt": "scammer"
+  },
+  {
+   "id": "whoCap",
+   "kind": "text",
+   "text": "Evaldas Rimasauskas, 2013 to 2015",
+   "x": 625,
+   "y": 200,
+   "fontSize": 24,
+   "color": "#cdd6f4",
+   "w": 200,
+   "align": "center"
+  }
+ ],
+ "beats": [
+  {
+   "name": "A familiar name",
+   "narration": "Between 2013 and 2015 Evaldas Rimasauskas ran one of the biggest invoice scams ever, and never hacked a payment system. He registered a company in Latvia called Quanta Computer, the name of a real hardware maker that Google and Facebook really bought from.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "who",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "whoCap",
+     "how": "fade",
+     "delay": 0.3
+    },
+    {
+     "do": "enter",
+     "layer": "fake",
+     "how": "pop",
+     "delay": 1.2
+    },
+    {
+     "do": "enter",
+     "layer": "fakeCap",
+     "how": "fade",
+     "delay": 1.6
+    }
+   ]
+  },
+  {
+   "name": "Somewhere to receive the money",
+   "narration": "He opened bank accounts in Latvia and Cyprus in the shell company's name.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "bank",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "bankCap",
+     "how": "fade",
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "name": "Choosing the victims",
+   "narration": "He picked companies that pay large invoices all the time: Google and Facebook.",
+   "stagger": 0.3,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "victims",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "goog",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "fb",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "pick",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "The take",
+   "narration": "In the end about 23 million dollars from Google and 98 million from Facebook.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "gAmt",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "fAmt",
+     "how": "fade"
+    },
+    {
+     "do": "count",
+     "layer": "gAmt",
+     "from": 0,
+     "to": 23,
+     "text": "Google: ${n}M",
+     "duration": 1.5
+    },
+    {
+     "do": "count",
+     "layer": "fAmt",
+     "from": 0,
+     "to": 98,
+     "text": "Facebook: ${n}M",
+     "duration": 2.2
+    }
+   ]
+  },
+  {
+   "name": "Over $120 million",
+   "narration": "More than 120 million dollars in total.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "total",
+     "how": "pop"
+    },
+    {
+     "do": "highlight",
+     "layer": "total",
+     "color": "#ffb547"
+    }
+   ]
+  }
+ ]
+}

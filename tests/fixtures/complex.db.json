@@ -3,42 +3,58 @@
     {
       "id": "L_A_B_0",
       "start": "A",
-      "end": "B"
+      "end": "B",
+      "text": "",
+      "stroke": "normal"
     },
     {
       "id": "L_B_C_0",
       "start": "B",
-      "end": "C"
+      "end": "C",
+      "text": "Yes",
+      "stroke": "normal"
     },
     {
       "id": "L_C_D_0",
       "start": "C",
-      "end": "D"
+      "end": "D",
+      "text": "",
+      "stroke": "normal"
     },
     {
       "id": "L_C_D_2",
       "start": "C",
-      "end": "D"
+      "end": "D",
+      "text": "",
+      "stroke": "normal"
     },
     {
       "id": "L_D_A_0",
       "start": "D",
-      "end": "A"
+      "end": "A",
+      "text": "",
+      "stroke": "dotted"
     },
     {
       "id": "L_X_Y_0",
       "start": "X",
-      "end": "Y"
+      "end": "Y",
+      "text": "",
+      "stroke": "normal"
     },
     {
       "id": "L_A_X_0",
       "start": "A",
-      "end": "X"
+      "end": "X",
+      "text": "",
+      "stroke": "normal"
     },
     {
       "id": "L_node-1_my_node_0",
       "start": "node-1",
-      "end": "my_node"
+      "end": "my_node",
+      "text": "",
+      "stroke": "normal"
     }
   ],
   "subgraphs": [
@@ -61,6 +77,68 @@
         "Z",
         "S3"
       ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A",
+      "text": "A",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "B",
+      "text": "B",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "C",
+      "text": "C",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "D",
+      "text": "D",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "X",
+      "text": "X",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "Y",
+      "text": "Y",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "Z",
+      "text": "Z",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "W",
+      "text": "W",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "node-1",
+      "text": "node-1",
+      "shape": "square",
+      "classes": []
+    },
+    {
+      "id": "my_node",
+      "text": "my_node",
+      "shape": "square",
+      "classes": []
     }
   ]
 }

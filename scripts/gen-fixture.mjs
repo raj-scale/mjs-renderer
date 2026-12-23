@@ -23,8 +23,9 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".mmd"))) {
     return {
       svg,
       db: {
-        edges: d.db.getEdges().map((e) => ({ id: e.id, start: e.start, end: e.end })),
+        edges: d.db.getEdges().map((e) => ({ id: e.id, start: e.start, end: e.end, text: e.text ?? "", stroke: e.stroke ?? "normal" })),
         subgraphs: d.db.getSubGraphs().map((s) => ({ id: s.id, nodes: s.nodes })),
+        nodes: [...d.db.getVertices().values()].map((v) => ({ id: v.id, text: v.text ?? "", shape: v.type ?? "square", classes: v.classes ?? [] })),
       },
     };
   }, src);

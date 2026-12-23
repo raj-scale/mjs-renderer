@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
       return root.getDirectoryHandle("e2e-library", { create: true });
     };
   });
-  await page.goto("/");
+  await page.goto("/#/library");
   await page.evaluate(async () => {
     const root = await navigator.storage.getDirectory();
     await root.removeEntry("e2e-library", { recursive: true }).catch(() => {});

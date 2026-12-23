@@ -1,0 +1,8 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "money-wire.svg":
+    description: "A green banknote with a dollar coin and a bold amber arrow sweeping out below it, for money being wired or moved"
+    tags: ["money", "wire", "transfer", "payment", "cash", "icon"]
+  "scammer.svg":
+    description: "A hooded figure with a dark eye mask and a sly smile, wearing an amber tie, for a scammer or fraudster"
+    tags: ["scammer", "fraud", "criminal", "mask", "person", "icon"]

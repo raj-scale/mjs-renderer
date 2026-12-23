@@ -1,0 +1,289 @@
+{
+ "title": "The scam: nobody looks twice",
+ "layers": [
+  {
+   "id": "inv",
+   "kind": "image",
+   "asset": "samples/revenue-leakage.assets/invoice.png",
+   "x": 0,
+   "y": 10,
+   "w": 330,
+   "h": 424,
+   "alt": "forged invoice"
+  },
+  {
+   "id": "invCap",
+   "kind": "text",
+   "text": "Forged invoice, contract and signature",
+   "x": 0,
+   "y": 450,
+   "fontSize": 28,
+   "color": "#ffd9a0",
+   "w": 330
+  },
+  {
+   "id": "ar1",
+   "kind": "shape",
+   "form": "chevron",
+   "x": 370,
+   "y": 190,
+   "w": 50,
+   "h": 70,
+   "fill": "#8fb8ff"
+  },
+  {
+   "id": "ap",
+   "kind": "shape",
+   "form": "rect",
+   "x": 450,
+   "y": 40,
+   "w": 480,
+   "h": 400,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "apT",
+   "kind": "text",
+   "text": "Accounts payable",
+   "x": 480,
+   "y": 60,
+   "fontSize": 40,
+   "color": "#111111",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "c1",
+   "kind": "text",
+   "text": "Known vendor name",
+   "x": 480,
+   "y": 150,
+   "fontSize": 32,
+   "color": "#15803d",
+   "bold": true
+  },
+  {
+   "id": "c2",
+   "kind": "text",
+   "text": "Plausible amount",
+   "x": 480,
+   "y": 210,
+   "fontSize": 32,
+   "color": "#15803d",
+   "bold": true
+  },
+  {
+   "id": "c3",
+   "kind": "text",
+   "text": "Signed contracts",
+   "x": 480,
+   "y": 270,
+   "fontSize": 32,
+   "color": "#15803d",
+   "bold": true
+  },
+  {
+   "id": "never",
+   "kind": "text",
+   "text": "Nobody asks: was it delivered? Is this bank account new?",
+   "x": 480,
+   "y": 340,
+   "fontSize": 26,
+   "color": "#b91c1c",
+   "bold": true,
+   "w": 420
+  },
+  {
+   "id": "ar2",
+   "kind": "shape",
+   "form": "chevron",
+   "x": 960,
+   "y": 190,
+   "w": 50,
+   "h": 70,
+   "fill": "#ff9aa8"
+  },
+  {
+   "id": "bank2",
+   "kind": "image",
+   "asset": "samples/revenue-leakage.assets/bank.png",
+   "x": 1040,
+   "y": 40,
+   "w": 420,
+   "h": 189,
+   "alt": "fake bank"
+  },
+  {
+   "id": "wire",
+   "kind": "text",
+   "text": "Wired to Latvia and Cyprus",
+   "x": 1040,
+   "y": 250,
+   "fontSize": 34,
+   "color": "#ff9aa8",
+   "bold": true,
+   "w": 420
+  },
+  {
+   "id": "pkt",
+   "kind": "image",
+   "asset": "images/generated-icons/money-wire.svg",
+   "x": 130,
+   "y": 470,
+   "w": 70,
+   "h": 70,
+   "alt": "money"
+  },
+  {
+   "id": "scale",
+   "kind": "text",
+   "text": "The human scale challenge: a large enterprise handles a huge number of invoices. No person can check every one by hand.",
+   "x": 0,
+   "y": 540,
+   "fontSize": 30,
+   "color": "#9fb3ff",
+   "w": 1476
+  }
+ ],
+ "beats": [
+  {
+   "name": "The invoice arrives",
+   "narration": "He emailed invoices, contracts and letters with forged executive signatures. They looked just like the real vendor's paperwork. The only change was where to send the money.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "inv",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "invCap",
+     "how": "fade",
+     "delay": 0.3
+    },
+    {
+     "do": "enter",
+     "layer": "pkt",
+     "how": "pop",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "name": "Nobody looks twice",
+   "narration": "Accounts payable sees a known vendor, a plausible amount and signed contracts, so nothing stands out.",
+   "stagger": 0.4,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "ar1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "ap",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "apT",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c3",
+     "how": "fade"
+    },
+    {
+     "do": "move",
+     "layer": "pkt",
+     "dx": 480,
+     "duration": 1.2,
+     "delay": 0.2
+    }
+   ]
+  },
+  {
+   "name": "What nobody checks",
+   "narration": "No one checks that the goods were delivered or that the bank account is new.",
+   "moves": [
+    {
+     "do": "camera",
+     "layer": "ap",
+     "zoom": 1.5,
+     "duration": 1.1
+    },
+    {
+     "do": "enter",
+     "layer": "never",
+     "how": "type",
+     "delay": 1.0
+    }
+   ]
+  },
+  {
+   "name": "The money is wired",
+   "narration": "Payments go out by wire to the Latvian and Cyprus accounts. Wires are fast and hard to pull back.",
+   "moves": [
+    {
+     "do": "camera",
+     "layer": "ap",
+     "zoom": 1,
+     "duration": 1.0
+    },
+    {
+     "do": "enter",
+     "layer": "ar2",
+     "how": "fade",
+     "delay": 0.8
+    },
+    {
+     "do": "enter",
+     "layer": "bank2",
+     "how": "pop",
+     "delay": 1.0
+    },
+    {
+     "do": "enter",
+     "layer": "wire",
+     "how": "fade",
+     "delay": 1.4
+    },
+    {
+     "do": "move",
+     "layer": "pkt",
+     "dx": 530,
+     "duration": 1.2,
+     "delay": 1.0
+    },
+    {
+     "do": "exit",
+     "layer": "pkt",
+     "delay": 2.4
+    }
+   ]
+  },
+  {
+   "name": "The human scale challenge",
+   "narration": "A large enterprise handles a huge number of invoices and no person can check every one by hand.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "scale",
+     "how": "type"
+    }
+   ]
+  }
+ ]
+}

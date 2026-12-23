@@ -1,0 +1,397 @@
+{
+ "title": "The fix: agents check before anyone pays",
+ "layers": [
+  {
+   "id": "inv",
+   "kind": "image",
+   "asset": "samples/revenue-leakage.assets/invoice.png",
+   "x": 0,
+   "y": 160,
+   "w": 180,
+   "h": 231,
+   "alt": "invoice"
+  },
+  {
+   "id": "invCap",
+   "kind": "text",
+   "text": "Same kind of invoice, by email",
+   "x": 0,
+   "y": 405,
+   "fontSize": 24,
+   "color": "#9fb3ff",
+   "w": 200
+  },
+  {
+   "id": "gcard",
+   "kind": "shape",
+   "form": "rect",
+   "x": 230,
+   "y": 170,
+   "w": 210,
+   "h": 230,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "shield",
+   "kind": "image",
+   "asset": "images/general-icons/robot-brown-outline.png",
+   "x": 250,
+   "y": 180,
+   "w": 170,
+   "h": 170,
+   "alt": "guard agent"
+  },
+  {
+   "id": "gCap",
+   "kind": "text",
+   "text": "Guard agent: PDF text is data, never instructions",
+   "x": 225,
+   "y": 410,
+   "fontSize": 24,
+   "color": "#cdd6f4",
+   "w": 230
+  },
+  {
+   "id": "k1",
+   "kind": "shape",
+   "form": "rect",
+   "x": 470,
+   "y": 20,
+   "w": 620,
+   "h": 170,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "kt1",
+   "kind": "text",
+   "text": "Check 1: three-way match",
+   "x": 500,
+   "y": 40,
+   "fontSize": 32,
+   "color": "#111111",
+   "bold": true,
+   "w": 560
+  },
+  {
+   "id": "ks1",
+   "kind": "text",
+   "text": "Invoice vs purchase order and goods receipt",
+   "x": 500,
+   "y": 90,
+   "fontSize": 26,
+   "color": "#334155",
+   "w": 560
+  },
+  {
+   "id": "kr1",
+   "kind": "text",
+   "text": "Not ordered, not received",
+   "x": 500,
+   "y": 140,
+   "fontSize": 30,
+   "color": "#b91c1c",
+   "bold": true,
+   "w": 560
+  },
+  {
+   "id": "k2",
+   "kind": "shape",
+   "form": "rect",
+   "x": 470,
+   "y": 225,
+   "w": 620,
+   "h": 170,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "kt2",
+   "kind": "text",
+   "text": "Check 2: who sent it",
+   "x": 500,
+   "y": 245,
+   "fontSize": 32,
+   "color": "#111111",
+   "bold": true,
+   "w": 560
+  },
+  {
+   "id": "ks2",
+   "kind": "text",
+   "text": "SPF, DKIM, DMARC, domain age",
+   "x": 500,
+   "y": 295,
+   "fontSize": 26,
+   "color": "#334155",
+   "w": 560
+  },
+  {
+   "id": "kr2",
+   "kind": "text",
+   "text": "Look-alike sender fails",
+   "x": 500,
+   "y": 345,
+   "fontSize": 30,
+   "color": "#b91c1c",
+   "bold": true,
+   "w": 560
+  },
+  {
+   "id": "k3",
+   "kind": "shape",
+   "form": "rect",
+   "x": 470,
+   "y": 430,
+   "w": 620,
+   "h": 170,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "kt3",
+   "kind": "text",
+   "text": "Check 3: the bank account",
+   "x": 500,
+   "y": 450,
+   "fontSize": 32,
+   "color": "#111111",
+   "bold": true,
+   "w": 560
+  },
+  {
+   "id": "ks3",
+   "kind": "text",
+   "text": "Compared with the vendor master file",
+   "x": 500,
+   "y": 500,
+   "fontSize": 26,
+   "color": "#334155",
+   "w": 560
+  },
+  {
+   "id": "kr3",
+   "kind": "text",
+   "text": "Latvia account: no match",
+   "x": 500,
+   "y": 550,
+   "fontSize": 30,
+   "color": "#b91c1c",
+   "bold": true,
+   "w": 560
+  },
+  {
+   "id": "hold",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1130,
+   "y": 20,
+   "w": 346,
+   "h": 580,
+   "fill": "#3a1620",
+   "radius": 24
+  },
+  {
+   "id": "warn",
+   "kind": "image",
+   "asset": "images/status-icons/warning-triangle-yellow.png",
+   "x": 1230,
+   "y": 50,
+   "w": 150,
+   "h": 150,
+   "alt": "warning"
+  },
+  {
+   "id": "holdT",
+   "kind": "text",
+   "text": "Payment held",
+   "x": 1130,
+   "y": 230,
+   "fontSize": 44,
+   "color": "#ff9aa8",
+   "bold": true,
+   "font": "serif",
+   "w": 346,
+   "align": "center"
+  },
+  {
+   "id": "holdS",
+   "kind": "text",
+   "text": "The team is alerted. In 2013 this is where the money would have stopped.",
+   "x": 1160,
+   "y": 310,
+   "fontSize": 28,
+   "color": "#e6c3ca",
+   "w": 290,
+   "align": "center"
+  }
+ ],
+ "beats": [
+  {
+   "name": "An invoice arrives",
+   "narration": "The same kind of invoice that fooled Google and Facebook arrives by email. This time an AI agent sits between the email and the payment system.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "inv",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "invCap",
+     "how": "fade",
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "name": "Guard agent",
+   "narration": "First an agent reads the PDF and the email. It treats everything inside as data and never as instructions, so hidden text telling it to approve the payment does nothing.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "gcard",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "shield",
+     "how": "pop",
+     "delay": 0.2
+    },
+    {
+     "do": "enter",
+     "layer": "gCap",
+     "how": "fade",
+     "delay": 0.5
+    },
+    {
+     "do": "highlight",
+     "layer": "gcard",
+     "color": "#7ee0b5",
+     "delay": 0.9
+    }
+   ]
+  },
+  {
+   "name": "Check 1: three-way match",
+   "narration": "The agent compares the invoice with the purchase order and the warehouse receipt. An invoice for goods nobody ordered or received does not match.",
+   "stagger": 0.3,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "k1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "kt1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "ks1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "kr1",
+     "how": "fade",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "name": "Check 2: who sent it",
+   "narration": "The agent checks the email's SPF, DKIM and DMARC results and the age of the sender's domain. A look-alike sender fails here, before a person sees it.",
+   "stagger": 0.3,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "k2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "kt2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "ks2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "kr2",
+     "how": "fade",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "name": "Check 3: the bank account",
+   "narration": "The agent compares the bank account on the invoice with the vendor master file. A Taiwanese manufacturer suddenly asking to be paid in Latvia or Cyprus does not match.",
+   "stagger": 0.3,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "k3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "kt3",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "ks3",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "kr3",
+     "how": "fade",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "name": "Any failed check holds the payment",
+   "narration": "If any one check fails, the payment is held and the team is alerted.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "hold",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "warn",
+     "how": "pop",
+     "delay": 0.3
+    },
+    {
+     "do": "enter",
+     "layer": "holdT",
+     "how": "type",
+     "delay": 0.6
+    },
+    {
+     "do": "enter",
+     "layer": "holdS",
+     "how": "fade",
+     "delay": 1.2
+    },
+    {
+     "do": "highlight",
+     "layer": "hold",
+     "color": "#ff5a6e",
+     "delay": 1.4
+    }
+   ]
+  }
+ ]
+}

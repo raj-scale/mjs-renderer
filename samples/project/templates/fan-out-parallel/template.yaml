@@ -1,0 +1,303 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Fan-out and fan-in"
+"type": "flow"
+"description": "An input tile, a split into three agent cards working at once, a join, and an output tile. Notes and a takeaway pill sit below. Each stage is one step."
+"when_to_use":
+  - "Work that is split into independent tasks and joined again"
+  - "Parallel processing, map and reduce, or several reviewers at once"
+  - "Any input, three parallel workers, output story"
+"tags": ["flow", "parallel", "fan-out", "fan-in", "agents", "modern"]
+"canvas":
+  "width": 1280
+  "height": 720
+  "background": "#f8fafc"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 48
+    "w": 72
+    "h": 8
+    "fill": "#4f46e5"
+    "radius": 4
+  "title":
+    "kind": "text"
+    "x": 64
+    "y": 72
+    "text": "Parallel processing"
+    "fontSize": 48
+    "color": "#0f172a"
+    "bold": true
+    "w": 1000
+  "subtitle":
+    "kind": "text"
+    "x": 64
+    "y": 140
+    "text": "Communication pattern"
+    "fontSize": 24
+    "color": "#64748b"
+    "w": 1000
+  "input-tile":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 64
+    "y": 300
+    "w": 120
+    "h": 120
+    "fill": "#eef2ff"
+  "input":
+    "kind": "image"
+    "x": 96
+    "y": 324
+    "w": 56
+    "h": 72
+    "asset": "in.png"
+    "alt": "Input"
+  "arrow0":
+    "kind": "line"
+    "points": [196, 360, 300, 360]
+    "color": "#a5b4fc"
+    "width": 6
+  "split":
+    "kind": "line"
+    "points": [300, 230, 300, 490]
+    "color": "#818cf8"
+    "width": 8
+  "split-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 287
+    "y": 347
+    "w": 26
+    "h": 26
+    "fill": "#4f46e5"
+  "fan1":
+    "kind": "line"
+    "points": [300, 230, 404, 230]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "fan2":
+    "kind": "line"
+    "points": [300, 360, 404, 360]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "fan3":
+    "kind": "line"
+    "points": [300, 490, 404, 490]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "card1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 416
+    "y": 180
+    "w": 330
+    "h": 100
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "agent1":
+    "kind": "image"
+    "x": 440
+    "y": 204
+    "w": 58
+    "h": 50
+    "asset": "robot.png"
+    "alt": "Agent 1"
+  "cap1":
+    "kind": "text"
+    "x": 516
+    "y": 215
+    "text": "Task 1"
+    "fontSize": 26
+    "color": "#0f172a"
+    "bold": true
+    "w": 216
+  "join1":
+    "kind": "line"
+    "points": [758, 230, 850, 230]
+    "color": "#a5b4fc"
+    "width": 6
+  "card2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 416
+    "y": 310
+    "w": 330
+    "h": 100
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "agent2":
+    "kind": "image"
+    "x": 440
+    "y": 334
+    "w": 58
+    "h": 50
+    "asset": "robot.png"
+    "alt": "Agent 2"
+  "cap2":
+    "kind": "text"
+    "x": 516
+    "y": 345
+    "text": "Task 2"
+    "fontSize": 26
+    "color": "#0f172a"
+    "bold": true
+    "w": 216
+  "join2":
+    "kind": "line"
+    "points": [758, 360, 850, 360]
+    "color": "#a5b4fc"
+    "width": 6
+  "card3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 416
+    "y": 440
+    "w": 330
+    "h": 100
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "agent3":
+    "kind": "image"
+    "x": 440
+    "y": 464
+    "w": 58
+    "h": 50
+    "asset": "robot.png"
+    "alt": "Agent 3"
+  "cap3":
+    "kind": "text"
+    "x": 516
+    "y": 475
+    "text": "Task 3"
+    "fontSize": 26
+    "color": "#0f172a"
+    "bold": true
+    "w": 216
+  "join3":
+    "kind": "line"
+    "points": [758, 490, 850, 490]
+    "color": "#a5b4fc"
+    "width": 6
+  "merge":
+    "kind": "line"
+    "points": [850, 230, 850, 490]
+    "color": "#818cf8"
+    "width": 8
+  "merge-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 837
+    "y": 347
+    "w": 26
+    "h": 26
+    "fill": "#4f46e5"
+  "arrow4":
+    "kind": "line"
+    "points": [850, 360, 1048, 360]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "output-tile":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1060
+    "y": 300
+    "w": 120
+    "h": 120
+    "fill": "#eef2ff"
+  "output":
+    "kind": "image"
+    "x": 1092
+    "y": 324
+    "w": 56
+    "h": 72
+    "asset": "out.png"
+    "alt": "Output"
+  "note":
+    "kind": "text"
+    "x": 64
+    "y": 566
+    "text": "Global state  |  Blackboard for state management"
+    "fontSize": 22
+    "color": "#475569"
+    "w": 1100
+  "banner":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 616
+    "w": 1152
+    "h": 72
+    "fill": "#0f172a"
+    "radius": 36
+  "banner-icon":
+    "kind": "image"
+    "x": 96
+    "y": 632
+    "w": 40
+    "h": 40
+    "asset": "pointer.png"
+    "alt": "Note"
+  "banner-text":
+    "kind": "text"
+    "x": 156
+    "y": 637
+    "text": "Gain in efficiency and speed"
+    "fontSize": 28
+    "color": "#ffffff"
+    "w": 1020
+groups:
+  "input":
+    "name": "Input"
+    "notes": "Work comes in."
+    "elements": ["accent", "title", "subtitle", "input-tile", "input", "arrow0"]
+  "fanout":
+    "name": "Fan out"
+    "notes": "The work splits into parallel tasks."
+    "elements": ["split", "split-dot", "fan1", "fan2", "fan3", "card1", "agent1", "cap1", "card2", "agent2", "cap2", "card3", "agent3", "cap3"]
+  "fanin":
+    "name": "Fan in"
+    "notes": "The results are joined."
+    "elements": ["join1", "join2", "join3", "merge", "merge-dot", "arrow4", "output-tile", "output"]
+  "notes":
+    "name": "Notes"
+    "notes": "Where the state lives."
+    "elements": ["note", "banner", "banner-icon", "banner-text"]
+extend:
+  "agent":
+    "label": "Add an agent"
+    "unit": ["fan3", "card3", "agent3", "cap3", "join3"]
+    "axis": "y"
+    "pitch": 130
+    "count": 3
+    "max": 4
+    "layout": "fit"
+    "span": [230, 490]
+    "family": ["fan1", "card1", "agent1", "cap1", "join1", "fan2", "card2", "agent2", "cap2", "join2", "fan3", "card3", "agent3", "cap3", "join3"]
+    "squeeze": ["card1", "card2", "card3"]
+    "renumber": ["cap3"]
+    "step_name": "Agent {n}"
+    "step_notes": "Say what agent {n} does."

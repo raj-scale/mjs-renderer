@@ -1,0 +1,345 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Which 2 accurately describe the relationship between vectors and embeddings?",
+      "x": 64,
+      "y": 72,
+      "fontSize": 44,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 1150
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "Choose two",
+      "x": 64,
+      "y": 188,
+      "fontSize": 24,
+      "color": "#64748b",
+      "w": 1000
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 200,
+      "w": 1152,
+      "h": 84,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 94,
+      "y": 216,
+      "w": 52,
+      "h": 52,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "letter1",
+      "kind": "text",
+      "text": "A",
+      "x": 94,
+      "y": 227,
+      "fontSize": 28,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 52,
+      "align": "center"
+    },
+    {
+      "id": "option1",
+      "kind": "text",
+      "text": "Vectors are arrays of numbers",
+      "x": 172,
+      "y": 225,
+      "fontSize": 30,
+      "color": "#0f172a",
+      "w": 900
+    },
+    {
+      "id": "check1",
+      "kind": "image",
+      "asset": "check.png",
+      "alt": "Correct",
+      "x": 1132,
+      "y": 214,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 300,
+      "w": 1152,
+      "h": 84,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 94,
+      "y": 316,
+      "w": 52,
+      "h": 52,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "letter2",
+      "kind": "text",
+      "text": "B",
+      "x": 94,
+      "y": 327,
+      "fontSize": 28,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 52,
+      "align": "center"
+    },
+    {
+      "id": "option2",
+      "kind": "text",
+      "text": "Embeddings are arrays of numbers",
+      "x": 172,
+      "y": 325,
+      "fontSize": 30,
+      "color": "#0f172a",
+      "w": 900
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 400,
+      "w": 1152,
+      "h": 84,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 94,
+      "y": 416,
+      "w": 52,
+      "h": 52,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "letter3",
+      "kind": "text",
+      "text": "C",
+      "x": 94,
+      "y": 427,
+      "fontSize": 28,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 52,
+      "align": "center"
+    },
+    {
+      "id": "option3",
+      "kind": "text",
+      "text": "Embeddings are vectors that encode contextual understanding",
+      "x": 172,
+      "y": 425,
+      "fontSize": 30,
+      "color": "#0f172a",
+      "w": 900
+    },
+    {
+      "id": "check3",
+      "kind": "image",
+      "asset": "check.png",
+      "alt": "Correct",
+      "x": 1132,
+      "y": 414,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "card4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 500,
+      "w": 1152,
+      "h": 84,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "dot4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 94,
+      "y": 516,
+      "w": 52,
+      "h": 52,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "letter4",
+      "kind": "text",
+      "text": "D",
+      "x": 94,
+      "y": 527,
+      "fontSize": 28,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 52,
+      "align": "center"
+    },
+    {
+      "id": "option4",
+      "kind": "text",
+      "text": "Vectors are embeddings that encode contextual understanding",
+      "x": 172,
+      "y": 525,
+      "fontSize": 30,
+      "color": "#0f172a",
+      "w": 900
+    }
+  ],
+  "tags": [
+    "quiz",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "question",
+      "name": "Question",
+      "notes": "Read the question and let the audience think.",
+      "elements": [],
+      "props": [
+        "accent",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "option1",
+      "name": "Option A",
+      "notes": "Read option A.",
+      "elements": [],
+      "props": [
+        "card1",
+        "dot1",
+        "letter1",
+        "option1"
+      ]
+    },
+    {
+      "id": "option2",
+      "name": "Option B",
+      "notes": "Read option B.",
+      "elements": [],
+      "props": [
+        "card2",
+        "dot2",
+        "letter2",
+        "option2"
+      ]
+    },
+    {
+      "id": "option3",
+      "name": "Option C",
+      "notes": "Read option C.",
+      "elements": [],
+      "props": [
+        "card3",
+        "dot3",
+        "letter3",
+        "option3"
+      ]
+    },
+    {
+      "id": "option4",
+      "name": "Option D",
+      "notes": "Read option D.",
+      "elements": [],
+      "props": [
+        "card4",
+        "dot4",
+        "letter4",
+        "option4"
+      ]
+    },
+    {
+      "id": "answers",
+      "name": "Answers",
+      "notes": "Reveal which are correct.",
+      "elements": [],
+      "props": [
+        "check1",
+        "check3"
+      ]
+    }
+  ],
+  "references": []
+}

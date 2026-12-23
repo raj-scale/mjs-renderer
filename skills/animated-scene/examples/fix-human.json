@@ -1,0 +1,285 @@
+{
+ "title": "The fix: a human still calls",
+ "layers": [
+  {
+   "id": "pass",
+   "kind": "shape",
+   "form": "rect",
+   "x": 0,
+   "y": 20,
+   "w": 420,
+   "h": 230,
+   "fill": "#12372a",
+   "radius": 24
+  },
+  {
+   "id": "ok",
+   "kind": "image",
+   "asset": "images/status-icons/check-circle-green.png",
+   "x": 30,
+   "y": 50,
+   "w": 110,
+   "h": 110,
+   "alt": "checks pass"
+  },
+  {
+   "id": "passT",
+   "kind": "text",
+   "text": "All three checks pass",
+   "x": 160,
+   "y": 70,
+   "fontSize": 34,
+   "color": "#7ee0b5",
+   "bold": true,
+   "w": 250
+  },
+  {
+   "id": "passS",
+   "kind": "text",
+   "text": "The invoice looks sound.",
+   "x": 30,
+   "y": 185,
+   "fontSize": 28,
+   "color": "#cfeede",
+   "w": 380
+  },
+  {
+   "id": "watch",
+   "kind": "shape",
+   "form": "rect",
+   "x": 0,
+   "y": 290,
+   "w": 420,
+   "h": 300,
+   "fill": "#2a2540",
+   "radius": 24
+  },
+  {
+   "id": "watchT",
+   "kind": "text",
+   "text": "Mailbox watch agent",
+   "x": 30,
+   "y": 315,
+   "fontSize": 34,
+   "color": "#c9b8ff",
+   "bold": true,
+   "w": 370
+  },
+  {
+   "id": "watchS",
+   "kind": "text",
+   "text": "Watches internal mailboxes for logins from odd places and unusual searches for payment schedules. Either one raises the same hold.",
+   "x": 30,
+   "y": 380,
+   "fontSize": 26,
+   "color": "#e4dcff",
+   "w": 370
+  },
+  {
+   "id": "call",
+   "kind": "shape",
+   "form": "rect",
+   "x": 480,
+   "y": 20,
+   "w": 500,
+   "h": 430,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "phone",
+   "kind": "image",
+   "asset": "samples/revenue-leakage-prevention-with-ai.assets/phone.png",
+   "x": 580,
+   "y": 40,
+   "w": 300,
+   "h": 231,
+   "alt": "phone"
+  },
+  {
+   "id": "callT",
+   "kind": "text",
+   "text": "A person calls a vendor number that was on file before this invoice arrived. Never the number on the invoice.",
+   "x": 510,
+   "y": 290,
+   "fontSize": 28,
+   "color": "#111111",
+   "bold": true,
+   "w": 440
+  },
+  {
+   "id": "rel",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1040,
+   "y": 20,
+   "w": 436,
+   "h": 230,
+   "fill": "#12372a",
+   "radius": 24
+  },
+  {
+   "id": "okRel",
+   "kind": "image",
+   "asset": "images/status-icons/check-circle-green.png",
+   "x": 1070,
+   "y": 50,
+   "w": 110,
+   "h": 110,
+   "alt": "released"
+  },
+  {
+   "id": "relT",
+   "kind": "text",
+   "text": "Payment released",
+   "x": 1200,
+   "y": 85,
+   "fontSize": 36,
+   "color": "#7ee0b5",
+   "bold": true,
+   "font": "serif",
+   "w": 260
+  },
+  {
+   "id": "limits",
+   "kind": "text",
+   "text": "Agents help a lot, but they are not enough alone. A hijacked internal account, a poisoned vendor file or a prompt injection in a PDF can still fool them. The phone call holds even then.",
+   "x": 480,
+   "y": 480,
+   "fontSize": 30,
+   "color": "#ffd9a0",
+   "w": 996
+  }
+ ],
+ "beats": [
+  {
+   "name": "All checks pass",
+   "narration": "If all three checks pass, the invoice looks sound.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "pass",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "ok",
+     "how": "pop",
+     "delay": 0.3
+    },
+    {
+     "do": "enter",
+     "layer": "passT",
+     "how": "fade",
+     "delay": 0.5
+    },
+    {
+     "do": "enter",
+     "layer": "passS",
+     "how": "fade",
+     "delay": 0.8
+    }
+   ]
+  },
+  {
+   "name": "A second agent watches",
+   "narration": "A mailbox watch agent watches how internal mailboxes are used. Odd logins or unusual searches raise the same hold.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "watch",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "watchT",
+     "how": "fade",
+     "delay": 0.3
+    },
+    {
+     "do": "enter",
+     "layer": "watchS",
+     "how": "fade",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "name": "A human still calls",
+   "narration": "For large payments a person calls a vendor phone number that was on file before this invoice arrived. This is the check that holds even if an agent was fooled.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "call",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "phone",
+     "how": "pop",
+     "delay": 0.3
+    },
+    {
+     "do": "enter",
+     "layer": "callT",
+     "how": "type",
+     "delay": 0.6
+    },
+    {
+     "do": "camera",
+     "layer": "call",
+     "zoom": 1.4,
+     "duration": 1.2,
+     "delay": 1.8
+    }
+   ]
+  },
+  {
+   "name": "Payment released",
+   "narration": "Only now is the payment released.",
+   "moves": [
+    {
+     "do": "camera",
+     "layer": "call",
+     "zoom": 1,
+     "duration": 1.0
+    },
+    {
+     "do": "enter",
+     "layer": "rel",
+     "how": "pop",
+     "delay": 0.8
+    },
+    {
+     "do": "enter",
+     "layer": "okRel",
+     "how": "pop",
+     "delay": 1.1
+    },
+    {
+     "do": "enter",
+     "layer": "relT",
+     "how": "fade",
+     "delay": 1.3
+    },
+    {
+     "do": "scale",
+     "layer": "rel",
+     "to": 1.06,
+     "delay": 1.8
+    }
+   ]
+  },
+  {
+   "name": "The limits",
+   "narration": "The agents help a lot, but they are not enough alone.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "limits",
+     "how": "type"
+    }
+   ]
+  }
+ ]
+}

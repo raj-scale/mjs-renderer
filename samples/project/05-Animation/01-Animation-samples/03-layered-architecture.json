@@ -1,0 +1,2494 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "platform",
+      "name": "Layer: Platform",
+      "notes": "The base: everything else runs on it.",
+      "elements": [],
+      "props": [
+        "platform-band",
+        "platform-tag",
+        "platform-name",
+        "platform-sub",
+        "platform-card-1",
+        "platform-badge-1",
+        "platform-name-1",
+        "platform-card-2",
+        "platform-badge-2",
+        "platform-name-2",
+        "platform-card-3",
+        "platform-badge-3",
+        "platform-name-3",
+        "platform-card-4",
+        "platform-badge-4",
+        "platform-name-4"
+      ],
+      "effects": [
+        {
+          "id": "platform-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "platform-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 01 / 06"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Layer: Data",
+      "notes": "Data sits on the platform.",
+      "elements": [],
+      "props": [
+        "data-band",
+        "data-tag",
+        "data-name",
+        "data-sub",
+        "data-card-1",
+        "data-badge-1",
+        "data-name-1",
+        "data-card-2",
+        "data-badge-2",
+        "data-name-2",
+        "data-card-3",
+        "data-badge-3",
+        "data-name-3",
+        "data-card-4",
+        "data-badge-4",
+        "data-name-4"
+      ],
+      "effects": [
+        {
+          "id": "data-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "data-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "data-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 02 / 06"
+        }
+      ]
+    },
+    {
+      "id": "logic",
+      "name": "Layer: Logic",
+      "notes": "Logic reads and writes the data.",
+      "elements": [],
+      "props": [
+        "logic-band",
+        "logic-tag",
+        "logic-name",
+        "logic-sub",
+        "logic-card-1",
+        "logic-badge-1",
+        "logic-name-1",
+        "logic-card-2",
+        "logic-badge-2",
+        "logic-name-2",
+        "logic-card-3",
+        "logic-badge-3",
+        "logic-name-3",
+        "logic-card-4",
+        "logic-badge-4",
+        "logic-name-4"
+      ],
+      "effects": [
+        {
+          "id": "logic-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "logic-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "logic-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 03 / 06"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "name": "Layer: Experience",
+      "notes": "The experiences depend on the logic.",
+      "elements": [],
+      "props": [
+        "experience-band",
+        "experience-tag",
+        "experience-name",
+        "experience-sub",
+        "experience-card-1",
+        "experience-badge-1",
+        "experience-name-1",
+        "experience-card-2",
+        "experience-badge-2",
+        "experience-name-2",
+        "experience-card-3",
+        "experience-badge-3",
+        "experience-name-3",
+        "experience-card-4",
+        "experience-badge-4",
+        "experience-name-4"
+      ],
+      "effects": [
+        {
+          "id": "experience-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "experience-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "experience-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 04 / 06"
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "name": "Focus on Logic",
+      "notes": "Say what the logic layer does, and what it depends on.",
+      "elements": [],
+      "props": [],
+      "effects": [
+        {
+          "id": "focus-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-5",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "focus-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "focus-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 05 / 06"
+        },
+        {
+          "id": "focus-dim-experience-1",
+          "type": "dim",
+          "target": "experience-band",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-2",
+          "type": "dim",
+          "target": "experience-tag",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-3",
+          "type": "dim",
+          "target": "experience-name",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-4",
+          "type": "dim",
+          "target": "experience-sub",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-5",
+          "type": "dim",
+          "target": "experience-card-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-6",
+          "type": "dim",
+          "target": "experience-badge-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-7",
+          "type": "dim",
+          "target": "experience-name-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-8",
+          "type": "dim",
+          "target": "experience-card-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-9",
+          "type": "dim",
+          "target": "experience-badge-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-10",
+          "type": "dim",
+          "target": "experience-name-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-11",
+          "type": "dim",
+          "target": "experience-card-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-12",
+          "type": "dim",
+          "target": "experience-badge-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-13",
+          "type": "dim",
+          "target": "experience-name-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-14",
+          "type": "dim",
+          "target": "experience-card-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-15",
+          "type": "dim",
+          "target": "experience-badge-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-experience-16",
+          "type": "dim",
+          "target": "experience-name-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-1",
+          "type": "dim",
+          "target": "data-band",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-2",
+          "type": "dim",
+          "target": "data-tag",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-3",
+          "type": "dim",
+          "target": "data-name",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-4",
+          "type": "dim",
+          "target": "data-sub",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-5",
+          "type": "dim",
+          "target": "data-card-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-6",
+          "type": "dim",
+          "target": "data-badge-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-7",
+          "type": "dim",
+          "target": "data-name-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-8",
+          "type": "dim",
+          "target": "data-card-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-9",
+          "type": "dim",
+          "target": "data-badge-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-10",
+          "type": "dim",
+          "target": "data-name-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-11",
+          "type": "dim",
+          "target": "data-card-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-12",
+          "type": "dim",
+          "target": "data-badge-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-13",
+          "type": "dim",
+          "target": "data-name-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-14",
+          "type": "dim",
+          "target": "data-card-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-15",
+          "type": "dim",
+          "target": "data-badge-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-data-16",
+          "type": "dim",
+          "target": "data-name-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-1",
+          "type": "dim",
+          "target": "platform-band",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-2",
+          "type": "dim",
+          "target": "platform-tag",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-3",
+          "type": "dim",
+          "target": "platform-name",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-4",
+          "type": "dim",
+          "target": "platform-sub",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-5",
+          "type": "dim",
+          "target": "platform-card-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-6",
+          "type": "dim",
+          "target": "platform-badge-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-7",
+          "type": "dim",
+          "target": "platform-name-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-8",
+          "type": "dim",
+          "target": "platform-card-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-9",
+          "type": "dim",
+          "target": "platform-badge-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-10",
+          "type": "dim",
+          "target": "platform-name-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-11",
+          "type": "dim",
+          "target": "platform-card-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-12",
+          "type": "dim",
+          "target": "platform-badge-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-13",
+          "type": "dim",
+          "target": "platform-name-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-14",
+          "type": "dim",
+          "target": "platform-card-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-15",
+          "type": "dim",
+          "target": "platform-badge-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "focus-dim-platform-16",
+          "type": "dim",
+          "target": "platform-name-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "Flow between layers",
+      "notes": "Calls and data travel up through the layers.",
+      "elements": [],
+      "props": [
+        "flow-logic-1",
+        "flow-logic-2",
+        "flow-data-1",
+        "flow-data-2",
+        "flow-platform-1",
+        "flow-platform-2",
+        "probe-panel",
+        "probe-icon",
+        "probe-q",
+        "probe-label",
+        "probe-text"
+      ],
+      "effects": [
+        {
+          "id": "flow-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-6",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "flow-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-5",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "flow-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 06 / 06"
+        },
+        {
+          "id": "flow-undim-experience-1",
+          "type": "undim",
+          "target": "experience-band",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-2",
+          "type": "undim",
+          "target": "experience-tag",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-3",
+          "type": "undim",
+          "target": "experience-name",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-4",
+          "type": "undim",
+          "target": "experience-sub",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-5",
+          "type": "undim",
+          "target": "experience-card-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-6",
+          "type": "undim",
+          "target": "experience-badge-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-7",
+          "type": "undim",
+          "target": "experience-name-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-8",
+          "type": "undim",
+          "target": "experience-card-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-9",
+          "type": "undim",
+          "target": "experience-badge-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-10",
+          "type": "undim",
+          "target": "experience-name-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-11",
+          "type": "undim",
+          "target": "experience-card-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-12",
+          "type": "undim",
+          "target": "experience-badge-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-13",
+          "type": "undim",
+          "target": "experience-name-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-14",
+          "type": "undim",
+          "target": "experience-card-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-15",
+          "type": "undim",
+          "target": "experience-badge-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-experience-16",
+          "type": "undim",
+          "target": "experience-name-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-1",
+          "type": "undim",
+          "target": "data-band",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-2",
+          "type": "undim",
+          "target": "data-tag",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-3",
+          "type": "undim",
+          "target": "data-name",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-4",
+          "type": "undim",
+          "target": "data-sub",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-5",
+          "type": "undim",
+          "target": "data-card-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-6",
+          "type": "undim",
+          "target": "data-badge-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-7",
+          "type": "undim",
+          "target": "data-name-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-8",
+          "type": "undim",
+          "target": "data-card-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-9",
+          "type": "undim",
+          "target": "data-badge-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-10",
+          "type": "undim",
+          "target": "data-name-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-11",
+          "type": "undim",
+          "target": "data-card-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-12",
+          "type": "undim",
+          "target": "data-badge-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-13",
+          "type": "undim",
+          "target": "data-name-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-14",
+          "type": "undim",
+          "target": "data-card-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-15",
+          "type": "undim",
+          "target": "data-badge-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-data-16",
+          "type": "undim",
+          "target": "data-name-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-1",
+          "type": "undim",
+          "target": "platform-band",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-2",
+          "type": "undim",
+          "target": "platform-tag",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-3",
+          "type": "undim",
+          "target": "platform-name",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-4",
+          "type": "undim",
+          "target": "platform-sub",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-5",
+          "type": "undim",
+          "target": "platform-card-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-6",
+          "type": "undim",
+          "target": "platform-badge-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-7",
+          "type": "undim",
+          "target": "platform-name-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-8",
+          "type": "undim",
+          "target": "platform-card-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-9",
+          "type": "undim",
+          "target": "platform-badge-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-10",
+          "type": "undim",
+          "target": "platform-name-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-11",
+          "type": "undim",
+          "target": "platform-card-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-12",
+          "type": "undim",
+          "target": "platform-badge-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-13",
+          "type": "undim",
+          "target": "platform-name-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-14",
+          "type": "undim",
+          "target": "platform-card-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-15",
+          "type": "undim",
+          "target": "platform-badge-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-undim-platform-16",
+          "type": "undim",
+          "target": "platform-name-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "id": "flow-draw-1",
+          "type": "show",
+          "target": "flow-logic-1",
+          "timing": "with",
+          "delay": 0.4,
+          "duration": 0.8
+        },
+        {
+          "id": "flow-draw-2",
+          "type": "show",
+          "target": "flow-logic-2",
+          "timing": "with",
+          "delay": 0.5,
+          "duration": 0.8
+        },
+        {
+          "id": "flow-draw-3",
+          "type": "show",
+          "target": "flow-data-1",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.8
+        },
+        {
+          "id": "flow-draw-4",
+          "type": "show",
+          "target": "flow-data-2",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.8
+        },
+        {
+          "id": "flow-draw-5",
+          "type": "show",
+          "target": "flow-platform-1",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 0.8
+        },
+        {
+          "id": "flow-draw-6",
+          "type": "show",
+          "target": "flow-platform-2",
+          "timing": "with",
+          "delay": 0.9,
+          "duration": 0.8
+        },
+        {
+          "id": "flow-travel-1",
+          "type": "travel",
+          "target": "flow-logic-1",
+          "timing": "with",
+          "delay": 1.4,
+          "duration": 2.4,
+          "color": "#FFB547"
+        },
+        {
+          "id": "flow-travel-2",
+          "type": "travel",
+          "target": "flow-logic-2",
+          "timing": "with",
+          "delay": 1.4,
+          "duration": 2.4,
+          "color": "#FFB547"
+        },
+        {
+          "id": "flow-travel-3",
+          "type": "travel",
+          "target": "flow-data-1",
+          "timing": "with",
+          "delay": 1.4,
+          "duration": 2.4,
+          "color": "#FFB547"
+        },
+        {
+          "id": "flow-travel-4",
+          "type": "travel",
+          "target": "flow-data-2",
+          "timing": "with",
+          "delay": 1.4,
+          "duration": 2.4,
+          "color": "#FFB547"
+        },
+        {
+          "id": "flow-travel-5",
+          "type": "travel",
+          "target": "flow-platform-1",
+          "timing": "with",
+          "delay": 1.4,
+          "duration": 2.4,
+          "color": "#FFB547"
+        },
+        {
+          "id": "flow-travel-6",
+          "type": "travel",
+          "target": "flow-platform-2",
+          "timing": "with",
+          "delay": 1.4,
+          "duration": 2.4,
+          "color": "#FFB547"
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "background-image",
+      "kind": "image",
+      "asset": "bg-1920x1080.jpg",
+      "alt": "",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "How the platform fits together.",
+      "x": 112,
+      "y": 150,
+      "fontSize": 96,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 1700
+    },
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "33",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 56
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "—  ARCHITECTURE · LAYERS",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 1000
+    },
+    {
+      "id": "ladder-0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1396,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-0",
+      "kind": "text",
+      "text": "L0 OVERVIEW",
+      "x": 1396,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1534,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#373135",
+      "alt": "",
+      "stroke": "#AC7E40",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-1",
+      "kind": "text",
+      "text": "L1 PARTS",
+      "x": 1534,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1672,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-2",
+      "kind": "text",
+      "text": "L2 DETAIL",
+      "x": 1672,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "COURSE NAME  ·  LESSON 03",
+      "x": 900,
+      "y": 1034,
+      "fontSize": 22,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "rail-text",
+      "kind": "text",
+      "text": "STEP 00 / 06",
+      "x": 120,
+      "y": 1028,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 220
+    },
+    {
+      "id": "rail-dot-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 360,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-1",
+      "kind": "drawing",
+      "x": 382,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 422,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-2",
+      "kind": "drawing",
+      "x": 444,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 484,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-3",
+      "kind": "drawing",
+      "x": 506,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 546,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-4",
+      "kind": "drawing",
+      "x": 568,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 608,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-5",
+      "kind": "drawing",
+      "x": 630,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-6",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 670,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "experience-band",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 300,
+      "w": 1680,
+      "h": 112,
+      "fill": "#171F3E",
+      "alt": "",
+      "stroke": "#36417A",
+      "strokeWidth": 2,
+      "radius": 32
+    },
+    {
+      "id": "experience-tag",
+      "kind": "text",
+      "text": "LAYER 01",
+      "x": 160,
+      "y": 316,
+      "fontSize": 17,
+      "color": "#7C8CFF",
+      "font": "mono",
+      "w": 300
+    },
+    {
+      "id": "experience-name",
+      "kind": "text",
+      "text": "Experience",
+      "x": 160,
+      "y": 338,
+      "fontSize": 40,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 300
+    },
+    {
+      "id": "experience-sub",
+      "kind": "text",
+      "text": "Who uses it",
+      "x": 160,
+      "y": 384,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 300
+    },
+    {
+      "id": "experience-card-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 500,
+      "y": 324,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#465298",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "experience-badge-1",
+      "kind": "image",
+      "asset": "badge-monitor-process.png",
+      "alt": "monitor icon",
+      "x": 510,
+      "y": 334,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "experience-name-1",
+      "kind": "text",
+      "text": "Web app",
+      "x": 564,
+      "y": 341,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "experience-card-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 800,
+      "y": 324,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#465298",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "experience-badge-2",
+      "kind": "image",
+      "asset": "badge-phone-process.png",
+      "alt": "phone icon",
+      "x": 810,
+      "y": 334,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "experience-name-2",
+      "kind": "text",
+      "text": "Mobile app",
+      "x": 864,
+      "y": 341,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "experience-card-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1100,
+      "y": 324,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#465298",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "experience-badge-3",
+      "kind": "image",
+      "asset": "badge-users-process.png",
+      "alt": "users icon",
+      "x": 1110,
+      "y": 334,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "experience-name-3",
+      "kind": "text",
+      "text": "Admin console",
+      "x": 1164,
+      "y": 341,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "experience-card-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1400,
+      "y": 324,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#465298",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "experience-badge-4",
+      "kind": "image",
+      "asset": "badge-plug-process.png",
+      "alt": "plug icon",
+      "x": 1410,
+      "y": 334,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "experience-name-4",
+      "kind": "text",
+      "text": "Partner API",
+      "x": 1464,
+      "y": 341,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "logic-band",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 468,
+      "w": 1680,
+      "h": 112,
+      "fill": "#1C203E",
+      "alt": "",
+      "stroke": "#4F467A",
+      "strokeWidth": 2,
+      "radius": 32
+    },
+    {
+      "id": "logic-tag",
+      "kind": "text",
+      "text": "LAYER 02",
+      "x": 160,
+      "y": 484,
+      "fontSize": 17,
+      "color": "#C39BFF",
+      "font": "mono",
+      "w": 300
+    },
+    {
+      "id": "logic-name",
+      "kind": "text",
+      "text": "Logic",
+      "x": 160,
+      "y": 506,
+      "fontSize": 40,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 300
+    },
+    {
+      "id": "logic-sub",
+      "kind": "text",
+      "text": "What it does",
+      "x": 160,
+      "y": 552,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 300
+    },
+    {
+      "id": "logic-card-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 500,
+      "y": 492,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#6A5A98",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "logic-badge-1",
+      "kind": "image",
+      "asset": "badge-globe-ai.png",
+      "alt": "globe icon",
+      "x": 510,
+      "y": 502,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "logic-name-1",
+      "kind": "text",
+      "text": "API gateway",
+      "x": 564,
+      "y": 509,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "logic-card-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 800,
+      "y": 492,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#6A5A98",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "logic-badge-2",
+      "kind": "image",
+      "asset": "badge-cart-ai.png",
+      "alt": "cart icon",
+      "x": 810,
+      "y": 502,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "logic-name-2",
+      "kind": "text",
+      "text": "Orders",
+      "x": 864,
+      "y": 509,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "logic-card-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1100,
+      "y": 492,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#6A5A98",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "logic-badge-3",
+      "kind": "image",
+      "asset": "badge-key-ai.png",
+      "alt": "key icon",
+      "x": 1110,
+      "y": 502,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "logic-name-3",
+      "kind": "text",
+      "text": "Auth",
+      "x": 1164,
+      "y": 509,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "logic-card-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1400,
+      "y": 492,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#6A5A98",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "logic-badge-4",
+      "kind": "image",
+      "asset": "badge-bell-ai.png",
+      "alt": "bell icon",
+      "x": 1410,
+      "y": 502,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "logic-name-4",
+      "kind": "text",
+      "text": "Notifier",
+      "x": 1464,
+      "y": 509,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "data-band",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 636,
+      "w": 1680,
+      "h": 112,
+      "fill": "#1F2133",
+      "alt": "",
+      "stroke": "#644F39",
+      "strokeWidth": 2,
+      "radius": 32
+    },
+    {
+      "id": "data-tag",
+      "kind": "text",
+      "text": "LAYER 03",
+      "x": 160,
+      "y": 652,
+      "fontSize": 17,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 300
+    },
+    {
+      "id": "data-name",
+      "kind": "text",
+      "text": "Data",
+      "x": 160,
+      "y": 674,
+      "fontSize": 40,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 300
+    },
+    {
+      "id": "data-sub",
+      "kind": "text",
+      "text": "What it remembers",
+      "x": 160,
+      "y": 720,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 300
+    },
+    {
+      "id": "data-card-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 500,
+      "y": 660,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "data-badge-1",
+      "kind": "image",
+      "asset": "badge-bolt-data.png",
+      "alt": "bolt icon",
+      "x": 510,
+      "y": 670,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "data-name-1",
+      "kind": "text",
+      "text": "Cache",
+      "x": 564,
+      "y": 677,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "data-card-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 800,
+      "y": 660,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "data-badge-2",
+      "kind": "image",
+      "asset": "badge-database-data.png",
+      "alt": "database icon",
+      "x": 810,
+      "y": 670,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "data-name-2",
+      "kind": "text",
+      "text": "Database",
+      "x": 864,
+      "y": 677,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "data-card-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1100,
+      "y": 660,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "data-badge-3",
+      "kind": "image",
+      "asset": "badge-search-data.png",
+      "alt": "search icon",
+      "x": 1110,
+      "y": 670,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "data-name-3",
+      "kind": "text",
+      "text": "Search",
+      "x": 1164,
+      "y": 677,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "data-card-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1400,
+      "y": 660,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "data-badge-4",
+      "kind": "image",
+      "asset": "badge-folder-data.png",
+      "alt": "folder icon",
+      "x": 1410,
+      "y": 670,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "data-name-4",
+      "kind": "text",
+      "text": "File storage",
+      "x": 1464,
+      "y": 677,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "platform-band",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 804,
+      "w": 1680,
+      "h": 112,
+      "fill": "#142438",
+      "alt": "",
+      "stroke": "#205D55",
+      "strokeWidth": 2,
+      "radius": 32
+    },
+    {
+      "id": "platform-tag",
+      "kind": "text",
+      "text": "LAYER 04",
+      "x": 160,
+      "y": 820,
+      "fontSize": 17,
+      "color": "#3DDC97",
+      "font": "mono",
+      "w": 300
+    },
+    {
+      "id": "platform-name",
+      "kind": "text",
+      "text": "Platform",
+      "x": 160,
+      "y": 842,
+      "fontSize": 40,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 300
+    },
+    {
+      "id": "platform-sub",
+      "kind": "text",
+      "text": "What it runs on",
+      "x": 160,
+      "y": 888,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 300
+    },
+    {
+      "id": "platform-card-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 500,
+      "y": 828,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#277A64",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "platform-badge-1",
+      "kind": "image",
+      "asset": "badge-layers-good.png",
+      "alt": "layers icon",
+      "x": 510,
+      "y": 838,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "platform-name-1",
+      "kind": "text",
+      "text": "Containers",
+      "x": 564,
+      "y": 845,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "platform-card-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 800,
+      "y": 828,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#277A64",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "platform-badge-2",
+      "kind": "image",
+      "asset": "badge-link-good.png",
+      "alt": "link icon",
+      "x": 810,
+      "y": 838,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "platform-name-2",
+      "kind": "text",
+      "text": "Network",
+      "x": 864,
+      "y": 845,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "platform-card-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1100,
+      "y": 828,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#277A64",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "platform-badge-3",
+      "kind": "image",
+      "asset": "badge-eye-good.png",
+      "alt": "eye icon",
+      "x": 1110,
+      "y": 838,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "platform-name-3",
+      "kind": "text",
+      "text": "Monitoring",
+      "x": 1164,
+      "y": 845,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "platform-card-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1400,
+      "y": 828,
+      "w": 270,
+      "h": 64,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#277A64",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "platform-badge-4",
+      "kind": "image",
+      "asset": "badge-lock-good.png",
+      "alt": "lock icon",
+      "x": 1410,
+      "y": 838,
+      "w": 44,
+      "h": 44
+    },
+    {
+      "id": "platform-name-4",
+      "kind": "text",
+      "text": "Secrets",
+      "x": 1464,
+      "y": 845,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 200
+    },
+    {
+      "id": "flow-logic-1",
+      "kind": "drawing",
+      "x": 935,
+      "y": 416,
+      "w": 1,
+      "h": 52,
+      "vw": 1,
+      "vh": 52,
+      "strokes": [
+        {
+          "color": "#6C77A4",
+          "width": 3,
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "flow-logic-2",
+      "kind": "drawing",
+      "x": 1535,
+      "y": 416,
+      "w": 1,
+      "h": 52,
+      "vw": 1,
+      "vh": 52,
+      "strokes": [
+        {
+          "color": "#6C77A4",
+          "width": 3,
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "flow-data-1",
+      "kind": "drawing",
+      "x": 935,
+      "y": 584,
+      "w": 1,
+      "h": 52,
+      "vw": 1,
+      "vh": 52,
+      "strokes": [
+        {
+          "color": "#6C77A4",
+          "width": 3,
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "flow-data-2",
+      "kind": "drawing",
+      "x": 1535,
+      "y": 584,
+      "w": 1,
+      "h": 52,
+      "vw": 1,
+      "vh": 52,
+      "strokes": [
+        {
+          "color": "#6C77A4",
+          "width": 3,
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "flow-platform-1",
+      "kind": "drawing",
+      "x": 935,
+      "y": 752,
+      "w": 1,
+      "h": 52,
+      "vw": 1,
+      "vh": 52,
+      "strokes": [
+        {
+          "color": "#6C77A4",
+          "width": 3,
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "flow-platform-2",
+      "kind": "drawing",
+      "x": 1535,
+      "y": 752,
+      "w": 1,
+      "h": 52,
+      "vw": 1,
+      "vh": 52,
+      "strokes": [
+        {
+          "color": "#6C77A4",
+          "width": 3,
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "probe-panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 760,
+      "y": 930,
+      "w": 1040,
+      "h": 66,
+      "fill": "#222333",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "probe-icon",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 776,
+      "y": 947,
+      "w": 32,
+      "h": 32,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#FFB547",
+      "strokeWidth": 2
+    },
+    {
+      "id": "probe-q",
+      "kind": "text",
+      "text": "?",
+      "x": 776,
+      "y": 949,
+      "fontSize": 22,
+      "color": "#FFB547",
+      "bold": true,
+      "w": 32,
+      "align": "center"
+    },
+    {
+      "id": "probe-label",
+      "kind": "text",
+      "text": "PROBE",
+      "x": 824,
+      "y": 939,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 200
+    },
+    {
+      "id": "probe-text",
+      "kind": "text",
+      "text": "What would stop working if the Data layer went down?",
+      "x": 824,
+      "y": 959,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "w": 960
+    }
+  ],
+  "template": {
+    "name": "EDv3/ED3-layered-architecture"
+  }
+}

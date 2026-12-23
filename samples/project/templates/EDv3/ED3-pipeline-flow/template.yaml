@@ -1,0 +1,889 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED3-Pipeline flow (animated)"
+"type": "flow"
+"description": "An animated pipeline. The question: what happens to the data at each stage, and what is handed on? The stages arrive left to right; each new stage brings its connector, which draws itself, and then a packet starts running along it to carry the named artifact to the stage. The packets keep running gently while the later stages arrive. Motion sheet: start = title and chrome; steps = six stages (the last with the probe); end state = the static pipeline with all packets running. Style v6 with the v7 teaching mechanics."
+"when_to_use":
+  - "To show a chain of stages and what each one hands to the next"
+  - "When it matters which artifact moves between the stages"
+  - "Rename the stages and chips and choose other icons; keep six nodes"
+"tags": ["animated", "pipeline", "flow", "packets", "handoff", "stages", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 150
+    "text": "From raw data to a live report."
+    "fontSize": 96
+    "color": "#F3EEE4"
+    "bold": true
+    "font": "serif"
+    "w": 1700
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "31"
+    "fontSize": 26
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 56
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  PIPELINE"
+    "fontSize": 26
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 1000
+  "ladder-0":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1396
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-0":
+    "kind": "text"
+    "x": 1396
+    "y": 91
+    "text": "L0 OVERVIEW"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1534
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#373135"
+    "stroke": "#AC7E40"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-1":
+    "kind": "text"
+    "x": 1534
+    "y": 91
+    "text": "L1 PARTS"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1672
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-2":
+    "kind": "text"
+    "x": 1672
+    "y": 91
+    "text": "L2 DETAIL"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1034
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 900
+    "align": "right"
+  "rail-text":
+    "kind": "text"
+    "x": 120
+    "y": 1028
+    "text": "STEP 00 / 06"
+    "fontSize": 19
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 220
+  "rail-dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 360
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-1":
+    "kind": "line"
+    "points": [382, 1039, 416, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 422
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-2":
+    "kind": "line"
+    "points": [444, 1039, 478, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 484
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-3":
+    "kind": "line"
+    "points": [506, 1039, 540, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 546
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-4":
+    "kind": "line"
+    "points": [568, 1039, 602, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-5":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 608
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-5":
+    "kind": "line"
+    "points": [630, 1039, 664, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-6":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 670
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "node-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 470
+    "w": 230
+    "h": 150
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "badge-1":
+    "kind": "image"
+    "x": 197
+    "y": 432
+    "w": 76
+    "h": 76
+    "asset": "badge-folder-data.png"
+    "alt": "folder icon"
+  "node-name-1":
+    "kind": "text"
+    "x": 120
+    "y": 522
+    "text": "Raw sources"
+    "fontSize": 32
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 230
+    "align": "center"
+  "node-sub-1":
+    "kind": "text"
+    "x": 120
+    "y": 568
+    "text": "Files and APIs"
+    "fontSize": 19
+    "color": "#A9B0C5"
+    "w": 230
+    "align": "center"
+  "node-desc-1":
+    "kind": "text"
+    "x": 120
+    "y": 648
+    "text": "Whatever the team has: files, exports and API feeds."
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 240
+  "node-num-1":
+    "kind": "text"
+    "x": 136
+    "y": 484
+    "text": "01"
+    "fontSize": 15
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 50
+  "node-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 410
+    "y": 470
+    "w": 230
+    "h": 150
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "badge-2":
+    "kind": "image"
+    "x": 487
+    "y": 432
+    "w": 76
+    "h": 76
+    "asset": "badge-download-process.png"
+    "alt": "download icon"
+  "node-name-2":
+    "kind": "text"
+    "x": 410
+    "y": 522
+    "text": "Collect"
+    "fontSize": 32
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 230
+    "align": "center"
+  "node-sub-2":
+    "kind": "text"
+    "x": 410
+    "y": 568
+    "text": "Pull everything in"
+    "fontSize": 19
+    "color": "#A9B0C5"
+    "w": 230
+    "align": "center"
+  "node-desc-2":
+    "kind": "text"
+    "x": 410
+    "y": 648
+    "text": "Fetch each source on a schedule and store it as it is."
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 240
+  "node-num-2":
+    "kind": "text"
+    "x": 426
+    "y": 484
+    "text": "02"
+    "fontSize": 15
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 50
+  "node-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 700
+    "y": 470
+    "w": 230
+    "h": 150
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "badge-3":
+    "kind": "image"
+    "x": 777
+    "y": 432
+    "w": 76
+    "h": 76
+    "asset": "badge-broom-process.png"
+    "alt": "broom icon"
+  "node-name-3":
+    "kind": "text"
+    "x": 700
+    "y": 522
+    "text": "Clean"
+    "fontSize": 32
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 230
+    "align": "center"
+  "node-sub-3":
+    "kind": "text"
+    "x": 700
+    "y": 568
+    "text": "Fix and standardize"
+    "fontSize": 19
+    "color": "#A9B0C5"
+    "w": 230
+    "align": "center"
+  "node-desc-3":
+    "kind": "text"
+    "x": 700
+    "y": 648
+    "text": "Remove duplicates, fix types and unify the formats."
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 240
+  "node-num-3":
+    "kind": "text"
+    "x": 716
+    "y": 484
+    "text": "03"
+    "fontSize": 15
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 50
+  "node-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 990
+    "y": 470
+    "w": 230
+    "h": 150
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "badge-4":
+    "kind": "image"
+    "x": 1067
+    "y": 432
+    "w": 76
+    "h": 76
+    "asset": "badge-merge-process.png"
+    "alt": "merge icon"
+  "node-name-4":
+    "kind": "text"
+    "x": 990
+    "y": 522
+    "text": "Combine"
+    "fontSize": 32
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 230
+    "align": "center"
+  "node-sub-4":
+    "kind": "text"
+    "x": 990
+    "y": 568
+    "text": "Join the sources"
+    "fontSize": 19
+    "color": "#A9B0C5"
+    "w": 230
+    "align": "center"
+  "node-desc-4":
+    "kind": "text"
+    "x": 990
+    "y": 648
+    "text": "Match records across the sources into one table."
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 240
+  "node-num-4":
+    "kind": "text"
+    "x": 1006
+    "y": 484
+    "text": "04"
+    "fontSize": 15
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 50
+  "node-5":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1280
+    "y": 470
+    "w": 230
+    "h": 150
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "badge-5":
+    "kind": "image"
+    "x": 1357
+    "y": 432
+    "w": 76
+    "h": 76
+    "asset": "badge-shield-good.png"
+    "alt": "shield icon"
+  "node-name-5":
+    "kind": "text"
+    "x": 1280
+    "y": 522
+    "text": "Check"
+    "fontSize": 32
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 230
+    "align": "center"
+  "node-sub-5":
+    "kind": "text"
+    "x": 1280
+    "y": 568
+    "text": "Test the quality"
+    "fontSize": 19
+    "color": "#A9B0C5"
+    "w": 230
+    "align": "center"
+  "node-desc-5":
+    "kind": "text"
+    "x": 1280
+    "y": 648
+    "text": "Run rules and spot checks; stop the run on failures."
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 240
+  "node-num-5":
+    "kind": "text"
+    "x": 1296
+    "y": 484
+    "text": "05"
+    "fontSize": 15
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 50
+  "node-6":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1570
+    "y": 470
+    "w": 230
+    "h": 150
+    "fill": "#142639"
+    "stroke": "#29846A"
+    "strokeWidth": 3
+    "radius": 22
+  "badge-6":
+    "kind": "image"
+    "x": 1647
+    "y": 432
+    "w": 76
+    "h": 76
+    "asset": "badge-chart-good.png"
+    "alt": "chart icon"
+  "node-name-6":
+    "kind": "text"
+    "x": 1570
+    "y": 522
+    "text": "Report"
+    "fontSize": 32
+    "color": "#3DDC97"
+    "bold": true
+    "w": 230
+    "align": "center"
+  "node-sub-6":
+    "kind": "text"
+    "x": 1570
+    "y": 568
+    "text": "What people see"
+    "fontSize": 19
+    "color": "#A9B0C5"
+    "w": 230
+    "align": "center"
+  "node-desc-6":
+    "kind": "text"
+    "x": 1570
+    "y": 648
+    "text": "The approved table, ready for the dashboard."
+    "fontSize": 20
+    "color": "#A9B0C5"
+    "w": 240
+  "node-num-6":
+    "kind": "text"
+    "x": 1586
+    "y": 484
+    "text": "06"
+    "fontSize": 15
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 50
+  "link-1":
+    "kind": "line"
+    "points": [354, 553, 404, 553]
+    "color": "#5A6488"
+    "width": 5
+    "arrow": true
+  "chip-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 311
+    "y": 408
+    "w": 136
+    "h": 36
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 18
+  "chip-text-1":
+    "kind": "text"
+    "x": 311
+    "y": 417
+    "text": "raw rows"
+    "fontSize": 17
+    "color": "#A9B0C5"
+    "font": "mono"
+    "w": 136
+    "align": "center"
+  "link-2":
+    "kind": "line"
+    "points": [644, 553, 694, 553]
+    "color": "#5A6488"
+    "width": 5
+    "arrow": true
+  "chip-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 589
+    "y": 408
+    "w": 160
+    "h": 36
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 18
+  "chip-text-2":
+    "kind": "text"
+    "x": 589
+    "y": 417
+    "text": "clean rows"
+    "fontSize": 17
+    "color": "#A9B0C5"
+    "font": "mono"
+    "w": 160
+    "align": "center"
+  "link-3":
+    "kind": "line"
+    "points": [934, 553, 984, 553]
+    "color": "#5A6488"
+    "width": 5
+    "arrow": true
+  "chip-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 867
+    "y": 408
+    "w": 184
+    "h": 36
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 18
+  "chip-text-3":
+    "kind": "text"
+    "x": 867
+    "y": 417
+    "text": "joined table"
+    "fontSize": 17
+    "color": "#A9B0C5"
+    "font": "mono"
+    "w": 184
+    "align": "center"
+  "link-4":
+    "kind": "line"
+    "points": [1224, 553, 1274, 553]
+    "color": "#5A6488"
+    "width": 5
+    "arrow": true
+  "chip-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1151
+    "y": 408
+    "w": 196
+    "h": 36
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 18
+  "chip-text-4":
+    "kind": "text"
+    "x": 1151
+    "y": 417
+    "text": "approved data"
+    "fontSize": 17
+    "color": "#A9B0C5"
+    "font": "mono"
+    "w": 196
+    "align": "center"
+  "link-5":
+    "kind": "line"
+    "points": [1514, 553, 1564, 553]
+    "color": "#FFB547"
+    "width": 6
+    "arrow": true
+  "chip-5":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1453
+    "y": 408
+    "w": 172
+    "h": 36
+    "fill": "#0A0F1F"
+    "stroke": "#B88641"
+    "strokeWidth": 2
+    "radius": 18
+  "chip-text-5":
+    "kind": "text"
+    "x": 1453
+    "y": 417
+    "text": "live report"
+    "fontSize": 17
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 172
+    "align": "center"
+  "probe-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 760
+    "y": 930
+    "w": 1040
+    "h": 66
+    "fill": "#222333"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "probe-icon":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 776
+    "y": 947
+    "w": 32
+    "h": 32
+    "fill": "#111832"
+    "stroke": "#FFB547"
+    "strokeWidth": 2
+  "probe-q":
+    "kind": "text"
+    "x": 776
+    "y": 949
+    "text": "?"
+    "fontSize": 22
+    "color": "#FFB547"
+    "bold": true
+    "w": 32
+    "align": "center"
+  "probe-label":
+    "kind": "text"
+    "x": 824
+    "y": 939
+    "text": "PROBE"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 200
+  "probe-text":
+    "kind": "text"
+    "x": 824
+    "y": 959
+    "text": "Which stage would you check first if the numbers look wrong?"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "w": 960
+groups:
+  "n1":
+    "name": "Raw sources"
+    "notes": "Say what goes in."
+    "elements": ["node-1", "badge-1", "node-name-1", "node-sub-1", "node-desc-1", "node-num-1"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 01 / 06"
+        "duration": 0.05
+  "n2":
+    "name": "Collect"
+    "notes": "Pull everything in: it receives “raw rows” from the stage before."
+    "elements": ["link-1", "chip-1", "chip-text-1", "node-2", "badge-2", "node-name-2", "node-sub-2", "node-desc-2", "node-num-2"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 02 / 06"
+        "duration": 0.05
+      "draw":
+        "type": "draw"
+        "target": "link-1"
+        "delay": 0.1
+        "duration": 0.8
+        "showPen": false
+      "travel":
+        "type": "travel"
+        "target": "link-1"
+        "delay": 1.0
+        "color": "#FFB547"
+  "n3":
+    "name": "Clean"
+    "notes": "Fix and standardize: it receives “clean rows” from the stage before."
+    "elements": ["link-2", "chip-2", "chip-text-2", "node-3", "badge-3", "node-name-3", "node-sub-3", "node-desc-3", "node-num-3"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 03 / 06"
+        "duration": 0.05
+      "draw":
+        "type": "draw"
+        "target": "link-2"
+        "delay": 0.1
+        "duration": 0.8
+        "showPen": false
+      "travel":
+        "type": "travel"
+        "target": "link-2"
+        "delay": 1.0
+        "color": "#FFB547"
+  "n4":
+    "name": "Combine"
+    "notes": "Join the sources: it receives “joined table” from the stage before."
+    "elements": ["link-3", "chip-3", "chip-text-3", "node-4", "badge-4", "node-name-4", "node-sub-4", "node-desc-4", "node-num-4"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 04 / 06"
+        "duration": 0.05
+      "draw":
+        "type": "draw"
+        "target": "link-3"
+        "delay": 0.1
+        "duration": 0.8
+        "showPen": false
+      "travel":
+        "type": "travel"
+        "target": "link-3"
+        "delay": 1.0
+        "color": "#FFB547"
+  "n5":
+    "name": "Check"
+    "notes": "Test the quality: it receives “approved data” from the stage before."
+    "elements": ["link-4", "chip-4", "chip-text-4", "node-5", "badge-5", "node-name-5", "node-sub-5", "node-desc-5", "node-num-5"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-5"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 05 / 06"
+        "duration": 0.05
+      "draw":
+        "type": "draw"
+        "target": "link-4"
+        "delay": 0.1
+        "duration": 0.8
+        "showPen": false
+      "travel":
+        "type": "travel"
+        "target": "link-4"
+        "delay": 1.0
+        "color": "#FFB547"
+  "n6":
+    "name": "Report"
+    "notes": "What people see: it receives “live report” from the stage before."
+    "elements": ["link-5", "chip-5", "chip-text-5", "node-6", "badge-6", "node-name-6", "node-sub-6", "node-desc-6", "node-num-6", "probe-panel", "probe-icon", "probe-q", "probe-label", "probe-text"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-6"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-5"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 06 / 06"
+        "duration": 0.05
+      "draw":
+        "type": "draw"
+        "target": "link-5"
+        "delay": 0.1
+        "duration": 0.8
+        "showPen": false
+      "travel":
+        "type": "travel"
+        "target": "link-5"
+        "delay": 1.0
+        "color": "#FFB547"

@@ -1,0 +1,617 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Version compare"
+"type": "compare"
+"description": "A midnight-navy 16:9 slide that compares three versions of the same thing side by side. Each panel has a version tag, a title, a large score, a Baseline or gain chip and up to six lines of text: lines that are new are amber with a plus, lines the next version removes are rose with a minus. The last panel is outlined in amber as the current best, and a takeaway strip sits underneath."
+"when_to_use":
+  - "To show how something improved over iterations, such as a prompt, spec, config or policy"
+  - "To prove that each change helped, because the score sits next to the text that changed"
+  - "For one before/after pair use ED-before-after instead"
+"tags": ["v6", "versions", "compare", "iterations", "score", "diff", "prompt", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "21"
+    "fontSize": 26
+    "color": "#FFB547"
+    "w": 60
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  VERSIONS"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 700
+    "font": "mono"
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 160
+    "text": "Three versions, one winner."
+    "fontSize": 112
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1011
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 900
+    "align": "right"
+    "font": "mono"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1600
+    "h": 6
+    "fill": "#FFB547"
+  "chevron-1":
+    "kind": "line"
+    "points": [660, 370, 680, 392, 660, 414]
+    "color": "#8089A6"
+    "width": 4
+  "chevron-2":
+    "kind": "line"
+    "points": [1235, 370, 1255, 392, 1235, 414]
+    "color": "#8089A6"
+    "width": 4
+  "v1-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 320
+    "w": 530
+    "h": 560
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "v1-tag":
+    "kind": "text"
+    "x": 148
+    "y": 351
+    "text": "V1"
+    "fontSize": 22
+    "color": "#FFB547"
+    "bold": true
+    "w": 100
+  "v1-title":
+    "kind": "text"
+    "x": 148
+    "y": 381
+    "text": "First draft"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 330
+  "v1-chip":
+    "kind": "shape"
+    "form": "rect"
+    "x": 148
+    "y": 431
+    "w": 132
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#5A6488"
+    "strokeWidth": 2
+    "radius": 18
+  "v1-chip-text":
+    "kind": "text"
+    "x": 148
+    "y": 440
+    "text": "BASELINE"
+    "fontSize": 16
+    "color": "#A9B0C5"
+    "w": 132
+    "align": "center"
+    "font": "mono"
+  "v1-score":
+    "kind": "text"
+    "x": 148
+    "y": 340
+    "text": "62%"
+    "fontSize": 72
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 472
+    "align": "right"
+  "v1-score-label":
+    "kind": "text"
+    "x": 148
+    "y": 432
+    "text": "ACCURACY"
+    "fontSize": 16
+    "color": "#8089A6"
+    "w": 472
+    "align": "right"
+    "font": "mono"
+  "v1-rule":
+    "kind": "line"
+    "points": [148, 482, 621, 482]
+    "color": "#8089A6"
+    "width": 2
+  "v1-row1":
+    "kind": "text"
+    "x": 188
+    "y": 509
+    "text": "You review customer messages."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v1-row2-bg":
+    "kind": "shape"
+    "form": "rect"
+    "x": 135
+    "y": 556
+    "w": 499
+    "h": 57
+    "fill": "#29203A"
+    "stroke": "#A04A61"
+    "strokeWidth": 2
+    "radius": 12
+  "v1-row2-sign":
+    "kind": "text"
+    "x": 150
+    "y": 569
+    "text": "−"
+    "fontSize": 26
+    "color": "#FF6B81"
+    "bold": true
+    "w": 30
+  "v1-row2":
+    "kind": "text"
+    "x": 188
+    "y": 571
+    "text": "Label it Positive or Negative."
+    "fontSize": 24
+    "color": "#FF6B81"
+    "w": 440
+  "v1-row3":
+    "kind": "text"
+    "x": 188
+    "y": 633
+    "text": "Reply in JSON."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v1-row4-bg":
+    "kind": "shape"
+    "form": "rect"
+    "x": 135
+    "y": 680
+    "w": 499
+    "h": 57
+    "fill": "#29203A"
+    "stroke": "#A04A61"
+    "strokeWidth": 2
+    "radius": 12
+  "v1-row4-sign":
+    "kind": "text"
+    "x": 150
+    "y": 693
+    "text": "−"
+    "fontSize": 26
+    "color": "#FF6B81"
+    "bold": true
+    "w": 30
+  "v1-row4":
+    "kind": "text"
+    "x": 188
+    "y": 695
+    "text": "Be brief."
+    "fontSize": 24
+    "color": "#FF6B81"
+    "w": 440
+  "v2-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 695
+    "y": 320
+    "w": 530
+    "h": 560
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "v2-tag":
+    "kind": "text"
+    "x": 724
+    "y": 351
+    "text": "V2"
+    "fontSize": 22
+    "color": "#3DDC97"
+    "bold": true
+    "w": 100
+  "v2-title":
+    "kind": "text"
+    "x": 724
+    "y": 381
+    "text": "Add Neutral label"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 330
+  "v2-chip":
+    "kind": "shape"
+    "form": "rect"
+    "x": 724
+    "y": 431
+    "w": 132
+    "h": 36
+    "fill": "#152C3C"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 2
+    "radius": 18
+  "v2-chip-text":
+    "kind": "text"
+    "x": 724
+    "y": 440
+    "text": "▲ +9 PTS"
+    "fontSize": 16
+    "color": "#3DDC97"
+    "w": 132
+    "align": "center"
+    "font": "mono"
+  "v2-score":
+    "kind": "text"
+    "x": 724
+    "y": 340
+    "text": "71%"
+    "fontSize": 72
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 472
+    "align": "right"
+  "v2-score-label":
+    "kind": "text"
+    "x": 724
+    "y": 432
+    "text": "ACCURACY"
+    "fontSize": 16
+    "color": "#8089A6"
+    "w": 472
+    "align": "right"
+    "font": "mono"
+  "v2-rule":
+    "kind": "line"
+    "points": [724, 482, 1197, 482]
+    "color": "#8089A6"
+    "width": 2
+  "v2-row1":
+    "kind": "text"
+    "x": 764
+    "y": 509
+    "text": "You review customer messages."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v2-row2-bg":
+    "kind": "shape"
+    "form": "rect"
+    "x": 711
+    "y": 556
+    "w": 499
+    "h": 57
+    "fill": "#152C3C"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 2
+    "radius": 12
+  "v2-row2-sign":
+    "kind": "text"
+    "x": 726
+    "y": 569
+    "text": "+"
+    "fontSize": 26
+    "color": "#3DDC97"
+    "bold": true
+    "w": 30
+  "v2-row2":
+    "kind": "text"
+    "x": 764
+    "y": 571
+    "text": "Use Positive, Neutral, Negative."
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "w": 440
+  "v2-row3":
+    "kind": "text"
+    "x": 764
+    "y": 633
+    "text": "Reply in JSON."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v2-row4-bg":
+    "kind": "shape"
+    "form": "rect"
+    "x": 711
+    "y": 680
+    "w": 499
+    "h": 57
+    "fill": "#29203A"
+    "stroke": "#A04A61"
+    "strokeWidth": 2
+    "radius": 12
+  "v2-row4-sign":
+    "kind": "text"
+    "x": 726
+    "y": 693
+    "text": "−"
+    "fontSize": 26
+    "color": "#FF6B81"
+    "bold": true
+    "w": 30
+  "v2-row4":
+    "kind": "text"
+    "x": 764
+    "y": 695
+    "text": "Be brief."
+    "fontSize": 24
+    "color": "#FF6B81"
+    "w": 440
+  "v2-row5-bg":
+    "kind": "shape"
+    "form": "rect"
+    "x": 711
+    "y": 742
+    "w": 499
+    "h": 57
+    "fill": "#152C3C"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 2
+    "radius": 12
+  "v2-row5-sign":
+    "kind": "text"
+    "x": 726
+    "y": 755
+    "text": "+"
+    "fontSize": 26
+    "color": "#3DDC97"
+    "bold": true
+    "w": 30
+  "v2-row5":
+    "kind": "text"
+    "x": 764
+    "y": 757
+    "text": "Unclear? Choose Neutral."
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "w": 440
+  "v3-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1270
+    "y": 320
+    "w": 530
+    "h": 560
+    "fill": "#111832"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 3
+    "radius": 22
+  "v3-tag":
+    "kind": "text"
+    "x": 1299
+    "y": 351
+    "text": "V3"
+    "fontSize": 22
+    "color": "#3DDC97"
+    "bold": true
+    "w": 100
+  "v3-title":
+    "kind": "text"
+    "x": 1299
+    "y": 381
+    "text": "Add the policy"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 330
+  "v3-chip":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1299
+    "y": 431
+    "w": 138
+    "h": 36
+    "fill": "#152C3C"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 2
+    "radius": 18
+  "v3-chip-text":
+    "kind": "text"
+    "x": 1299
+    "y": 440
+    "text": "▲ +13 PTS"
+    "fontSize": 16
+    "color": "#3DDC97"
+    "w": 138
+    "align": "center"
+    "font": "mono"
+  "v3-score":
+    "kind": "text"
+    "x": 1299
+    "y": 340
+    "text": "84%"
+    "fontSize": 72
+    "color": "#3DDC97"
+    "bold": true
+    "w": 472
+    "align": "right"
+  "v3-score-label":
+    "kind": "text"
+    "x": 1299
+    "y": 432
+    "text": "ACCURACY"
+    "fontSize": 16
+    "color": "#8089A6"
+    "w": 472
+    "align": "right"
+    "font": "mono"
+  "v3-rule":
+    "kind": "line"
+    "points": [1299, 482, 1772, 482]
+    "color": "#8089A6"
+    "width": 2
+  "v3-row1":
+    "kind": "text"
+    "x": 1339
+    "y": 509
+    "text": "You review customer messages."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v3-row2":
+    "kind": "text"
+    "x": 1339
+    "y": 571
+    "text": "Use Positive, Neutral, Negative."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v3-row3":
+    "kind": "text"
+    "x": 1339
+    "y": 633
+    "text": "Reply in JSON."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v3-row4-bg":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1286
+    "y": 680
+    "w": 499
+    "h": 57
+    "fill": "#152C3C"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 2
+    "radius": 12
+  "v3-row4-sign":
+    "kind": "text"
+    "x": 1301
+    "y": 693
+    "text": "+"
+    "fontSize": 26
+    "color": "#3DDC97"
+    "bold": true
+    "w": 30
+  "v3-row4":
+    "kind": "text"
+    "x": 1339
+    "y": 695
+    "text": "Give a one-line reason."
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "w": 440
+  "v3-row5":
+    "kind": "text"
+    "x": 1339
+    "y": 757
+    "text": "Unclear? Choose Neutral."
+    "fontSize": 24
+    "color": "#A9B0C5"
+    "w": 440
+  "v3-row6-bg":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1286
+    "y": 804
+    "w": 499
+    "h": 57
+    "fill": "#152C3C"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 2
+    "radius": 12
+  "v3-row6-sign":
+    "kind": "text"
+    "x": 1301
+    "y": 817
+    "text": "+"
+    "fontSize": 26
+    "color": "#3DDC97"
+    "bold": true
+    "w": 30
+  "v3-row6":
+    "kind": "text"
+    "x": 1339
+    "y": 819
+    "text": "Follow the refund policy."
+    "fontSize": 24
+    "color": "#F3EEE4"
+    "w": 440
+  "takeaway-strip":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 904
+    "w": 1681
+    "h": 64
+    "fill": "#1F2133"
+    "stroke": "#A0763F"
+    "strokeWidth": 2
+    "radius": 22
+  "takeaway-label":
+    "kind": "text"
+    "x": 160
+    "y": 927
+    "text": "TAKEAWAY"
+    "fontSize": 20
+    "color": "#FFB547"
+    "w": 200
+    "font": "mono"
+  "takeaway-text":
+    "kind": "text"
+    "x": 350
+    "y": 920
+    "text": "One change per version, and the score tells you if it helped."
+    "fontSize": 30
+    "color": "#F3EEE4"
+    "w": 1400
+groups:
+  "frame":
+    "name": "Versions"
+    "notes": "Say what is being compared."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "Versions"
+    "notes": "Name the story: each version improves on the last."
+    "elements": ["title"]
+  "v1":
+    "name": "V1: First draft"
+    "notes": "Read V1: what changed and what it scored."
+    "elements": ["v1-panel", "v1-tag", "v1-title", "v1-chip", "v1-chip-text", "v1-score", "v1-score-label", "v1-rule", "v1-row1", "v1-row2-bg", "v1-row2-sign", "v1-row2", "v1-row3", "v1-row4-bg", "v1-row4-sign", "v1-row4"]
+  "v2":
+    "name": "V2: Add Neutral label"
+    "notes": "Read V2: what changed and what it scored."
+    "elements": ["v2-panel", "v2-tag", "v2-title", "v2-chip", "v2-chip-text", "v2-score", "v2-score-label", "v2-rule", "v2-row1", "v2-row2-bg", "v2-row2-sign", "v2-row2", "v2-row3", "v2-row4-bg", "v2-row4-sign", "v2-row4", "v2-row5-bg", "v2-row5-sign", "v2-row5", "chevron-1"]
+  "v3":
+    "name": "V3: Add the policy"
+    "notes": "Read V3: what changed and what it scored."
+    "elements": ["v3-panel", "v3-tag", "v3-title", "v3-chip", "v3-chip-text", "v3-score", "v3-score-label", "v3-rule", "v3-row1", "v3-row2", "v3-row3", "v3-row4-bg", "v3-row4-sign", "v3-row4", "v3-row5", "v3-row6-bg", "v3-row6-sign", "v3-row6", "chevron-2"]
+  "takeaway":
+    "name": "Takeaway"
+    "notes": "Say why one change per version matters."
+    "elements": ["takeaway-strip", "takeaway-label", "takeaway-text"]

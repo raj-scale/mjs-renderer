@@ -1,0 +1,369 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Before and after"
+"type": "comparison"
+"description": "A midnight-navy 16:9 slide with two equal panels under a headline: the old way on the left in rose (chip, title, three cross rows, a result line) and the better way on the right in amber (the same, with ticks), joined by a small arrow."
+"when_to_use":
+  - "Contrasting a common mistake with the better habit"
+  - "Showing the effect of a change, with a result line under each side such as 62% versus 91%"
+  - "Making a claim concrete right after a big statement slide"
+  - "Comparing two options when neither is wrong: change the left colour to grey and the crosses to dots"
+"tags": ["v6", "before-after", "comparison", "contrast", "habit", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "06"
+    "fontSize": 26
+    "color": "#FFB547"
+    "w": 60
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  OLD WAY VS. NEW WAY"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 900
+    "font": "mono"
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 170
+    "text": "Same task. New habit."
+    "fontSize": 108
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "before-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 330
+    "w": 811
+    "h": 620
+    "fill": "#111832"
+    "stroke": "#A04A61"
+    "strokeWidth": 2
+    "radius": 22
+  "before-chip":
+    "kind": "shape"
+    "form": "rect"
+    "x": 168
+    "y": 378
+    "w": 151
+    "h": 45
+    "fill": "#29203A"
+    "stroke": "#A04A61"
+    "strokeWidth": 2
+    "radius": 22
+  "before-chip-text":
+    "kind": "text"
+    "x": 168
+    "y": 390
+    "text": "BEFORE"
+    "fontSize": 22
+    "color": "#FF6B81"
+    "w": 151
+    "align": "center"
+    "font": "mono"
+  "before-title":
+    "kind": "text"
+    "x": 168
+    "y": 465
+    "text": "Guess and ship"
+    "fontSize": 64
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 720
+  "before-icon-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 168
+    "y": 607
+    "w": 48
+    "h": 48
+    "fill": "#29203A"
+  "before-glyph-1":
+    "kind": "text"
+    "x": 168
+    "y": 615
+    "text": "✕"
+    "fontSize": 28
+    "color": "#FF6B81"
+    "bold": true
+    "w": 48
+    "align": "center"
+  "before-row-1":
+    "kind": "text"
+    "x": 240
+    "y": 613
+    "text": "Tweak the prompt by feel"
+    "fontSize": 36
+    "color": "#F3EEE4"
+    "w": 680
+  "before-icon-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 168
+    "y": 697
+    "w": 48
+    "h": 48
+    "fill": "#29203A"
+  "before-glyph-2":
+    "kind": "text"
+    "x": 168
+    "y": 705
+    "text": "✕"
+    "fontSize": 28
+    "color": "#FF6B81"
+    "bold": true
+    "w": 48
+    "align": "center"
+  "before-row-2":
+    "kind": "text"
+    "x": 240
+    "y": 703
+    "text": "Test on three examples"
+    "fontSize": 36
+    "color": "#F3EEE4"
+    "w": 680
+  "before-icon-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 168
+    "y": 787
+    "w": 48
+    "h": 48
+    "fill": "#29203A"
+  "before-glyph-3":
+    "kind": "text"
+    "x": 168
+    "y": 795
+    "text": "✕"
+    "fontSize": 28
+    "color": "#FF6B81"
+    "bold": true
+    "w": 48
+    "align": "center"
+  "before-row-3":
+    "kind": "text"
+    "x": 240
+    "y": 793
+    "text": "Find the bugs in production"
+    "fontSize": 36
+    "color": "#F3EEE4"
+    "w": 680
+  "before-rule":
+    "kind": "line"
+    "points": [168, 865, 882, 865]
+    "color": "#8089A6"
+    "width": 2
+  "before-result":
+    "kind": "text"
+    "x": 168
+    "y": 890
+    "text": "62% PASS RATE"
+    "fontSize": 28
+    "color": "#FF6B81"
+    "w": 700
+    "font": "mono"
+  "after-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 989
+    "y": 330
+    "w": 811
+    "h": 620
+    "fill": "#152C3C"
+    "stroke": "#2B8E6F"
+    "strokeWidth": 2
+    "radius": 22
+  "after-chip":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1038
+    "y": 378
+    "w": 131
+    "h": 45
+    "fill": "#152C3C"
+    "stroke": "#5F8B26"
+    "strokeWidth": 2
+    "radius": 22
+  "after-chip-text":
+    "kind": "text"
+    "x": 1038
+    "y": 390
+    "text": "AFTER"
+    "fontSize": 22
+    "color": "#3DDC97"
+    "w": 131
+    "align": "center"
+    "font": "mono"
+  "after-title":
+    "kind": "text"
+    "x": 1038
+    "y": 465
+    "text": "Measure and ship"
+    "fontSize": 64
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 720
+  "after-icon-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1038
+    "y": 607
+    "w": 48
+    "h": 48
+    "fill": "#152C3C"
+  "after-glyph-1":
+    "kind": "text"
+    "x": 1038
+    "y": 615
+    "text": "✓"
+    "fontSize": 28
+    "color": "#3DDC97"
+    "bold": true
+    "w": 48
+    "align": "center"
+  "after-row-1":
+    "kind": "text"
+    "x": 1110
+    "y": 613
+    "text": "Write the test cases first"
+    "fontSize": 36
+    "color": "#F3EEE4"
+    "w": 680
+  "after-icon-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1038
+    "y": 697
+    "w": 48
+    "h": 48
+    "fill": "#152C3C"
+  "after-glyph-2":
+    "kind": "text"
+    "x": 1038
+    "y": 705
+    "text": "✓"
+    "fontSize": 28
+    "color": "#3DDC97"
+    "bold": true
+    "w": 48
+    "align": "center"
+  "after-row-2":
+    "kind": "text"
+    "x": 1110
+    "y": 703
+    "text": "Score every single change"
+    "fontSize": 36
+    "color": "#F3EEE4"
+    "w": 680
+  "after-icon-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1038
+    "y": 787
+    "w": 48
+    "h": 48
+    "fill": "#152C3C"
+  "after-glyph-3":
+    "kind": "text"
+    "x": 1038
+    "y": 795
+    "text": "✓"
+    "fontSize": 28
+    "color": "#3DDC97"
+    "bold": true
+    "w": 48
+    "align": "center"
+  "after-row-3":
+    "kind": "text"
+    "x": 1110
+    "y": 793
+    "text": "Catch regressions before launch"
+    "fontSize": 36
+    "color": "#F3EEE4"
+    "w": 680
+  "after-rule":
+    "kind": "line"
+    "points": [1038, 865, 1752, 865]
+    "color": "#8089A6"
+    "width": 2
+  "after-result":
+    "kind": "text"
+    "x": 1038
+    "y": 890
+    "text": "91% PASS RATE"
+    "fontSize": 28
+    "color": "#3DDC97"
+    "w": 700
+    "font": "mono"
+  "arrow-disc":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 926
+    "y": 605
+    "w": 68
+    "h": 68
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+  "arrow":
+    "kind": "line"
+    "points": [942, 639, 978, 639]
+    "color": "#F3EEE4"
+    "width": 3
+    "arrow": true
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1003
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 900
+    "align": "right"
+    "font": "mono"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1500
+    "h": 6
+    "fill": "#FFB547"
+groups:
+  "frame":
+    "name": "Old way vs. new way"
+    "notes": "Name the comparison."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "Headline"
+    "notes": "Say the headline."
+    "elements": ["title"]
+  "before":
+    "name": "Before"
+    "notes": "Describe the old way."
+    "elements": ["before-panel", "before-chip", "before-chip-text", "before-title", "before-icon-1", "before-glyph-1", "before-row-1", "before-icon-2", "before-glyph-2", "before-row-2", "before-icon-3", "before-glyph-3", "before-row-3", "before-rule", "before-result"]
+  "after":
+    "name": "After"
+    "notes": "Describe the better way."
+    "elements": ["arrow-disc", "arrow", "after-panel", "after-chip", "after-chip-text", "after-title", "after-icon-1", "after-glyph-1", "after-row-1", "after-icon-2", "after-glyph-2", "after-row-2", "after-icon-3", "after-glyph-3", "after-row-3", "after-rule", "after-result"]

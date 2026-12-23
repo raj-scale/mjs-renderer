@@ -1,0 +1,5 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "placeholder.png":
+    description: "A grey 120 by 80 box to stand in for a picture"
+    tags: ["placeholder"]

@@ -1,0 +1,284 @@
+{
+ "title": "Focus: blur, spotlight and dim",
+ "layers": [
+  {
+   "id": "q",
+   "kind": "text",
+   "text": "Which region grew fastest?",
+   "x": 20,
+   "y": 20,
+   "fontSize": 48,
+   "color": "#ffffff",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "c1",
+   "kind": "shape",
+   "form": "rect",
+   "x": 20,
+   "y": 140,
+   "w": 440,
+   "h": 300,
+   "fill": "#16203d",
+   "radius": 24
+  },
+  {
+   "id": "t1",
+   "kind": "text",
+   "text": "EMEA",
+   "x": 60,
+   "y": 180,
+   "fontSize": 44,
+   "color": "#7ee0b5",
+   "bold": true
+  },
+  {
+   "id": "n1",
+   "kind": "text",
+   "text": "18%",
+   "x": 60,
+   "y": 280,
+   "fontSize": 90,
+   "color": "#ffffff",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "c2",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 140,
+   "w": 440,
+   "h": 300,
+   "fill": "#16203d",
+   "radius": 24
+  },
+  {
+   "id": "t2",
+   "kind": "text",
+   "text": "APAC",
+   "x": 560,
+   "y": 180,
+   "fontSize": 44,
+   "color": "#ffb547",
+   "bold": true
+  },
+  {
+   "id": "n2",
+   "kind": "text",
+   "text": "31%",
+   "x": 560,
+   "y": 280,
+   "fontSize": 90,
+   "color": "#ffffff",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "c3",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1020,
+   "y": 140,
+   "w": 440,
+   "h": 300,
+   "fill": "#16203d",
+   "radius": 24
+  },
+  {
+   "id": "t3",
+   "kind": "text",
+   "text": "LATAM",
+   "x": 1060,
+   "y": 180,
+   "fontSize": 44,
+   "color": "#ff8fa3",
+   "bold": true
+  },
+  {
+   "id": "n3",
+   "kind": "text",
+   "text": "47%",
+   "x": 1060,
+   "y": 280,
+   "fontSize": 90,
+   "color": "#ffffff",
+   "bold": true,
+   "font": "serif"
+  }
+ ],
+ "beats": [
+  {
+   "name": "The question",
+   "narration": "Start with the question, before anyone sees the numbers.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "q",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Three regions",
+   "narration": "Three regions, three growth numbers.",
+   "stagger": 0.15,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "c1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "t1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "n1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "t2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "n2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "t3",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "n3",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Blur the answer",
+   "narration": "The numbers are on screen but unreadable. Ask the room to guess. Blur only hides them visually; the words are still in the file.",
+   "moves": [
+    {
+     "do": "blur",
+     "layer": "n1",
+     "amount": 16
+    },
+    {
+     "do": "blur",
+     "layer": "n2",
+     "amount": 16
+    },
+    {
+     "do": "blur",
+     "layer": "n3",
+     "amount": 16
+    }
+   ]
+  },
+  {
+   "name": "Spotlight on EMEA",
+   "narration": "Spotlight darkens everything outside one card, with no camera move.",
+   "moves": [
+    {
+     "do": "spotlight",
+     "layer": "c1",
+     "strength": 0.75
+    },
+    {
+     "do": "blur",
+     "layer": "n1",
+     "amount": 0
+    }
+   ]
+  },
+  {
+   "name": "Spotlight on APAC",
+   "narration": "Moving it to the next card replaces the first spotlight.",
+   "moves": [
+    {
+     "do": "spotlight",
+     "layer": "c2",
+     "strength": 0.75
+    },
+    {
+     "do": "blur",
+     "layer": "n2",
+     "amount": 0
+    }
+   ]
+  },
+  {
+   "name": "The answer",
+   "narration": "Switch the spotlight off and reveal the last number.",
+   "moves": [
+    {
+     "do": "spotlight",
+     "layer": "c3",
+     "strength": 0
+    },
+    {
+     "do": "blur",
+     "layer": "n3",
+     "amount": 0
+    },
+    {
+     "do": "dim",
+     "layer": "c1"
+    },
+    {
+     "do": "dim",
+     "layer": "n1"
+    },
+    {
+     "do": "dim",
+     "layer": "c2"
+    },
+    {
+     "do": "dim",
+     "layer": "n2"
+    }
+   ]
+  },
+  {
+   "name": "Everything back",
+   "narration": "Undim to see the whole picture again.",
+   "moves": [
+    {
+     "do": "undim",
+     "layer": "c1"
+    },
+    {
+     "do": "undim",
+     "layer": "n1"
+    },
+    {
+     "do": "undim",
+     "layer": "c2"
+    },
+    {
+     "do": "undim",
+     "layer": "n2"
+    }
+   ]
+  }
+ ]
+}

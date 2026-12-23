@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Three services behind every order.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#1b2440",
+      "bold": true,
+      "font": "serif"
+    },
+    {
+      "id": "icon-user",
+      "kind": "image",
+      "asset": "user.png",
+      "alt": "A person (icons/user.svg)",
+      "x": 20.59,
+      "y": 39.18,
+      "w": 27.7,
+      "h": 27.7
+    },
+    {
+      "id": "icon-server",
+      "kind": "image",
+      "asset": "server.png",
+      "alt": "A server (icons/server.svg)",
+      "x": 227.88,
+      "y": 41.35,
+      "w": 27.7,
+      "h": 27.7
+    }
+  ],
+  "tags": [
+    "architecture",
+    "icons",
+    "shared images"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "The customer",
+      "notes": "The icons on this slide come from the shared image folder (icons/user.svg, server.svg, database.svg), copied into this slide's assets.",
+      "elements": [
+        "n:Web"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "icon-user"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "The service",
+      "notes": "The customer app sends the order to the order service.",
+      "elements": [
+        "e:L_Web_Api_0",
+        "n:Api"
+      ],
+      "color": "#d97706",
+      "props": [
+        "icon-server"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "The storage",
+      "notes": "The service saves the order in its database.",
+      "elements": [
+        "e:L_Api_Db_0",
+        "n:Db"
+      ],
+      "color": "#059669",
+      "props": []
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "modern-dark-lime",
+    "description": "Dark near-black canvas, one lime accent, coral for rejections. Reference theme: every value below was used in Templates 01-11.",
+    "extends": null
+  },
+
+  "tokens": {
+    "color": {
+      "bg": "#0A0B0F",
+      "ink": "#F4F5F7",
+      "soft": "#9AA0AE",
+      "muted": "#8A90A0",
+      "accent": "#B6FF3B",
+      "accentInk": "#0A0B0F",
+      "bad": "#FF5D5D",
+      "neutralLine": "#6A7080",
+      "white": "#FFFFFF",
+      "glowBlue": "#5466FF",
+      "camera": "#EF9F27"
+    },
+    "alpha": {
+      "dots": 0.07,
+      "panelFill": 0.04,
+      "nodeFill": 0.05,
+      "nodeStroke": 0.16,
+      "zoneFill": 0.025,
+      "zoneStroke": 0.09,
+      "toneFill": 0.10,
+      "toneStroke": 0.6,
+      "keepFill": 0.12,
+      "keepStroke": 0.7,
+      "divider": 0.10,
+      "dim": 0.18
+    },
+    "font": {
+      "sans": "'Inter Display', 'Inter', 'Helvetica Neue', Arial, sans-serif",
+      "mono": "'JetBrains Mono', 'DejaVu Sans Mono', Menlo, monospace"
+    },
+    "type": {
+      "display":   { "font": "sans", "size": 230, "weight": 800, "tracking": -0.043, "lineHeight": 0.95 },
+      "headline":  { "font": "sans", "size": 110, "weight": 800, "tracking": -0.045, "lineHeight": 1.0 },
+      "caption":   { "font": "sans", "size": 46,  "weight": 500, "tracking": -0.011, "lineHeight": 1.2 },
+      "node":      { "font": "sans", "size": 46,  "weight": 700, "tracking": -0.03,  "lineHeight": 1.1 },
+      "question":  { "font": "sans", "size": 42,  "weight": 700, "tracking": -0.029, "lineHeight": 50, "lineHeightUnit": "px" },
+      "number":    { "font": "sans", "size": 64,  "weight": 800, "tracking": -0.03,  "lineHeight": 1.0 },
+      "sub":       { "font": "sans", "size": 28,  "weight": 400, "tracking": 0,      "lineHeight": 1.3 },
+      "subSmall":  { "font": "sans", "size": 26,  "weight": 400, "tracking": 0,      "lineHeight": 1.3 },
+      "eyebrow":   { "font": "mono", "size": 26,  "weight": 400, "tracking": 0.18 },
+      "zoneLabel": { "font": "mono", "size": 28,  "weight": 400, "tracking": 0.18 },
+      "zoneTitle": { "font": "sans", "size": 40,  "weight": 700, "tracking": -0.03 },
+      "reason":    { "font": "mono", "size": 30,  "weight": 400, "tracking": 0 },
+      "chip":      { "font": "mono", "size": 22,  "weight": 700, "tracking": 0.09 },
+      "stub":      { "font": "mono", "size": 26,  "weight": 400, "tracking": 0.115 },
+      "footer":    { "font": "mono", "size": 22,  "weight": 400, "tracking": 0.145 }
+    },
+    "radius": { "card": 28, "zone": 48, "window": 24, "bar": 24, "split": 12 },
+    "stroke": { "hairline": 2, "node": 3, "edge": 4 }
+  },
+
+  "frame": {
+    "background": {
+      "fill": "{color.bg}",
+      "layers": [
+        { "type": "dots", "spacing": 56, "radius": 1.2, "color": "{color.white}", "alpha": "{alpha.dots}" },
+        { "type": "glow", "color": "{color.accent}",   "cx": 1500, "cy": 260,  "r": 760, "alpha": 0.09 },
+        { "type": "glow", "color": "{color.glowBlue}", "cx": 260,  "cy": 1040, "r": 740, "alpha": 0.22 }
+      ]
+    },
+    "screen": {
+      "eyebrow":  { "x": 120,  "y": 118,  "type": "eyebrow",  "color": "{color.muted}", "numberColor": "{color.accent}", "format": "{n:02} — {text}" },
+      "headline": { "x": 112,  "y": 262,  "type": "headline", "color": "{color.ink}" },
+      "footer":   { "x": 1800, "y": 1022, "type": "footer",   "color": "{color.muted}", "anchor": "end", "format": "{course}  ·  {lesson}" }
+    },
+    "shots": {
+      "eyebrow": { "x": 120,  "y": 96,  "type": "eyebrow", "color": "{color.muted}", "numberColor": "{color.accent}", "format": "SHOT {n} / {N} — {text}" },
+      "caption": { "x": 120,  "y": 164, "type": "caption", "color": "{color.ink}" }
+    },
+    "progress": { "y": 1074, "height": 6, "track": "{color.white}", "trackAlpha": 0.07, "fill": "{color.accent}" }
+  },
+
+  "tones": {
+    "go":      { "color": "{color.accent}",      "edgeAlpha": 0.85 },
+    "reject":  { "color": "{color.bad}",         "edgeAlpha": 0.85 },
+    "neutral": { "color": "{color.neutralLine}", "edgeAlpha": 1 },
+    "keep":    { "color": "{color.accent}" },
+    "eval":    { "color": "{color.accent}" }
+  },
+
+  "components": {
+    "card": {
+      "w": 400, "h": 150, "padding": 24, "radius": "{radius.card}",
+      "fill": "{color.white}", "fillAlpha": "{alpha.nodeFill}",
+      "stroke": "{color.white}", "strokeAlpha": "{alpha.nodeStroke}", "strokeWidth": "{stroke.node}",
+      "label": "node", "labelColor": "{color.ink}", "sub": "sub", "subColor": "{color.soft}",
+      "toneVariants": {
+        "eval": { "fill": "{color.accent}", "fillAlpha": 0.10, "stroke": "{color.accent}", "strokeAlpha": "{alpha.toneStroke}" }
+      }
+    },
+    "question": {
+      "extends": "card", "minW": 680, "h": 130, "maxW": 760,
+      "label": "question", "sub": "subSmall"
+    },
+    "terminal": {
+      "extends": "card", "w": 380, "h": 130,
+      "label": "number", "sub": "sub",
+      "variants": {
+        "start": {},
+        "keep": { "fill": "{color.accent}", "fillAlpha": "{alpha.keepFill}", "stroke": "{color.accent}", "strokeAlpha": "{alpha.keepStroke}", "labelColor": "{color.accent}" }
+      }
+    },
+    "reject": {
+      "shape": "pill", "h": 84, "minW": 360, "padX": 48,
+      "fill": "{color.bad}", "fillAlpha": "{alpha.toneFill}",
+      "stroke": "{color.bad}", "strokeAlpha": "{alpha.toneStroke}", "strokeWidth": "{stroke.node}",
+      "label": "reason", "labelColor": "{color.bad}"
+    },
+    "chip": {
+      "w": 76, "h": 40, "radius": 20,
+      "fill": "{color.bg}", "strokeAlpha": 0.8, "strokeWidth": "{stroke.hairline}",
+      "label": "chip"
+    },
+    "zone": {
+      "radius": "{radius.zone}",
+      "fill": "{color.white}", "fillAlpha": "{alpha.zoneFill}",
+      "stroke": "{color.white}", "strokeAlpha": "{alpha.zoneStroke}", "strokeWidth": "{stroke.node}",
+      "label": "zoneLabel", "labelColor": "{color.muted}", "numberColor": "{color.accent}",
+      "title": "zoneTitle", "titleColor": "{color.ink}",
+      "padLeft": 60, "headerTop": 56
+    },
+    "edge": {
+      "width": "{stroke.edge}", "cap": "round", "join": "round",
+      "arrow": { "type": "triangle", "size": 4 },
+      "feedbackDash": [14, 16]
+    },
+    "stub": { "type": "stub", "color": "{color.muted}", "maxChars": 16, "format": { "out": "TO {target} →", "in": "← FROM {source}" } },
+    "minimap": {
+      "x": 1500, "y": 44, "w": 300, "pad": 12, "radius": 14,
+      "fill": "#0F1117", "fillAlpha": 0.9, "stroke": "{color.white}", "strokeAlpha": 0.14,
+      "viewportFill": "{color.accent}", "viewportFillAlpha": 0.14, "viewportStroke": "{color.accent}"
+    },
+    "cameraFrame": { "color": "{color.camera}", "width": 8, "dash": [40, 24], "badgeRadius": 44 }
+  },
+
+  "mapping": {
+    "shapes": {
+      "rect": "card", "round": "card", "subroutine": "card", "hexagon": "card",
+      "parallelogram": "card", "trapezoid": "card", "asymmetric": "card",
+      "rhombus": "question",
+      "stadium": "terminal", "cylinder": "terminal", "circle": "terminal", "doublecircle": "terminal"
+    },
+    "roles": {
+      "start":    { "component": "terminal", "variant": "start" },
+      "end":      { "component": "terminal", "variant": "keep" },
+      "question": { "component": "question" },
+      "reject":   { "component": "reject" },
+      "step":     { "component": "card" }
+    },
+    "classMap": { "reject": "reject", "keep": "keep", "eval": "eval" },
+    "keepShapes": ["rhombus", "cylinder", "circle", "doublecircle", "hexagon", "parallelogram", "trapezoid", "asymmetric", "subroutine"],
+    "classification": {
+      "start": "indegree0",
+      "question": "shape:rhombus",
+      "end": "leaf+terminalShape",
+      "reject": "leaf+fromQuestion+notTerminalShape",
+      "spine": "longestPathStartToEnd",
+      "edgeTone": { "onSpine": "go", "toReject": "reject", "other": "neutral" },
+      "backEdge": { "style": "dashed", "tone": "neutral" }
+    },
+    "edgeLabels": {
+      "asChip": ["yes", "no", "y", "n", "true", "false"],
+      "chipCase": "upper",
+      "otherAs": "text"
+    }
+  },
+
+  "text": {
+    "metrics": {
+      "sans": { "regularEm": 0.54, "boldEm": 0.57 },
+      "mono": { "em": 0.6 }
+    },
+    "wrap": { "maxLines": 3, "breakOn": ["<br/>", "\\n"] },
+    "fit": { "order": ["wrap", "shrink", "warn"], "minShrink": 0.85 },
+    "split": { "maxHeadlineChars": 28, "parentheticalToSub": true }
+  },
+
+  "layout": {
+    "engine": "layered",
+    "defaultDirection": "TB",
+    "spacing": { "layer": 80, "node": 60, "exitGap": 140, "connectorDrop": 45, "zoneGap": 220, "terminalGap": 160 },
+    "zonePadding": { "top": 165, "right": 100, "bottom": 90, "left": 60 },
+    "zoneMinWidthFromTitle": true,
+    "routing": { "style": "orthogonal", "chipOnLongestSegment": true, "arrowGap": 4, "feedbackLane": "outer" },
+    "mermaid": { "curve": "linear", "wrappingWidth": 520, "padding": 28 },
+    "worldMargin": 100,
+    "shotsAxis": "horizontal"
+  },
+
+  "presentation": {
+    "auto": { "screenMaxNodes": 8, "screenMaxLabelChars": 28, "minOnScreenFontPx": 28 },
+    "funnel": {
+      "detect": { "minStages": 4, "maxStages": 8, "numericShare": 0.8, "removalLabel": "^[−–-]\\s*(\\d+)\\s*(.*)$" },
+      "bar": { "w": 150, "maxH": 300, "axisY": 500, "radius": "{radius.bar}", "countType": { "font": "sans", "size": 56, "weight": 800, "tracking": -0.036 }, "labelType": { "font": "mono", "size": 20, "weight": 400, "tracking": 0.15 } },
+      "removal": { "numberType": { "font": "sans", "size": 44, "weight": 700, "tracking": -0.023 }, "reasonType": { "font": "sans", "size": 26, "weight": 400, "tracking": 0 }, "noteType": { "font": "mono", "size": 20, "weight": 400, "tracking": 0 }, "numberY": 730, "reasonY": 772, "noteY": 808, "leaderToY": 676, "zeroColor": "{color.muted}" },
+      "split": { "x": 1080, "y": 884, "w": 720, "h": 44, "gap": 6, "radius": "{radius.split}", "label": "THE {kept} KEPT CALLS ARE USED AS" },
+      "headlineFormat": "From {first} {noun} to {last}."
+    }
+  },
+
+  "shots": {
+    "dim": "{alpha.dim}",
+    "zoom": { "focusMax": 1.0, "focusMin": 0.8 },
+    "fit": { "paddingX": 80, "topReserve": 300, "bottomReserve": 0 },
+    "focusTopReserve": 230,
+    "overview": { "hideNodeText": true, "keepTerminalText": true, "onScreenPx": { "zoneLabel": 22, "zoneTitle": 24, "terminal": 34 }, "headerTop": 24 },
+    "recap": { "showStepNumbers": true, "showCounts": true, "onScreenPx": { "step": 30, "count": 22, "terminal": 34 } },
+    "plan": ["overview", "focusPerTopLevelGroup", "recap"],
+    "minimap": true,
+    "stubs": true,
+    "progress": true
+  },
+
+  "profiles": {
+    "16x9": { "width": 1920, "height": 1080, "margin": 120 },
+    "9x16": { "width": 1080, "height": 1920, "margin": 72, "safeZone": { "top": 250, "bottom": 380, "right": 120 } },
+    "1x1":  { "width": 1080, "height": 1080, "margin": 72 }
+  },
+
+  "output": {
+    "files": { "master": "{name} - Master.svg", "shot": "{name} - Shot {n} - {title}.svg", "screen": "{name}.svg", "plan": "{name}.plan.json" },
+    "ids": "stable",
+    "numberPrecision": 1,
+    "accessibility": { "title": true, "desc": true }
+  }
+}

@@ -89,6 +89,23 @@ export function pathD(points: readonly Point[]): string {
   return d + `L${r(last[0])} ${r(last[1])}`;
 }
 
+/**
+ * An SVG path that passes through every point with a smooth curve (Catmull-Rom turned into cubic Beziers); two points are a straight line.
+ * Unlike `pathD`, which rounds off a pen stroke by curving between midpoints, the curve here touches each point, so a curved connector
+ * can be placed exactly.
+ */
+export function curveD(points: readonly Point[]): string {
+  if (points.length < 3) return pathD(points);
+  let d = `M${r(points[0][0])} ${r(points[0][1])}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.min(points.length - 1, i + 2)];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += `C${r(c1x)} ${r(c1y)} ${r(c2x)} ${r(c2y)} ${r(p2[0])} ${r(p2[1])}`;
+  }
+  return d;
+}
+
 // ---- storage ----
 
 const StrokeSchema = z.object({

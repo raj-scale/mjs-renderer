@@ -1,0 +1,68 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "ai21-labs-wordmark.png":
+    description: "The AI21 labs wordmark"
+    tags: ["ai21", "company", "jurassic", "labs"]
+  "anthropic-wordmark.png":
+    description: "The ANTHROPIC wordmark"
+    tags: ["anthropic", "claude", "company"]
+  "arxiv-wordmark.png":
+    description: "The arXiv logo"
+    tags: ["arxiv", "company", "papers", "preprint", "research"]
+  "cohere-mark.png":
+    description: "The Cohere green, orange and lilac shapes"
+    tags: ["cohere", "company"]
+  "cohere-wordmark.png":
+    description: "The cohere wordmark"
+    tags: ["cohere", "company"]
+  "emblem-black-circle.png":
+    description: "A black circular emblem over a light blue bar"
+    tags: ["company", "emblem", "logo"]
+  "facebook-f.png":
+    description: "The white f on a blue disc"
+    tags: ["company", "facebook", "meta"]
+  "gemini-card.jpeg":
+    description: "The Gemini logo with its star"
+    tags: ["company", "gemini", "google"]
+  "gemini-wordmark-blue.png":
+    description: "The Gemini wordmark in blue"
+    tags: ["company", "gemini", "google"]
+  "gemini-wordmark-purple.png":
+    description: "The Gemini wordmark in purple gradient"
+    tags: ["company", "gemini", "google"]
+  "google-g.png":
+    description: "The multicoloured Google G"
+    tags: ["company", "google"]
+  "hugging-face-emoji.png":
+    description: "The Hugging Face smiling face with open hands"
+    tags: ["company", "face", "hub", "hugging", "model"]
+  "hugging-face-logo.png":
+    description: "The Hugging Face smiling logo"
+    tags: ["company", "face", "hub", "hugging", "model"]
+  "hugging-face-reading.png":
+    description: "The Hugging Face mascot reading with a speech bubble"
+    tags: ["company", "face", "hugging", "learning", "reading"]
+  "langgraph-wordmark.png":
+    description: "The LangGraph logo with its mark"
+    tags: ["company", "framework", "graph", "langgraph"]
+  "meta-infinity-outline.png":
+    description: "The Meta infinity mark in outline blue"
+    tags: ["company", "facebook", "meta"]
+  "meta-logo-blue.png":
+    description: "The blue Meta infinity logo"
+    tags: ["company", "facebook", "meta"]
+  "mistral-logo.png":
+    description: "The Mistral pixel M in red, orange and yellow"
+    tags: ["company", "mistral"]
+  "open-source-initiative.png":
+    description: "The Open Source Initiative keyhole logo"
+    tags: ["company", "license", "open", "osi", "source"]
+  "openai-knot.png":
+    description: "The black OpenAI knot mark"
+    tags: ["chatgpt", "company", "gpt", "openai"]
+  "openai-wordmark.png":
+    description: "The OpenAI wordmark with its knot"
+    tags: ["chatgpt", "company", "openai"]
+  "tii-logo.png":
+    description: "The TII logo on purple"
+    tags: ["company", "falcon", "innovation", "institute", "technology", "tii"]

@@ -1,0 +1,1189 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Data",
+      "notes": "Say what the records are.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "title",
+      "name": "Records",
+      "notes": "Name what to look at.",
+      "elements": [],
+      "props": [
+        "title"
+      ]
+    },
+    {
+      "id": "table",
+      "name": "The table",
+      "notes": "Walk through the columns.",
+      "elements": [],
+      "props": [
+        "table-panel",
+        "table-head",
+        "table-head-square",
+        "head-1",
+        "head-2",
+        "head-3",
+        "head-4",
+        "head-5",
+        "sep-1",
+        "sep-2",
+        "sep-3",
+        "sep-4"
+      ]
+    },
+    {
+      "id": "row1",
+      "name": "Row 1",
+      "notes": "Read record 1.",
+      "elements": [],
+      "props": [
+        "id-1",
+        "channel-1",
+        "message-1",
+        "pill-1",
+        "pill-text-1",
+        "score-1",
+        "bar-track-1",
+        "bar-fill-1"
+      ]
+    },
+    {
+      "id": "row2",
+      "name": "Row 2",
+      "notes": "Read record 2.",
+      "elements": [],
+      "props": [
+        "id-2",
+        "channel-2",
+        "message-2",
+        "pill-2",
+        "pill-text-2",
+        "score-2",
+        "bar-track-2",
+        "bar-fill-2"
+      ]
+    },
+    {
+      "id": "row3",
+      "name": "Row 3",
+      "notes": "Read record 3.",
+      "elements": [],
+      "props": [
+        "id-3",
+        "channel-3",
+        "message-3",
+        "pill-3",
+        "pill-text-3",
+        "score-3",
+        "bar-track-3",
+        "bar-fill-3"
+      ]
+    },
+    {
+      "id": "row4",
+      "name": "Row 4",
+      "notes": "Read record 4.",
+      "elements": [],
+      "props": [
+        "id-4",
+        "channel-4",
+        "message-4",
+        "pill-4",
+        "pill-text-4",
+        "score-4",
+        "bar-track-4",
+        "bar-fill-4"
+      ]
+    },
+    {
+      "id": "row5",
+      "name": "Row 5",
+      "notes": "Read record 5.",
+      "elements": [],
+      "props": [
+        "id-5",
+        "channel-5",
+        "message-5",
+        "pill-5",
+        "pill-text-5",
+        "score-5",
+        "bar-track-5",
+        "bar-fill-5"
+      ]
+    },
+    {
+      "id": "gmxs9ede36",
+      "name": "Row 6",
+      "notes": "Read record 6.",
+      "elements": [],
+      "props": [
+        "sep-4-c1",
+        "id-5-c1",
+        "channel-5-c1",
+        "message-5-c1",
+        "pill-5-c1",
+        "pill-text-5-c1",
+        "score-5-c1",
+        "bar-track-5-c1",
+        "bar-fill-5-c1"
+      ]
+    },
+    {
+      "id": "notice1",
+      "name": "Notice 1: the row",
+      "notes": "Point out the outlined row.",
+      "elements": [],
+      "props": [
+        "hl-row",
+        "mark-1",
+        "mark-1-num",
+        "notes-card",
+        "notes-label",
+        "note-1-dot",
+        "note-1-num",
+        "note-1-text"
+      ]
+    },
+    {
+      "id": "notice2",
+      "name": "Notice 2: the cell",
+      "notes": "Point out the outlined cell.",
+      "elements": [],
+      "props": [
+        "hl-cell",
+        "mark-2",
+        "mark-2-num",
+        "note-2-dot",
+        "note-2-num",
+        "note-2-text",
+        "note-2-sub"
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "19",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "—  DATA",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Look at the records.",
+      "x": 112,
+      "y": 183,
+      "fontSize": 120,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1600
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "COURSE NAME  ·  LESSON 03",
+      "x": 900,
+      "y": 1011,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1100,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "table-panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 320,
+      "w": 1681,
+      "h": 464,
+      "fill": "#121419",
+      "alt": "",
+      "stroke": "#25272E",
+      "strokeWidth": 2,
+      "radius": 28
+    },
+    {
+      "id": "table-head",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 320,
+      "w": 1681,
+      "h": 64,
+      "fill": "#1C1E24",
+      "alt": "",
+      "radius": 28
+    },
+    {
+      "id": "table-head-square",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 352,
+      "w": 1681,
+      "h": 32,
+      "fill": "#1C1E24",
+      "alt": ""
+    },
+    {
+      "id": "head-1",
+      "kind": "text",
+      "text": "ID",
+      "x": 144,
+      "y": 343,
+      "fontSize": 18,
+      "color": "#8A90A0",
+      "w": 300
+    },
+    {
+      "id": "head-2",
+      "kind": "text",
+      "text": "CHANNEL",
+      "x": 266,
+      "y": 343,
+      "fontSize": 18,
+      "color": "#8A90A0",
+      "w": 300
+    },
+    {
+      "id": "head-3",
+      "kind": "text",
+      "text": "MESSAGE",
+      "x": 485,
+      "y": 343,
+      "fontSize": 18,
+      "color": "#8A90A0",
+      "w": 300
+    },
+    {
+      "id": "head-4",
+      "kind": "text",
+      "text": "LABEL",
+      "x": 1226,
+      "y": 343,
+      "fontSize": 18,
+      "color": "#8A90A0",
+      "w": 300
+    },
+    {
+      "id": "head-5",
+      "kind": "text",
+      "text": "SCORE",
+      "x": 1515,
+      "y": 343,
+      "fontSize": 18,
+      "color": "#8A90A0",
+      "w": 300
+    },
+    {
+      "id": "sep-1",
+      "kind": "drawing",
+      "x": 119,
+      "y": 455,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1F2127",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "sep-2",
+      "kind": "drawing",
+      "x": 119,
+      "y": 519,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1F2127",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "sep-3",
+      "kind": "drawing",
+      "x": 119,
+      "y": 583,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1F2127",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "sep-4",
+      "kind": "drawing",
+      "x": 119,
+      "y": 647,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1F2127",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "hl-row",
+      "kind": "shape",
+      "form": "rect",
+      "x": 125,
+      "y": 587.2,
+      "w": 1668,
+      "h": 57.6,
+      "fill": "#1B2312",
+      "alt": "",
+      "stroke": "#B6FF3B",
+      "strokeWidth": 3,
+      "radius": 24
+    },
+    {
+      "id": "hl-cell",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1479,
+      "y": 466.4,
+      "w": 244,
+      "h": 43.2,
+      "fill": "#121419",
+      "alt": "",
+      "stroke": "#B6FF3B",
+      "strokeWidth": 3,
+      "radius": 14
+    },
+    {
+      "id": "id-1",
+      "kind": "text",
+      "text": "#1042",
+      "x": 144,
+      "y": 407,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 120
+    },
+    {
+      "id": "channel-1",
+      "kind": "text",
+      "text": "Email",
+      "x": 266,
+      "y": 406,
+      "fontSize": 28,
+      "color": "#A5AAB8",
+      "w": 200
+    },
+    {
+      "id": "message-1",
+      "kind": "text",
+      "text": "Package arrived damaged, no reply",
+      "x": 485,
+      "y": 406,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 720
+    },
+    {
+      "id": "pill-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1225,
+      "y": 403,
+      "w": 151,
+      "h": 40,
+      "fill": "#2A1215",
+      "alt": "",
+      "stroke": "#E5484D",
+      "strokeWidth": 2,
+      "radius": 20
+    },
+    {
+      "id": "pill-text-1",
+      "kind": "text",
+      "text": "NEGATIVE",
+      "x": 1225,
+      "y": 411,
+      "fontSize": 18,
+      "color": "#FF6B6B",
+      "bold": true,
+      "w": 151,
+      "align": "center"
+    },
+    {
+      "id": "score-1",
+      "kind": "text",
+      "text": "0.12",
+      "x": 1515,
+      "y": 405,
+      "fontSize": 30,
+      "color": "#FFFFFF",
+      "w": 80
+    },
+    {
+      "id": "bar-track-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 420,
+      "w": 119,
+      "h": 6,
+      "fill": "#2A2C33",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "bar-fill-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 420,
+      "w": 14,
+      "h": 6,
+      "fill": "#FF5C5C",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "id-2",
+      "kind": "text",
+      "text": "#1043",
+      "x": 144,
+      "y": 471,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 120
+    },
+    {
+      "id": "channel-2",
+      "kind": "text",
+      "text": "Chat",
+      "x": 266,
+      "y": 470,
+      "fontSize": 28,
+      "color": "#A5AAB8",
+      "w": 200
+    },
+    {
+      "id": "message-2",
+      "kind": "text",
+      "text": "Quick sizing question, thanks!",
+      "x": 485,
+      "y": 470,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 720
+    },
+    {
+      "id": "pill-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1225,
+      "y": 467,
+      "w": 151,
+      "h": 40,
+      "fill": "#1B2312",
+      "alt": "",
+      "stroke": "#7FA52A",
+      "strokeWidth": 2,
+      "radius": 20
+    },
+    {
+      "id": "pill-text-2",
+      "kind": "text",
+      "text": "POSITIVE",
+      "x": 1225,
+      "y": 475,
+      "fontSize": 18,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 151,
+      "align": "center"
+    },
+    {
+      "id": "score-2",
+      "kind": "text",
+      "text": "0.91",
+      "x": 1515,
+      "y": 469,
+      "fontSize": 30,
+      "color": "#FFFFFF",
+      "w": 80
+    },
+    {
+      "id": "bar-track-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 484,
+      "w": 119,
+      "h": 6,
+      "fill": "#2A2C33",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "bar-fill-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 484,
+      "w": 108,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "id-3",
+      "kind": "text",
+      "text": "#1044",
+      "x": 144,
+      "y": 535,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 120
+    },
+    {
+      "id": "channel-3",
+      "kind": "text",
+      "text": "Phone",
+      "x": 266,
+      "y": 534,
+      "fontSize": 28,
+      "color": "#A5AAB8",
+      "w": 200
+    },
+    {
+      "id": "message-3",
+      "kind": "text",
+      "text": "Refund not received after two weeks",
+      "x": 485,
+      "y": 534,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 720
+    },
+    {
+      "id": "pill-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1225,
+      "y": 531,
+      "w": 151,
+      "h": 40,
+      "fill": "#2A1215",
+      "alt": "",
+      "stroke": "#E5484D",
+      "strokeWidth": 2,
+      "radius": 20
+    },
+    {
+      "id": "pill-text-3",
+      "kind": "text",
+      "text": "NEGATIVE",
+      "x": 1225,
+      "y": 539,
+      "fontSize": 18,
+      "color": "#FF6B6B",
+      "bold": true,
+      "w": 151,
+      "align": "center"
+    },
+    {
+      "id": "score-3",
+      "kind": "text",
+      "text": "0.08",
+      "x": 1515,
+      "y": 533,
+      "fontSize": 30,
+      "color": "#FFFFFF",
+      "w": 80
+    },
+    {
+      "id": "bar-track-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 548,
+      "w": 119,
+      "h": 6,
+      "fill": "#2A2C33",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "bar-fill-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 548,
+      "w": 10,
+      "h": 6,
+      "fill": "#FF5C5C",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "id-4",
+      "kind": "text",
+      "text": "#1045",
+      "x": 144,
+      "y": 599,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 120
+    },
+    {
+      "id": "channel-4",
+      "kind": "text",
+      "text": "Email",
+      "x": 266,
+      "y": 598,
+      "fontSize": 28,
+      "color": "#A5AAB8",
+      "w": 200
+    },
+    {
+      "id": "message-4",
+      "kind": "text",
+      "text": "It works, I guess.",
+      "x": 485,
+      "y": 598,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 720
+    },
+    {
+      "id": "pill-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1225,
+      "y": 595,
+      "w": 151,
+      "h": 40,
+      "fill": "#23252C",
+      "alt": "",
+      "stroke": "#4A4D5A",
+      "strokeWidth": 2,
+      "radius": 20
+    },
+    {
+      "id": "pill-text-4",
+      "kind": "text",
+      "text": "NEUTRAL",
+      "x": 1225,
+      "y": 603,
+      "fontSize": 18,
+      "color": "#9AA0AE",
+      "bold": true,
+      "w": 151,
+      "align": "center"
+    },
+    {
+      "id": "score-4",
+      "kind": "text",
+      "text": "0.52",
+      "x": 1515,
+      "y": 597,
+      "fontSize": 30,
+      "color": "#FFFFFF",
+      "w": 80
+    },
+    {
+      "id": "bar-track-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 612,
+      "w": 119,
+      "h": 6,
+      "fill": "#2A2C33",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "bar-fill-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 612,
+      "w": 62,
+      "h": 6,
+      "fill": "#9AA0AE",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "id-5",
+      "kind": "text",
+      "text": "#1046",
+      "x": 144,
+      "y": 663,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 120
+    },
+    {
+      "id": "channel-5",
+      "kind": "text",
+      "text": "Chat",
+      "x": 266,
+      "y": 662,
+      "fontSize": 28,
+      "color": "#A5AAB8",
+      "w": 200
+    },
+    {
+      "id": "message-5",
+      "kind": "text",
+      "text": "Love it, but shipping cost surprised me",
+      "x": 485,
+      "y": 662,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 720
+    },
+    {
+      "id": "pill-5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1225,
+      "y": 659,
+      "w": 151,
+      "h": 40,
+      "fill": "#1B2312",
+      "alt": "",
+      "stroke": "#7FA52A",
+      "strokeWidth": 2,
+      "radius": 20
+    },
+    {
+      "id": "pill-text-5",
+      "kind": "text",
+      "text": "POSITIVE",
+      "x": 1225,
+      "y": 667,
+      "fontSize": 18,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 151,
+      "align": "center"
+    },
+    {
+      "id": "score-5",
+      "kind": "text",
+      "text": "0.74",
+      "x": 1515,
+      "y": 661,
+      "fontSize": 30,
+      "color": "#FFFFFF",
+      "w": 80
+    },
+    {
+      "id": "bar-track-5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 676,
+      "w": 119,
+      "h": 6,
+      "fill": "#2A2C33",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "bar-fill-5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 676,
+      "w": 88,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "sep-4-c1",
+      "kind": "drawing",
+      "x": 119,
+      "y": 711,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1F2127",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "id-5-c1",
+      "kind": "text",
+      "text": "#1047",
+      "x": 144,
+      "y": 727,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 120
+    },
+    {
+      "id": "channel-5-c1",
+      "kind": "text",
+      "text": "Phone",
+      "x": 266,
+      "y": 726,
+      "fontSize": 28,
+      "color": "#A5AAB8",
+      "w": 200
+    },
+    {
+      "id": "message-5-c1",
+      "kind": "text",
+      "text": "Arrived late, works well",
+      "x": 485,
+      "y": 726,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 720
+    },
+    {
+      "id": "pill-5-c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1225,
+      "y": 723,
+      "w": 151,
+      "h": 40,
+      "fill": "#1B2312",
+      "alt": "",
+      "stroke": "#7FA52A",
+      "strokeWidth": 2,
+      "radius": 20
+    },
+    {
+      "id": "pill-text-5-c1",
+      "kind": "text",
+      "text": "POSITIVE",
+      "x": 1225,
+      "y": 731,
+      "fontSize": 18,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 151,
+      "align": "center"
+    },
+    {
+      "id": "score-5-c1",
+      "kind": "text",
+      "text": "0.88",
+      "x": 1515,
+      "y": 725,
+      "fontSize": 30,
+      "color": "#FFFFFF",
+      "w": 80
+    },
+    {
+      "id": "bar-track-5-c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 740,
+      "w": 119,
+      "h": 6,
+      "fill": "#2A2C33",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "bar-fill-5-c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1590,
+      "y": 740,
+      "w": 105,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": "",
+      "radius": 3
+    },
+    {
+      "id": "mark-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1745,
+      "y": 595,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "mark-1-num",
+      "kind": "text",
+      "text": "1",
+      "x": 1745,
+      "y": 603,
+      "fontSize": 22,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "mark-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1746,
+      "y": 467,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "mark-2-num",
+      "kind": "text",
+      "text": "2",
+      "x": 1746,
+      "y": 475,
+      "fontSize": 22,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "notes-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 824,
+      "w": 1681,
+      "h": 151,
+      "fill": "#1B2312",
+      "alt": "",
+      "stroke": "#7FA52A",
+      "strokeWidth": 2,
+      "radius": 28
+    },
+    {
+      "id": "notes-label",
+      "kind": "text",
+      "text": "WHAT TO NOTICE",
+      "x": 169,
+      "y": 841,
+      "fontSize": 20,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 500
+    },
+    {
+      "id": "note-1-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 170,
+      "y": 899,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "note-1-num",
+      "kind": "text",
+      "text": "1",
+      "x": 170,
+      "y": 907,
+      "fontSize": 22,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "note-1-text",
+      "kind": "text",
+      "text": "Row #1045 is the hard case: a lukewarm\nmessage with a score near the middle.",
+      "x": 228,
+      "y": 890,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 700
+    },
+    {
+      "id": "note-2-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1010,
+      "y": 899,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "note-2-num",
+      "kind": "text",
+      "text": "2",
+      "x": 1010,
+      "y": 907,
+      "fontSize": 22,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "note-2-text",
+      "kind": "text",
+      "text": "Clear cases sit near 0 or 1, like this one.",
+      "x": 1068,
+      "y": 890,
+      "fontSize": 28,
+      "color": "#FFFFFF",
+      "w": 700
+    },
+    {
+      "id": "note-2-sub",
+      "kind": "text",
+      "text": "The middle is where reviewers disagree.",
+      "x": 1068,
+      "y": 926,
+      "fontSize": 28,
+      "color": "#9AA0AE",
+      "w": 700
+    }
+  ],
+  "template": {
+    "name": "ED-data-table",
+    "added": {
+      "row": 1
+    }
+  }
+}

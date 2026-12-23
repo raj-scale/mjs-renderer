@@ -1,0 +1,340 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Your assignment at Acme Home.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "bn-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 210,
+      "w": 1440,
+      "h": 140,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "bn-eye",
+      "kind": "text",
+      "text": "THE COMPANY",
+      "x": 116,
+      "y": 232,
+      "fontSize": 20,
+      "color": "#818cf8",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "bn-text",
+      "kind": "text",
+      "text": "Acme Home is an online retailer. Customers shop in its web portal, and the product data comes from the open-source Wands data set (Wayfair).",
+      "x": 116,
+      "y": 266,
+      "fontSize": 28,
+      "color": "#e2e8f0",
+      "w": 1370
+    },
+    {
+      "id": "you-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 380,
+      "w": 440,
+      "h": 380,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "you-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 380,
+      "w": 440,
+      "h": 8,
+      "fill": "#818cf8",
+      "stroke": "#818cf8",
+      "strokeWidth": 0.5,
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "you-eye",
+      "kind": "text",
+      "text": "YOU",
+      "x": 116,
+      "y": 424,
+      "fontSize": 20,
+      "color": "#818cf8",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "you-title",
+      "kind": "text",
+      "text": "AI application engineer",
+      "x": 116,
+      "y": 466,
+      "fontSize": 38,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "w": 370
+    },
+    {
+      "id": "you-body",
+      "kind": "text",
+      "text": "You are the engineer on the Acme Home team. In this course you play this role.",
+      "x": 116,
+      "y": 604,
+      "fontSize": 26,
+      "color": "#cbd5e1",
+      "w": 370
+    },
+    {
+      "id": "task-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 580,
+      "y": 380,
+      "w": 440,
+      "h": 380,
+      "fill": "#111832",
+      "stroke": "#ffb547",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "task-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 580,
+      "y": 380,
+      "w": 440,
+      "h": 8,
+      "fill": "#ffb547",
+      "stroke": "#ffb547",
+      "strokeWidth": 0.5,
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "task-eye",
+      "kind": "text",
+      "text": "YOUR TASK",
+      "x": 616,
+      "y": 424,
+      "fontSize": 20,
+      "color": "#ffb547",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "task-title",
+      "kind": "text",
+      "text": "Add a chatbot",
+      "x": 616,
+      "y": 466,
+      "fontSize": 38,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "w": 370
+    },
+    {
+      "id": "task-body",
+      "kind": "text",
+      "text": "Build a chat capability into the existing customer-facing portal.",
+      "x": 616,
+      "y": 604,
+      "fontSize": 26,
+      "color": "#cbd5e1",
+      "w": 370
+    },
+    {
+      "id": "edd-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1080,
+      "y": 380,
+      "w": 440,
+      "h": 380,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "edd-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1080,
+      "y": 380,
+      "w": 440,
+      "h": 8,
+      "fill": "#34d399",
+      "stroke": "#34d399",
+      "strokeWidth": 0.5,
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "edd-eye",
+      "kind": "text",
+      "text": "HOW YOUR TEAM WORKS",
+      "x": 1116,
+      "y": 424,
+      "fontSize": 20,
+      "color": "#34d399",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "edd-title",
+      "kind": "text",
+      "text": "Evaluation Driven Development",
+      "x": 1116,
+      "y": 466,
+      "fontSize": 38,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "w": 370
+    },
+    {
+      "id": "edd-body",
+      "kind": "text",
+      "text": "Decide how quality is measured first, and measure every change before it ships.",
+      "x": 1116,
+      "y": 604,
+      "fontSize": 26,
+      "color": "#cbd5e1",
+      "w": 370
+    },
+    {
+      "id": "caption",
+      "kind": "text",
+      "text": "Acme Home sells home goods online through a customer-facing portal.",
+      "x": 100,
+      "y": 812,
+      "fontSize": 30,
+      "color": "#cbd5e1",
+      "w": 1400,
+      "align": "center"
+    }
+  ],
+  "groups": [
+    {
+      "id": "s1",
+      "name": "The company",
+      "notes": "Acme Home is an online retailer. Customers shop in a web portal, and the product data comes from the open-source Wands data set, published by Wayfair.",
+      "elements": [],
+      "props": [
+        "bn-card",
+        "bn-eye",
+        "bn-text",
+        "caption"
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "You",
+      "notes": "This course puts you in a role. You are the learner, and you are an AI application engineer on the Acme Home team.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "cap",
+          "type": "settext",
+          "target": "caption",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4,
+          "text": "You are the AI application engineer on the team."
+        }
+      ],
+      "props": [
+        "you-card",
+        "you-bar",
+        "you-eye",
+        "you-title",
+        "you-body"
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "Your task",
+      "notes": "Your assignment: build a chatbot capability into the existing, customer-facing portal. It has to fit into what is already there, not replace it.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "cap",
+          "type": "settext",
+          "target": "caption",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4,
+          "text": "Your assignment: build a chatbot into the existing portal."
+        }
+      ],
+      "props": [
+        "task-card",
+        "task-bar",
+        "task-eye",
+        "task-title",
+        "task-body"
+      ]
+    },
+    {
+      "id": "s4",
+      "name": "How your team works",
+      "notes": "Your organization follows Evaluation Driven Development: you decide how quality will be measured first, and you measure every change before it ships. Before you build anything, look at the system you will extend.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "cap",
+          "type": "settext",
+          "target": "caption",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4,
+          "text": "Your team works by Evaluation Driven Development: measure first, then ship."
+        }
+      ],
+      "props": [
+        "edd-card",
+        "edd-bar",
+        "edd-eye",
+        "edd-title",
+        "edd-body"
+      ]
+    }
+  ],
+  "references": []
+}

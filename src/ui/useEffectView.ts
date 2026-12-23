@@ -72,6 +72,8 @@ export function useEffectView(rawMeta: Meta | undefined, step: number, assets: R
     : arrival.only
       ? effectsAt(meta, step).filter((e) => arrival.only!.includes(e.id))
       : fired ? autoEffectsAt(meta, step) : effectsAt(meta, step);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const prev = useMemo(() => (latest.current.meta && step > 0 ? effectState(latest.current.meta, step - 1) : null), [fxKey, step]);
   const view = useMemo<EffectView | undefined>(
     () => {
       if (!meta?.props?.length || !state) return undefined;
@@ -79,11 +81,11 @@ export function useEffectView(rawMeta: Meta | undefined, step: number, assets: R
       const group = step >= 1 ? meta.groups[step - 1] : undefined;
       const startAt = new Map<string, number>();
       if (group) for (const s of scheduleEffects(group, (instant ? 0 : REVEAL_MS) / 1000)) if (s.effect.trigger !== "click") startAt.set(s.effect.id, s.start * 1000);
-      return { props: meta.props, urls, shown: state.shown, arriving, token: arrival.token, revealMs: instant ? 0 : REVEAL_MS, startAt };
+      return { props: meta.props, urls, shown: state.shown, mods: state.mods, prevMods: prev?.mods, travel: state.travel, spotlight: state.spotlight, prevSpotlight: prev?.spotlight ?? null, arriving, token: arrival.token, revealMs: instant ? 0 : REVEAL_MS, startAt };
     },
     // `arriving` follows `arrival.token`, so the token stands for it
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [fxKey, state, urls, arrival.token, instant],
+    [fxKey, state, prev, urls, arrival.token, instant],
   );
   return { view, hidden: state?.hidden ?? EMPTY };
 }

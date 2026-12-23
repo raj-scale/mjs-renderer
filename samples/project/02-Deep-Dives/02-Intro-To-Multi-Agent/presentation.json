@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "01-section-opener",
+    "02-key-statement",
+    "03-summary-checklist",
+    "04-objective-lab",
+    "05-advantages-challenges",
+    "06-hub-and-spokes",
+    "07-sequential-flow",
+    "08-fan-out-parallel"
+  ]
+}

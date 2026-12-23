@@ -1,0 +1,229 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "transitionOut": {
+    "effect": "fly"
+  },
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "EDD: the ladder of trust",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22,
+      "color": "#7c3aed",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.5
+      }
+    },
+    {
+      "id": "ladder1",
+      "kind": "image",
+      "asset": "ladder.png",
+      "alt": "A ladder with three numbered rungs",
+      "x": -10,
+      "y": -234,
+      "w": 220,
+      "h": 220,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "people3",
+      "kind": "image",
+      "asset": "people.png",
+      "alt": "people",
+      "x": 230,
+      "y": 94,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "scales6",
+      "kind": "image",
+      "asset": "scales.png",
+      "alt": "scales",
+      "x": 421,
+      "y": -153,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "robot9",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "robot",
+      "x": 613,
+      "y": 94,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "rocket12",
+      "kind": "image",
+      "asset": "rocket.png",
+      "alt": "rocket",
+      "x": 804,
+      "y": -173,
+      "w": 170,
+      "h": 170,
+      "reveal": {
+        "style": "pop",
+        "delay": 0,
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "trophy13",
+      "kind": "image",
+      "asset": "trophy.png",
+      "alt": "trophy",
+      "x": 814,
+      "y": 94,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3,
+        "duration": 0.55
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g2",
+      "name": "The big idea",
+      "notes": "Evaluation Driven Development is a ladder. Every grader, human or LLM, is measured before it is trusted, and only then does it grade the next thing. Three rungs: the labels, the judges, the bot. Press M to see the three pages on the flow map, and watch how each page is entered.",
+      "elements": [
+        "n:Idea"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "ladder1"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Rung 1: the labels",
+      "notes": "Everything stands on people's judgment of real examples. Models scale it, people check it.",
+      "elements": [
+        "e:L_Idea_Labels_0",
+        "n:Labels"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "people3"
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "How labels are earned",
+      "notes": "From phone calls to golden v1.",
+      "elements": [],
+      "color": "#ea580c",
+      "page": {
+        "name": "edd-big-picture-3-labels",
+        "effect": "fade",
+        "duration": 1.4,
+        "out": {
+          "effect": "fly"
+        }
+      }
+    },
+    {
+      "id": "g7",
+      "name": "Rung 2: the judges",
+      "notes": "With trusted labels you can test a grader. A judge is a model, so it is measured against people before it scores anything.",
+      "elements": [
+        "e:L_Labels_Judges_0",
+        "n:Judges"
+      ],
+      "color": "#0d9488",
+      "props": [
+        "scales6"
+      ]
+    },
+    {
+      "id": "p8",
+      "name": "How judges are earned",
+      "notes": "Rubric, bar, calibration.",
+      "elements": [],
+      "color": "#0d9488",
+      "page": {
+        "name": "edd-big-picture-3-judges",
+        "effect": "fade",
+        "duration": 1.4,
+        "out": {
+          "effect": "thumbnail"
+        }
+      }
+    },
+    {
+      "id": "g10",
+      "name": "Rung 3: the bot",
+      "notes": "Finally the bot itself is graded, by calibrated code checks and calibrated judges, against a bar agreed in advance.",
+      "elements": [
+        "e:L_Judges_Bot_0",
+        "n:Bot"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "robot9"
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "How the bot is judged",
+      "notes": "Gates and the verdict.",
+      "elements": [],
+      "color": "#2563eb",
+      "page": {
+        "name": "edd-big-picture-3-release",
+        "effect": "fade",
+        "duration": 1.4,
+        "out": {
+          "effect": "fly"
+        }
+      }
+    },
+    {
+      "id": "g14",
+      "name": "The summit",
+      "notes": "Release when every gate passes on chats nobody tuned on, and not before. Then change one thing and climb again.",
+      "elements": [
+        "e:L_Bot_Ship_0",
+        "n:Ship"
+      ],
+      "color": "#16a34a",
+      "props": [
+        "rocket12",
+        "trophy13"
+      ]
+    }
+  ],
+  "references": [],
+  "zoom": 0.25
+}

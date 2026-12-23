@@ -1,0 +1,272 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 200,
+      "w": 72,
+      "h": 8,
+      "fill": "#818cf8",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Section title",
+      "x": 64,
+      "y": 236,
+      "fontSize": 64,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 640
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "A line about what this section covers",
+      "x": 64,
+      "y": 420,
+      "fontSize": 26,
+      "color": "#94a3b8",
+      "w": 600
+    },
+    {
+      "id": "icon-tile",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 72,
+      "w": 96,
+      "h": 96,
+      "fill": "#1e293b",
+      "radius": 28,
+      "alt": ""
+    },
+    {
+      "id": "picture",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Picture",
+      "x": 86,
+      "y": 94,
+      "w": 52,
+      "h": 45
+    },
+    {
+      "id": "panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 760,
+      "y": 88,
+      "w": 456,
+      "h": 544,
+      "fill": "#1e293b",
+      "radius": 32,
+      "alt": ""
+    },
+    {
+      "id": "mark1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 796,
+      "y": 140,
+      "w": 56,
+      "h": 56,
+      "fill": "#4f46e5",
+      "alt": ""
+    },
+    {
+      "id": "num1",
+      "kind": "text",
+      "text": "1",
+      "x": 796,
+      "y": 153,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 56,
+      "align": "center"
+    },
+    {
+      "id": "item1",
+      "kind": "text",
+      "text": "First topic",
+      "x": 876,
+      "y": 152,
+      "fontSize": 30,
+      "color": "#e2e8f0",
+      "w": 310
+    },
+    {
+      "id": "mark2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 796,
+      "y": 256,
+      "w": 56,
+      "h": 56,
+      "fill": "#4f46e5",
+      "alt": ""
+    },
+    {
+      "id": "num2",
+      "kind": "text",
+      "text": "2",
+      "x": 796,
+      "y": 269,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 56,
+      "align": "center"
+    },
+    {
+      "id": "item2",
+      "kind": "text",
+      "text": "Second topic",
+      "x": 876,
+      "y": 268,
+      "fontSize": 30,
+      "color": "#e2e8f0",
+      "w": 310
+    },
+    {
+      "id": "mark3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 796,
+      "y": 372,
+      "w": 56,
+      "h": 56,
+      "fill": "#4f46e5",
+      "alt": ""
+    },
+    {
+      "id": "num3",
+      "kind": "text",
+      "text": "3",
+      "x": 796,
+      "y": 385,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 56,
+      "align": "center"
+    },
+    {
+      "id": "item3",
+      "kind": "text",
+      "text": "Third topic",
+      "x": 876,
+      "y": 384,
+      "fontSize": 30,
+      "color": "#e2e8f0",
+      "w": 310
+    },
+    {
+      "id": "mark4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 796,
+      "y": 488,
+      "w": 56,
+      "h": 56,
+      "fill": "#4f46e5",
+      "alt": ""
+    },
+    {
+      "id": "num4",
+      "kind": "text",
+      "text": "4",
+      "x": 796,
+      "y": 501,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 56,
+      "align": "center"
+    },
+    {
+      "id": "item4",
+      "kind": "text",
+      "text": "Fourth topic",
+      "x": 876,
+      "y": 500,
+      "fontSize": 30,
+      "color": "#e2e8f0",
+      "w": 310
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "intro",
+      "name": "Section",
+      "notes": "Introduce the section.",
+      "elements": [],
+      "props": [
+        "accent",
+        "title",
+        "subtitle",
+        "icon-tile",
+        "picture",
+        "panel"
+      ]
+    },
+    {
+      "id": "item1",
+      "name": "Topic 1",
+      "notes": "Say a word about topic 1.",
+      "elements": [],
+      "props": [
+        "mark1",
+        "num1",
+        "item1"
+      ]
+    },
+    {
+      "id": "item2",
+      "name": "Topic 2",
+      "notes": "Say a word about topic 2.",
+      "elements": [],
+      "props": [
+        "mark2",
+        "num2",
+        "item2"
+      ]
+    },
+    {
+      "id": "item3",
+      "name": "Topic 3",
+      "notes": "Say a word about topic 3.",
+      "elements": [],
+      "props": [
+        "mark3",
+        "num3",
+        "item3"
+      ]
+    },
+    {
+      "id": "item4",
+      "name": "Topic 4",
+      "notes": "Say a word about topic 4.",
+      "elements": [],
+      "props": [
+        "mark4",
+        "num4",
+        "item4"
+      ]
+    }
+  ],
+  "references": []
+}

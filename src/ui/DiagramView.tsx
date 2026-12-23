@@ -1,5 +1,5 @@
 import { applyOffsets, type Offsets } from "../diagram/reposition";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { DiagramIndex } from "../diagram/elements";
 import type { Rendered } from "../diagram/render";
 import type { ElementKey } from "../model/presentation";
@@ -88,6 +88,7 @@ const MIN_ZOOM = 0.25, MAX_ZOOM = 4, ZOOM_STEP = 1.25;
 /** Renders a Mermaid SVG and makes its elements clickable and decorated. */
 export function DiagramView({ rendered, offsets, visible = null, mode = "instant", decoration, onIndex, onClickElement, onClickEmpty, onMarquee, onBadgeClick, onDropOnGroup, overlay, propEdit, sketch }: Props) {
   const host = useRef<HTMLDivElement>(null);
+  const uid = useId().replace(/\W/g, "");
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const [zoom, setZoom] = useState(1);
   const baseWidth = useRef(0); // the SVG's width at zoom 1 (as laid out by the page), measured when leaving 1
@@ -107,6 +108,8 @@ export function DiagramView({ rendered, offsets, visible = null, mode = "instant
     }
     addEdgeHitAreas(idx);
     makeFocusable(idx);
+    // Before the first paint of group colours (paintElement remembers the style it finds), so the editor's own colours win over the style.
+    rendered.styled?.(svg, idx, uid);
     setIndex(idx);
     cb.current.onIndex(idx);
   }, [rendered]); // eslint-disable-line react-hooks/exhaustive-deps -- offsets only change with the file, which reloads the page

@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "01-lesson-opener",
+    "02-metric-gauge",
+    "03-layered-architecture",
+    "04-pipeline-flow"
+  ]
+}

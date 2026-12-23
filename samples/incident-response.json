@@ -3,6 +3,64 @@
   "diagramType": "flowchart",
   "defaultRevealMode": "animated",
   "zoom": 0.8,
+  "positions": {
+    "layout": "written",
+    "offsets": {
+      "n:sev": {
+        "dx": 8.2,
+        "dy": 174.4
+      },
+      "n:ticket": {
+        "dx": -129.2,
+        "dy": -144.3
+      },
+      "n:review": {
+        "dx": -179.9,
+        "dy": -400.6
+      },
+      "n:page": {
+        "dx": 283.2,
+        "dy": -43
+      },
+      "n:triage": {
+        "dx": -0.3,
+        "dy": 72.5
+      },
+      "n:mitigate": {
+        "dx": 100.3,
+        "dy": 110.4
+      },
+      "n:recovered": {
+        "dx": 166.8,
+        "dy": 301.8
+      },
+      "n:escalate": {
+        "dx": -287,
+        "dy": -150
+      },
+      "n:comms": {
+        "dx": -250,
+        "dy": 69.1
+      },
+      "n:done": {
+        "dx": -411.2,
+        "dy": -499.4
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "From alert to postmortem.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#1b2440",
+      "bold": true,
+      "font": "serif"
+    }
+  ],
   "groups": [
     {
       "id": "g1",
@@ -162,50 +220,5 @@
       "label": "Review template",
       "url": "https://example.com/templates/post-incident-review"
     }
-  ],
-  "positions": {
-    "layout": "written",
-    "offsets": {
-      "n:sev": {
-        "dx": 8.2,
-        "dy": 174.4
-      },
-      "n:ticket": {
-        "dx": -129.2,
-        "dy": -144.3
-      },
-      "n:review": {
-        "dx": -179.9,
-        "dy": -400.6
-      },
-      "n:page": {
-        "dx": 283.2,
-        "dy": -43
-      },
-      "n:triage": {
-        "dx": -0.3,
-        "dy": 72.5
-      },
-      "n:mitigate": {
-        "dx": 100.3,
-        "dy": 110.4
-      },
-      "n:recovered": {
-        "dx": 166.8,
-        "dy": 301.8
-      },
-      "n:escalate": {
-        "dx": -287,
-        "dy": -150
-      },
-      "n:comms": {
-        "dx": -250,
-        "dy": 69.1
-      },
-      "n:done": {
-        "dx": -411.2,
-        "dy": -499.4
-      }
-    }
-  }
+  ]
 }

@@ -1,0 +1,13 @@
+# About the shared images. The app reads and writes it.
+description: "Images for this project's slides: icons, logos, model badges and diagram pieces"
+tags: ["project", "icons", "logos"]
+folders:
+  "light-background-icons": "Outline icons with dark strokes and a soft indigo tint, drawn to read well on white and other light slides"
+  "general-icons": "Everyday pictograms: files, folders, gears, people, tools, search, networks and more, in mixed styles"
+  "status-icons": "Approve, reject, warning and feedback marks: check marks, thumbs up and down, prohibited and alert signs"
+  "ai-model-chips": "Microchip-shaped badges for AI models (BERT, GPT, T5, Llama, Claude...), for showing a model as a component"
+  "company-logos": "Logos of AI companies and research sites (OpenAI, Google, Meta, Anthropic, Hugging Face, Cohere...). Trademarks of their owners"
+  "tech-logos": "Logos of software, frameworks, platforms and clouds (Python, PyTorch, TensorFlow, AWS, Azure, Windows...). Trademarks of their owners"
+  "diagram-parts": "Pieces for building diagrams: token bars, quadrant sketches, text blocks, labels, corners and frames"
+  "photos-and-screenshots": "Photographs and screenshots used on slides"
+  "generated-icons": "Pictures drawn by the AI because the library had nothing suitable (SVG). Search here first, and prefer the other folders when one fits"

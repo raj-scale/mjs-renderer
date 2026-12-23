@@ -1,43 +1,35 @@
 {
   "formatVersion": 1,
   "diagramType": "flowchart",
+  "style": "polished-light",
+  "base": [
+    "n:Scam",
+    "n:Fix",
+    "e:L_Scam_Fix_0"
+  ],
   "defaultRevealMode": "animated",
   "groups": [
-    {
-      "id": "g1",
-      "name": "The problem",
-      "notes": "Two big companies lost over a hundred million dollars to an invoice that looked real. First, how it worked.",
-      "elements": [
-        "n:Scam"
-      ],
-      "color": "#2563eb"
-    },
     {
       "id": "p1",
       "name": "How the scam worked",
       "notes": "The first page walks through the scam step by step.",
       "elements": [],
+      "color": "#d97706",
       "page": {
         "name": "revenue-leakage",
         "effect": "fade",
-        "duration": 0.8
+        "duration": 1.4,
+        "out": {
+          "effect": "fly"
+        }
       }
-    },
-    {
-      "id": "g2",
-      "name": "The answer",
-      "notes": "Now the same invoice, meeting AI agents.",
-      "elements": [
-        "n:Fix",
-        "e:L_Scam_Fix_0"
-      ],
-      "color": "#16a34a"
     },
     {
       "id": "p2",
       "name": "How AI agents stop it",
       "notes": "The second page shows the checks that would have caught it.",
       "elements": [],
+      "color": "#059669",
       "page": {
         "name": "revenue-leakage-prevention-with-ai",
         "effect": "fade",

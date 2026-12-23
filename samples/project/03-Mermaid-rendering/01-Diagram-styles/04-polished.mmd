@@ -1,0 +1,35 @@
+%% Fixture B: decision flow, three passes. Reconstructed from Template 11 (see spec Appendix A).
+flowchart TB
+  IN[("200 cleaned calls")]
+  subgraph P1["Pass 1 · One call at a time"]
+    R1{"Caller hung up?"}
+    R2{"Sent to another department?"}
+    R3{"No customer id?"}
+    R4{"More than 12 customer turns?"}
+    D1["abandoned<br/>− 9"]
+    D2["transferred_other_dept<br/>− 10"]
+    D3["no_customer_id<br/>− 3"]
+    D4["too_long<br/>− 2"]
+  end
+  subgraph P2["Pass 2 · Compare the calls left"]
+    R5{"Almost the same words<br/>as a call already kept?<br/>(similarity above 0.95)"}
+    D5["near_duplicate<br/>− 0"]
+  end
+  subgraph P3["Pass 3 · Quota per contact reason"]
+    R6{"One of the 7 picked at random<br/>for its contact reason?"}
+    D6["over_quota<br/>− 104"]
+  end
+  K[("Kept: 72")]
+  IN --> R1
+  R1 -->|YES| D1
+  R1 -->|NO| R2
+  R2 -->|YES| D2
+  R2 -->|NO| R3
+  R3 -->|YES| D3
+  R3 -->|NO| R4
+  R4 -->|YES| D4
+  R4 -->|NO| R5
+  R5 -->|YES| D5
+  R5 -->|NO| R6
+  R6 -->|NO| D6
+  R6 -->|YES| K

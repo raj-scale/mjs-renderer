@@ -1,0 +1,6 @@
+# About the shared images. The app reads and writes it.
+description: "Common icons and pictures shared by all projects"
+tags: ["shared", "icons"]
+folders:
+  "icons": "Small flat icons for architecture and flow diagrams"
+  "diagrams": "Placeholder pictures for diagrams"

@@ -1,0 +1,1019 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Roadmap",
+      "notes": "Say what the map is for.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "title",
+      "name": "You are here",
+      "notes": "Name the process, and say you will always show where they are in it.",
+      "elements": [],
+      "props": [
+        "title"
+      ]
+    },
+    {
+      "id": "done",
+      "name": "Done so far",
+      "notes": "Walk through the finished stages.",
+      "elements": [],
+      "props": [
+        "stage-1",
+        "check-1",
+        "name-1",
+        "desc-1",
+        "stage-2",
+        "check-2",
+        "name-2",
+        "desc-2",
+        "stage-3",
+        "check-3",
+        "name-3",
+        "desc-3",
+        "link-1-2",
+        "link-2-3"
+      ]
+    },
+    {
+      "id": "here",
+      "name": "You are here",
+      "notes": "Point at the current stage.",
+      "elements": [],
+      "props": [
+        "link-3-4",
+        "glow",
+        "stage-4",
+        "stage-4-core",
+        "num-4",
+        "tag-pointer",
+        "tag",
+        "tag-text",
+        "name-4",
+        "desc-4"
+      ]
+    },
+    {
+      "id": "ahead",
+      "name": "Coming up",
+      "notes": "Preview the stages ahead.",
+      "elements": [],
+      "props": [
+        "link-4-5",
+        "link-5-6",
+        "stage-5",
+        "num-5",
+        "name-5",
+        "desc-5",
+        "stage-6",
+        "num-6",
+        "name-6",
+        "desc-6"
+      ]
+    },
+    {
+      "id": "gmxs9ede24",
+      "name": "Stage 7",
+      "notes": "Say what stage 7 is.",
+      "elements": [],
+      "props": [
+        "stage-6-c1",
+        "num-6-c1",
+        "name-6-c1",
+        "desc-6-c1",
+        "link-5-6-c1"
+      ]
+    },
+    {
+      "id": "gmxs9ede25",
+      "name": "Stage 8",
+      "notes": "Say what stage 8 is.",
+      "elements": [],
+      "props": [
+        "stage-6-c2",
+        "num-6-c2",
+        "name-6-c2",
+        "desc-6-c2",
+        "link-5-6-c2"
+      ]
+    },
+    {
+      "id": "detail",
+      "name": "This stage and the next",
+      "notes": "Explain the current stage and name the next one.",
+      "elements": [],
+      "props": [
+        "detail-card",
+        "now-label",
+        "now-title",
+        "now-text",
+        "detail-divider",
+        "next-label",
+        "next-title",
+        "next-text"
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "16",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "—  ROADMAP",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "You are here.",
+      "x": 112,
+      "y": 183,
+      "fontSize": 120,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1600
+    },
+    {
+      "id": "stage-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 226,
+      "y": 446,
+      "w": 68,
+      "h": 68,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "check-1",
+      "kind": "drawing",
+      "x": 247,
+      "y": 470,
+      "w": 27,
+      "h": 20,
+      "vw": 27,
+      "vh": 20,
+      "strokes": [
+        {
+          "color": "#0A0B0F",
+          "width": 6,
+          "points": [
+            [
+              0,
+              10
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              27,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "name-1",
+      "kind": "text",
+      "text": "Plan",
+      "x": 167.15,
+      "y": 560,
+      "fontSize": 40,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-1",
+      "kind": "text",
+      "text": "Scope and goals",
+      "x": 167.15,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "stage-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 426,
+      "y": 446,
+      "w": 68,
+      "h": 68,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "check-2",
+      "kind": "drawing",
+      "x": 447,
+      "y": 470,
+      "w": 27,
+      "h": 20,
+      "vw": 27,
+      "vh": 20,
+      "strokes": [
+        {
+          "color": "#0A0B0F",
+          "width": 6,
+          "points": [
+            [
+              0,
+              10
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              27,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "name-2",
+      "kind": "text",
+      "text": "Collect",
+      "x": 367.14,
+      "y": 560,
+      "fontSize": 40,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-2",
+      "kind": "text",
+      "text": "Gather the inputs",
+      "x": 367.14,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "stage-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 626,
+      "y": 446,
+      "w": 68,
+      "h": 68,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "check-3",
+      "kind": "drawing",
+      "x": 647,
+      "y": 470,
+      "w": 27,
+      "h": 20,
+      "vw": 27,
+      "vh": 20,
+      "strokes": [
+        {
+          "color": "#0A0B0F",
+          "width": 6,
+          "points": [
+            [
+              0,
+              10
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              27,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "name-3",
+      "kind": "text",
+      "text": "Prepare",
+      "x": 567.14,
+      "y": 560,
+      "fontSize": 40,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-3",
+      "kind": "text",
+      "text": "Clean and organize",
+      "x": 567.14,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "glow",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 780,
+      "y": 400,
+      "w": 160,
+      "h": 160,
+      "fill": "#B6FF3B",
+      "alt": "",
+      "opacity": 0.12
+    },
+    {
+      "id": "stage-4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 804,
+      "y": 424,
+      "w": 112,
+      "h": 112,
+      "fill": "#0A0B0F",
+      "alt": "",
+      "stroke": "#B6FF3B",
+      "strokeWidth": 8
+    },
+    {
+      "id": "stage-4-core",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 829,
+      "y": 449,
+      "w": 62,
+      "h": 62,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "num-4",
+      "kind": "text",
+      "text": "4",
+      "x": 829,
+      "y": 453,
+      "fontSize": 46,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 62,
+      "align": "center"
+    },
+    {
+      "id": "name-4",
+      "kind": "text",
+      "text": "Build",
+      "x": 767.15,
+      "y": 558,
+      "fontSize": 46,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-4",
+      "kind": "text",
+      "text": "Make the first version",
+      "x": 767.15,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#9AA0AE",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "stage-5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1025,
+      "y": 445,
+      "w": 70,
+      "h": 70,
+      "fill": "#0A0B0F",
+      "alt": "",
+      "stroke": "#3A3D48",
+      "strokeWidth": 3
+    },
+    {
+      "id": "num-5",
+      "kind": "text",
+      "text": "5",
+      "x": 1025,
+      "y": 458,
+      "fontSize": 34,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 70,
+      "align": "center"
+    },
+    {
+      "id": "name-5",
+      "kind": "text",
+      "text": "Test",
+      "x": 967.14,
+      "y": 560,
+      "fontSize": 40,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-5",
+      "kind": "text",
+      "text": "Check against goals",
+      "x": 967.14,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "stage-6",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1225,
+      "y": 445,
+      "w": 70,
+      "h": 70,
+      "fill": "#0A0B0F",
+      "alt": "",
+      "stroke": "#3A3D48",
+      "strokeWidth": 3
+    },
+    {
+      "id": "num-6",
+      "kind": "text",
+      "text": "6",
+      "x": 1225,
+      "y": 458,
+      "fontSize": 34,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 70,
+      "align": "center"
+    },
+    {
+      "id": "name-6",
+      "kind": "text",
+      "text": "Launch",
+      "x": 1167.14,
+      "y": 560,
+      "fontSize": 40,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-6",
+      "kind": "text",
+      "text": "Release and monitor",
+      "x": 1167.14,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "link-1-2",
+      "kind": "drawing",
+      "x": 294,
+      "y": 480,
+      "w": 132,
+      "h": 1,
+      "vw": 132,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#B6FF3B",
+          "width": 5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              132,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "link-2-3",
+      "kind": "drawing",
+      "x": 494,
+      "y": 480,
+      "w": 132,
+      "h": 1,
+      "vw": 132,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#B6FF3B",
+          "width": 5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              132,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "link-3-4",
+      "kind": "drawing",
+      "x": 694,
+      "y": 480,
+      "w": 110,
+      "h": 1,
+      "vw": 110,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#B6FF3B",
+          "width": 5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              110,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "link-4-5",
+      "kind": "drawing",
+      "x": 905.33,
+      "y": 480,
+      "w": 112.66,
+      "h": 1,
+      "vw": 112.66,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5B5F6B",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              112.66,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "link-5-6",
+      "kind": "drawing",
+      "x": 1102,
+      "y": 480,
+      "w": 116,
+      "h": 1,
+      "vw": 116,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5B5F6B",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              116,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "stage-6-c1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1425,
+      "y": 445,
+      "w": 70,
+      "h": 70,
+      "fill": "#0A0B0F",
+      "alt": "",
+      "stroke": "#3A3D48",
+      "strokeWidth": 3
+    },
+    {
+      "id": "num-6-c1",
+      "kind": "text",
+      "text": "7",
+      "x": 1425,
+      "y": 458,
+      "fontSize": 34,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 70,
+      "align": "center"
+    },
+    {
+      "id": "name-6-c1",
+      "kind": "text",
+      "text": "Measure",
+      "x": 1367.15,
+      "y": 560,
+      "fontSize": 40,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-6-c1",
+      "kind": "text",
+      "text": "Track the results",
+      "x": 1367.15,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "link-5-6-c1",
+      "kind": "drawing",
+      "x": 1302,
+      "y": 480,
+      "w": 116,
+      "h": 1,
+      "vw": 116,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5B5F6B",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              116,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "stage-6-c2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1625,
+      "y": 445,
+      "w": 70,
+      "h": 70,
+      "fill": "#0A0B0F",
+      "alt": "",
+      "stroke": "#3A3D48",
+      "strokeWidth": 3
+    },
+    {
+      "id": "num-6-c2",
+      "kind": "text",
+      "text": "8",
+      "x": 1625,
+      "y": 458,
+      "fontSize": 34,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 70,
+      "align": "center"
+    },
+    {
+      "id": "name-6-c2",
+      "kind": "text",
+      "text": "Improve",
+      "x": 1567.14,
+      "y": 560,
+      "fontSize": 40,
+      "color": "#8A90A0",
+      "bold": true,
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "desc-6-c2",
+      "kind": "text",
+      "text": "Learn and repeat",
+      "x": 1567.14,
+      "y": 616,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 185.72,
+      "align": "center"
+    },
+    {
+      "id": "link-5-6-c2",
+      "kind": "drawing",
+      "x": 1502,
+      "y": 480,
+      "w": 116,
+      "h": 1,
+      "vw": 116,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5B5F6B",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              116,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "tag-pointer",
+      "kind": "shape",
+      "form": "polygon",
+      "x": 848,
+      "y": 372,
+      "w": 24,
+      "h": 14,
+      "fill": "#B6FF3B",
+      "alt": "",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0.5,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "tag",
+      "kind": "shape",
+      "form": "rect",
+      "x": 768,
+      "y": 330,
+      "w": 184,
+      "h": 44,
+      "fill": "#B6FF3B",
+      "alt": "",
+      "radius": 22
+    },
+    {
+      "id": "tag-text",
+      "kind": "text",
+      "text": "YOU ARE HERE",
+      "x": 768,
+      "y": 340,
+      "fontSize": 22,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 184,
+      "align": "center"
+    },
+    {
+      "id": "detail-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 689,
+      "w": 1682,
+      "h": 261,
+      "fill": "#1B2312",
+      "alt": "",
+      "stroke": "#7FA52A",
+      "strokeWidth": 2,
+      "radius": 36
+    },
+    {
+      "id": "now-label",
+      "kind": "text",
+      "text": "NOW  ·  STEP 4 OF 8",
+      "x": 169,
+      "y": 722,
+      "fontSize": 24,
+      "color": "#B6FF3B",
+      "w": 700
+    },
+    {
+      "id": "now-title",
+      "kind": "text",
+      "text": "Build",
+      "x": 169,
+      "y": 762,
+      "fontSize": 64,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 700
+    },
+    {
+      "id": "now-text",
+      "kind": "text",
+      "text": "Turn the prepared material into a working first version. Keep it small so you can test it early.",
+      "x": 169,
+      "y": 842,
+      "fontSize": 30,
+      "color": "#9AA0AE",
+      "w": 780
+    },
+    {
+      "id": "detail-divider",
+      "kind": "drawing",
+      "x": 1341,
+      "y": 722,
+      "w": 1,
+      "h": 198,
+      "vw": 1,
+      "vh": 198,
+      "strokes": [
+        {
+          "color": "#3A3F2C",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              198
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "next-label",
+      "kind": "text",
+      "text": "UP NEXT",
+      "x": 1390,
+      "y": 722,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 360
+    },
+    {
+      "id": "next-title",
+      "kind": "text",
+      "text": "Test",
+      "x": 1390,
+      "y": 768,
+      "fontSize": 52,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 360
+    },
+    {
+      "id": "next-text",
+      "kind": "text",
+      "text": "Check against goals",
+      "x": 1390,
+      "y": 838,
+      "fontSize": 28,
+      "color": "#9AA0AE",
+      "w": 360
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "COURSE NAME  ·  LESSON 03",
+      "x": 900,
+      "y": 1011,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 960,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "template": {
+    "name": "ED-roadmap",
+    "added": {
+      "stage": 2
+    }
+  }
+}

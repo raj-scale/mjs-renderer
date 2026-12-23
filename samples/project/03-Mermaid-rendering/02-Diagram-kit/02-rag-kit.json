@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Answers that come from your documents.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "The question",
+      "notes": "Everything starts with a user's question, in their own words. We embed it, so we can search by meaning rather than by keywords.",
+      "elements": [
+        "g:n-Q",
+        "g:n-E",
+        "g:e-Q-E"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Search",
+      "notes": "The vector store returns the three closest chunks of our documents.",
+      "elements": [
+        "g:n-S",
+        "g:e-E-S"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Build the prompt",
+      "notes": "The prompt combines the retrieved chunks with the original question, which travels alongside.",
+      "elements": [
+        "g:n-P",
+        "g:e-S-P",
+        "g:l-S-P",
+        "g:e-Q-P",
+        "g:l-Q-P"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Generate the answer",
+      "notes": "The language model answers from the chunks it was given, not from memory, and the answer carries its sources.",
+      "elements": [
+        "g:n-L",
+        "g:n-A",
+        "g:e-P-L",
+        "g:e-L-A"
+      ],
+      "color": "#35D39A"
+    }
+  ],
+  "references": []
+}

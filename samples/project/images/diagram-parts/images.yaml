@@ -1,0 +1,116 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "binary-text-block.png":
+    description: "Rows of ones and zeros in a rounded frame"
+    tags: ["binary", "diagram", "digits", "encoding", "tokens"]
+  "bracket-arrow-blue-bold.png":
+    description: "A heavy blue arrow entering a bracket"
+    tags: ["arrow", "diagram", "enter", "input"]
+  "bracket-arrow-blue.png":
+    description: "A blue arrow entering a bracket"
+    tags: ["arrow", "diagram", "enter", "input"]
+  "bracket-arrow-orange-bold.png":
+    description: "A heavy orange arrow entering a bracket"
+    tags: ["arrow", "diagram", "enter", "input"]
+  "bracket-arrow-orange.png":
+    description: "An orange arrow entering a bracket"
+    tags: ["arrow", "diagram", "enter", "input"]
+  "chevrons-blue-cyan.png":
+    description: "Blue and cyan chevrons pointing right"
+    tags: ["chevron", "diagram", "flow", "forward", "next"]
+  "class-question-answering-pipeline.png":
+    description: "A class box for QuestionAnsweringPipeline with its task name"
+    tags: ["answering", "class", "code", "diagram", "huggingface", "pipeline", "question"]
+  "class-text-classification-pipeline.png":
+    description: "A class box for TextClassificationPipeline with its task names"
+    tags: ["class", "classification", "code", "diagram", "huggingface", "pipeline", "text"]
+  "corner-brown-dashes.png":
+    description: "A brown corner with dashed lines"
+    tags: ["corner", "dashes", "diagram", "frame"]
+  "corner-teal-dashes.png":
+    description: "A teal corner with dashed lines"
+    tags: ["corner", "dashes", "diagram", "frame"]
+  "cylinder-orange-cells.png":
+    description: "An orange cylinder with a row of cells"
+    tags: ["cylinder", "diagram", "layer", "store", "tokens"]
+  "folded-corner-orange.png":
+    description: "An orange folded page corner"
+    tags: ["corner", "decoration", "diagram", "fold", "page"]
+  "layout-gear-colored.png":
+    description: "Coloured placeholder boxes with a gear"
+    tags: ["diagram", "gear", "layout", "placeholder"]
+  "layout-gear-grey.png":
+    description: "Grey placeholder boxes with a gear"
+    tags: ["diagram", "gear", "layout", "placeholder"]
+  "legend-list.png":
+    description: "Four coloured dots, each with a black bar"
+    tags: ["diagram", "items", "legend", "list"]
+  "list-bar.png":
+    description: "One red square with a green bar"
+    tags: ["bar", "bullet", "diagram", "item", "list"]
+  "list-bars.png":
+    description: "Four red squares each with a green bar"
+    tags: ["bars", "bullets", "diagram", "items", "list"]
+  "minus-teal.png":
+    description: "A teal minus sign on pale blue"
+    tags: ["diagram", "minus", "remove", "subtract"]
+  "overlapping-windows.png":
+    description: "Two overlapping windows in brown and blue"
+    tags: ["apps", "diagram", "overlap", "ui", "windows"]
+  "pattern-tiles.png":
+    description: "Four tiles of wavy lines, hash, dots and stripes"
+    tags: ["diagram", "hash", "pattern", "texture"]
+  "quadrant-scatter.png":
+    description: "Four quadrants with scattered points"
+    tags: ["classify", "clusters", "diagram", "quadrant", "scatter"]
+  "quadrant-shapes.png":
+    description: "Four quadrants each with a shape"
+    tags: ["categories", "classify", "diagram", "quadrant", "shapes"]
+  "quadrant-squares.png":
+    description: "Four quadrants with coloured squares"
+    tags: ["classify", "diagram", "matrix", "quadrant"]
+  "radar-scatter.png":
+    description: "A target ring with scattered points"
+    tags: ["clusters", "diagram", "radar", "scatter", "target"]
+  "rounded-frame.png":
+    description: "An empty black rounded rectangle"
+    tags: ["box", "container", "diagram", "frame"]
+  "scatter-magnifier.png":
+    description: "A magnifier over scattered points"
+    tags: ["data", "diagram", "outliers", "scatter", "search"]
+  "speech-bubble-teal.png":
+    description: "A teal speech bubble with dashed text"
+    tags: ["bubble", "chat", "diagram", "message"]
+  "text-block-bold.png":
+    description: "Text lines in a heavy rounded frame"
+    tags: ["diagram", "document", "paragraph", "text"]
+  "text-block-double-border.png":
+    description: "Text lines in a double-bordered frame"
+    tags: ["diagram", "document", "paragraph", "text"]
+  "text-block-masked.png":
+    description: "Text lines with parts hidden by a pattern"
+    tags: ["diagram", "masked", "prompt", "redacted", "text"]
+  "text-block.png":
+    description: "Rounded frame filled with lines of text"
+    tags: ["diagram", "document", "paragraph", "text"]
+  "tilde-black.png":
+    description: "A heavy black tilde"
+    tags: ["approximate", "diagram", "similar", "symbol", "tilde"]
+  "tilde-circle.png":
+    description: "A tilde inside a circle"
+    tags: ["approximate", "diagram", "similar", "symbol", "tilde"]
+  "token-bar-blue.png":
+    description: "A bar of six solid blue cells"
+    tags: ["bar", "cells", "diagram", "sequence", "tokens"]
+  "token-bar-brown.png":
+    description: "A bar of six brown cells"
+    tags: ["bar", "cells", "diagram", "sequence", "tokens"]
+  "token-bar-light-blue.png":
+    description: "A bar of six pale blue cells"
+    tags: ["bar", "cells", "diagram", "sequence", "tokens"]
+  "tokenizer-label.png":
+    description: "An orange label reading Tokenizer"
+    tags: ["diagram", "label", "nlp", "tokenizer"]
+  "window-frame-blank.png":
+    description: "An empty browser-style window frame"
+    tags: ["blank", "browser", "diagram", "frame", "window"]

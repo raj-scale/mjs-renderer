@@ -1,0 +1,286 @@
+{
+ "title": "Shortcuts: swap, cover, stagger, path",
+ "layers": [
+  {
+   "id": "before",
+   "kind": "shape",
+   "form": "rect",
+   "x": 20,
+   "y": 40,
+   "w": 420,
+   "h": 170,
+   "fill": "#7a2e2e",
+   "radius": 20
+  },
+  {
+   "id": "before-t",
+   "kind": "text",
+   "text": "Before: 12 manual steps",
+   "x": 50,
+   "y": 100,
+   "fontSize": 34,
+   "color": "#ffffff",
+   "bold": true,
+   "w": 360
+  },
+  {
+   "id": "after",
+   "kind": "shape",
+   "form": "rect",
+   "x": 20,
+   "y": 40,
+   "w": 420,
+   "h": 170,
+   "fill": "#1f8a57",
+   "radius": 20
+  },
+  {
+   "id": "after-t",
+   "kind": "text",
+   "text": "After: 3 steps",
+   "x": 50,
+   "y": 100,
+   "fontSize": 34,
+   "color": "#ffffff",
+   "bold": true,
+   "w": 360
+  },
+  {
+   "id": "ans",
+   "kind": "text",
+   "text": "Answer: 42",
+   "x": 540,
+   "y": 90,
+   "fontSize": 64,
+   "color": "#ffffff",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "panel",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 40,
+   "w": 440,
+   "h": 170,
+   "fill": "#3b4a7a",
+   "radius": 20
+  },
+  {
+   "id": "d1",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 20,
+   "y": 300,
+   "w": 60,
+   "h": 60,
+   "fill": "#7ee0b5"
+  },
+  {
+   "id": "d2",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 100,
+   "y": 300,
+   "w": 60,
+   "h": 60,
+   "fill": "#7ee0b5"
+  },
+  {
+   "id": "d3",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 180,
+   "y": 300,
+   "w": 60,
+   "h": 60,
+   "fill": "#7ee0b5"
+  },
+  {
+   "id": "d4",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 260,
+   "y": 300,
+   "w": 60,
+   "h": 60,
+   "fill": "#7ee0b5"
+  },
+  {
+   "id": "d5",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 340,
+   "y": 300,
+   "w": 60,
+   "h": 60,
+   "fill": "#7ee0b5"
+  },
+  {
+   "id": "d-label",
+   "kind": "text",
+   "text": "stagger: one click, five dots in order",
+   "x": 20,
+   "y": 390,
+   "fontSize": 28,
+   "color": "#cdd6f4"
+  },
+  {
+   "id": "ball",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 520,
+   "y": 520,
+   "w": 48,
+   "h": 48,
+   "fill": "#ffb547"
+  },
+  {
+   "id": "path-label",
+   "kind": "text",
+   "text": "a curved path, not a straight slide",
+   "x": 520,
+   "y": 590,
+   "fontSize": 28,
+   "color": "#cdd6f4"
+  }
+ ],
+ "beats": [
+  {
+   "name": "Before",
+   "narration": "The old way: twelve manual steps.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "before",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "before-t",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Swap",
+   "narration": "Swap crossfades one card into another, in the same place. No positions to line up.",
+   "moves": [
+    {
+     "do": "swap",
+     "layer": "before",
+     "with": "after",
+     "duration": 0.8
+    },
+    {
+     "do": "swap",
+     "layer": "before-t",
+     "with": "after-t",
+     "duration": 0.8
+    }
+   ]
+  },
+  {
+   "name": "A hidden answer",
+   "narration": "The answer is behind a panel. Ask the room first.",
+   "stagger": 0.2,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "ans",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "panel",
+     "how": "pop"
+    }
+   ]
+  },
+  {
+   "name": "Uncover on a click",
+   "narration": "The panel waits for your click, then slides away.",
+   "moves": [
+    {
+     "do": "uncover",
+     "layer": "panel",
+     "dir": "right",
+     "duration": 0.7
+    }
+   ]
+  },
+  {
+   "name": "Stagger",
+   "narration": "Five dots arrive in order from a single click.",
+   "stagger": 0.2,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "d1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "d2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "d3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "d4",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "d5",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "d-label",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "A curved path",
+   "narration": "When the route matters, give the move points to pass through. The ball arcs up and over.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "ball",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "path-label",
+     "how": "fade"
+    },
+    {
+     "do": "move",
+     "layer": "ball",
+     "dx": 700,
+     "dy": 0,
+     "via": [
+      [
+       200,
+       -220
+      ],
+      [
+       450,
+       -260
+      ]
+     ],
+     "duration": 1.8,
+     "after": true,
+     "delay": 0.3
+    }
+   ]
+  }
+ ]
+}

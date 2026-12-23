@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "01-vectors-and-embeddings",
+    "02-meaning-becomes-distance",
+    "03-recall-payoff",
+    "04-tune-retrieval-loop",
+    "05-tune-by-feel-vs-measure",
+    "06-eight-lines-one-score",
+    "07-three-things-to-remember",
+    "08-embed-it-measure-it"
+  ]
+}

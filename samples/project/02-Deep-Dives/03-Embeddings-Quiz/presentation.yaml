@@ -1,0 +1,4 @@
+# Metadata. The app reads and writes it.
+title: "Embeddings quiz"
+description: "Two knowledge-check questions built from the quiz template."
+tags: ["embeddings", "quiz", "templates"]

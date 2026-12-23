@@ -1,0 +1,51 @@
+flowchart TD
+    subgraph Annotate["Annotate: labelled calls"]
+        A1["Human pass"] --> A2["LLM calibration<br/>and test"] --> A3["Golden v1"]
+    end
+    subgraph VoiceToChat["Voice to Chat: chat test cases"]
+        V1["Convert to chat"] --> V2["Gap augmentation"] --> V3["Golden v1.2<br/>30 dev, 81 held-out"]
+    end
+    subgraph Development["Development: read the failures"]
+        D1["Sample runs"] --> D2["Regression runs"]
+    end
+    subgraph Rag["Evals RAG: the search"]
+        R1["Search dataset"] --> R2["Retrieval metrics"] --> R3["Retrieval run"]
+    end
+    subgraph Code["Evals Code: numbers and gates"]
+        C1["Metrics"] --> C2["Release gate"] --> C3["Inference run"] --> C4["Deterministic checks"]
+    end
+    subgraph Judges["Evals Judges: trusted graders"]
+        J1["Rubric design"] --> J2["Judge gate"] --> J3["Judge calibration"] --> J4["Judge scoring"]
+    end
+    subgraph Edd["EDD: evaluate and decide"]
+        E1["Evaluation runs"] --> E2{"Verdict"}
+    end
+    A3 --> V1
+    V3 --> D1
+    D2 --> R1
+    R3 --> C1
+    D1 -.-> C1
+    C4 --> J1
+    J4 --> E1
+    classDef s1 fill:#fdba74,stroke:#c2410c,color:#431407,stroke-width:2px
+    classDef s2 fill:#f9a8d4,stroke:#be185d,color:#500724,stroke-width:2px
+    classDef s3 fill:#fca5a5,stroke:#b91c1c,color:#450a0a,stroke-width:2px
+    classDef s4 fill:#7dd3fc,stroke:#0369a1,color:#082f49,stroke-width:2px
+    classDef s5 fill:#c4b5fd,stroke:#5b21b6,color:#2e1065,stroke-width:2px
+    classDef s6 fill:#5eead4,stroke:#0f766e,color:#042f2e,stroke-width:2px
+    classDef s7 fill:#86efac,stroke:#15803d,color:#052e16,stroke-width:2px
+    class A1,A2,A3 s1
+    class V1,V2,V3 s2
+    class D1,D2 s3
+    class R1,R2,R3 s4
+    class C1,C2,C3,C4 s5
+    class J1,J2,J3,J4 s6
+    class E1,E2 s7
+    style Annotate fill:#fff7ed,stroke:#f97316,stroke-width:4px
+    style VoiceToChat fill:#fdf2f8,stroke:#ec4899,stroke-width:4px
+    style Development fill:#fef2f2,stroke:#ef4444,stroke-width:4px
+    style Rag fill:#f0f9ff,stroke:#0ea5e9,stroke-width:4px
+    style Code fill:#f5f3ff,stroke:#8b5cf6,stroke-width:4px
+    style Judges fill:#f0fdfa,stroke:#14b8a6,stroke-width:4px
+    style Edd fill:#f0fdf4,stroke:#22c55e,stroke-width:4px
+    linkStyle default stroke:#475569,stroke-width:3px

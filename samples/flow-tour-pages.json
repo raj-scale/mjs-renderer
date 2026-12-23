@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "A host flow",
+      "notes": "A flow is an ordinary presentation whose sequence can contain page groups.",
+      "elements": [
+        "n:Host"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "The Flow strip",
+      "notes": "On the control screen the Flow section lists every stage, with its transition, and shows where you are.",
+      "elements": [
+        "e:L_Host_Strip_0",
+        "n:Strip"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Page groups",
+      "notes": "A page group plays a whole other presentation, one nesting level deep, then hands back.",
+      "elements": [
+        "e:L_Strip_PG_0",
+        "n:PG"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Back to the host",
+      "notes": "When the last group of the page is done, the next group of the host takes over.",
+      "elements": [
+        "e:L_PG_Back_0",
+        "n:Back"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "One running count",
+      "notes": "Step N of total counts the host's groups and every page's groups together.",
+      "elements": [
+        "e:L_Back_Pos_0",
+        "n:Pos"
+      ]
+    }
+  ],
+  "references": []
+}

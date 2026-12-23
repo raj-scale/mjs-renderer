@@ -1,0 +1,170 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Lesson outro"
+"type": "title"
+"description": "A midnight-navy 16:9 closing slide: a two-line message in very large type with the second line in amber, and an Up next card with a thumbnail slot, the next lesson's title, its number and length, and a amber arrow button. The progress bar is full."
+"when_to_use":
+  - "The final screen of every lesson, held for the last few seconds"
+  - "An end screen where a platform overlays a next-video suggestion"
+  - "The end of a module, with the next module's name in the card"
+  - "With no next lesson: delete the card and use the message as the final frame"
+"tags": ["v6", "outro", "closing", "up-next", "end-screen", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "hero-outro.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "09"
+    "fontSize": 26
+    "color": "#FFB547"
+    "w": 60
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  LESSON COMPLETE"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 900
+    "font": "mono"
+  "message-1":
+    "kind": "text"
+    "x": 112
+    "y": 238
+    "text": "Measure first."
+    "fontSize": 200
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "message-2":
+    "kind": "text"
+    "x": 112
+    "y": 463
+    "text": "Then build."
+    "fontSize": 200
+    "color": "#FFB547"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "next-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 770
+    "w": 1681
+    "h": 190
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 22
+  "thumb":
+    "kind": "shape"
+    "form": "rect"
+    "x": 149
+    "y": 796
+    "w": 242
+    "h": 136
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 16
+  "play":
+    "kind": "shape"
+    "form": "polygon"
+    "x": 253
+    "y": 844
+    "w": 35
+    "h": 41
+    "fill": "#2A3358"
+    "points": [0, 0, 1, 0.5, 0, 1]
+  "up-next":
+    "kind": "text"
+    "x": 431
+    "y": 820
+    "text": "UP NEXT"
+    "fontSize": 24
+    "color": "#FFB547"
+    "w": 400
+    "font": "mono"
+  "next-title":
+    "kind": "text"
+    "x": 431
+    "y": 869
+    "text": "Building your first eval set"
+    "fontSize": 44
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 900
+  "next-meta":
+    "kind": "text"
+    "x": 1037
+    "y": 850
+    "text": "LESSON 04  ·  06:15"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 600
+    "align": "right"
+    "font": "mono"
+  "next-button":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1675
+    "y": 821
+    "w": 88
+    "h": 88
+    "fill": "#FFB547"
+  "next-arrow":
+    "kind": "line"
+    "points": [1699, 865, 1739, 865]
+    "color": "#0A0F1F"
+    "width": 4
+    "arrow": true
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1003
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 900
+    "align": "right"
+    "font": "mono"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#FFB547"
+groups:
+  "frame":
+    "name": "Lesson complete"
+    "notes": "Say the lesson is done."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "line1":
+    "name": "Message 1"
+    "notes": "Say the first line."
+    "elements": ["message-1"]
+  "line2":
+    "name": "Message 2"
+    "notes": "Say the second line."
+    "elements": ["message-2"]
+  "next":
+    "name": "Up next"
+    "notes": "Point to the next lesson."
+    "elements": ["next-card", "thumb", "play", "up-next", "next-title", "next-meta", "next-button", "next-arrow"]

@@ -32,8 +32,16 @@ export const flowchartExtractor: MermaidExtractor = {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const db = raw as any;
     const info: DbInfo = {
-      edges: db.getEdges().map((e: { id: string; start: string; end: string }) => ({ id: e.id, start: e.start, end: e.end })),
+      edges: db
+        .getEdges()
+        .map((e: { id: string; start: string; end: string; text?: string; stroke?: string }) => ({ id: e.id, start: e.start, end: e.end, text: e.text ?? "", stroke: e.stroke ?? "normal" })),
       subgraphs: db.getSubGraphs().map((s: { id: string; nodes: string[] }) => ({ id: s.id, nodes: s.nodes })),
+      nodes: [...db.getVertices().values()].map((v: { id: string; text?: string; type?: string; classes?: string[] }) => ({
+        id: v.id,
+        text: v.text ?? "",
+        shape: v.type ?? "square",
+        classes: v.classes ?? [],
+      })),
     };
     return info;
   },

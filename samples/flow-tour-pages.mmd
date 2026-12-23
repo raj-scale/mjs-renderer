@@ -1,0 +1,5 @@
+flowchart TD
+    Host([A host flow]) --> Strip[Flow strip on the control screen]
+    Strip --> PG[Page group: a group that plays another presentation]
+    PG --> Back[The host resumes after its last page group]
+    Back --> Pos[Position reads Step N of total across all pages]

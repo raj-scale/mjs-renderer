@@ -68,6 +68,7 @@ test("clicking JSON opens a read-only view of the presentation file, pretty prin
 test("it is colour coded by type: keys, strings, numbers, and true/false each have their own colour", async ({ page }) => {
   await openEditor(page);
   const meta = JSON.parse(fs.readFileSync("samples/request-flow.json", "utf8"));
+  delete meta.props; // a sample's own props may hold booleans too; this test wants the first boolean to be the one it sets
   meta.groups[0].showLabel = false; // a boolean to colour
   meta.groups[0].label = "Entry";
   meta.groups[0].labelOffset = { dx: 12.5, dy: -3 }; // numbers, one negative

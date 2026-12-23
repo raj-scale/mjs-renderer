@@ -14,6 +14,8 @@ export interface LibraryEntry {
   /** Human-readable detail for non-ok statuses. */
   message?: string;
   groupCount: number;
+  /** Keywords from the slide's metadata (Phase 50). */
+  tags?: string[];
   /** Newest lastModified of the entry's files, epoch ms. */
   lastModified: number;
 }

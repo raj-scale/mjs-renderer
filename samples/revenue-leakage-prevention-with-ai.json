@@ -1,6 +1,7 @@
 {
   "formatVersion": 1,
   "diagramType": "flowchart",
+  "style": "polished-light",
   "defaultRevealMode": "animated",
   "props": [
     {
@@ -96,8 +97,8 @@
       "kind": "image",
       "asset": "phone.png",
       "alt": "Call back on a trusted number",
-      "x": 190,
-      "y": 795,
+      "x": 189.34,
+      "y": 811.57,
       "w": 130,
       "h": 100,
       "reveal": {

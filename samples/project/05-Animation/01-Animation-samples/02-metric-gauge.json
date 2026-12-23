@@ -1,0 +1,2147 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "tick-1",
+      "name": "Tick 1: 0.20",
+      "notes": "Ten correct flags: 0.2 of the pile.",
+      "elements": [],
+      "props": [],
+      "effects": [
+        {
+          "id": "tick-1-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "tick-1-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 01 / 05"
+        },
+        {
+          "id": "tick-1-move",
+          "type": "move",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "dx": 336
+        },
+        {
+          "id": "tick-1-readout",
+          "type": "settext",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "0.20"
+        },
+        {
+          "id": "tick-1-readout-colour",
+          "type": "recolor",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "tick-1-zone",
+          "type": "settext",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "POOR"
+        },
+        {
+          "id": "tick-1-zone-colour",
+          "type": "recolor",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "tick-1-marker-colour",
+          "type": "recolor",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "tick-1-dot-1",
+          "type": "recolor",
+          "target": "dot-1",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-2",
+          "type": "recolor",
+          "target": "dot-2",
+          "timing": "with",
+          "delay": 0.65,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-3",
+          "type": "recolor",
+          "target": "dot-3",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-4",
+          "type": "recolor",
+          "target": "dot-4",
+          "timing": "with",
+          "delay": 0.75,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-5",
+          "type": "recolor",
+          "target": "dot-5",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-6",
+          "type": "recolor",
+          "target": "dot-6",
+          "timing": "with",
+          "delay": 0.85,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-7",
+          "type": "recolor",
+          "target": "dot-7",
+          "timing": "with",
+          "delay": 0.9,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-8",
+          "type": "recolor",
+          "target": "dot-8",
+          "timing": "with",
+          "delay": 0.95,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-9",
+          "type": "recolor",
+          "target": "dot-9",
+          "timing": "with",
+          "delay": 1,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-1-dot-10",
+          "type": "recolor",
+          "target": "dot-10",
+          "timing": "with",
+          "delay": 1.05,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        }
+      ]
+    },
+    {
+      "id": "tick-2",
+      "name": "Tick 2: 0.40",
+      "notes": "Ten more: still poor.",
+      "elements": [],
+      "props": [],
+      "effects": [
+        {
+          "id": "tick-2-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "tick-2-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "tick-2-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 02 / 05"
+        },
+        {
+          "id": "tick-2-move",
+          "type": "move",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "dx": 336
+        },
+        {
+          "id": "tick-2-readout",
+          "type": "settext",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "0.40"
+        },
+        {
+          "id": "tick-2-readout-colour",
+          "type": "recolor",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "tick-2-zone",
+          "type": "settext",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "POOR"
+        },
+        {
+          "id": "tick-2-zone-colour",
+          "type": "recolor",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "tick-2-marker-colour",
+          "type": "recolor",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "tick-2-dot-1",
+          "type": "recolor",
+          "target": "dot-11",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-2",
+          "type": "recolor",
+          "target": "dot-12",
+          "timing": "with",
+          "delay": 0.65,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-3",
+          "type": "recolor",
+          "target": "dot-13",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-4",
+          "type": "recolor",
+          "target": "dot-14",
+          "timing": "with",
+          "delay": 0.75,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-5",
+          "type": "recolor",
+          "target": "dot-15",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-6",
+          "type": "recolor",
+          "target": "dot-16",
+          "timing": "with",
+          "delay": 0.85,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-7",
+          "type": "recolor",
+          "target": "dot-17",
+          "timing": "with",
+          "delay": 0.9,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-8",
+          "type": "recolor",
+          "target": "dot-18",
+          "timing": "with",
+          "delay": 0.95,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-9",
+          "type": "recolor",
+          "target": "dot-19",
+          "timing": "with",
+          "delay": 1,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-2-dot-10",
+          "type": "recolor",
+          "target": "dot-20",
+          "timing": "with",
+          "delay": 1.05,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        }
+      ]
+    },
+    {
+      "id": "tick-3",
+      "name": "Tick 3: 0.60",
+      "notes": "Crosses the 0.5 threshold: fair.",
+      "elements": [],
+      "props": [],
+      "effects": [
+        {
+          "id": "tick-3-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "tick-3-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "tick-3-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 03 / 05"
+        },
+        {
+          "id": "tick-3-move",
+          "type": "move",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "dx": 336
+        },
+        {
+          "id": "tick-3-readout",
+          "type": "settext",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "0.60"
+        },
+        {
+          "id": "tick-3-readout-colour",
+          "type": "recolor",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "tick-3-zone",
+          "type": "settext",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "FAIR"
+        },
+        {
+          "id": "tick-3-zone-colour",
+          "type": "recolor",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "tick-3-marker-colour",
+          "type": "recolor",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "tick-3-dot-1",
+          "type": "recolor",
+          "target": "dot-21",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-2",
+          "type": "recolor",
+          "target": "dot-22",
+          "timing": "with",
+          "delay": 0.65,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-3",
+          "type": "recolor",
+          "target": "dot-23",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-4",
+          "type": "recolor",
+          "target": "dot-24",
+          "timing": "with",
+          "delay": 0.75,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-5",
+          "type": "recolor",
+          "target": "dot-25",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-6",
+          "type": "recolor",
+          "target": "dot-26",
+          "timing": "with",
+          "delay": 0.85,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-7",
+          "type": "recolor",
+          "target": "dot-27",
+          "timing": "with",
+          "delay": 0.9,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-8",
+          "type": "recolor",
+          "target": "dot-28",
+          "timing": "with",
+          "delay": 0.95,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-9",
+          "type": "recolor",
+          "target": "dot-29",
+          "timing": "with",
+          "delay": 1,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-3-dot-10",
+          "type": "recolor",
+          "target": "dot-30",
+          "timing": "with",
+          "delay": 1.05,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        }
+      ]
+    },
+    {
+      "id": "tick-4",
+      "name": "Tick 4: 0.80",
+      "notes": "40 of 50 correct: good.",
+      "elements": [],
+      "props": [],
+      "effects": [
+        {
+          "id": "tick-4-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "tick-4-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "tick-4-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 04 / 05"
+        },
+        {
+          "id": "tick-4-move",
+          "type": "move",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "dx": 336
+        },
+        {
+          "id": "tick-4-readout",
+          "type": "settext",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "0.80"
+        },
+        {
+          "id": "tick-4-readout-colour",
+          "type": "recolor",
+          "target": "result",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-zone",
+          "type": "settext",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "GOOD"
+        },
+        {
+          "id": "tick-4-zone-colour",
+          "type": "recolor",
+          "target": "zone",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-marker-colour",
+          "type": "recolor",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-1",
+          "type": "recolor",
+          "target": "dot-31",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-2",
+          "type": "recolor",
+          "target": "dot-32",
+          "timing": "with",
+          "delay": 0.65,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-3",
+          "type": "recolor",
+          "target": "dot-33",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-4",
+          "type": "recolor",
+          "target": "dot-34",
+          "timing": "with",
+          "delay": 0.75,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-5",
+          "type": "recolor",
+          "target": "dot-35",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-6",
+          "type": "recolor",
+          "target": "dot-36",
+          "timing": "with",
+          "delay": 0.85,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-7",
+          "type": "recolor",
+          "target": "dot-37",
+          "timing": "with",
+          "delay": 0.9,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-8",
+          "type": "recolor",
+          "target": "dot-38",
+          "timing": "with",
+          "delay": 0.95,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-9",
+          "type": "recolor",
+          "target": "dot-39",
+          "timing": "with",
+          "delay": 1,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-dot-10",
+          "type": "recolor",
+          "target": "dot-40",
+          "timing": "with",
+          "delay": 1.05,
+          "duration": 0.05,
+          "color": "#3DDC97"
+        },
+        {
+          "id": "tick-4-pulse",
+          "type": "pulse",
+          "target": "marker",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.6,
+          "color": "#3DDC97"
+        }
+      ]
+    },
+    {
+      "id": "leftovers",
+      "name": "Leftovers and the probe",
+      "notes": "The 10 wrong flags are what the ratio was against. End on the question.",
+      "elements": [],
+      "props": [
+        "marker-text",
+        "probe-panel",
+        "probe-icon",
+        "probe-q",
+        "probe-label",
+        "probe-text"
+      ],
+      "effects": [
+        {
+          "id": "leftovers-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-5",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "leftovers-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "leftovers-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 05 / 05"
+        },
+        {
+          "id": "leftovers-wrong-1",
+          "type": "recolor",
+          "target": "dot-41",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-2",
+          "type": "recolor",
+          "target": "dot-42",
+          "timing": "with",
+          "delay": 0.05,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-3",
+          "type": "recolor",
+          "target": "dot-43",
+          "timing": "with",
+          "delay": 0.1,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-4",
+          "type": "recolor",
+          "target": "dot-44",
+          "timing": "with",
+          "delay": 0.15,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-5",
+          "type": "recolor",
+          "target": "dot-45",
+          "timing": "with",
+          "delay": 0.2,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-6",
+          "type": "recolor",
+          "target": "dot-46",
+          "timing": "with",
+          "delay": 0.25,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-7",
+          "type": "recolor",
+          "target": "dot-47",
+          "timing": "with",
+          "delay": 0.3,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-8",
+          "type": "recolor",
+          "target": "dot-48",
+          "timing": "with",
+          "delay": 0.35,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-9",
+          "type": "recolor",
+          "target": "dot-49",
+          "timing": "with",
+          "delay": 0.4,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-wrong-10",
+          "type": "recolor",
+          "target": "dot-50",
+          "timing": "with",
+          "delay": 0.45,
+          "duration": 0.05,
+          "color": "#FF6B81"
+        },
+        {
+          "id": "leftovers-eq",
+          "type": "settext",
+          "target": "arith",
+          "timing": "with",
+          "delay": 0.6,
+          "duration": 0.05,
+          "text": "40 ÷ 50  =  0.80"
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "background-image",
+      "kind": "image",
+      "asset": "bg-1920x1080.jpg",
+      "alt": "",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Precision.",
+      "x": 112,
+      "y": 153,
+      "fontSize": 125,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 1193
+    },
+    {
+      "id": "definition",
+      "kind": "text",
+      "text": "Of everything we flagged, how much was actually right?",
+      "x": 119,
+      "y": 285,
+      "fontSize": 40,
+      "color": "#A9B0C5",
+      "w": 1565
+    },
+    {
+      "id": "formula-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 380,
+      "w": 762,
+      "h": 300,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 3,
+      "radius": 22
+    },
+    {
+      "id": "formula-label",
+      "kind": "text",
+      "text": "THE FORMULA",
+      "x": 160,
+      "y": 411,
+      "fontSize": 22,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 447
+    },
+    {
+      "id": "formula-name",
+      "kind": "text",
+      "text": "Precision =",
+      "x": 160,
+      "y": 534,
+      "fontSize": 54,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 313
+    },
+    {
+      "id": "formula-top",
+      "kind": "text",
+      "text": "correct flags",
+      "x": 458,
+      "y": 510,
+      "fontSize": 48,
+      "color": "#FFB547",
+      "bold": true,
+      "w": 364,
+      "align": "center"
+    },
+    {
+      "id": "formula-bar",
+      "kind": "drawing",
+      "x": 458,
+      "y": 569,
+      "w": 364,
+      "h": 1,
+      "vw": 364,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#8089A6",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              364,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "formula-bottom",
+      "kind": "text",
+      "text": "all flags",
+      "x": 458,
+      "y": 590,
+      "fontSize": 48,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 364,
+      "align": "center"
+    },
+    {
+      "id": "example-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 919,
+      "y": 380,
+      "w": 882,
+      "h": 300,
+      "fill": "#1F2133",
+      "alt": "",
+      "stroke": "#A0763F",
+      "strokeWidth": 4,
+      "radius": 22
+    },
+    {
+      "id": "example-label",
+      "kind": "text",
+      "text": "WORKED EXAMPLE",
+      "x": 959,
+      "y": 411,
+      "fontSize": 22,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 522
+    },
+    {
+      "id": "dot-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 965,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 993,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1021,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1050,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1078,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-6",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1106,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-7",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1134,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-8",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1162,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-9",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1190,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-10",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1218,
+      "y": 479,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-11",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 965,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-12",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 993,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-13",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1021,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-14",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1050,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-15",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1078,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-16",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1106,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-17",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1134,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-18",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1162,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-19",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1190,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-20",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1218,
+      "y": 507,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-21",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 965,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-22",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 993,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-23",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1021,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-24",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1050,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-25",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1078,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-26",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1106,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-27",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1134,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-28",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1162,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-29",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1190,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-30",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1218,
+      "y": 535,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-31",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 965,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-32",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 993,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-33",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1021,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-34",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1050,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-35",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1078,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-36",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1106,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-37",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1134,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-38",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1162,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-39",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1190,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-40",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1218,
+      "y": 563,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-41",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 965,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-42",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 993,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-43",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1021,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-44",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1050,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-45",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1078,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-46",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1106,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-47",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1134,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-48",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1162,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-49",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1190,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "dot-50",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1218,
+      "y": 591,
+      "w": 21,
+      "h": 21,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "legend-dot-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 967,
+      "y": 645,
+      "w": 16,
+      "h": 16,
+      "fill": "#3DDC97",
+      "alt": ""
+    },
+    {
+      "id": "legend-1",
+      "kind": "text",
+      "text": "40 correct",
+      "x": 996,
+      "y": 641,
+      "fontSize": 21,
+      "color": "#F3EEE4",
+      "w": 194
+    },
+    {
+      "id": "legend-dot-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1152,
+      "y": 645,
+      "w": 16,
+      "h": 16,
+      "fill": "#FF6B81",
+      "alt": ""
+    },
+    {
+      "id": "legend-2",
+      "kind": "text",
+      "text": "10 wrong",
+      "x": 1181,
+      "y": 641,
+      "fontSize": 21,
+      "color": "#F3EEE4",
+      "w": 194
+    },
+    {
+      "id": "scale-label",
+      "kind": "text",
+      "text": "WHAT GOOD LOOKS LIKE",
+      "x": 119,
+      "y": 721,
+      "fontSize": 22,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 522
+    },
+    {
+      "id": "tick-1",
+      "kind": "text",
+      "text": "0",
+      "x": 119,
+      "y": 772,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "w": 75
+    },
+    {
+      "id": "tick-2",
+      "kind": "text",
+      "text": "0.5",
+      "x": 941,
+      "y": 772,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "w": 75
+    },
+    {
+      "id": "tick-3",
+      "kind": "text",
+      "text": "0.8",
+      "x": 1446,
+      "y": 772,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "w": 75
+    },
+    {
+      "id": "tick-4",
+      "kind": "text",
+      "text": "1.0",
+      "x": 1726,
+      "y": 772,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "w": 75,
+      "align": "right"
+    },
+    {
+      "id": "band-poor",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 804,
+      "w": 837,
+      "h": 40,
+      "fill": "#FF6B81",
+      "alt": "",
+      "radius": 20
+    },
+    {
+      "id": "band-good",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1467,
+      "y": 804,
+      "w": 333,
+      "h": 40,
+      "fill": "#3DDC97",
+      "alt": "",
+      "radius": 20
+    },
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "22",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 56
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "—  CONCEPT · METRICS · PRECISION",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 1000
+    },
+    {
+      "id": "ladder-0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1396,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-0",
+      "kind": "text",
+      "text": "L0 OVERVIEW",
+      "x": 1396,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1534,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#373135",
+      "alt": "",
+      "stroke": "#AC7E40",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-1",
+      "kind": "text",
+      "text": "L1 PARTS",
+      "x": 1534,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1672,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-2",
+      "kind": "text",
+      "text": "L2 DETAIL",
+      "x": 1672,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "COURSE NAME  ·  LESSON 03",
+      "x": 900,
+      "y": 1034,
+      "fontSize": 22,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "rail-text",
+      "kind": "text",
+      "text": "STEP 00 / 05",
+      "x": 120,
+      "y": 1028,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 220
+    },
+    {
+      "id": "rail-dot-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 360,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-1",
+      "kind": "drawing",
+      "x": 382,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 422,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-2",
+      "kind": "drawing",
+      "x": 444,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 484,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-3",
+      "kind": "drawing",
+      "x": 506,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 546,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-4",
+      "kind": "drawing",
+      "x": 568,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 608,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "arith",
+      "kind": "text",
+      "text": "40 ÷ 50",
+      "x": 1340,
+      "y": 484,
+      "fontSize": 40,
+      "color": "#A9B0C5",
+      "w": 420
+    },
+    {
+      "id": "result",
+      "kind": "text",
+      "text": "0.00",
+      "x": 1340,
+      "y": 533,
+      "fontSize": 131,
+      "color": "#A9B0C5",
+      "bold": true,
+      "w": 300
+    },
+    {
+      "id": "zone",
+      "kind": "text",
+      "text": "START",
+      "x": 1640,
+      "y": 500,
+      "fontSize": 26,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 140,
+      "align": "right"
+    },
+    {
+      "id": "band-fair",
+      "kind": "shape",
+      "form": "rect",
+      "x": 963,
+      "y": 804,
+      "w": 498,
+      "h": 40,
+      "fill": "#FFB547",
+      "alt": ""
+    },
+    {
+      "id": "band-fair-text",
+      "kind": "text",
+      "text": "FAIR",
+      "x": 963,
+      "y": 812,
+      "fontSize": 20,
+      "color": "#0A0F1F",
+      "font": "mono",
+      "w": 498,
+      "align": "center"
+    },
+    {
+      "id": "band-good-text",
+      "kind": "text",
+      "text": "GOOD",
+      "x": 1467,
+      "y": 812,
+      "fontSize": 20,
+      "color": "#0A0F1F",
+      "font": "mono",
+      "w": 333,
+      "align": "center"
+    },
+    {
+      "id": "band-poor-text",
+      "kind": "text",
+      "text": "POOR",
+      "x": 119,
+      "y": 812,
+      "fontSize": 20,
+      "color": "#0A0F1F",
+      "font": "mono",
+      "w": 837,
+      "align": "center"
+    },
+    {
+      "id": "marker",
+      "kind": "shape",
+      "form": "triangle",
+      "x": 108,
+      "y": 853,
+      "w": 24,
+      "h": 19,
+      "fill": "#FFB547",
+      "alt": ""
+    },
+    {
+      "id": "marker-text",
+      "kind": "text",
+      "text": "THIS EXAMPLE  ·  0.80",
+      "x": 1319,
+      "y": 883,
+      "fontSize": 24,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 373
+    },
+    {
+      "id": "guide",
+      "kind": "text",
+      "text": "Higher is better. Below 0.5, more flags are wrong than right.",
+      "x": 119,
+      "y": 923,
+      "fontSize": 30,
+      "color": "#A9B0C5",
+      "w": 820
+    },
+    {
+      "id": "probe-panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1000,
+      "y": 925,
+      "w": 800,
+      "h": 66,
+      "fill": "#222333",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "probe-icon",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1016,
+      "y": 942,
+      "w": 32,
+      "h": 32,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#FFB547",
+      "strokeWidth": 2
+    },
+    {
+      "id": "probe-q",
+      "kind": "text",
+      "text": "?",
+      "x": 1016,
+      "y": 944,
+      "fontSize": 22,
+      "color": "#FFB547",
+      "bold": true,
+      "w": 32,
+      "align": "center"
+    },
+    {
+      "id": "probe-label",
+      "kind": "text",
+      "text": "PROBE",
+      "x": 1064,
+      "y": 934,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 200
+    },
+    {
+      "id": "probe-text",
+      "kind": "text",
+      "text": "Below 0.5, what does a flag usually mean?",
+      "x": 1064,
+      "y": 954,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "w": 720
+    }
+  ],
+  "template": {
+    "name": "EDv3/ED3-metric-gauge"
+  }
+}

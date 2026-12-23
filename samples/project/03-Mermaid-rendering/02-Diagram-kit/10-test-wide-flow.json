@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "A flow longer than the window.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "Build it",
+      "notes": "Test slide: a flow as wide as the kit allows (8 columns), to see how the presentation window shows a long diagram. Left end first: source and build.",
+      "elements": [
+        "g:n-SRC",
+        "g:n-BLD",
+        "g:e-SRC-BLD"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Check it",
+      "notes": "Tests and security scanning.",
+      "elements": [
+        "g:n-UT",
+        "g:n-SEC",
+        "g:e-BLD-UT",
+        "g:e-UT-SEC"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Rehearse and canary",
+      "notes": "Staging, then a canary release to a small share of traffic.",
+      "elements": [
+        "g:n-STG",
+        "g:n-CAN",
+        "g:e-SEC-STG",
+        "g:e-STG-CAN"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Ship and watch",
+      "notes": "Full rollout and monitoring, which loops back to the start. This is the right-hand end of the diagram.",
+      "elements": [
+        "g:n-PRD",
+        "g:n-MON",
+        "g:e-CAN-PRD",
+        "g:e-PRD-MON",
+        "g:e-MON-SRC",
+        "g:l-MON-SRC"
+      ],
+      "color": "#35D39A"
+    }
+  ],
+  "references": [],
+  "zoom": 1.803
+}

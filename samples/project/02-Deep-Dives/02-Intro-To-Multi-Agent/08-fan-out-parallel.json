@@ -1,0 +1,612 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Parallel processing",
+      "x": 64,
+      "y": 72,
+      "fontSize": 48,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 1000
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "Communication pattern",
+      "x": 64,
+      "y": 140,
+      "fontSize": 24,
+      "color": "#64748b",
+      "w": 1000
+    },
+    {
+      "id": "input-tile",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 64,
+      "y": 300,
+      "w": 120,
+      "h": 120,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "input",
+      "kind": "image",
+      "asset": "in.png",
+      "alt": "Input",
+      "x": 96,
+      "y": 324,
+      "w": 56,
+      "h": 72
+    },
+    {
+      "id": "arrow0",
+      "kind": "drawing",
+      "x": 196,
+      "y": 360,
+      "w": 104,
+      "h": 1,
+      "vw": 104,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              104,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "split",
+      "kind": "drawing",
+      "x": 300,
+      "y": 230,
+      "w": 1,
+      "h": 260,
+      "vw": 1,
+      "vh": 260,
+      "strokes": [
+        {
+          "color": "#818cf8",
+          "width": 8,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              260
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "split-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 287,
+      "y": 347,
+      "w": 26,
+      "h": 26,
+      "fill": "#4f46e5",
+      "alt": ""
+    },
+    {
+      "id": "fan1",
+      "kind": "drawing",
+      "x": 300,
+      "y": 230,
+      "w": 104,
+      "h": 1,
+      "vw": 104,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              104,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "fan2",
+      "kind": "drawing",
+      "x": 300,
+      "y": 360,
+      "w": 104,
+      "h": 1,
+      "vw": 104,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              104,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "fan3",
+      "kind": "drawing",
+      "x": 300,
+      "y": 490,
+      "w": 104,
+      "h": 1,
+      "vw": 104,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              104,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 416,
+      "y": 180,
+      "w": 330,
+      "h": 100,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent1",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 1",
+      "x": 440,
+      "y": 204,
+      "w": 58,
+      "h": 50
+    },
+    {
+      "id": "cap1",
+      "kind": "text",
+      "text": "Sentiment",
+      "x": 516,
+      "y": 215,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216
+    },
+    {
+      "id": "join1",
+      "kind": "drawing",
+      "x": 758,
+      "y": 230,
+      "w": 92,
+      "h": 1,
+      "vw": 92,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              92,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 416,
+      "y": 310,
+      "w": 330,
+      "h": 100,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent2",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 2",
+      "x": 440,
+      "y": 334,
+      "w": 58,
+      "h": 50
+    },
+    {
+      "id": "cap2",
+      "kind": "text",
+      "text": "Keywords",
+      "x": 516,
+      "y": 345,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216
+    },
+    {
+      "id": "join2",
+      "kind": "drawing",
+      "x": 758,
+      "y": 360,
+      "w": 92,
+      "h": 1,
+      "vw": 92,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              92,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 416,
+      "y": 440,
+      "w": 330,
+      "h": 100,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent3",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 3",
+      "x": 440,
+      "y": 464,
+      "w": 58,
+      "h": 50
+    },
+    {
+      "id": "cap3",
+      "kind": "text",
+      "text": "Spam check",
+      "x": 516,
+      "y": 475,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216
+    },
+    {
+      "id": "join3",
+      "kind": "drawing",
+      "x": 758,
+      "y": 490,
+      "w": 92,
+      "h": 1,
+      "vw": 92,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              92,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "merge",
+      "kind": "drawing",
+      "x": 850,
+      "y": 230,
+      "w": 1,
+      "h": 260,
+      "vw": 1,
+      "vh": 260,
+      "strokes": [
+        {
+          "color": "#818cf8",
+          "width": 8,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              260
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "merge-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 837,
+      "y": 347,
+      "w": 26,
+      "h": 26,
+      "fill": "#4f46e5",
+      "alt": ""
+    },
+    {
+      "id": "arrow4",
+      "kind": "drawing",
+      "x": 850,
+      "y": 360,
+      "w": 198,
+      "h": 1,
+      "vw": 198,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              198,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "output-tile",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1060,
+      "y": 300,
+      "w": 120,
+      "h": 120,
+      "fill": "#eef2ff",
+      "alt": ""
+    },
+    {
+      "id": "output",
+      "kind": "image",
+      "asset": "out.png",
+      "alt": "Output",
+      "x": 1092,
+      "y": 324,
+      "w": 56,
+      "h": 72
+    },
+    {
+      "id": "note",
+      "kind": "text",
+      "text": "Global state  |  Blackboard for state management",
+      "x": 64,
+      "y": 566,
+      "fontSize": 22,
+      "color": "#475569",
+      "w": 1100
+    },
+    {
+      "id": "banner",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 616,
+      "w": 1152,
+      "h": 72,
+      "fill": "#0f172a",
+      "radius": 36,
+      "alt": ""
+    },
+    {
+      "id": "banner-icon",
+      "kind": "image",
+      "asset": "pointer.png",
+      "alt": "Note",
+      "x": 96,
+      "y": 632,
+      "w": 40,
+      "h": 40
+    },
+    {
+      "id": "banner-text",
+      "kind": "text",
+      "text": "Faster, because the tasks run at the same time",
+      "x": 156,
+      "y": 637,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "w": 1020
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "input",
+      "name": "Input",
+      "notes": "Work comes in.",
+      "elements": [],
+      "props": [
+        "accent",
+        "title",
+        "subtitle",
+        "input-tile",
+        "input",
+        "arrow0"
+      ]
+    },
+    {
+      "id": "fanout",
+      "name": "Fan out",
+      "notes": "The work splits into parallel tasks.",
+      "elements": [],
+      "props": [
+        "split",
+        "split-dot",
+        "fan1",
+        "fan2",
+        "fan3",
+        "card1",
+        "agent1",
+        "cap1",
+        "card2",
+        "agent2",
+        "cap2",
+        "card3",
+        "agent3",
+        "cap3"
+      ]
+    },
+    {
+      "id": "fanin",
+      "name": "Fan in",
+      "notes": "The results are joined.",
+      "elements": [],
+      "props": [
+        "join1",
+        "join2",
+        "join3",
+        "merge",
+        "merge-dot",
+        "arrow4",
+        "output-tile",
+        "output"
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "notes": "Where the state lives.",
+      "elements": [],
+      "props": [
+        "note",
+        "banner",
+        "banner-icon",
+        "banner-text"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,1262 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "EVOLUTION OF TECHNOLOGY",
+      "x": 64,
+      "y": 56,
+      "fontSize": 76,
+      "color": "#111111",
+      "bold": true,
+      "w": 1152,
+      "align": "right"
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "Ten milestones that shaped the digital world",
+      "x": 64,
+      "y": 170,
+      "fontSize": 32,
+      "color": "#3a3a3a",
+      "w": 1152,
+      "align": "right"
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 400,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c1-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 436,
+      "y": 332,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c1-num",
+      "kind": "text",
+      "text": "1",
+      "x": 436,
+      "y": 360,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c1-year",
+      "kind": "text",
+      "text": "1946",
+      "x": 88,
+      "y": 472,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c1-title",
+      "kind": "text",
+      "text": "First electronic computer",
+      "x": 88,
+      "y": 546,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c1-body",
+      "kind": "text",
+      "text": "ENIAC, one of the first general-purpose electronic computers, was switched on at the University of Pennsylvania.",
+      "x": 88,
+      "y": 590,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link1",
+      "kind": "drawing",
+      "x": 576,
+      "y": 490,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              208,
+              0
+            ],
+            [
+              208,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 704,
+      "y": 780,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c2-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 724,
+      "y": 712,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c2-num",
+      "kind": "text",
+      "text": "2",
+      "x": 724,
+      "y": 740,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c2-year",
+      "kind": "text",
+      "text": "1958",
+      "x": 728,
+      "y": 852,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c2-title",
+      "kind": "text",
+      "text": "The integrated circuit",
+      "x": 728,
+      "y": 926,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c2-body",
+      "kind": "text",
+      "text": "Jack Kilby showed that a whole circuit could be built on one piece of semiconductor, and computers began to shrink.",
+      "x": 728,
+      "y": 970,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link2",
+      "kind": "drawing",
+      "x": 496,
+      "y": 870,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              208,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 1160,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c3-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 436,
+      "y": 1092,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c3-num",
+      "kind": "text",
+      "text": "3",
+      "x": 436,
+      "y": 1120,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c3-year",
+      "kind": "text",
+      "text": "1969",
+      "x": 88,
+      "y": 1232,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c3-title",
+      "kind": "text",
+      "text": "First network message",
+      "x": 88,
+      "y": 1306,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c3-body",
+      "kind": "text",
+      "text": "The first message crossed ARPANET between two university computers, the seed of the internet.",
+      "x": 88,
+      "y": 1350,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link3",
+      "kind": "drawing",
+      "x": 576,
+      "y": 1250,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              208,
+              0
+            ],
+            [
+              208,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 704,
+      "y": 1540,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c4-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 724,
+      "y": 1472,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c4-num",
+      "kind": "text",
+      "text": "4",
+      "x": 724,
+      "y": 1500,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c4-year",
+      "kind": "text",
+      "text": "1971",
+      "x": 728,
+      "y": 1612,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c4-title",
+      "kind": "text",
+      "text": "The microprocessor",
+      "x": 728,
+      "y": 1686,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c4-body",
+      "kind": "text",
+      "text": "Intel put a computer's central processor on a single chip, the 4004.",
+      "x": 728,
+      "y": 1730,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link4",
+      "kind": "drawing",
+      "x": 496,
+      "y": 1630,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              208,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 1920,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c5-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 436,
+      "y": 1852,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c5-num",
+      "kind": "text",
+      "text": "5",
+      "x": 436,
+      "y": 1880,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c5-year",
+      "kind": "text",
+      "text": "1975",
+      "x": 88,
+      "y": 1992,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c5-title",
+      "kind": "text",
+      "text": "First personal computer kit",
+      "x": 88,
+      "y": 2066,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c5-body",
+      "kind": "text",
+      "text": "The Altair 8800 reached hobbyists and started the home computer era.",
+      "x": 88,
+      "y": 2110,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link5",
+      "kind": "drawing",
+      "x": 576,
+      "y": 2010,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              208,
+              0
+            ],
+            [
+              208,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 704,
+      "y": 2300,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c6-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 724,
+      "y": 2232,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c6-num",
+      "kind": "text",
+      "text": "6",
+      "x": 724,
+      "y": 2260,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c6-year",
+      "kind": "text",
+      "text": "1984",
+      "x": 728,
+      "y": 2372,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c6-title",
+      "kind": "text",
+      "text": "Graphical desktop",
+      "x": 728,
+      "y": 2446,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c6-body",
+      "kind": "text",
+      "text": "The Macintosh brought windows, icons and a mouse to ordinary users.",
+      "x": 728,
+      "y": 2490,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link6",
+      "kind": "drawing",
+      "x": 496,
+      "y": 2390,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              208,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c7",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 2680,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c7-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 436,
+      "y": 2612,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c7-num",
+      "kind": "text",
+      "text": "7",
+      "x": 436,
+      "y": 2640,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c7-year",
+      "kind": "text",
+      "text": "1989",
+      "x": 88,
+      "y": 2752,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c7-title",
+      "kind": "text",
+      "text": "World Wide Web",
+      "x": 88,
+      "y": 2826,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c7-body",
+      "kind": "text",
+      "text": "Tim Berners-Lee proposed linked pages that anyone could read, and the web followed.",
+      "x": 88,
+      "y": 2870,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link7",
+      "kind": "drawing",
+      "x": 576,
+      "y": 2770,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              208,
+              0
+            ],
+            [
+              208,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c8",
+      "kind": "shape",
+      "form": "rect",
+      "x": 704,
+      "y": 3060,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c8-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 724,
+      "y": 2992,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c8-num",
+      "kind": "text",
+      "text": "8",
+      "x": 724,
+      "y": 3020,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c8-year",
+      "kind": "text",
+      "text": "1998",
+      "x": 728,
+      "y": 3132,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c8-title",
+      "kind": "text",
+      "text": "Search for everyone",
+      "x": 728,
+      "y": 3206,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c8-body",
+      "kind": "text",
+      "text": "Search engines made the growing web easy to explore for the first time.",
+      "x": 728,
+      "y": 3250,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link8",
+      "kind": "drawing",
+      "x": 496,
+      "y": 3150,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              208,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c9",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 3440,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c9-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 436,
+      "y": 3372,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c9-num",
+      "kind": "text",
+      "text": "9",
+      "x": 436,
+      "y": 3400,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c9-year",
+      "kind": "text",
+      "text": "2007",
+      "x": 88,
+      "y": 3512,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c9-title",
+      "kind": "text",
+      "text": "Smartphone",
+      "x": 88,
+      "y": 3586,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c9-body",
+      "kind": "text",
+      "text": "The first iPhone put a touchscreen computer in every pocket.",
+      "x": 88,
+      "y": 3630,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "link9",
+      "kind": "drawing",
+      "x": 576,
+      "y": 3530,
+      "w": 208,
+      "h": 212,
+      "vw": 208,
+      "vh": 212,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              208,
+              0
+            ],
+            [
+              208,
+              212
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        12
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c10",
+      "kind": "shape",
+      "form": "rect",
+      "x": 704,
+      "y": 3820,
+      "w": 512,
+      "h": 300,
+      "fill": "#ffffff",
+      "radius": 18,
+      "shadow": {
+        "dx": 16,
+        "dy": 16,
+        "color": "#9a9a9a"
+      },
+      "alt": ""
+    },
+    {
+      "id": "c10-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 724,
+      "y": 3752,
+      "w": 120,
+      "h": 120,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c10-num",
+      "kind": "text",
+      "text": "10",
+      "x": 724,
+      "y": 3780,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 120,
+      "align": "center"
+    },
+    {
+      "id": "c10-year",
+      "kind": "text",
+      "text": "2022",
+      "x": 728,
+      "y": 3892,
+      "fontSize": 56,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c10-title",
+      "kind": "text",
+      "text": "Generative AI",
+      "x": 728,
+      "y": 3966,
+      "fontSize": 28,
+      "color": "#111111",
+      "bold": true,
+      "w": 464,
+      "align": "right"
+    },
+    {
+      "id": "c10-body",
+      "kind": "text",
+      "text": "Chat assistants and image generators made machine-written text and pictures an everyday tool.",
+      "x": 728,
+      "y": 4010,
+      "fontSize": 20,
+      "color": "#3a3a3a",
+      "w": 464,
+      "align": "right"
+    }
+  ],
+  "tags": [
+    "timeline",
+    "template",
+    "numbered"
+  ],
+  "groups": [
+    {
+      "id": "step1",
+      "name": "1946",
+      "notes": "First electronic computer. ENIAC, one of the first general-purpose electronic computers, was switched on at the University of Pennsylvania.",
+      "elements": [],
+      "props": [
+        "c1",
+        "c1-dot",
+        "c1-num",
+        "c1-year",
+        "c1-title",
+        "c1-body"
+      ]
+    },
+    {
+      "id": "step2",
+      "name": "1958",
+      "notes": "The integrated circuit. Jack Kilby showed that a whole circuit could be built on one piece of semiconductor, and computers began to shrink.",
+      "elements": [],
+      "props": [
+        "link1",
+        "c2",
+        "c2-dot",
+        "c2-num",
+        "c2-year",
+        "c2-title",
+        "c2-body"
+      ]
+    },
+    {
+      "id": "step3",
+      "name": "1969",
+      "notes": "First network message. The first message crossed ARPANET between two university computers, the seed of the internet.",
+      "elements": [],
+      "props": [
+        "link2",
+        "c3",
+        "c3-dot",
+        "c3-num",
+        "c3-year",
+        "c3-title",
+        "c3-body"
+      ]
+    },
+    {
+      "id": "step4",
+      "name": "1971",
+      "notes": "The microprocessor. Intel put a computer's central processor on a single chip, the 4004.",
+      "elements": [],
+      "props": [
+        "link3",
+        "c4",
+        "c4-dot",
+        "c4-num",
+        "c4-year",
+        "c4-title",
+        "c4-body"
+      ]
+    },
+    {
+      "id": "step5",
+      "name": "1975",
+      "notes": "First personal computer kit. The Altair 8800 reached hobbyists and started the home computer era.",
+      "elements": [],
+      "props": [
+        "link4",
+        "c5",
+        "c5-dot",
+        "c5-num",
+        "c5-year",
+        "c5-title",
+        "c5-body"
+      ]
+    },
+    {
+      "id": "step6",
+      "name": "1984",
+      "notes": "Graphical desktop. The Macintosh brought windows, icons and a mouse to ordinary users.",
+      "elements": [],
+      "props": [
+        "link5",
+        "c6",
+        "c6-dot",
+        "c6-num",
+        "c6-year",
+        "c6-title",
+        "c6-body"
+      ]
+    },
+    {
+      "id": "step7",
+      "name": "1989",
+      "notes": "World Wide Web. Tim Berners-Lee proposed linked pages that anyone could read, and the web followed.",
+      "elements": [],
+      "props": [
+        "link6",
+        "c7",
+        "c7-dot",
+        "c7-num",
+        "c7-year",
+        "c7-title",
+        "c7-body"
+      ]
+    },
+    {
+      "id": "step8",
+      "name": "1998",
+      "notes": "Search for everyone. Search engines made the growing web easy to explore for the first time.",
+      "elements": [],
+      "props": [
+        "link7",
+        "c8",
+        "c8-dot",
+        "c8-num",
+        "c8-year",
+        "c8-title",
+        "c8-body"
+      ]
+    },
+    {
+      "id": "step9",
+      "name": "2007",
+      "notes": "Smartphone. The first iPhone put a touchscreen computer in every pocket.",
+      "elements": [],
+      "props": [
+        "link8",
+        "c9",
+        "c9-dot",
+        "c9-num",
+        "c9-year",
+        "c9-title",
+        "c9-body"
+      ]
+    },
+    {
+      "id": "step10",
+      "name": "2022",
+      "notes": "Generative AI. Chat assistants and image generators made machine-written text and pictures an everyday tool.",
+      "elements": [],
+      "props": [
+        "link9",
+        "c10",
+        "c10-dot",
+        "c10-num",
+        "c10-year",
+        "c10-title",
+        "c10-body"
+      ]
+    }
+  ],
+  "references": []
+}

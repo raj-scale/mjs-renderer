@@ -1,0 +1,20 @@
+flowchart LR
+    Idea(["Trust nothing until it is measured"]) --> Labels["Rung 1: the labels"]
+    Labels --> Judges["Rung 2: the judges"]
+    Judges --> Bot["Rung 3: the bot"]
+    Bot --> Ship(["Release"])
+
+    classDef people fill:#fb923c,stroke:#c2410c,color:#431407,stroke-width:3px
+    classDef data fill:#fde047,stroke:#a16207,color:#422006,stroke-width:3px
+    classDef bot fill:#3b82f6,stroke:#1e3a8a,color:#ffffff,stroke-width:3px
+    classDef gate fill:#8b5cf6,stroke:#4c1d95,color:#ffffff,stroke-width:3px
+    classDef judge fill:#14b8a6,stroke:#0f766e,color:#ffffff,stroke-width:3px
+    classDef bad fill:#ef4444,stroke:#7f1d1d,color:#ffffff,stroke-width:3px
+    classDef good fill:#22c55e,stroke:#14532d,color:#ffffff,stroke-width:3px
+    linkStyle default stroke:#475569,stroke-width:3px
+
+    class Idea gate
+    class Labels people
+    class Judges judge
+    class Bot bot
+    class Ship good

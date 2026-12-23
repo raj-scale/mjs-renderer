@@ -1,0 +1,565 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "02",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "\u2014  OLD WAY VS. NEW WAY",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 900
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Same task. New habit.",
+      "x": 112,
+      "y": 170,
+      "fontSize": 108,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1700
+    },
+    {
+      "id": "before-panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 330,
+      "w": 811,
+      "h": 620,
+      "fill": "#15131A",
+      "stroke": "#6B2A2E",
+      "strokeWidth": 2,
+      "radius": 36,
+      "alt": ""
+    },
+    {
+      "id": "before-chip",
+      "kind": "shape",
+      "form": "rect",
+      "x": 168,
+      "y": 378,
+      "w": 151,
+      "h": 45,
+      "fill": "#3A1E23",
+      "stroke": "#C04A50",
+      "strokeWidth": 2,
+      "radius": 22,
+      "alt": ""
+    },
+    {
+      "id": "before-chip-text",
+      "kind": "text",
+      "text": "BEFORE",
+      "x": 168,
+      "y": 390,
+      "fontSize": 22,
+      "color": "#FF5D5D",
+      "bold": true,
+      "w": 151,
+      "align": "center"
+    },
+    {
+      "id": "before-title",
+      "kind": "text",
+      "text": "Guess and ship",
+      "x": 168,
+      "y": 465,
+      "fontSize": 64,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 720
+    },
+    {
+      "id": "before-icon-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 168,
+      "y": 607,
+      "w": 48,
+      "h": 48,
+      "fill": "#3A1E23",
+      "alt": ""
+    },
+    {
+      "id": "before-glyph-1",
+      "kind": "text",
+      "text": "\u2715",
+      "x": 168,
+      "y": 615,
+      "fontSize": 28,
+      "color": "#FF5D5D",
+      "bold": true,
+      "w": 48,
+      "align": "center"
+    },
+    {
+      "id": "before-row-1",
+      "kind": "text",
+      "text": "Tweak the prompt by feel",
+      "x": 240,
+      "y": 613,
+      "fontSize": 36,
+      "color": "#FFFFFF",
+      "w": 680
+    },
+    {
+      "id": "before-icon-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 168,
+      "y": 697,
+      "w": 48,
+      "h": 48,
+      "fill": "#3A1E23",
+      "alt": ""
+    },
+    {
+      "id": "before-glyph-2",
+      "kind": "text",
+      "text": "\u2715",
+      "x": 168,
+      "y": 705,
+      "fontSize": 28,
+      "color": "#FF5D5D",
+      "bold": true,
+      "w": 48,
+      "align": "center"
+    },
+    {
+      "id": "before-row-2",
+      "kind": "text",
+      "text": "Test on three examples",
+      "x": 240,
+      "y": 703,
+      "fontSize": 36,
+      "color": "#FFFFFF",
+      "w": 680
+    },
+    {
+      "id": "before-icon-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 168,
+      "y": 787,
+      "w": 48,
+      "h": 48,
+      "fill": "#3A1E23",
+      "alt": ""
+    },
+    {
+      "id": "before-glyph-3",
+      "kind": "text",
+      "text": "\u2715",
+      "x": 168,
+      "y": 795,
+      "fontSize": 28,
+      "color": "#FF5D5D",
+      "bold": true,
+      "w": 48,
+      "align": "center"
+    },
+    {
+      "id": "before-row-3",
+      "kind": "text",
+      "text": "Find the bugs in production",
+      "x": 240,
+      "y": 793,
+      "fontSize": 36,
+      "color": "#FFFFFF",
+      "w": 680
+    },
+    {
+      "id": "before-rule",
+      "kind": "drawing",
+      "x": 168,
+      "y": 865,
+      "w": 714,
+      "h": 1,
+      "vw": 714,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#2A2D35",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              714,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "before-result",
+      "kind": "text",
+      "text": "62% PASS RATE",
+      "x": 168,
+      "y": 890,
+      "fontSize": 28,
+      "color": "#FF5D5D",
+      "w": 700
+    },
+    {
+      "id": "after-panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 989,
+      "y": 330,
+      "w": 811,
+      "h": 620,
+      "fill": "#1C2615",
+      "stroke": "#7DB02B",
+      "strokeWidth": 2,
+      "radius": 36,
+      "alt": ""
+    },
+    {
+      "id": "after-chip",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1038,
+      "y": 378,
+      "w": 131,
+      "h": 45,
+      "fill": "#24331A",
+      "stroke": "#5F8B26",
+      "strokeWidth": 2,
+      "radius": 22,
+      "alt": ""
+    },
+    {
+      "id": "after-chip-text",
+      "kind": "text",
+      "text": "AFTER",
+      "x": 1038,
+      "y": 390,
+      "fontSize": 22,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 131,
+      "align": "center"
+    },
+    {
+      "id": "after-title",
+      "kind": "text",
+      "text": "Measure and ship",
+      "x": 1038,
+      "y": 465,
+      "fontSize": 64,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 720
+    },
+    {
+      "id": "after-icon-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1038,
+      "y": 607,
+      "w": 48,
+      "h": 48,
+      "fill": "#24331A",
+      "alt": ""
+    },
+    {
+      "id": "after-glyph-1",
+      "kind": "text",
+      "text": "\u2713",
+      "x": 1038,
+      "y": 615,
+      "fontSize": 28,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 48,
+      "align": "center"
+    },
+    {
+      "id": "after-row-1",
+      "kind": "text",
+      "text": "Write the test cases first",
+      "x": 1110,
+      "y": 613,
+      "fontSize": 36,
+      "color": "#FFFFFF",
+      "w": 680
+    },
+    {
+      "id": "after-icon-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1038,
+      "y": 697,
+      "w": 48,
+      "h": 48,
+      "fill": "#24331A",
+      "alt": ""
+    },
+    {
+      "id": "after-glyph-2",
+      "kind": "text",
+      "text": "\u2713",
+      "x": 1038,
+      "y": 705,
+      "fontSize": 28,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 48,
+      "align": "center"
+    },
+    {
+      "id": "after-row-2",
+      "kind": "text",
+      "text": "Score every single change",
+      "x": 1110,
+      "y": 703,
+      "fontSize": 36,
+      "color": "#FFFFFF",
+      "w": 680
+    },
+    {
+      "id": "after-icon-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1038,
+      "y": 787,
+      "w": 48,
+      "h": 48,
+      "fill": "#24331A",
+      "alt": ""
+    },
+    {
+      "id": "after-glyph-3",
+      "kind": "text",
+      "text": "\u2713",
+      "x": 1038,
+      "y": 795,
+      "fontSize": 28,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 48,
+      "align": "center"
+    },
+    {
+      "id": "after-row-3",
+      "kind": "text",
+      "text": "Catch regressions before launch",
+      "x": 1110,
+      "y": 793,
+      "fontSize": 36,
+      "color": "#FFFFFF",
+      "w": 680
+    },
+    {
+      "id": "after-rule",
+      "kind": "drawing",
+      "x": 1038,
+      "y": 865,
+      "w": 714,
+      "h": 1,
+      "vw": 714,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#2A2D35",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              714,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "after-result",
+      "kind": "text",
+      "text": "91% PASS RATE",
+      "x": 1038,
+      "y": 890,
+      "fontSize": 28,
+      "color": "#B6FF3B",
+      "w": 700
+    },
+    {
+      "id": "arrow-disc",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 926,
+      "y": 605,
+      "w": 68,
+      "h": 68,
+      "fill": "#0A0B0F",
+      "stroke": "#3A3D45",
+      "strokeWidth": 2,
+      "alt": ""
+    },
+    {
+      "id": "arrow",
+      "kind": "drawing",
+      "x": 942,
+      "y": 639,
+      "w": 36,
+      "h": 1,
+      "vw": 36,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#FFFFFF",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              36,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "PROMPT EVALS  \u00b7  LESSON 03",
+      "x": 900,
+      "y": 1003,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 720,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "tags": [
+    "evals",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Old way vs. new way",
+      "notes": "Name the comparison.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "title",
+      "name": "Headline",
+      "notes": "Say the headline.",
+      "elements": [],
+      "props": [
+        "title"
+      ]
+    },
+    {
+      "id": "before",
+      "name": "Before",
+      "notes": "Describe the old way.",
+      "elements": [],
+      "props": [
+        "before-panel",
+        "before-chip",
+        "before-chip-text",
+        "before-title",
+        "before-icon-1",
+        "before-glyph-1",
+        "before-row-1",
+        "before-icon-2",
+        "before-glyph-2",
+        "before-row-2",
+        "before-icon-3",
+        "before-glyph-3",
+        "before-row-3",
+        "before-rule",
+        "before-result"
+      ]
+    },
+    {
+      "id": "after",
+      "name": "After",
+      "notes": "Describe the better way.",
+      "elements": [],
+      "props": [
+        "arrow-disc",
+        "arrow",
+        "after-panel",
+        "after-chip",
+        "after-chip-text",
+        "after-title",
+        "after-icon-1",
+        "after-glyph-1",
+        "after-row-1",
+        "after-icon-2",
+        "after-glyph-2",
+        "after-row-2",
+        "after-icon-3",
+        "after-glyph-3",
+        "after-row-3",
+        "after-rule",
+        "after-result"
+      ]
+    }
+  ],
+  "references": []
+}

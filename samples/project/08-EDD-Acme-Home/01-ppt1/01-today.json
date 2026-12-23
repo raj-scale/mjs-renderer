@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "transition": {
+    "effect": "morph",
+    "seconds": 1.2
+  },
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Acme Home: how the portal works today.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "bridge",
+      "kind": "text",
+      "text": "First, the system you will extend.",
+      "x": 100,
+      "y": 340,
+      "fontSize": 64,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "w": 1400,
+      "align": "center"
+    },
+    {
+      "id": "bridge-sub",
+      "kind": "text",
+      "text": "How Acme Home works today, from shopper to database.",
+      "x": 100,
+      "y": 450,
+      "fontSize": 32,
+      "color": "#94a3b8",
+      "w": 1400,
+      "align": "center"
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s0",
+      "name": "The system you will extend",
+      "notes": "You have your assignment. Before you design anything, understand the system you are extending. Here is how Acme Home works today, from the shopper to the database, and where the call center fits in.",
+      "elements": [],
+      "props": [
+        "bridge",
+        "bridge-sub"
+      ],
+      "footnote": "Every chatbot decision starts from the architecture that already exists."
+    },
+    {
+      "id": "s1",
+      "name": "Shoppers and the portal",
+      "notes": "Start with the people. Shoppers use the Acme Home portal in a browser to search products, fill a cart and check their orders. This is the customer-facing front end.",
+      "elements": [
+        "g:n-U",
+        "g:n-UI",
+        "g:e-U-UI"
+      ],
+      "color": "#E8A33D",
+      "effects": [
+        {
+          "id": "e6-hide",
+          "type": "hide",
+          "target": "bridge",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4
+        },
+        {
+          "id": "e7-hide",
+          "type": "hide",
+          "target": "bridge-sub",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.4
+        }
+      ],
+      "footnote": "Shoppers use the Acme Home portal to search, build a cart and track orders."
+    },
+    {
+      "id": "s2",
+      "name": "The middle tier",
+      "notes": "The portal talks to a web app. It holds the business logic and decides what to ask the back end for.",
+      "elements": [
+        "g:n-W",
+        "g:e-UI-W"
+      ],
+      "color": "#7C8CFF",
+      "footnote": "The portal calls a web app, the middle tier that holds the business logic."
+    },
+    {
+      "id": "s3",
+      "name": "Gateway and APIs",
+      "notes": "The web app never reaches the data directly. Every call goes through the API gateway, which handles authentication and routing to the backend APIs for products, orders and customers.",
+      "elements": [
+        "g:n-GW",
+        "g:n-API",
+        "g:e-W-GW",
+        "g:e-GW-API"
+      ],
+      "color": "#A98BFF",
+      "footnote": "Every back-end call passes through the API gateway to the backend APIs."
+    },
+    {
+      "id": "s4",
+      "name": "The data",
+      "notes": "The APIs read and write the databases that hold the product catalog, the orders and the customers. The product data comes from the open-source Wands database from Wayfair.",
+      "elements": [
+        "g:n-DB",
+        "g:e-API-DB"
+      ],
+      "color": "#35D39A",
+      "footnote": "The APIs read and write the product, order and customer databases."
+    },
+    {
+      "id": "s5",
+      "name": "The call center",
+      "notes": "Customers also phone in. The call center agents use the same APIs, so they see the same orders and products as the portal does.",
+      "elements": [
+        "g:n-CC",
+        "g:e-CC-API",
+        "g:l-CC-API"
+      ],
+      "color": "#F0647A",
+      "footnote": "The call center works through the same APIs as the portal."
+    },
+    {
+      "id": "s6",
+      "name": "Call transcripts",
+      "notes": "Every call is transcribed, and the text is saved in a persistent store. Remember it: it becomes useful when we add the chatbot. This is the system you will extend as the AI application engineer.",
+      "elements": [
+        "g:n-TS",
+        "g:e-CC-TS",
+        "g:l-CC-TS"
+      ],
+      "color": "#A3ADC6",
+      "footnote": "Each call is transcribed and saved in a persistent transcript store."
+    }
+  ],
+  "references": []
+}

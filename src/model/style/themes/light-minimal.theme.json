@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "light-minimal",
+    "description": "Off-white canvas, one blue accent, red for rejections. Extends modern-dark-lime and changes only colour, alpha, font and radius tokens, so layout geometry is identical. The token `white` is the 'surface ink' used for fills, outlines and dots: here it is a dark slate.",
+    "extends": "modern-dark-lime"
+  },
+  "tokens": {
+    "color": {
+      "bg": "#F7F8FA",
+      "ink": "#11141B",
+      "soft": "#4B5565",
+      "muted": "#566070",
+      "accent": "#2F4BFF",
+      "accentInk": "#FFFFFF",
+      "bad": "#C8321F",
+      "neutralLine": "#7A8394",
+      "white": "#1B2230",
+      "glowBlue": "#8FA2FF",
+      "camera": "#B26A00"
+    },
+    "alpha": { "dots": 0.06, "nodeFill": 0.04, "nodeStroke": 0.2, "zoneFill": 0.03, "zoneStroke": 0.12, "toneFill": 0.08, "toneStroke": 0.7, "keepFill": 0.1, "keepStroke": 0.75, "divider": 0.12, "dim": 0.22 },
+    "radius": { "card": 20, "zone": 36, "bar": 18 }
+  },
+  "frame": {
+    "background": {
+      "fill": "{color.bg}",
+      "layers": [
+        { "type": "dots", "spacing": 56, "radius": 1.2, "color": "{color.white}", "alpha": "{alpha.dots}" },
+        { "type": "glow", "color": "{color.glowBlue}", "cx": 1500, "cy": 260, "r": 760, "alpha": 0.14 }
+      ]
+    }
+  },
+  "components": {
+    "minimap": { "fill": "#FFFFFF", "fillAlpha": 0.95, "stroke": "{color.white}", "strokeAlpha": 0.2 }
+  }
+}

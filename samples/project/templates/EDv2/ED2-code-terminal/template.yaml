@@ -1,0 +1,569 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Code and terminal"
+"type": "list"
+"description": "A midnight-navy 16:9 slide for walking through a short snippet: a code window with a filename bar, line numbers and syntax colours, up to two highlighted lines with numbered markers, a What to notice column that explains each marker, and an output strip showing the run result."
+"when_to_use":
+  - "Walking through a short snippet, a config or a prompt while the narration points at the key lines"
+  - "Showing a command and its result, such as a script and its score"
+  - "Revealing a snippet in stages by moving the highlight to the next line each time"
+  - "Prompts, JSON and config files: recolour or drop the syntax colours"
+"tags": ["v6", "code", "terminal", "snippet", "highlight", "output", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "07"
+    "fontSize": 26
+    "color": "#FFB547"
+    "w": 60
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  IN CODE"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 700
+    "font": "mono"
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 163
+    "text": "Eight lines. One score."
+    "fontSize": 100
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "window":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 310
+    "w": 1121
+    "h": 640
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 22
+  "dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 150
+    "y": 333
+    "w": 18
+    "h": 18
+    "fill": "#1B2344"
+  "dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 179
+    "y": 333
+    "w": 18
+    "h": 18
+    "fill": "#1B2344"
+  "dot-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 206
+    "y": 333
+    "w": 18
+    "h": 18
+    "fill": "#1B2344"
+  "filename":
+    "kind": "text"
+    "x": 320
+    "y": 331
+    "text": "evals/run_eval.py"
+    "fontSize": 22
+    "color": "#A9B0C5"
+    "w": 720
+    "align": "center"
+  "bar-rule":
+    "kind": "line"
+    "points": [119, 373, 1240, 373]
+    "color": "#8089A6"
+    "width": 2
+  "band-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 665
+    "w": 1121
+    "h": 52
+    "fill": "#1F2133"
+  "band-1-edge":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 665
+    "w": 5
+    "h": 52
+    "fill": "#FFB547"
+  "band-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 769
+    "w": 1121
+    "h": 52
+    "fill": "#1F2133"
+  "band-2-edge":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 769
+    "w": 5
+    "h": 52
+    "fill": "#FFB547"
+  "lineno-1":
+    "kind": "text"
+    "x": 140
+    "y": 417
+    "text": "1"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-1-1":
+    "kind": "text"
+    "x": 240
+    "y": 413
+    "text": "# a score you can trust"
+    "fontSize": 34
+    "color": "#8089A6"
+    "w": 900
+  "lineno-2":
+    "kind": "text"
+    "x": 140
+    "y": 469
+    "text": "2"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-2-1":
+    "kind": "text"
+    "x": 240
+    "y": 465
+    "text": "def"
+    "fontSize": 34
+    "color": "#7C8CFF"
+    "w": 900
+  "code-2-2":
+    "kind": "text"
+    "x": 312
+    "y": 465
+    "text": "run_eval"
+    "fontSize": 34
+    "color": "#FFB547"
+    "w": 900
+  "code-2-3":
+    "kind": "text"
+    "x": 456
+    "y": 465
+    "text": "(prompt, cases):"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "lineno-3":
+    "kind": "text"
+    "x": 140
+    "y": 521
+    "text": "3"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-3-1":
+    "kind": "text"
+    "x": 312
+    "y": 517
+    "text": "passed = "
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "code-3-2":
+    "kind": "text"
+    "x": 474
+    "y": 517
+    "text": "0"
+    "fontSize": 34
+    "color": "#FFB547"
+    "w": 900
+  "lineno-4":
+    "kind": "text"
+    "x": 140
+    "y": 573
+    "text": "4"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-4-1":
+    "kind": "text"
+    "x": 312
+    "y": 569
+    "text": "for"
+    "fontSize": 34
+    "color": "#7C8CFF"
+    "w": 900
+  "code-4-2":
+    "kind": "text"
+    "x": 384
+    "y": 569
+    "text": "case "
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "code-4-3":
+    "kind": "text"
+    "x": 474
+    "y": 569
+    "text": "in"
+    "fontSize": 34
+    "color": "#7C8CFF"
+    "w": 900
+  "code-4-4":
+    "kind": "text"
+    "x": 528
+    "y": 569
+    "text": "cases:"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "lineno-5":
+    "kind": "text"
+    "x": 140
+    "y": 625
+    "text": "5"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-5-1":
+    "kind": "text"
+    "x": 384
+    "y": 621
+    "text": "answer = "
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "code-5-2":
+    "kind": "text"
+    "x": 546
+    "y": 621
+    "text": "model"
+    "fontSize": 34
+    "color": "#FFB547"
+    "w": 900
+  "code-5-3":
+    "kind": "text"
+    "x": 636
+    "y": 621
+    "text": "(prompt, case.input)"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "lineno-6":
+    "kind": "text"
+    "x": 140
+    "y": 677
+    "text": "6"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-6-1":
+    "kind": "text"
+    "x": 384
+    "y": 673
+    "text": "if"
+    "fontSize": 34
+    "color": "#7C8CFF"
+    "w": 900
+  "code-6-2":
+    "kind": "text"
+    "x": 438
+    "y": 673
+    "text": "grade"
+    "fontSize": 34
+    "color": "#FFB547"
+    "w": 900
+  "code-6-3":
+    "kind": "text"
+    "x": 528
+    "y": 673
+    "text": "(answer, case.expected):"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "lineno-7":
+    "kind": "text"
+    "x": 140
+    "y": 729
+    "text": "7"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-7-1":
+    "kind": "text"
+    "x": 456
+    "y": 725
+    "text": "passed += "
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "code-7-2":
+    "kind": "text"
+    "x": 636
+    "y": 725
+    "text": "1"
+    "fontSize": 34
+    "color": "#FFB547"
+    "w": 900
+  "lineno-8":
+    "kind": "text"
+    "x": 140
+    "y": 781
+    "text": "8"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 50
+    "align": "right"
+  "code-8-1":
+    "kind": "text"
+    "x": 312
+    "y": 777
+    "text": "return"
+    "fontSize": 34
+    "color": "#7C8CFF"
+    "w": 900
+  "code-8-2":
+    "kind": "text"
+    "x": 438
+    "y": 777
+    "text": "passed / "
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "code-8-3":
+    "kind": "text"
+    "x": 600
+    "y": 777
+    "text": "len"
+    "fontSize": 34
+    "color": "#FFB547"
+    "w": 900
+  "code-8-4":
+    "kind": "text"
+    "x": 654
+    "y": 777
+    "text": "(cases)"
+    "fontSize": 34
+    "color": "#F3EEE4"
+    "w": 900
+  "out-rule":
+    "kind": "line"
+    "points": [119, 851, 1240, 851]
+    "color": "#8089A6"
+    "width": 2
+  "out-command":
+    "kind": "text"
+    "x": 180
+    "y": 881
+    "text": "$ python run_eval.py"
+    "fontSize": 26
+    "color": "#A9B0C5"
+    "w": 420
+  "out-arrow":
+    "kind": "text"
+    "x": 545
+    "y": 881
+    "text": "→"
+    "fontSize": 26
+    "color": "#3DDC97"
+    "w": 40
+  "out-result":
+    "kind": "text"
+    "x": 604
+    "y": 881
+    "text": "score: 0.91"
+    "fontSize": 26
+    "color": "#3DDC97"
+    "bold": true
+    "w": 400
+  "notice-label":
+    "kind": "text"
+    "x": 1319
+    "y": 410
+    "text": "WHAT TO NOTICE"
+    "fontSize": 24
+    "color": "#8089A6"
+    "w": 500
+    "font": "mono"
+  "marker-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1172
+    "y": 671
+    "w": 40
+    "h": 40
+    "fill": "#FFB547"
+  "marker-1-n":
+    "kind": "text"
+    "x": 1172
+    "y": 677
+    "text": "1"
+    "fontSize": 24
+    "color": "#0A0F1F"
+    "bold": true
+    "w": 40
+    "align": "center"
+  "note-1-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1319
+    "y": 472
+    "w": 40
+    "h": 40
+    "fill": "#FFB547"
+  "note-1-n":
+    "kind": "text"
+    "x": 1319
+    "y": 478
+    "text": "1"
+    "fontSize": 24
+    "color": "#0A0F1F"
+    "bold": true
+    "w": 40
+    "align": "center"
+  "note-1-title":
+    "kind": "text"
+    "x": 1380
+    "y": 474
+    "text": "One grader"
+    "fontSize": 40
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 500
+  "note-1-body":
+    "kind": "text"
+    "x": 1380
+    "y": 530
+    "text": "Every answer gets the\nsame pass / fail check."
+    "fontSize": 28
+    "color": "#A9B0C5"
+    "w": 480
+  "marker-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1172
+    "y": 775
+    "w": 40
+    "h": 40
+    "fill": "#FFB547"
+  "marker-2-n":
+    "kind": "text"
+    "x": 1172
+    "y": 781
+    "text": "2"
+    "fontSize": 24
+    "color": "#0A0F1F"
+    "bold": true
+    "w": 40
+    "align": "center"
+  "note-2-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1319
+    "y": 692
+    "w": 40
+    "h": 40
+    "fill": "#FFB547"
+  "note-2-n":
+    "kind": "text"
+    "x": 1319
+    "y": 698
+    "text": "2"
+    "fontSize": 24
+    "color": "#0A0F1F"
+    "bold": true
+    "w": 40
+    "align": "center"
+  "note-2-title":
+    "kind": "text"
+    "x": 1380
+    "y": 694
+    "text": "One number"
+    "fontSize": 40
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 500
+  "note-2-body":
+    "kind": "text"
+    "x": 1380
+    "y": 750
+    "text": "A score you can compare\nbefore and after a change."
+    "fontSize": 28
+    "color": "#A9B0C5"
+    "w": 480
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1003
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 900
+    "align": "right"
+    "font": "mono"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1100
+    "h": 6
+    "fill": "#FFB547"
+groups:
+  "frame":
+    "name": "In code"
+    "notes": "Name the snippet."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "Headline"
+    "notes": "Say the headline."
+    "elements": ["title"]
+  "window":
+    "name": "Code"
+    "notes": "Read the code."
+    "elements": ["window", "dot-1", "dot-2", "dot-3", "filename", "bar-rule", "lineno-1", "code-1-1", "lineno-2", "code-2-1", "code-2-2", "code-2-3", "lineno-3", "code-3-1", "code-3-2", "lineno-4", "code-4-1", "code-4-2", "code-4-3", "code-4-4", "lineno-5", "code-5-1", "code-5-2", "code-5-3", "lineno-6", "code-6-1", "code-6-2", "code-6-3", "lineno-7", "code-7-1", "code-7-2", "lineno-8", "code-8-1", "code-8-2", "code-8-3", "code-8-4"]
+  "mark1":
+    "name": "Notice 1"
+    "notes": "Point at the first line."
+    "elements": ["notice-label", "band-1", "band-1-edge", "marker-1", "marker-1-n", "note-1-dot", "note-1-n", "note-1-title", "note-1-body"]
+  "mark2":
+    "name": "Notice 2"
+    "notes": "Point at the second line."
+    "elements": ["band-2", "band-2-edge", "marker-2", "marker-2-n", "note-2-dot", "note-2-n", "note-2-title", "note-2-body"]
+  "output":
+    "name": "Output"
+    "notes": "Run it and read the result."
+    "elements": ["out-rule", "out-command", "out-arrow", "out-result"]

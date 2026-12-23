@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "brand-example",
+    "description": "A made-up brand: deep navy, one orange accent, pink for rejections, rounded sans. Extends modern-dark-lime; only colour, alpha, font and radius tokens change.",
+    "extends": "modern-dark-lime"
+  },
+  "tokens": {
+    "color": {
+      "bg": "#0B1B3A",
+      "ink": "#F5F7FF",
+      "soft": "#A9B4D0",
+      "muted": "#93A0C4",
+      "accent": "#FF8A1F",
+      "accentInk": "#0B1B3A",
+      "bad": "#FF5C93",
+      "neutralLine": "#6F7FA8",
+      "glowBlue": "#2E6BFF",
+      "camera": "#FFD166"
+    },
+    "alpha": { "nodeFill": 0.07, "nodeStroke": 0.22, "zoneFill": 0.035, "zoneStroke": 0.14 },
+    "font": {
+      "sans": "'Poppins', 'Helvetica Neue', Arial, sans-serif",
+      "mono": "'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace"
+    },
+    "radius": { "card": 14, "zone": 24, "bar": 12, "split": 6 }
+  },
+  "frame": {
+    "background": {
+      "fill": "{color.bg}",
+      "layers": [
+        { "type": "glow", "color": "{color.accent}", "cx": 1500, "cy": 260, "r": 760, "alpha": 0.1 },
+        { "type": "glow", "color": "{color.glowBlue}", "cx": 260, "cy": 1040, "r": 740, "alpha": 0.3 }
+      ]
+    }
+  }
+}

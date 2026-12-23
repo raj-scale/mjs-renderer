@@ -1,0 +1,230 @@
+{
+ "title": "Animated scenes from a description",
+ "layers": [
+  {
+   "id": "line1",
+   "kind": "text",
+   "text": "An instructor describes a scene.",
+   "x": 40,
+   "y": 40,
+   "fontSize": 56,
+   "color": "#ffffff",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "line2",
+   "kind": "text",
+   "text": "The AI picks the pieces and writes a spec.",
+   "x": 40,
+   "y": 130,
+   "fontSize": 44,
+   "color": "#9fb3ff"
+  },
+  {
+   "id": "line3",
+   "kind": "text",
+   "text": "dp checks it and builds the slide.",
+   "x": 40,
+   "y": 205,
+   "fontSize": 44,
+   "color": "#7ee0b5"
+  },
+  {
+   "id": "c1",
+   "kind": "shape",
+   "form": "rect",
+   "x": 40,
+   "y": 360,
+   "w": 300,
+   "h": 220,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "c2",
+   "kind": "shape",
+   "form": "rect",
+   "x": 400,
+   "y": 360,
+   "w": 300,
+   "h": 220,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "c3",
+   "kind": "shape",
+   "form": "rect",
+   "x": 760,
+   "y": 360,
+   "w": 300,
+   "h": 220,
+   "fill": "#ffffff",
+   "radius": 24
+  },
+  {
+   "id": "i1",
+   "kind": "image",
+   "asset": "images/general-icons/books-blue.png",
+   "x": 120,
+   "y": 385,
+   "w": 140,
+   "h": 140,
+   "alt": "library"
+  },
+  {
+   "id": "i2",
+   "kind": "image",
+   "asset": "images/general-icons/ai-chip-black.png",
+   "x": 480,
+   "y": 385,
+   "w": 140,
+   "h": 140,
+   "alt": "AI"
+  },
+  {
+   "id": "i3",
+   "kind": "image",
+   "asset": "images/general-icons/database-gear-network.png",
+   "x": 840,
+   "y": 385,
+   "w": 140,
+   "h": 140,
+   "alt": "build"
+  },
+  {
+   "id": "l1",
+   "kind": "text",
+   "text": "Describe",
+   "x": 100,
+   "y": 538,
+   "fontSize": 32,
+   "color": "#111111",
+   "bold": true
+  },
+  {
+   "id": "l2",
+   "kind": "text",
+   "text": "Spec",
+   "x": 500,
+   "y": 538,
+   "fontSize": 32,
+   "color": "#111111",
+   "bold": true
+  },
+  {
+   "id": "l3",
+   "kind": "text",
+   "text": "Build",
+   "x": 860,
+   "y": 538,
+   "fontSize": 32,
+   "color": "#111111",
+   "bold": true
+  }
+ ],
+ "beats": [
+  {
+   "name": "Describe",
+   "narration": "The instructor describes the scene in plain words. There is no code to write.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "line1",
+     "how": "type"
+    }
+   ]
+  },
+  {
+   "name": "The AI writes a spec",
+   "narration": "The AI chooses images from the library and templates, and writes a short spec of layers and steps.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "line2",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "dp builds the slide",
+   "narration": "The dp tool checks the spec and builds the slide: props, steps and effects.",
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "line3",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Three stages",
+   "narration": "Three stages: describe, spec, build.",
+   "stagger": 0.35,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "c1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "i1",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "l1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "i2",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "l2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "c3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "i3",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "l3",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Highlight the middle",
+   "narration": "The spec is the part the AI writes.",
+   "moves": [
+    {
+     "do": "highlight",
+     "layer": "c2",
+     "color": "#ffb547"
+    },
+    {
+     "do": "scale",
+     "layer": "c2",
+     "to": 1.12
+    }
+   ]
+  }
+ ]
+}

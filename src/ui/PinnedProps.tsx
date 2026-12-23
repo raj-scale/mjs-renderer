@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { fontOf } from "./propLayer";
 import { isPinned, type Pin, type Prop } from "../model/effects";
 
 interface Props {
@@ -19,14 +20,17 @@ interface Props {
 export function PinnedProps({ props, urls, fixed = false, opacity }: Props) {
   const pinned = (props ?? []).filter(isPinned);
   const layer = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState<{ w: number; h: number }>({ w: fixed ? window.innerWidth : 0, h: fixed ? window.innerHeight : 0 });
+  // The window in the page's own CSS px: when the page is half-scaled (`html { zoom }`, side by side with the control screen) it is laid out larger than the window.
+  const pageSize = () => { const k = parseFloat(document.documentElement.style.zoom) || 1; return { w: window.innerWidth / k, h: window.innerHeight / k }; };
+  const [box, setBox] = useState<{ w: number; h: number }>(fixed ? pageSize() : { w: 0, h: 0 });
 
   useEffect(() => {
     if (fixed) {
-      const on = () => setBox({ w: window.innerWidth, h: window.innerHeight });
+      const on = () => setBox(pageSize());
       on();
       window.addEventListener("resize", on);
-      return () => window.removeEventListener("resize", on);
+      const later = requestAnimationFrame(on); // the zoom is set by a resize handler of its own; read it once that has run
+      return () => { window.removeEventListener("resize", on); cancelAnimationFrame(later); };
     }
     const parent = layer.current?.parentElement;
     if (!parent) return;
@@ -58,7 +62,7 @@ function PinnedItem({ prop, urls, unit }: { prop: Prop & { pin: Pin }; urls: Rea
   }
   if (prop.kind !== "text") return null;
   return (
-    <div data-pinned-id={prop.id} style={{ ...at, fontSize: size * unit, fontWeight: prop.bold ? 700 : 400, color: prop.color, whiteSpace: "pre", lineHeight: 1.25, fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', textAlign: corner[1] === "r" ? "right" : "left" }}>
+    <div data-pinned-id={prop.id} style={{ ...at, fontSize: size * unit, fontWeight: prop.bold ? 700 : 400, color: prop.color, whiteSpace: "pre", lineHeight: 1.25, fontFamily: fontOf(prop), textAlign: corner[1] === "r" ? "right" : "left" }}>
       {prop.text}
     </div>
   );

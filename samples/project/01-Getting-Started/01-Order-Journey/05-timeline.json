@@ -1,0 +1,632 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "step1",
+      "name": "1950",
+      "notes": "First electronic computer. The first electronic computer, ENIAC, was built in 1950 at the University of Pennsylvania.",
+      "elements": [],
+      "props": [
+        "c1",
+        "c1-dot",
+        "c1-icon",
+        "c1-year",
+        "c1-title",
+        "c1-body"
+      ]
+    },
+    {
+      "id": "step2",
+      "name": "1969",
+      "notes": "First message sent. The first message was sent over ARPANET from one computer to another.",
+      "elements": [],
+      "props": [
+        "link1",
+        "c2",
+        "c2-dot",
+        "c2-icon",
+        "c2-year",
+        "c2-title",
+        "c2-body"
+      ]
+    },
+    {
+      "id": "step3",
+      "name": "1975",
+      "notes": "First personal computer. The Altair 8800 was released in 1975 and started the home computer era.",
+      "elements": [],
+      "props": [
+        "link2",
+        "c3",
+        "c3-dot",
+        "c3-icon",
+        "c3-year",
+        "c3-title",
+        "c3-body"
+      ]
+    },
+    {
+      "id": "step4",
+      "name": "1989",
+      "notes": "World Wide Web invented. Tim Berners-Lee invented the web, changing how people share information.",
+      "elements": [],
+      "props": [
+        "link3",
+        "c4",
+        "c4-dot",
+        "c4-icon",
+        "c4-year",
+        "c4-title",
+        "c4-body"
+      ]
+    },
+    {
+      "id": "step5",
+      "name": "2007",
+      "notes": "First iPhone released. Apple released the first iPhone, which put a touchscreen computer in every pocket.",
+      "elements": [],
+      "props": [
+        "link4",
+        "c5",
+        "c5-dot",
+        "c5-icon",
+        "c5-year",
+        "c5-title",
+        "c5-body"
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "EVOLUTION OF\nTECHNOLOGY",
+      "x": 40,
+      "y": 36,
+      "fontSize": 54,
+      "color": "#111111",
+      "bold": true,
+      "w": 560,
+      "align": "right"
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "A timeline of technological advances over the years",
+      "x": 40,
+      "y": 176,
+      "fontSize": 22,
+      "color": "#3a3a3a",
+      "w": 560,
+      "align": "right"
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 40,
+      "y": 280,
+      "w": 280,
+      "h": 210,
+      "fill": "#ffffff",
+      "alt": "",
+      "radius": 14,
+      "shadow": {
+        "dx": 12,
+        "dy": 12,
+        "color": "#9a9a9a"
+      },
+      "stroke": "#d4d4d4",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "c1-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 210,
+      "y": 228,
+      "w": 96,
+      "h": 96,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c1-icon",
+      "kind": "image",
+      "asset": "server.png",
+      "alt": "First electronic computer",
+      "x": 230,
+      "y": 248,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "c1-year",
+      "kind": "text",
+      "text": "1950",
+      "x": 56,
+      "y": 326,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c1-title",
+      "kind": "text",
+      "text": "First electronic computer",
+      "x": 56,
+      "y": 378,
+      "fontSize": 20,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c1-body",
+      "kind": "text",
+      "text": "The first electronic computer, ENIAC, was built in 1950 at the University of Pennsylvania.",
+      "x": 56,
+      "y": 407.43,
+      "fontSize": 14,
+      "color": "#3a3a3a",
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 320,
+      "y": 542,
+      "w": 280,
+      "h": 210,
+      "fill": "#ffffff",
+      "alt": "",
+      "radius": 14,
+      "shadow": {
+        "dx": 12,
+        "dy": 12,
+        "color": "#9a9a9a"
+      },
+      "stroke": "#d4d4d4",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "c2-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 340,
+      "y": 490,
+      "w": 96,
+      "h": 96,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c2-icon",
+      "kind": "image",
+      "asset": "network.png",
+      "alt": "First message sent",
+      "x": 360,
+      "y": 510,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "c2-year",
+      "kind": "text",
+      "text": "1969",
+      "x": 336,
+      "y": 588,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c2-title",
+      "kind": "text",
+      "text": "First message sent",
+      "x": 336,
+      "y": 640,
+      "fontSize": 20,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c2-body",
+      "kind": "text",
+      "text": "The first message was sent over ARPANET from one computer to another.",
+      "x": 336,
+      "y": 670,
+      "fontSize": 14,
+      "color": "#3a3a3a",
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "link1",
+      "kind": "drawing",
+      "x": 320,
+      "y": 350,
+      "w": 120,
+      "h": 132,
+      "vw": 120,
+      "vh": 132,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              120,
+              0
+            ],
+            [
+              120,
+              132
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        9
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 40,
+      "y": 804,
+      "w": 280,
+      "h": 210,
+      "fill": "#ffffff",
+      "alt": "",
+      "radius": 14,
+      "shadow": {
+        "dx": 12,
+        "dy": 12,
+        "color": "#9a9a9a"
+      },
+      "stroke": "#d4d4d4",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "c3-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 210,
+      "y": 752,
+      "w": 96,
+      "h": 96,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c3-icon",
+      "kind": "image",
+      "asset": "laptop.png",
+      "alt": "First personal computer",
+      "x": 230,
+      "y": 772,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "c3-year",
+      "kind": "text",
+      "text": "1975",
+      "x": 56,
+      "y": 850,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c3-title",
+      "kind": "text",
+      "text": "First personal computer",
+      "x": 56,
+      "y": 902,
+      "fontSize": 20,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c3-body",
+      "kind": "text",
+      "text": "The Altair 8800 was released in 1975 and started the home computer era.",
+      "x": 56,
+      "y": 932,
+      "fontSize": 14,
+      "color": "#3a3a3a",
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "link2",
+      "kind": "drawing",
+      "x": 190,
+      "y": 612,
+      "w": 130,
+      "h": 132,
+      "vw": 130,
+      "vh": 132,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 3,
+          "points": [
+            [
+              130,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              132
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        9
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 320,
+      "y": 1066,
+      "w": 280,
+      "h": 210,
+      "fill": "#ffffff",
+      "alt": "",
+      "radius": 14,
+      "shadow": {
+        "dx": 12,
+        "dy": 12,
+        "color": "#9a9a9a"
+      },
+      "stroke": "#d4d4d4",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "c4-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 340,
+      "y": 1014,
+      "w": 96,
+      "h": 96,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c4-icon",
+      "kind": "image",
+      "asset": "globe.png",
+      "alt": "World Wide Web invented",
+      "x": 360,
+      "y": 1034,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "c4-year",
+      "kind": "text",
+      "text": "1989",
+      "x": 336,
+      "y": 1112,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c4-title",
+      "kind": "text",
+      "text": "World Wide Web invented",
+      "x": 336,
+      "y": 1164,
+      "fontSize": 20,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c4-body",
+      "kind": "text",
+      "text": "Tim Berners-Lee invented the web, changing how people share information.",
+      "x": 336,
+      "y": 1194,
+      "fontSize": 14,
+      "color": "#3a3a3a",
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "link3",
+      "kind": "drawing",
+      "x": 320,
+      "y": 874,
+      "w": 120,
+      "h": 132,
+      "vw": 120,
+      "vh": 132,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              120,
+              0
+            ],
+            [
+              120,
+              132
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        9
+      ],
+      "arrow": true
+    },
+    {
+      "id": "c5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 40,
+      "y": 1328,
+      "w": 280,
+      "h": 210,
+      "fill": "#ffffff",
+      "alt": "",
+      "radius": 14,
+      "shadow": {
+        "dx": 12,
+        "dy": 12,
+        "color": "#9a9a9a"
+      },
+      "stroke": "#d4d4d4",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "c5-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 210,
+      "y": 1276,
+      "w": 96,
+      "h": 96,
+      "fill": "#dedbd2",
+      "alt": ""
+    },
+    {
+      "id": "c5-icon",
+      "kind": "image",
+      "asset": "phone.png",
+      "alt": "First iPhone released",
+      "x": 230,
+      "y": 1296,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "c5-year",
+      "kind": "text",
+      "text": "2007",
+      "x": 56,
+      "y": 1374,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c5-title",
+      "kind": "text",
+      "text": "First iPhone released",
+      "x": 56,
+      "y": 1426,
+      "fontSize": 20,
+      "color": "#111111",
+      "bold": true,
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "c5-body",
+      "kind": "text",
+      "text": "Apple released the first iPhone, which put a touchscreen computer in every pocket.",
+      "x": 56,
+      "y": 1456,
+      "fontSize": 14,
+      "color": "#3a3a3a",
+      "w": 248,
+      "align": "right"
+    },
+    {
+      "id": "link4",
+      "kind": "drawing",
+      "x": 190,
+      "y": 1136,
+      "w": 130,
+      "h": 132,
+      "vw": 130,
+      "vh": 132,
+      "strokes": [
+        {
+          "color": "#444444",
+          "width": 3,
+          "points": [
+            [
+              130,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              132
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        0.1,
+        9
+      ],
+      "arrow": true
+    }
+  ],
+  "tags": [
+    "timeline",
+    "template",
+    "history"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Every change takes the same road.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#111111",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-light"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "Commit and build",
+      "notes": "A developer pushes a change. The pipeline builds it the same way every time.",
+      "elements": [
+        "g:n-C",
+        "g:n-B",
+        "g:e-C-B"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Test",
+      "notes": "Unit and integration tests run. A failure stops the change here.",
+      "elements": [
+        "g:n-T",
+        "g:e-B-T"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Staging",
+      "notes": "The build runs in a copy of production first, so surprises happen where they are cheap.",
+      "elements": [
+        "g:n-G",
+        "g:e-T-G"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Deploy",
+      "notes": "The change rolls out gradually to production.",
+      "elements": [
+        "g:n-D",
+        "g:e-G-D"
+      ],
+      "color": "#35D39A"
+    },
+    {
+      "id": "s5",
+      "name": "Monitor and fix forward",
+      "notes": "We watch errors and latency. A problem becomes the next commit.",
+      "elements": [
+        "g:n-M",
+        "g:e-D-M",
+        "g:e-M-C",
+        "g:l-M-C"
+      ],
+      "color": "#F0647A"
+    }
+  ],
+  "references": []
+}

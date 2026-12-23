@@ -1,0 +1,830 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "04",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "\u2014  IN CODE",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Eight lines. One score.",
+      "x": 112,
+      "y": 163,
+      "fontSize": 100,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1700
+    },
+    {
+      "id": "window",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 310,
+      "w": 1121,
+      "h": 640,
+      "fill": "#0F1116",
+      "stroke": "#25272E",
+      "strokeWidth": 2,
+      "radius": 30,
+      "alt": ""
+    },
+    {
+      "id": "dot-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 150,
+      "y": 333,
+      "w": 18,
+      "h": 18,
+      "fill": "#3A3D45",
+      "alt": ""
+    },
+    {
+      "id": "dot-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 179,
+      "y": 333,
+      "w": 18,
+      "h": 18,
+      "fill": "#3A3D45",
+      "alt": ""
+    },
+    {
+      "id": "dot-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 206,
+      "y": 333,
+      "w": 18,
+      "h": 18,
+      "fill": "#3A3D45",
+      "alt": ""
+    },
+    {
+      "id": "filename",
+      "kind": "text",
+      "text": "evals/run_eval.py",
+      "x": 320,
+      "y": 331,
+      "fontSize": 22,
+      "color": "#9AA0AE",
+      "w": 720,
+      "align": "center"
+    },
+    {
+      "id": "bar-rule",
+      "kind": "drawing",
+      "x": 119,
+      "y": 373,
+      "w": 1121,
+      "h": 1,
+      "vw": 1121,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#25272E",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1121,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "band-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 665,
+      "w": 1121,
+      "h": 52,
+      "fill": "#1F2A16",
+      "alt": ""
+    },
+    {
+      "id": "band-1-edge",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 665,
+      "w": 5,
+      "h": 52,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "band-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 769,
+      "w": 1121,
+      "h": 52,
+      "fill": "#1F2A16",
+      "alt": ""
+    },
+    {
+      "id": "band-2-edge",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 769,
+      "w": 5,
+      "h": 52,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "lineno-1",
+      "kind": "text",
+      "text": "1",
+      "x": 140,
+      "y": 417,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-1-1",
+      "kind": "text",
+      "text": "# a score you can trust",
+      "x": 240,
+      "y": 413,
+      "fontSize": 34,
+      "color": "#5B606C",
+      "w": 900
+    },
+    {
+      "id": "lineno-2",
+      "kind": "text",
+      "text": "2",
+      "x": 140,
+      "y": 469,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-2-1",
+      "kind": "text",
+      "text": "def",
+      "x": 240,
+      "y": 465,
+      "fontSize": 34,
+      "color": "#8B97FF",
+      "w": 900
+    },
+    {
+      "id": "code-2-2",
+      "kind": "text",
+      "text": "run_eval",
+      "x": 312,
+      "y": 465,
+      "fontSize": 34,
+      "color": "#B6FF3B",
+      "w": 900
+    },
+    {
+      "id": "code-2-3",
+      "kind": "text",
+      "text": "(prompt, cases):",
+      "x": 456,
+      "y": 465,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "lineno-3",
+      "kind": "text",
+      "text": "3",
+      "x": 140,
+      "y": 521,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-3-1",
+      "kind": "text",
+      "text": "passed = ",
+      "x": 312,
+      "y": 517,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "code-3-2",
+      "kind": "text",
+      "text": "0",
+      "x": 474,
+      "y": 517,
+      "fontSize": 34,
+      "color": "#FFB067",
+      "w": 900
+    },
+    {
+      "id": "lineno-4",
+      "kind": "text",
+      "text": "4",
+      "x": 140,
+      "y": 573,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-4-1",
+      "kind": "text",
+      "text": "for",
+      "x": 312,
+      "y": 569,
+      "fontSize": 34,
+      "color": "#8B97FF",
+      "w": 900
+    },
+    {
+      "id": "code-4-2",
+      "kind": "text",
+      "text": "case ",
+      "x": 384,
+      "y": 569,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "code-4-3",
+      "kind": "text",
+      "text": "in",
+      "x": 474,
+      "y": 569,
+      "fontSize": 34,
+      "color": "#8B97FF",
+      "w": 900
+    },
+    {
+      "id": "code-4-4",
+      "kind": "text",
+      "text": "cases:",
+      "x": 528,
+      "y": 569,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "lineno-5",
+      "kind": "text",
+      "text": "5",
+      "x": 140,
+      "y": 625,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-5-1",
+      "kind": "text",
+      "text": "answer = ",
+      "x": 384,
+      "y": 621,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "code-5-2",
+      "kind": "text",
+      "text": "model",
+      "x": 546,
+      "y": 621,
+      "fontSize": 34,
+      "color": "#B6FF3B",
+      "w": 900
+    },
+    {
+      "id": "code-5-3",
+      "kind": "text",
+      "text": "(prompt, case.input)",
+      "x": 636,
+      "y": 621,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "lineno-6",
+      "kind": "text",
+      "text": "6",
+      "x": 140,
+      "y": 677,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-6-1",
+      "kind": "text",
+      "text": "if",
+      "x": 384,
+      "y": 673,
+      "fontSize": 34,
+      "color": "#8B97FF",
+      "w": 900
+    },
+    {
+      "id": "code-6-2",
+      "kind": "text",
+      "text": "grade",
+      "x": 438,
+      "y": 673,
+      "fontSize": 34,
+      "color": "#B6FF3B",
+      "w": 900
+    },
+    {
+      "id": "code-6-3",
+      "kind": "text",
+      "text": "(answer, case.expected):",
+      "x": 528,
+      "y": 673,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "lineno-7",
+      "kind": "text",
+      "text": "7",
+      "x": 140,
+      "y": 729,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-7-1",
+      "kind": "text",
+      "text": "passed += ",
+      "x": 456,
+      "y": 725,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "code-7-2",
+      "kind": "text",
+      "text": "1",
+      "x": 636,
+      "y": 725,
+      "fontSize": 34,
+      "color": "#FFB067",
+      "w": 900
+    },
+    {
+      "id": "lineno-8",
+      "kind": "text",
+      "text": "8",
+      "x": 140,
+      "y": 781,
+      "fontSize": 26,
+      "color": "#4A4F5B",
+      "w": 50,
+      "align": "right"
+    },
+    {
+      "id": "code-8-1",
+      "kind": "text",
+      "text": "return",
+      "x": 312,
+      "y": 777,
+      "fontSize": 34,
+      "color": "#8B97FF",
+      "w": 900
+    },
+    {
+      "id": "code-8-2",
+      "kind": "text",
+      "text": "passed / ",
+      "x": 438,
+      "y": 777,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "code-8-3",
+      "kind": "text",
+      "text": "len",
+      "x": 600,
+      "y": 777,
+      "fontSize": 34,
+      "color": "#B6FF3B",
+      "w": 900
+    },
+    {
+      "id": "code-8-4",
+      "kind": "text",
+      "text": "(cases)",
+      "x": 654,
+      "y": 777,
+      "fontSize": 34,
+      "color": "#F4F5F7",
+      "w": 900
+    },
+    {
+      "id": "out-rule",
+      "kind": "drawing",
+      "x": 119,
+      "y": 851,
+      "w": 1121,
+      "h": 1,
+      "vw": 1121,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#25272E",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1121,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "out-command",
+      "kind": "text",
+      "text": "$ python run_eval.py",
+      "x": 180,
+      "y": 881,
+      "fontSize": 26,
+      "color": "#9AA0AE",
+      "w": 420
+    },
+    {
+      "id": "out-arrow",
+      "kind": "text",
+      "text": "\u2192",
+      "x": 545,
+      "y": 881,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "w": 40
+    },
+    {
+      "id": "out-result",
+      "kind": "text",
+      "text": "score: 0.91",
+      "x": 604,
+      "y": 881,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 400
+    },
+    {
+      "id": "notice-label",
+      "kind": "text",
+      "text": "WHAT TO NOTICE",
+      "x": 1319,
+      "y": 410,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 500
+    },
+    {
+      "id": "marker-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1172,
+      "y": 671,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "marker-1-n",
+      "kind": "text",
+      "text": "1",
+      "x": 1172,
+      "y": 677,
+      "fontSize": 24,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "note-1-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1319,
+      "y": 472,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "note-1-n",
+      "kind": "text",
+      "text": "1",
+      "x": 1319,
+      "y": 478,
+      "fontSize": 24,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "note-1-title",
+      "kind": "text",
+      "text": "One grader",
+      "x": 1380,
+      "y": 474,
+      "fontSize": 40,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 500
+    },
+    {
+      "id": "note-1-body",
+      "kind": "text",
+      "text": "Every answer gets the\nsame pass / fail check.",
+      "x": 1380,
+      "y": 530,
+      "fontSize": 28,
+      "color": "#9AA0AE",
+      "w": 480
+    },
+    {
+      "id": "marker-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1172,
+      "y": 775,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "marker-2-n",
+      "kind": "text",
+      "text": "2",
+      "x": 1172,
+      "y": 781,
+      "fontSize": 24,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "note-2-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1319,
+      "y": 692,
+      "w": 40,
+      "h": 40,
+      "fill": "#B6FF3B",
+      "alt": ""
+    },
+    {
+      "id": "note-2-n",
+      "kind": "text",
+      "text": "2",
+      "x": 1319,
+      "y": 698,
+      "fontSize": 24,
+      "color": "#0A0B0F",
+      "bold": true,
+      "w": 40,
+      "align": "center"
+    },
+    {
+      "id": "note-2-title",
+      "kind": "text",
+      "text": "One number",
+      "x": 1380,
+      "y": 694,
+      "fontSize": 40,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 500
+    },
+    {
+      "id": "note-2-body",
+      "kind": "text",
+      "text": "A score you can compare\nbefore and after a change.",
+      "x": 1380,
+      "y": 750,
+      "fontSize": 28,
+      "color": "#9AA0AE",
+      "w": 480
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "PROMPT EVALS  \u00b7  LESSON 03",
+      "x": 900,
+      "y": 1003,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1200,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "tags": [
+    "evals",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "In code",
+      "notes": "Name the snippet.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "title",
+      "name": "Headline",
+      "notes": "Say the headline.",
+      "elements": [],
+      "props": [
+        "title"
+      ]
+    },
+    {
+      "id": "window",
+      "name": "Code",
+      "notes": "Read the code.",
+      "elements": [],
+      "props": [
+        "window",
+        "dot-1",
+        "dot-2",
+        "dot-3",
+        "filename",
+        "bar-rule",
+        "lineno-1",
+        "code-1-1",
+        "lineno-2",
+        "code-2-1",
+        "code-2-2",
+        "code-2-3",
+        "lineno-3",
+        "code-3-1",
+        "code-3-2",
+        "lineno-4",
+        "code-4-1",
+        "code-4-2",
+        "code-4-3",
+        "code-4-4",
+        "lineno-5",
+        "code-5-1",
+        "code-5-2",
+        "code-5-3",
+        "lineno-6",
+        "code-6-1",
+        "code-6-2",
+        "code-6-3",
+        "lineno-7",
+        "code-7-1",
+        "code-7-2",
+        "lineno-8",
+        "code-8-1",
+        "code-8-2",
+        "code-8-3",
+        "code-8-4"
+      ]
+    },
+    {
+      "id": "mark1",
+      "name": "Notice 1",
+      "notes": "Point at the first line.",
+      "elements": [],
+      "props": [
+        "notice-label",
+        "band-1",
+        "band-1-edge",
+        "marker-1",
+        "marker-1-n",
+        "note-1-dot",
+        "note-1-n",
+        "note-1-title",
+        "note-1-body"
+      ]
+    },
+    {
+      "id": "mark2",
+      "name": "Notice 2",
+      "notes": "Point at the second line.",
+      "elements": [],
+      "props": [
+        "band-2",
+        "band-2-edge",
+        "marker-2",
+        "marker-2-n",
+        "note-2-dot",
+        "note-2-n",
+        "note-2-title",
+        "note-2-body"
+      ]
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "notes": "Run it and read the result.",
+      "elements": [],
+      "props": [
+        "out-rule",
+        "out-command",
+        "out-arrow",
+        "out-result"
+      ]
+    }
+  ],
+  "references": []
+}

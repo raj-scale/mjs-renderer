@@ -1,10 +1,13 @@
-import { insertPageGroup, updatePage } from "../model/flow";
+import { extendSlide, growSvg } from "../model/extend";
+import type { Extension } from "../model/template";
+import { insertPageGroup, setHostOut, updatePage } from "../model/flow";
+import type { TransitionOut } from "../model/presentation";
 import { DEFAULT_HAND, makeHandwriting, restyleHandwriting, type HandSpec } from "../model/handwriting";
 import { create } from "zustand";
 import { useLibrary } from "../storage/library";
 import { LibraryError } from "../storage/repository";
 import {
-  createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, newPropId, addReference, updateReference, removeReference, setRevealMode, removeElementsFromGroup, updateGroup, reorderGroups,
+  createGroup, deleteGroup, moveElementsToNode, newId as newNodeId, addProp, updateProp, removeProp, addEffect, updateEffect, removeEffect, moveEffect, addToBase, removeFromBase, ensureColors, newId, newPropId, addReference, updateReference, removeReference, setRevealMode, setSlideStyle, removeElementsFromGroup, updateGroup, reorderGroups,
   validateUrl, type ElementKey, type GroupPatch, type Meta, type Presentation,
 } from "../model/presentation";
 import { DEFAULT_PEN_SPEED, MAX_STROKES, makesPropAppear, type Effect, type Prop, type Reveal } from "../model/effects";
@@ -108,7 +111,10 @@ interface SetupState {
   removeGroup(groupId: string): void;
   /** Adds a page group (Phase 41) showing the library presentation `pageName`, at position `at` (the end by default); it becomes the active group. */
   addPageGroup(pageName: string, at?: number): void;
-  editPage(groupId: string, patch: { name?: string; effect?: "fade"; duration?: number | null }): void;
+  /** How the host goes out when the flow moves on to a page (Phase 42); null for fade. */
+  setHostOut(out: TransitionOut | null): void;
+  setSlideTransition(t: { effect: "morph" | "none"; seconds?: number } | null): void;
+  editPage(groupId: string, patch: Parameters<typeof updatePage>[2]): void;
   editGroup(groupId: string, patch: GroupPatch): void;
   moveGroup(from: number, to: number): void;
   remap(oldKey: ElementKey, newKey: ElementKey): void;
@@ -118,6 +124,10 @@ interface SetupState {
   editRef(id: string, patch: { label?: string; url?: string }): void;
   deleteRef(id: string): void;
   setMode(mode: Meta["defaultRevealMode"]): void;
+  /** The slide's own diagram style: a name, `none`, or undefined to follow the presentation (Phase 50.6). */
+  setStyle(style: string | undefined): void;
+  /** Adds one more of what the slide's template can add (Phase 51): a stage, a row, a step. Returns what is in the way, or null when it was added. */
+  extendTemplate(id: string, ext: Extension): string | null;
   save(opts?: { overwrite?: boolean }): Promise<boolean>;
   /** Writes the files again after they were deleted outside the app. */
   recreate(): Promise<boolean>;
@@ -298,6 +308,8 @@ export const useSetup = create<SetupState>((set, get) => {
       set({ activeGroupId: id, previewStep: null });
     },
     editPage: (groupId, patch) => edit((m) => updatePage(m, groupId, patch)),
+    setHostOut: (out) => edit((m) => setHostOut(m, out)),
+    setSlideTransition: (tr) => edit((m) => { const { transition: _drop, ...rest } = m; return tr && tr.effect !== "none" ? { ...rest, transition: tr } : rest; }),
     removeGroup(groupId) {
       edit((m) => deleteGroup(m, groupId));
       set({ previewStep: null, ...(get().activeGroupId === groupId ? { activeGroupId: null } : {}) });
@@ -330,6 +342,17 @@ export const useSetup = create<SetupState>((set, get) => {
     editRef: (id, patch) => edit((m) => updateReference(m, id, patch)),
     deleteRef: (id) => edit((m) => removeReference(m, id)),
     setMode: (mode) => edit((m) => setRevealMode(m, mode)),
+    setStyle: (style) => edit((m) => setSlideStyle(m, style)),
+    extendTemplate(id, ext) {
+      const { meta, source } = get();
+      if (!meta) return "The slide is not open.";
+      const r = extendSlide(meta, id, ext);
+      if ("error" in r) return r.error;
+      set({ meta: r.meta, ...(r.grow ? { source: growSvg(source, r.grow.axis, r.grow.by) } : {}) });
+      get().setActive(r.groupId);
+      set({ selectedProp: r.added[0] ?? null });
+      return null;
+    },
 
     async save({ overwrite = false } = {}) {
       const { name, source, meta, lastModified } = get();

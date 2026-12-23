@@ -1,0 +1,109 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Big statement"
+"type": "title"
+"description": "A midnight-navy 16:9 slide for one idea: two lines of very large type, a marker-style amber highlight under the key phrase, a single quieter supporting sentence, and the same footer and progress bar as the lesson opener. Use it once or twice a lesson."
+"when_to_use":
+  - "Stating the core idea of a lesson in under eight words, as in \"Evals are the spec.\""
+  - "Delivering a punchline after a problem scene"
+  - "A pause between denser screens, such as a diagram followed by a statement"
+"tags": ["v6", "statement", "big-statement", "idea", "punchline", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "05"
+    "fontSize": 26
+    "color": "#FFB547"
+    "w": 60
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  THE IDEA"
+    "fontSize": 26
+    "color": "#8089A6"
+    "w": 700
+    "font": "mono"
+  "highlight":
+    "kind": "shape"
+    "form": "rect"
+    "x": 112
+    "y": 650
+    "w": 696
+    "h": 46
+    "fill": "#FFB547"
+    "opacity": 0.38
+  "statement-1":
+    "kind": "text"
+    "x": 112
+    "y": 311
+    "text": "Say one thing"
+    "fontSize": 200
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "statement-2":
+    "kind": "text"
+    "x": 112
+    "y": 541
+    "text": "clearly."
+    "fontSize": 200
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1700
+    "font": "serif"
+  "support":
+    "kind": "text"
+    "x": 120
+    "y": 791
+    "text": "Supporting sentence that backs up the statement, in plain words."
+    "fontSize": 48
+    "color": "#A9B0C5"
+    "w": 1600
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 992
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 900
+    "align": "right"
+    "font": "mono"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 960
+    "h": 6
+    "fill": "#FFB547"
+groups:
+  "frame":
+    "name": "Idea"
+    "notes": "Name the idea."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "statement":
+    "name": "Statement"
+    "notes": "Say the statement."
+    "elements": ["highlight", "statement-1", "statement-2"]
+  "support":
+    "name": "Support"
+    "notes": "Back it up in plain words."
+    "elements": ["support"]

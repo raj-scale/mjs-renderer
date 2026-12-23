@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "dark-groups",
+    "description": "The dark style with lighter text, where every box, arrow and zone takes the colour of the group it is in.",
+    "extends": "modern-dark-lime"
+  },
+  "colorBy": "group",
+  "tokens": {
+    "type": {
+      "node": { "font": "sans", "size": 24, "weight": 500, "tracking": -0.01, "lineHeight": 1.2 },
+      "question": { "font": "sans", "size": 22, "weight": 500, "tracking": -0.01, "lineHeight": 30, "lineHeightUnit": "px" }
+    }
+  }
+}

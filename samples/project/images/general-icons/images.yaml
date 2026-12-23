@@ -1,0 +1,254 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "ai-chip-black.png":
+    description: "A black chip labelled AI"
+    tags: ["ai", "chip", "hardware", "icon", "processor"]
+  "audio-speaker.png":
+    description: "A speaker with sound waves"
+    tags: ["audio", "icon", "sound", "speech"]
+  "books-black.png":
+    description: "A stack of black books"
+    tags: ["books", "icon", "knowledge", "library", "reading"]
+  "books-blue.png":
+    description: "A stack of blue books"
+    tags: ["books", "icon", "knowledge", "library", "reading"]
+  "calculator-coins.png":
+    description: "A calculator beside a stack of coins"
+    tags: ["budget", "calculator", "cost", "finance", "icon"]
+  "checkbox-checked.png":
+    description: "A checked box"
+    tags: ["checkbox", "done", "icon", "task"]
+  "checklist-teal.png":
+    description: "A teal checklist with ticks"
+    tags: ["checklist", "done", "icon", "tasks"]
+  "clamp-tool.png":
+    description: "A black clamp"
+    tags: ["clamp", "hold", "icon", "tool"]
+  "code-badge-green.png":
+    description: "A white code sign </> on a green disc"
+    tags: ["code", "developer", "icon", "programming"]
+  "code-hexagon.png":
+    description: "A gradient hexagon with a code sign"
+    tags: ["code", "developer", "icon", "programming"]
+  "credit-card.png":
+    description: "A grey credit card"
+    tags: ["card", "credit", "finance", "icon", "payment"]
+  "database-gear-network.png":
+    description: "A database linked to a gear and nodes"
+    tags: ["data", "database", "icon", "pipeline", "processing"]
+  "developer-silhouette.png":
+    description: "A person silhouette with a code badge"
+    tags: ["developer", "engineer", "icon", "programmer"]
+  "document-form.png":
+    description: "A form with a photo and text lines"
+    tags: ["document", "form", "icon", "id", "profile"]
+  "document-gear-info.png":
+    description: "A page with a gear and an i"
+    tags: ["documentation", "icon", "info", "settings"]
+  "document-history.png":
+    description: "A ring-bound notebook with a clock"
+    tags: ["history", "icon", "log", "notes", "time"]
+  "document-search-question.png":
+    description: "A page with a magnifier and a question mark"
+    tags: ["document", "find", "icon", "question", "search"]
+  "documents-collection.png":
+    description: "A grid of many small pages"
+    tags: ["collection", "corpus", "dataset", "documents", "icon"]
+  "documents-gear.png":
+    description: "Stacked pages with a gear"
+    tags: ["documents", "icon", "processing", "settings"]
+  "dumbbell-training.png":
+    description: "A dumbbell with blue ends"
+    tags: ["exercise", "fitness", "icon", "practice", "training"]
+  "example-book.png":
+    description: "A blue book with an EXAMPLE label"
+    tags: ["book", "example", "icon", "reference"]
+  "explore-data-magnifier.png":
+    description: "A magnifier over coloured shapes"
+    tags: ["data", "explore", "icon", "search", "shapes"]
+  "explore-data-window.png":
+    description: "A magnifier over shapes inside a window"
+    tags: ["data", "explore", "icon", "search", "window"]
+  "file-dark.png":
+    description: "A solid navy page with white text lines"
+    tags: ["document", "file", "icon", "page"]
+  "file-grey.png":
+    description: "A grey page with a teal folded corner"
+    tags: ["document", "file", "icon", "page"]
+  "file-json.png":
+    description: "A page labelled json"
+    tags: ["data", "file", "format", "icon", "json"]
+  "file-outline.png":
+    description: "A navy outline page with text lines"
+    tags: ["document", "file", "icon", "page"]
+  "file-teal-corner.png":
+    description: "A rounded page with text lines and a teal folded corner"
+    tags: ["document", "file", "icon", "page"]
+  "flask-experiment.png":
+    description: "A laboratory flask with bubbling green liquid"
+    tags: ["experiment", "icon", "lab", "science", "test"]
+  "flowchart-black.png":
+    description: "A solid black flowchart"
+    tags: ["flowchart", "icon", "process", "workflow"]
+  "folder-black.png":
+    description: "A solid black folder"
+    tags: ["directory", "files", "folder", "icon"]
+  "folder-video.png":
+    description: "A blue folder with a play triangle"
+    tags: ["files", "folder", "icon", "media", "video"]
+  "folder-yellow.png":
+    description: "A yellow open folder"
+    tags: ["directory", "files", "folder", "icon"]
+  "gear-badge-dark.png":
+    description: "A white gear on a dark disc"
+    tags: ["badge", "gear", "icon", "settings"]
+  "gear-blue-circle.png":
+    description: "A white gear in a blue circle"
+    tags: ["configuration", "gear", "icon", "settings"]
+  "gear-nodes-blue.png":
+    description: "A blue gear connected to small nodes"
+    tags: ["configuration", "gear", "icon", "integration", "network"]
+  "gear-outline.png":
+    description: "A large black outline gear"
+    tags: ["gear", "icon", "process", "settings"]
+  "gear-sliders-cream.png":
+    description: "A gear with sliders on a cream square"
+    tags: ["adjust", "icon", "parameters", "settings", "tuning"]
+  "gear-sliders.png":
+    description: "A black gear with sliders"
+    tags: ["adjust", "icon", "parameters", "settings", "tuning"]
+  "gears-black.png":
+    description: "Two meshed black gears"
+    tags: ["engine", "gears", "icon", "mechanism", "process"]
+  "globe-blue-disc.png":
+    description: "A white globe on a blue disc"
+    tags: ["browser", "globe", "icon", "internet", "web"]
+  "head-check.png":
+    description: "A head with a check mark"
+    tags: ["approved", "icon", "mind", "reasoning", "thinking"]
+  "history-clock.png":
+    description: "A counter-clockwise arrow around a clock"
+    tags: ["history", "icon", "restore", "time", "undo"]
+  "idea-bulb-blue.png":
+    description: "A blue light bulb with rays"
+    tags: ["icon", "idea", "innovation", "insight"]
+  "idea-bulb-orange.png":
+    description: "A light bulb with orange rays and a check"
+    tags: ["icon", "idea", "innovation", "insight"]
+  "image-picture.png":
+    description: "A picture of mountains in a frame"
+    tags: ["icon", "image", "photo", "picture"]
+  "layers-gear-sync.png":
+    description: "Stacked layers with a gear and arrows"
+    tags: ["icon", "layers", "platform", "settings", "sync"]
+  "layers-stack.png":
+    description: "A stack of flat layers"
+    tags: ["icon", "layers", "levels", "stack"]
+  "magnifier-dark.png":
+    description: "A dark magnifying glass"
+    tags: ["find", "icon", "search", "zoom"]
+  "map-pin.png":
+    description: "A black location pin"
+    tags: ["icon", "location", "map", "place"]
+  "molecule-structure.png":
+    description: "A ring of linked atoms on a blue square"
+    tags: ["chemistry", "icon", "molecule", "structure"]
+  "multimedia-content.png":
+    description: "A page combining a picture, a video and text"
+    tags: ["content", "icon", "image", "multimedia", "video"]
+  "neural-network-input.png":
+    description: "A small neural network with input arrows"
+    tags: ["icon", "input", "layers", "model", "network", "neural"]
+  "neural-network.png":
+    description: "A neural network of linked circles"
+    tags: ["deep", "icon", "layers", "learning", "model", "network", "neural"]
+  "notepad-blue-disc.png":
+    description: "A notepad on a blue disc"
+    tags: ["icon", "notepad", "notes", "write"]
+  "numbered-list-teal.png":
+    description: "A teal list numbered 3, 1, 5"
+    tags: ["icon", "list", "numbered", "order", "ranking"]
+  "org-chart.png":
+    description: "A hierarchy of boxes joined by lines"
+    tags: ["chart", "hierarchy", "icon", "org", "structure", "tree"]
+  "padlock-black.png":
+    description: "A solid black padlock"
+    tags: ["closed", "icon", "lock", "private", "security"]
+  "paperclip-bold.png":
+    description: "A bold black paper clip"
+    tags: ["attach", "clip", "file", "icon"]
+  "paperclip-gold.png":
+    description: "A gold paper clip with a shadow"
+    tags: ["attach", "clip", "file", "icon"]
+  "pointing-hand-cartoon.png":
+    description: "A cartoon hand with a cuff pointing right"
+    tags: ["direction", "hand", "here", "icon", "look", "pointing"]
+  "pointing-hand.png":
+    description: "A hand with the index finger raised, outline"
+    tags: ["click", "icon", "pointer", "select", "touch"]
+  "presenter-list.png":
+    description: "A presenter pointing at a list"
+    tags: ["icon", "lecture", "presentation", "teaching", "training"]
+  "pulse-circle.png":
+    description: "A heartbeat line through a ring"
+    tags: ["health", "icon", "monitoring", "pulse", "signal"]
+  "puzzle-piece-blue.png":
+    description: "A blue puzzle piece"
+    tags: ["component", "fit", "icon", "piece", "puzzle"]
+  "quote-lines.png":
+    description: "Lines of text between opening and closing quotes"
+    tags: ["citation", "icon", "quote", "text"]
+  "quote-mark.png":
+    description: "A heavy opening quote mark"
+    tags: ["citation", "icon", "quote", "text"]
+  "robot-brown-code.png":
+    description: "A filled brown robot with a code sign"
+    tags: ["assistant", "code", "developer", "icon", "robot"]
+  "robot-brown-outline.png":
+    description: "A brown outlined robot head"
+    tags: ["agent", "assistant", "bot", "icon", "robot"]
+  "robot-brown-plain.png":
+    description: "A filled brown robot head"
+    tags: ["agent", "assistant", "bot", "icon", "robot"]
+  "ruler-cube.png":
+    description: "A green 3D cube on a yellow ruler corner"
+    tags: ["3d", "dimensions", "icon", "measure", "size"]
+  "scales-balance.png":
+    description: "Balance scales on a stand"
+    tags: ["balance", "compare", "fairness", "icon", "law"]
+  "scales-justice.png":
+    description: "Scales of justice, solid"
+    tags: ["balance", "fairness", "icon", "law", "legal"]
+  "split-arrows.png":
+    description: "An arrow splitting into two"
+    tags: ["branch", "fork", "icon", "route", "split"]
+  "table-grid.png":
+    description: "A table of dots in rows and columns"
+    tags: ["data", "grid", "icon", "spreadsheet", "table"]
+  "target-red.png":
+    description: "A red bullseye"
+    tags: ["aim", "goal", "icon", "objective", "target"]
+  "text-document-frame.png":
+    description: "A page of text lines in a bold frame"
+    tags: ["document", "icon", "page", "text"]
+  "thought-cloud.png":
+    description: "A thought bubble cloud"
+    tags: ["cloud", "icon", "idea", "thinking", "thought"]
+  "tools-wrench-screwdriver.png":
+    description: "A crossed wrench and screwdriver"
+    tags: ["build", "icon", "repair", "settings", "tools"]
+  "toxic-speech-bubble.png":
+    description: "A speech bubble with #! symbols"
+    tags: ["harmful", "icon", "moderation", "profanity", "toxic"]
+  "user-black.png":
+    description: "A solid black person"
+    tags: ["account", "icon", "person", "user"]
+  "users-black.png":
+    description: "Two solid black people"
+    tags: ["group", "icon", "people", "team", "users"]
+  "video-film.png":
+    description: "A film strip with a play triangle"
+    tags: ["film", "icon", "media", "video"]
+  "web-click.png":
+    description: "A globe with a mouse pointer"
+    tags: ["browser", "click", "icon", "internet", "web"]

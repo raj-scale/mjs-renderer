@@ -1,0 +1,302 @@
+{
+ "title": "Motion: turn, fill and slide in",
+ "layers": [
+  {
+   "id": "dial",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 60,
+   "y": 110,
+   "w": 300,
+   "h": 300,
+   "fill": "#16203d",
+   "stroke": "#7ee0b5"
+  },
+  {
+   "id": "needle",
+   "kind": "shape",
+   "form": "rect",
+   "x": 202,
+   "y": 130,
+   "w": 16,
+   "h": 130,
+   "fill": "#ffb547",
+   "radius": 8
+  },
+  {
+   "id": "hub",
+   "kind": "shape",
+   "form": "ellipse",
+   "x": 192,
+   "y": 242,
+   "w": 36,
+   "h": 36,
+   "fill": "#ffffff"
+  },
+  {
+   "id": "dial-label",
+   "kind": "text",
+   "text": "rotate: an absolute angle",
+   "x": 60,
+   "y": 440,
+   "fontSize": 30,
+   "color": "#cdd6f4"
+  },
+  {
+   "id": "track",
+   "kind": "shape",
+   "form": "rect",
+   "x": 470,
+   "y": 200,
+   "w": 420,
+   "h": 40,
+   "fill": "#2a3560",
+   "radius": 20
+  },
+  {
+   "id": "bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 470,
+   "y": 200,
+   "w": 420,
+   "h": 40,
+   "fill": "#7ee0b5",
+   "radius": 20
+  },
+  {
+   "id": "pct",
+   "kind": "text",
+   "text": "0%",
+   "x": 470,
+   "y": 100,
+   "fontSize": 80,
+   "color": "#7ee0b5",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "fill-label",
+   "kind": "text",
+   "text": "fill: grows to a fraction, in stages",
+   "x": 470,
+   "y": 300,
+   "fontSize": 30,
+   "color": "#cdd6f4",
+   "w": 420
+  },
+  {
+   "id": "card-a",
+   "kind": "shape",
+   "form": "rect",
+   "x": 990,
+   "y": 110,
+   "w": 150,
+   "h": 150,
+   "fill": "#4b3f8f",
+   "radius": 18
+  },
+  {
+   "id": "card-b",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1160,
+   "y": 110,
+   "w": 150,
+   "h": 150,
+   "fill": "#1f8a57",
+   "radius": 18
+  },
+  {
+   "id": "card-c",
+   "kind": "shape",
+   "form": "rect",
+   "x": 1330,
+   "y": 110,
+   "w": 130,
+   "h": 150,
+   "fill": "#c0452f",
+   "radius": 18
+  },
+  {
+   "id": "slide-label",
+   "kind": "text",
+   "text": "slide in: from any side",
+   "x": 990,
+   "y": 300,
+   "fontSize": 30,
+   "color": "#cdd6f4",
+   "w": 470
+  }
+ ],
+ "beats": [
+  {
+   "name": "A dial",
+   "narration": "A dial with a needle. Rotate turns the needle to an angle you choose, about a pivot you choose.",
+   "stagger": 0.2,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "dial",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "needle",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "hub",
+     "how": "pop"
+    },
+    {
+     "do": "enter",
+     "layer": "dial-label",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Turn left, then right",
+   "narration": "First to minus seventy degrees, then, after a pause, to plus seventy. Each is an absolute angle, so going back restores the earlier one.",
+   "moves": [
+    {
+     "do": "rotate",
+     "layer": "needle",
+     "to": -70,
+     "px": 0.5,
+     "py": 1,
+     "duration": 0.8
+    },
+    {
+     "do": "rotate",
+     "layer": "needle",
+     "to": 70,
+     "px": 0.5,
+     "py": 1,
+     "duration": 1,
+     "after": true,
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "name": "A progress bar",
+   "narration": "Fill shows a fraction of a bar, growing from an edge. The bar starts empty.",
+   "stagger": 0.2,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "track",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "bar",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "pct",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "fill-label",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "A third of the way",
+   "narration": "Thirty-five percent. Fill and count together.",
+   "moves": [
+    {
+     "do": "fill",
+     "layer": "bar",
+     "to": 0.35,
+     "duration": 1
+    },
+    {
+     "do": "count",
+     "layer": "pct",
+     "from": 0,
+     "to": 35,
+     "text": "{n}%",
+     "duration": 1
+    }
+   ]
+  },
+  {
+   "name": "Most of the way",
+   "narration": "Seventy percent. The next step goes forward in stages and back again.",
+   "moves": [
+    {
+     "do": "fill",
+     "layer": "bar",
+     "to": 0.7,
+     "duration": 1
+    },
+    {
+     "do": "count",
+     "layer": "pct",
+     "from": 35,
+     "to": 70,
+     "text": "{n}%",
+     "duration": 1
+    }
+   ]
+  },
+  {
+   "name": "Full",
+   "narration": "A hundred percent.",
+   "moves": [
+    {
+     "do": "fill",
+     "layer": "bar",
+     "to": 1,
+     "duration": 1
+    },
+    {
+     "do": "count",
+     "layer": "pct",
+     "from": 70,
+     "to": 100,
+     "text": "{n}%",
+     "duration": 1
+    }
+   ]
+  },
+  {
+   "name": "Slide in",
+   "narration": "Three cards arrive, each from a different side.",
+   "stagger": 0.25,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "card-a",
+     "how": "slide",
+     "dir": "left"
+    },
+    {
+     "do": "enter",
+     "layer": "card-b",
+     "how": "slide",
+     "dir": "top"
+    },
+    {
+     "do": "enter",
+     "layer": "card-c",
+     "how": "slide",
+     "dir": "right"
+    },
+    {
+     "do": "enter",
+     "layer": "slide-label",
+     "how": "fade"
+    }
+   ]
+  }
+ ]
+}

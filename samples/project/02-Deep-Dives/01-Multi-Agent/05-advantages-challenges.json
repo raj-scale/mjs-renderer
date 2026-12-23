@@ -1,0 +1,284 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "icon",
+      "kind": "image",
+      "asset": "thumbs-up.png",
+      "alt": "Advantages",
+      "x": 64,
+      "y": 76,
+      "w": 64,
+      "h": 64
+    },
+    {
+      "id": "heading",
+      "kind": "text",
+      "text": "Core advantages",
+      "x": 148,
+      "y": 86,
+      "fontSize": 48,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 900
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 200,
+      "w": 360,
+      "h": 420,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 32,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "bar1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 96,
+      "y": 236,
+      "w": 48,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "theme1",
+      "kind": "text",
+      "text": "Theme 1",
+      "x": 96,
+      "y": 264,
+      "fontSize": 34,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 296
+    },
+    {
+      "id": "a1",
+      "kind": "text",
+      "text": "Detail 1a",
+      "x": 96,
+      "y": 350,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "w": 296
+    },
+    {
+      "id": "b1",
+      "kind": "text",
+      "text": "Detail 1b",
+      "x": 96,
+      "y": 470,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "w": 296
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 460,
+      "y": 200,
+      "w": 360,
+      "h": 420,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 32,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "bar2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 492,
+      "y": 236,
+      "w": 48,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "theme2",
+      "kind": "text",
+      "text": "Theme 2",
+      "x": 492,
+      "y": 264,
+      "fontSize": 34,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 296
+    },
+    {
+      "id": "a2",
+      "kind": "text",
+      "text": "Detail 2a",
+      "x": 492,
+      "y": 350,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "w": 296
+    },
+    {
+      "id": "b2",
+      "kind": "text",
+      "text": "Detail 2b",
+      "x": 492,
+      "y": 470,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "w": 296
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 856,
+      "y": 200,
+      "w": 360,
+      "h": 420,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 32,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "bar3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 888,
+      "y": 236,
+      "w": 48,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "theme3",
+      "kind": "text",
+      "text": "Theme 3",
+      "x": 888,
+      "y": 264,
+      "fontSize": 34,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 296
+    },
+    {
+      "id": "a3",
+      "kind": "text",
+      "text": "Detail 3a",
+      "x": 888,
+      "y": 350,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "w": 296
+    },
+    {
+      "id": "b3",
+      "kind": "text",
+      "text": "Detail 3b",
+      "x": 888,
+      "y": 470,
+      "fontSize": 26,
+      "color": "#0f172a",
+      "w": 296
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "header",
+      "name": "Heading",
+      "notes": "Introduce the list.",
+      "elements": [],
+      "props": [
+        "accent",
+        "icon",
+        "heading"
+      ]
+    },
+    {
+      "id": "theme1",
+      "name": "Theme 1",
+      "notes": "Cover theme 1.",
+      "elements": [],
+      "props": [
+        "card1",
+        "bar1",
+        "theme1",
+        "a1",
+        "b1"
+      ]
+    },
+    {
+      "id": "theme2",
+      "name": "Theme 2",
+      "notes": "Cover theme 2.",
+      "elements": [],
+      "props": [
+        "card2",
+        "bar2",
+        "theme2",
+        "a2",
+        "b2"
+      ]
+    },
+    {
+      "id": "theme3",
+      "name": "Theme 3",
+      "notes": "Cover theme 3.",
+      "elements": [],
+      "props": [
+        "card3",
+        "bar3",
+        "theme3",
+        "a3",
+        "b3"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,368 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Motion: turn, fill and slide in",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "dial",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 122,
+      "y": 300,
+      "w": 300,
+      "h": 300,
+      "fill": "#16203d",
+      "stroke": "#7ee0b5",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "needle",
+      "kind": "shape",
+      "form": "rect",
+      "x": 264,
+      "y": 320,
+      "w": 16,
+      "h": 130,
+      "fill": "#ffb547",
+      "radius": 8,
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "hub",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 254,
+      "y": 432,
+      "w": 36,
+      "h": 36,
+      "fill": "#ffffff",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "dial-label",
+      "kind": "text",
+      "text": "rotate: an absolute angle",
+      "x": 122,
+      "y": 630,
+      "fontSize": 30,
+      "color": "#cdd6f4",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 532,
+      "y": 390,
+      "w": 420,
+      "h": 40,
+      "fill": "#2a3560",
+      "radius": 20,
+      "alt": "",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 532,
+      "y": 390,
+      "w": 420,
+      "h": 40,
+      "fill": "#7ee0b5",
+      "radius": 20,
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "pct",
+      "kind": "text",
+      "text": "0%",
+      "x": 532,
+      "y": 290,
+      "fontSize": 80,
+      "color": "#7ee0b5",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "fill-label",
+      "kind": "text",
+      "text": "fill: grows to a fraction, in stages",
+      "x": 532,
+      "y": 490,
+      "fontSize": 30,
+      "color": "#cdd6f4",
+      "w": 420,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "card-a",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1052,
+      "y": 300,
+      "w": 150,
+      "h": 150,
+      "fill": "#4b3f8f",
+      "radius": 18,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "card-b",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1222,
+      "y": 300,
+      "w": 150,
+      "h": 150,
+      "fill": "#1f8a57",
+      "radius": 18,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "delay": 0.25,
+        "dir": "top"
+      }
+    },
+    {
+      "id": "card-c",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1392,
+      "y": 300,
+      "w": 130,
+      "h": 150,
+      "fill": "#c0452f",
+      "radius": 18,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "delay": 0.5,
+        "dir": "right"
+      }
+    },
+    {
+      "id": "slide-label",
+      "kind": "text",
+      "text": "slide in: from any side",
+      "x": 1052,
+      "y": 490,
+      "fontSize": 30,
+      "color": "#cdd6f4",
+      "w": 470,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.75
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "A dial",
+      "notes": "A dial with a needle. Rotate turns the needle to an angle you choose, about a pivot you choose.",
+      "elements": [],
+      "props": [
+        "dial",
+        "needle",
+        "hub",
+        "dial-label"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Turn left, then right",
+      "notes": "First to minus seventy degrees, then, after a pause, to plus seventy. Each is an absolute angle, so going back restores the earlier one.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-rotate",
+          "type": "rotate",
+          "target": "needle",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "to": -70,
+          "px": 0.5,
+          "py": 1
+        },
+        {
+          "id": "b2-2-rotate",
+          "type": "rotate",
+          "target": "needle",
+          "timing": "after",
+          "delay": 0.4,
+          "duration": 1,
+          "to": 70,
+          "px": 0.5,
+          "py": 1
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "3",
+      "name": "A progress bar",
+      "notes": "Fill shows a fraction of a bar, growing from an edge. The bar starts empty.",
+      "elements": [],
+      "props": [
+        "track",
+        "bar",
+        "pct",
+        "fill-label"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "A third of the way",
+      "notes": "Thirty-five percent. Fill and count together.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-fill",
+          "type": "fill",
+          "target": "bar",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1,
+          "to": 0.35
+        },
+        {
+          "id": "b4-2-count",
+          "type": "count",
+          "target": "pct",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1,
+          "text": "{n}%",
+          "from": 0,
+          "to": 35
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "5",
+      "name": "Most of the way",
+      "notes": "Seventy percent. The next step goes forward in stages and back again.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-fill",
+          "type": "fill",
+          "target": "bar",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1,
+          "to": 0.7
+        },
+        {
+          "id": "b5-2-count",
+          "type": "count",
+          "target": "pct",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1,
+          "text": "{n}%",
+          "from": 35,
+          "to": 70
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "6",
+      "name": "Full",
+      "notes": "A hundred percent.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b6-1-fill",
+          "type": "fill",
+          "target": "bar",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1,
+          "to": 1
+        },
+        {
+          "id": "b6-2-count",
+          "type": "count",
+          "target": "pct",
+          "timing": "with",
+          "delay": 0,
+          "duration": 1,
+          "text": "{n}%",
+          "from": 70,
+          "to": 100
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "7",
+      "name": "Slide in",
+      "notes": "Three cards arrive, each from a different side.",
+      "elements": [],
+      "props": [
+        "card-a",
+        "card-b",
+        "card-c",
+        "slide-label"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,261 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Sequential flow"
+"type": "flow"
+"description": "An input tile, three agent cards in a row joined by arrows, and an output tile, with notes and a takeaway pill below. Each agent is one step."
+"when_to_use":
+  - "A pipeline where each stage hands its result to the next"
+  - "Showing a workflow that moves in one direction"
+  - "Any input, three stages, output story"
+"tags": ["flow", "sequence", "pipeline", "handoff", "agents", "modern"]
+"canvas":
+  "width": 1280
+  "height": 720
+  "background": "#f8fafc"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 48
+    "w": 72
+    "h": 8
+    "fill": "#4f46e5"
+    "radius": 4
+  "title":
+    "kind": "text"
+    "x": 64
+    "y": 72
+    "text": "Sequential handoffs"
+    "fontSize": 48
+    "color": "#0f172a"
+    "bold": true
+    "w": 1000
+  "subtitle":
+    "kind": "text"
+    "x": 64
+    "y": 140
+    "text": "Communication pattern"
+    "fontSize": 24
+    "color": "#64748b"
+    "w": 1000
+  "input-tile":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 64
+    "y": 300
+    "w": 120
+    "h": 120
+    "fill": "#eef2ff"
+  "input":
+    "kind": "image"
+    "x": 96
+    "y": 324
+    "w": 56
+    "h": 72
+    "asset": "in.png"
+    "alt": "Input"
+  "arrow0":
+    "kind": "line"
+    "points": [196, 360, 258, 360]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "card1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 270
+    "y": 250
+    "w": 190
+    "h": 220
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "agent1":
+    "kind": "image"
+    "x": 317
+    "y": 290
+    "w": 96
+    "h": 82
+    "asset": "robot.png"
+    "alt": "Agent 1"
+  "cap1":
+    "kind": "text"
+    "x": 280
+    "y": 396
+    "text": "Agent 1"
+    "fontSize": 24
+    "color": "#0f172a"
+    "bold": true
+    "w": 170
+    "align": "center"
+  "arrow1":
+    "kind": "line"
+    "points": [468, 360, 522, 360]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "card2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 530
+    "y": 250
+    "w": 190
+    "h": 220
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "agent2":
+    "kind": "image"
+    "x": 577
+    "y": 290
+    "w": 96
+    "h": 82
+    "asset": "robot.png"
+    "alt": "Agent 2"
+  "cap2":
+    "kind": "text"
+    "x": 540
+    "y": 396
+    "text": "Agent 2"
+    "fontSize": 24
+    "color": "#0f172a"
+    "bold": true
+    "w": 170
+    "align": "center"
+  "arrow2":
+    "kind": "line"
+    "points": [728, 360, 782, 360]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "card3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 790
+    "y": 250
+    "w": 190
+    "h": 220
+    "fill": "#ffffff"
+    "shadow":
+      "dx": 0
+      "dy": 8
+      "color": "#cbd5e1"
+    "stroke": "#e2e8f0"
+    "strokeWidth": 2
+    "radius": 28
+  "agent3":
+    "kind": "image"
+    "x": 837
+    "y": 290
+    "w": 96
+    "h": 82
+    "asset": "robot.png"
+    "alt": "Agent 3"
+  "cap3":
+    "kind": "text"
+    "x": 800
+    "y": 396
+    "text": "Agent 3"
+    "fontSize": 24
+    "color": "#0f172a"
+    "bold": true
+    "w": 170
+    "align": "center"
+  "arrow3":
+    "kind": "line"
+    "points": [988, 360, 1048, 360]
+    "color": "#a5b4fc"
+    "width": 6
+    "arrow": true
+  "output-tile":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1060
+    "y": 300
+    "w": 120
+    "h": 120
+    "fill": "#eef2ff"
+  "output":
+    "kind": "image"
+    "x": 1092
+    "y": 324
+    "w": 56
+    "h": 72
+    "asset": "out.png"
+    "alt": "Output"
+  "note1":
+    "kind": "text"
+    "x": 64
+    "y": 506
+    "text": "Global state  |  Blackboard for state management"
+    "fontSize": 24
+    "color": "#475569"
+    "w": 1100
+  "note2":
+    "kind": "text"
+    "x": 64
+    "y": 548
+    "text": "OR the state passes from agent to agent"
+    "fontSize": 24
+    "color": "#475569"
+    "w": 1100
+  "banner":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 616
+    "w": 1152
+    "h": 72
+    "fill": "#0f172a"
+    "radius": 36
+  "banner-icon":
+    "kind": "image"
+    "x": 96
+    "y": 632
+    "w": 40
+    "h": 40
+    "asset": "pointer.png"
+    "alt": "Note"
+  "banner-text":
+    "kind": "text"
+    "x": 156
+    "y": 637
+    "text": "Work and data move in one direction"
+    "fontSize": 28
+    "color": "#ffffff"
+    "w": 1020
+groups:
+  "input":
+    "name": "Input"
+    "notes": "Work comes in."
+    "elements": ["accent", "title", "subtitle", "input-tile", "input"]
+  "agent1":
+    "name": "Agent 1"
+    "notes": "The first agent works, then hands over."
+    "elements": ["arrow0", "card1", "agent1", "cap1"]
+  "agent2":
+    "name": "Agent 2"
+    "notes": "The second agent builds on it."
+    "elements": ["arrow1", "card2", "agent2", "cap2"]
+  "agent3":
+    "name": "Agent 3"
+    "notes": "The third agent finishes."
+    "elements": ["arrow2", "card3", "agent3", "cap3"]
+  "output":
+    "name": "Output"
+    "notes": "The result leaves."
+    "elements": ["arrow3", "output-tile", "output"]
+  "notes":
+    "name": "Notes"
+    "notes": "Where the state lives."
+    "elements": ["note1", "note2", "banner", "banner-icon", "banner-text"]

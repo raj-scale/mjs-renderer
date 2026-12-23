@@ -1,0 +1,1375 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED3-Metric gauge"
+"type": "metric"
+"description": "An animated metric slide. The question: of everything we flagged, how much was right? A pointer climbs the poor, fair and good scale in four ticks of 0.2 (ten correct flags each), and the readout, its colour, the zone name and ten of the 50 dots change in the same tick; the last tick earns one pulse ring. The ten wrong flags light up last, then the probe question. Motion sheet: start = formula, scale and unlit dots, pointer at 0; steps = 4 ticks and the leftovers; end state = the static metric card with the probe showing. Style v6 with the v7 teaching mechanics (depth ladder, step rail, probe)."
+"when_to_use":
+  - "To teach a new measure or KPI so that learners see the number being built from the data"
+  - "When what is a good value matters as much as the formula"
+  - "Replace the numbers by recolouring the dots and changing the moves and the readouts in the motion block"
+"tags": ["animated", "metric", "gauge", "staircase", "precision", "kpi", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 153
+    "text": "Precision."
+    "fontSize": 125
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1193
+    "font": "serif"
+  "definition":
+    "kind": "text"
+    "x": 119
+    "y": 285
+    "text": "Of everything we flagged, how much was actually right?"
+    "fontSize": 40
+    "color": "#A9B0C5"
+    "w": 1565
+  "formula-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 380
+    "w": 762
+    "h": 300
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "formula-label":
+    "kind": "text"
+    "x": 160
+    "y": 411
+    "text": "THE FORMULA"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 447
+    "font": "mono"
+  "formula-name":
+    "kind": "text"
+    "x": 160
+    "y": 534
+    "text": "Precision ="
+    "fontSize": 54
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 313
+  "formula-top":
+    "kind": "text"
+    "x": 458
+    "y": 510
+    "text": "correct flags"
+    "fontSize": 48
+    "color": "#FFB547"
+    "bold": true
+    "w": 364
+    "align": "center"
+  "formula-bar":
+    "kind": "line"
+    "points": [458, 569, 822, 569]
+    "color": "#8089A6"
+    "width": 4
+  "formula-bottom":
+    "kind": "text"
+    "x": 458
+    "y": 590
+    "text": "all flags"
+    "fontSize": 48
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 364
+    "align": "center"
+  "example-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 919
+    "y": 380
+    "w": 882
+    "h": 300
+    "fill": "#1F2133"
+    "stroke": "#A0763F"
+    "strokeWidth": 4
+    "radius": 22
+  "example-label":
+    "kind": "text"
+    "x": 959
+    "y": 411
+    "text": "WORKED EXAMPLE"
+    "fontSize": 22
+    "color": "#FFB547"
+    "w": 522
+    "font": "mono"
+  "dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-5":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-6":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-7":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-8":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-9":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-10":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-11":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-12":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-13":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-14":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-15":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-16":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-17":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-18":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-19":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-20":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-21":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-22":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-23":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-24":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-25":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-26":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-27":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-28":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-29":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-30":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-31":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-32":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-33":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-34":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-35":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-36":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-37":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-38":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-39":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-40":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-41":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-42":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-43":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-44":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-45":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-46":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-47":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-48":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-49":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "dot-50":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#1E2748"
+  "legend-dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 967
+    "y": 645
+    "w": 16
+    "h": 16
+    "fill": "#3DDC97"
+  "legend-1":
+    "kind": "text"
+    "x": 996
+    "y": 641
+    "text": "40 correct"
+    "fontSize": 21
+    "color": "#F3EEE4"
+    "w": 194
+  "legend-dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1152
+    "y": 645
+    "w": 16
+    "h": 16
+    "fill": "#FF6B81"
+  "legend-2":
+    "kind": "text"
+    "x": 1181
+    "y": 641
+    "text": "10 wrong"
+    "fontSize": 21
+    "color": "#F3EEE4"
+    "w": 194
+  "scale-label":
+    "kind": "text"
+    "x": 119
+    "y": 721
+    "text": "WHAT GOOD LOOKS LIKE"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 522
+    "font": "mono"
+  "tick-1":
+    "kind": "text"
+    "x": 119
+    "y": 772
+    "text": "0"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+  "tick-2":
+    "kind": "text"
+    "x": 941
+    "y": 772
+    "text": "0.5"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+  "tick-3":
+    "kind": "text"
+    "x": 1446
+    "y": 772
+    "text": "0.8"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+  "tick-4":
+    "kind": "text"
+    "x": 1726
+    "y": 772
+    "text": "1.0"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+    "align": "right"
+  "band-poor":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 804
+    "w": 837
+    "h": 40
+    "fill": "#FF6B81"
+    "radius": 20
+  "band-good":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1467
+    "y": 804
+    "w": 333
+    "h": 40
+    "fill": "#3DDC97"
+    "radius": 20
+  "eyebrow-number":
+    "kind": "text"
+    "x": 120
+    "y": 98
+    "text": "22"
+    "fontSize": 26
+    "color": "#FFB547"
+    "bold": true
+    "font": "mono"
+    "w": 56
+  "eyebrow-label":
+    "kind": "text"
+    "x": 180
+    "y": 98
+    "text": "—  CONCEPT · METRICS · PRECISION"
+    "fontSize": 26
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 1000
+  "ladder-0":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1396
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-0":
+    "kind": "text"
+    "x": 1396
+    "y": 91
+    "text": "L0 OVERVIEW"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1534
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#373135"
+    "stroke": "#AC7E40"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-1":
+    "kind": "text"
+    "x": 1534
+    "y": 91
+    "text": "L1 PARTS"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "ladder-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1672
+    "y": 82
+    "w": 128
+    "h": 36
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 6
+  "ladder-text-2":
+    "kind": "text"
+    "x": 1672
+    "y": 91
+    "text": "L2 DETAIL"
+    "fontSize": 15
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 128
+    "align": "center"
+  "footer":
+    "kind": "text"
+    "x": 900
+    "y": 1034
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 900
+    "align": "right"
+  "rail-text":
+    "kind": "text"
+    "x": 120
+    "y": 1028
+    "text": "STEP 00 / 05"
+    "fontSize": 19
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 220
+  "rail-dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 360
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-1":
+    "kind": "line"
+    "points": [382, 1039, 416, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 422
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-2":
+    "kind": "line"
+    "points": [444, 1039, 478, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 484
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-3":
+    "kind": "line"
+    "points": [506, 1039, 540, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 546
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "rail-link-4":
+    "kind": "line"
+    "points": [568, 1039, 602, 1039]
+    "color": "#5A6488"
+    "width": 3
+  "rail-dot-5":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 608
+    "y": 1031
+    "w": 16
+    "h": 16
+    "fill": "#1E2748"
+  "arith":
+    "kind": "text"
+    "x": 1340
+    "y": 484
+    "text": "40 ÷ 50"
+    "fontSize": 40
+    "color": "#A9B0C5"
+    "w": 420
+  "result":
+    "kind": "text"
+    "x": 1340
+    "y": 533
+    "text": "0.00"
+    "fontSize": 131
+    "color": "#A9B0C5"
+    "bold": true
+    "w": 300
+  "zone":
+    "kind": "text"
+    "x": 1640
+    "y": 500
+    "text": "START"
+    "fontSize": 26
+    "color": "#8089A6"
+    "font": "mono"
+    "w": 140
+    "align": "right"
+  "band-fair":
+    "kind": "shape"
+    "form": "rect"
+    "x": 963
+    "y": 804
+    "w": 498
+    "h": 40
+    "fill": "#FFB547"
+  "band-fair-text":
+    "kind": "text"
+    "x": 963
+    "y": 812
+    "text": "FAIR"
+    "fontSize": 20
+    "color": "#0A0F1F"
+    "w": 498
+    "align": "center"
+    "font": "mono"
+  "band-good-text":
+    "kind": "text"
+    "x": 1467
+    "y": 812
+    "text": "GOOD"
+    "fontSize": 20
+    "color": "#0A0F1F"
+    "w": 333
+    "align": "center"
+    "font": "mono"
+  "band-poor-text":
+    "kind": "text"
+    "x": 119
+    "y": 812
+    "text": "POOR"
+    "fontSize": 20
+    "color": "#0A0F1F"
+    "w": 837
+    "align": "center"
+    "font": "mono"
+  "marker":
+    "kind": "shape"
+    "form": "triangle"
+    "x": 108
+    "y": 853
+    "w": 24
+    "h": 19
+    "fill": "#FFB547"
+  "marker-text":
+    "kind": "text"
+    "x": 1319
+    "y": 883
+    "text": "THIS EXAMPLE  ·  0.80"
+    "fontSize": 24
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 373
+  "guide":
+    "kind": "text"
+    "x": 119
+    "y": 923
+    "text": "Higher is better. Below 0.5, more flags are wrong than right."
+    "fontSize": 30
+    "color": "#A9B0C5"
+    "w": 820
+  "probe-panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1000
+    "y": 925
+    "w": 800
+    "h": 66
+    "fill": "#222333"
+    "stroke": "#88663C"
+    "strokeWidth": 2
+    "radius": 16
+  "probe-icon":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1016
+    "y": 942
+    "w": 32
+    "h": 32
+    "fill": "#111832"
+    "stroke": "#FFB547"
+    "strokeWidth": 2
+  "probe-q":
+    "kind": "text"
+    "x": 1016
+    "y": 944
+    "text": "?"
+    "fontSize": 22
+    "color": "#FFB547"
+    "bold": true
+    "w": 32
+    "align": "center"
+  "probe-label":
+    "kind": "text"
+    "x": 1064
+    "y": 934
+    "text": "PROBE"
+    "fontSize": 15
+    "color": "#FFB547"
+    "font": "mono"
+    "w": 200
+  "probe-text":
+    "kind": "text"
+    "x": 1064
+    "y": 954
+    "text": "Below 0.5, what does a flag usually mean?"
+    "fontSize": 25
+    "color": "#F3EEE4"
+    "w": 720
+groups:
+  "tick-1":
+    "name": "Tick 1: 0.20"
+    "notes": "Ten correct flags: 0.2 of the pile."
+    "elements": []
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 01 / 05"
+        "duration": 0.05
+      "move":
+        "type": "move"
+        "target": "marker"
+        "dx": 336
+        "duration": 0.6
+      "readout":
+        "type": "settext"
+        "target": "result"
+        "text": "0.20"
+        "delay": 0.6
+      "readout-colour":
+        "type": "recolor"
+        "target": "result"
+        "color": "#FF6B81"
+        "delay": 0.6
+      "zone":
+        "type": "settext"
+        "target": "zone"
+        "text": "POOR"
+        "delay": 0.6
+      "zone-colour":
+        "type": "recolor"
+        "target": "zone"
+        "color": "#FF6B81"
+        "delay": 0.6
+      "marker-colour":
+        "type": "recolor"
+        "target": "marker"
+        "color": "#FF6B81"
+        "delay": 0.6
+      "dot-1":
+        "type": "recolor"
+        "target": "dot-1"
+        "color": "#3DDC97"
+        "delay": 0.6
+      "dot-2":
+        "type": "recolor"
+        "target": "dot-2"
+        "color": "#3DDC97"
+        "delay": 0.65
+      "dot-3":
+        "type": "recolor"
+        "target": "dot-3"
+        "color": "#3DDC97"
+        "delay": 0.7
+      "dot-4":
+        "type": "recolor"
+        "target": "dot-4"
+        "color": "#3DDC97"
+        "delay": 0.75
+      "dot-5":
+        "type": "recolor"
+        "target": "dot-5"
+        "color": "#3DDC97"
+        "delay": 0.8
+      "dot-6":
+        "type": "recolor"
+        "target": "dot-6"
+        "color": "#3DDC97"
+        "delay": 0.85
+      "dot-7":
+        "type": "recolor"
+        "target": "dot-7"
+        "color": "#3DDC97"
+        "delay": 0.9
+      "dot-8":
+        "type": "recolor"
+        "target": "dot-8"
+        "color": "#3DDC97"
+        "delay": 0.95
+      "dot-9":
+        "type": "recolor"
+        "target": "dot-9"
+        "color": "#3DDC97"
+        "delay": 1.0
+      "dot-10":
+        "type": "recolor"
+        "target": "dot-10"
+        "color": "#3DDC97"
+        "delay": 1.05
+  "tick-2":
+    "name": "Tick 2: 0.40"
+    "notes": "Ten more: still poor."
+    "elements": []
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-1"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 02 / 05"
+        "duration": 0.05
+      "move":
+        "type": "move"
+        "target": "marker"
+        "dx": 336
+        "duration": 0.6
+      "readout":
+        "type": "settext"
+        "target": "result"
+        "text": "0.40"
+        "delay": 0.6
+      "readout-colour":
+        "type": "recolor"
+        "target": "result"
+        "color": "#FF6B81"
+        "delay": 0.6
+      "zone":
+        "type": "settext"
+        "target": "zone"
+        "text": "POOR"
+        "delay": 0.6
+      "zone-colour":
+        "type": "recolor"
+        "target": "zone"
+        "color": "#FF6B81"
+        "delay": 0.6
+      "marker-colour":
+        "type": "recolor"
+        "target": "marker"
+        "color": "#FF6B81"
+        "delay": 0.6
+      "dot-1":
+        "type": "recolor"
+        "target": "dot-11"
+        "color": "#3DDC97"
+        "delay": 0.6
+      "dot-2":
+        "type": "recolor"
+        "target": "dot-12"
+        "color": "#3DDC97"
+        "delay": 0.65
+      "dot-3":
+        "type": "recolor"
+        "target": "dot-13"
+        "color": "#3DDC97"
+        "delay": 0.7
+      "dot-4":
+        "type": "recolor"
+        "target": "dot-14"
+        "color": "#3DDC97"
+        "delay": 0.75
+      "dot-5":
+        "type": "recolor"
+        "target": "dot-15"
+        "color": "#3DDC97"
+        "delay": 0.8
+      "dot-6":
+        "type": "recolor"
+        "target": "dot-16"
+        "color": "#3DDC97"
+        "delay": 0.85
+      "dot-7":
+        "type": "recolor"
+        "target": "dot-17"
+        "color": "#3DDC97"
+        "delay": 0.9
+      "dot-8":
+        "type": "recolor"
+        "target": "dot-18"
+        "color": "#3DDC97"
+        "delay": 0.95
+      "dot-9":
+        "type": "recolor"
+        "target": "dot-19"
+        "color": "#3DDC97"
+        "delay": 1.0
+      "dot-10":
+        "type": "recolor"
+        "target": "dot-20"
+        "color": "#3DDC97"
+        "delay": 1.05
+  "tick-3":
+    "name": "Tick 3: 0.60"
+    "notes": "Crosses the 0.5 threshold: fair."
+    "elements": []
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-2"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 03 / 05"
+        "duration": 0.05
+      "move":
+        "type": "move"
+        "target": "marker"
+        "dx": 336
+        "duration": 0.6
+      "readout":
+        "type": "settext"
+        "target": "result"
+        "text": "0.60"
+        "delay": 0.6
+      "readout-colour":
+        "type": "recolor"
+        "target": "result"
+        "color": "#FFB547"
+        "delay": 0.6
+      "zone":
+        "type": "settext"
+        "target": "zone"
+        "text": "FAIR"
+        "delay": 0.6
+      "zone-colour":
+        "type": "recolor"
+        "target": "zone"
+        "color": "#FFB547"
+        "delay": 0.6
+      "marker-colour":
+        "type": "recolor"
+        "target": "marker"
+        "color": "#FFB547"
+        "delay": 0.6
+      "dot-1":
+        "type": "recolor"
+        "target": "dot-21"
+        "color": "#3DDC97"
+        "delay": 0.6
+      "dot-2":
+        "type": "recolor"
+        "target": "dot-22"
+        "color": "#3DDC97"
+        "delay": 0.65
+      "dot-3":
+        "type": "recolor"
+        "target": "dot-23"
+        "color": "#3DDC97"
+        "delay": 0.7
+      "dot-4":
+        "type": "recolor"
+        "target": "dot-24"
+        "color": "#3DDC97"
+        "delay": 0.75
+      "dot-5":
+        "type": "recolor"
+        "target": "dot-25"
+        "color": "#3DDC97"
+        "delay": 0.8
+      "dot-6":
+        "type": "recolor"
+        "target": "dot-26"
+        "color": "#3DDC97"
+        "delay": 0.85
+      "dot-7":
+        "type": "recolor"
+        "target": "dot-27"
+        "color": "#3DDC97"
+        "delay": 0.9
+      "dot-8":
+        "type": "recolor"
+        "target": "dot-28"
+        "color": "#3DDC97"
+        "delay": 0.95
+      "dot-9":
+        "type": "recolor"
+        "target": "dot-29"
+        "color": "#3DDC97"
+        "delay": 1.0
+      "dot-10":
+        "type": "recolor"
+        "target": "dot-30"
+        "color": "#3DDC97"
+        "delay": 1.05
+  "tick-4":
+    "name": "Tick 4: 0.80"
+    "notes": "40 of 50 correct: good."
+    "elements": []
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-3"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 04 / 05"
+        "duration": 0.05
+      "move":
+        "type": "move"
+        "target": "marker"
+        "dx": 336
+        "duration": 0.6
+      "readout":
+        "type": "settext"
+        "target": "result"
+        "text": "0.80"
+        "delay": 0.6
+      "readout-colour":
+        "type": "recolor"
+        "target": "result"
+        "color": "#3DDC97"
+        "delay": 0.6
+      "zone":
+        "type": "settext"
+        "target": "zone"
+        "text": "GOOD"
+        "delay": 0.6
+      "zone-colour":
+        "type": "recolor"
+        "target": "zone"
+        "color": "#3DDC97"
+        "delay": 0.6
+      "marker-colour":
+        "type": "recolor"
+        "target": "marker"
+        "color": "#3DDC97"
+        "delay": 0.6
+      "dot-1":
+        "type": "recolor"
+        "target": "dot-31"
+        "color": "#3DDC97"
+        "delay": 0.6
+      "dot-2":
+        "type": "recolor"
+        "target": "dot-32"
+        "color": "#3DDC97"
+        "delay": 0.65
+      "dot-3":
+        "type": "recolor"
+        "target": "dot-33"
+        "color": "#3DDC97"
+        "delay": 0.7
+      "dot-4":
+        "type": "recolor"
+        "target": "dot-34"
+        "color": "#3DDC97"
+        "delay": 0.75
+      "dot-5":
+        "type": "recolor"
+        "target": "dot-35"
+        "color": "#3DDC97"
+        "delay": 0.8
+      "dot-6":
+        "type": "recolor"
+        "target": "dot-36"
+        "color": "#3DDC97"
+        "delay": 0.85
+      "dot-7":
+        "type": "recolor"
+        "target": "dot-37"
+        "color": "#3DDC97"
+        "delay": 0.9
+      "dot-8":
+        "type": "recolor"
+        "target": "dot-38"
+        "color": "#3DDC97"
+        "delay": 0.95
+      "dot-9":
+        "type": "recolor"
+        "target": "dot-39"
+        "color": "#3DDC97"
+        "delay": 1.0
+      "dot-10":
+        "type": "recolor"
+        "target": "dot-40"
+        "color": "#3DDC97"
+        "delay": 1.05
+      "pulse":
+        "type": "pulse"
+        "target": "marker"
+        "delay": 0.7
+        "duration": 0.6
+        "color": "#3DDC97"
+  "leftovers":
+    "name": "Leftovers and the probe"
+    "notes": "The 10 wrong flags are what the ratio was against. End on the question."
+    "elements": ["marker-text", "probe-panel", "probe-icon", "probe-q", "probe-label", "probe-text"]
+    "motion":
+      "rail-now":
+        "type": "recolor"
+        "target": "rail-dot-5"
+        "color": "#F3EEE4"
+        "duration": 0.05
+      "rail-done":
+        "type": "recolor"
+        "target": "rail-dot-4"
+        "color": "#FFB547"
+        "duration": 0.05
+      "rail-text":
+        "type": "settext"
+        "target": "rail-text"
+        "text": "STEP 05 / 05"
+        "duration": 0.05
+      "wrong-1":
+        "type": "recolor"
+        "target": "dot-41"
+        "color": "#FF6B81"
+        "delay": 0.0
+      "wrong-2":
+        "type": "recolor"
+        "target": "dot-42"
+        "color": "#FF6B81"
+        "delay": 0.05
+      "wrong-3":
+        "type": "recolor"
+        "target": "dot-43"
+        "color": "#FF6B81"
+        "delay": 0.1
+      "wrong-4":
+        "type": "recolor"
+        "target": "dot-44"
+        "color": "#FF6B81"
+        "delay": 0.15
+      "wrong-5":
+        "type": "recolor"
+        "target": "dot-45"
+        "color": "#FF6B81"
+        "delay": 0.2
+      "wrong-6":
+        "type": "recolor"
+        "target": "dot-46"
+        "color": "#FF6B81"
+        "delay": 0.25
+      "wrong-7":
+        "type": "recolor"
+        "target": "dot-47"
+        "color": "#FF6B81"
+        "delay": 0.3
+      "wrong-8":
+        "type": "recolor"
+        "target": "dot-48"
+        "color": "#FF6B81"
+        "delay": 0.35
+      "wrong-9":
+        "type": "recolor"
+        "target": "dot-49"
+        "color": "#FF6B81"
+        "delay": 0.4
+      "wrong-10":
+        "type": "recolor"
+        "target": "dot-50"
+        "color": "#FF6B81"
+        "delay": 0.45
+      "eq":
+        "type": "settext"
+        "target": "arith"
+        "text": "40 ÷ 50  =  0.80"
+        "delay": 0.6

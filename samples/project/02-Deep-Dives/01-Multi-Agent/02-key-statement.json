@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "text",
+      "text": "Heading",
+      "x": 64,
+      "y": 72,
+      "fontSize": 30,
+      "color": "#4f46e5",
+      "bold": true,
+      "w": 1000
+    },
+    {
+      "id": "context",
+      "kind": "text",
+      "text": "A line of context",
+      "x": 64,
+      "y": 118,
+      "fontSize": 24,
+      "color": "#64748b",
+      "w": 1000
+    },
+    {
+      "id": "quote-tile",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 220,
+      "w": 120,
+      "h": 120,
+      "fill": "#eef2ff",
+      "radius": 36,
+      "alt": ""
+    },
+    {
+      "id": "quote",
+      "kind": "image",
+      "asset": "quote.png",
+      "alt": "Quote mark",
+      "x": 88,
+      "y": 250,
+      "w": 72,
+      "h": 45
+    },
+    {
+      "id": "statement",
+      "kind": "text",
+      "text": "State the one idea you want the audience to remember in a sentence or two.",
+      "x": 64,
+      "y": 372,
+      "fontSize": 52,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 1060
+    },
+    {
+      "id": "banner",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 616,
+      "w": 1152,
+      "h": 72,
+      "fill": "#0f172a",
+      "radius": 36,
+      "alt": ""
+    },
+    {
+      "id": "banner-icon",
+      "kind": "image",
+      "asset": "warning.png",
+      "alt": "Note",
+      "x": 96,
+      "y": 632,
+      "w": 40,
+      "h": 40
+    },
+    {
+      "id": "banner-text",
+      "kind": "text",
+      "text": "The takeaway in one line",
+      "x": 156,
+      "y": 637,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "w": 1020
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "intro",
+      "name": "Heading",
+      "notes": "Introduce the point.",
+      "elements": [],
+      "props": [
+        "accent",
+        "heading",
+        "context"
+      ]
+    },
+    {
+      "id": "statement",
+      "name": "Statement",
+      "notes": "Say the sentence slowly.",
+      "elements": [],
+      "props": [
+        "quote-tile",
+        "quote",
+        "statement"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "name": "Takeaway",
+      "notes": "End on the takeaway.",
+      "elements": [],
+      "props": [
+        "banner",
+        "banner-icon",
+        "banner-text"
+      ]
+    }
+  ],
+  "references": []
+}

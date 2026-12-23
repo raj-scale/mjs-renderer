@@ -1,0 +1,704 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title-a",
+      "kind": "text",
+      "text": "AI Technology",
+      "x": 485,
+      "y": 40,
+      "fontSize": 64,
+      "color": "#b4a7ff",
+      "bold": true,
+      "w": 500
+    },
+    {
+      "id": "title-b",
+      "kind": "text",
+      "text": "Stack",
+      "x": 925,
+      "y": 40,
+      "fontSize": 64,
+      "color": "#e8e6f5",
+      "bold": true,
+      "w": 300
+    },
+    {
+      "id": "s1-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 136,
+      "y": 237,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s1-icon",
+      "kind": "image",
+      "asset": "icon-1.png",
+      "alt": "Database",
+      "x": 249,
+      "y": 249,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s1-line",
+      "kind": "drawing",
+      "x": 154,
+      "y": 331,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s1-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 150.5,
+      "y": 419.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s1-label",
+      "kind": "text",
+      "text": "Data Storage\n& Organizational",
+      "x": 54,
+      "y": 433,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "s2-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 265,
+      "y": 324,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s2-icon",
+      "kind": "image",
+      "asset": "icon-2.png",
+      "alt": "Document with gear",
+      "x": 378,
+      "y": 336,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s2-line",
+      "kind": "drawing",
+      "x": 283,
+      "y": 418,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s2-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 279.5,
+      "y": 506.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s2-label",
+      "kind": "text",
+      "text": "Data Preprocessing\n& Feature\nIdentification",
+      "x": 183,
+      "y": 520,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "s3-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 396,
+      "y": 411,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s3-icon",
+      "kind": "image",
+      "asset": "icon-3.png",
+      "alt": "Gear with arrows",
+      "x": 509,
+      "y": 423,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s3-line",
+      "kind": "drawing",
+      "x": 414,
+      "y": 505,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s3-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 410.5,
+      "y": 593.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s3-label",
+      "kind": "text",
+      "text": "Supervised &\nUnsupervised\nAlgorithms",
+      "x": 314,
+      "y": 607,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "s4-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 524,
+      "y": 498,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s4-icon",
+      "kind": "image",
+      "asset": "icon-4.png",
+      "alt": "Neural network",
+      "x": 637,
+      "y": 510,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s4-line",
+      "kind": "drawing",
+      "x": 542,
+      "y": 592,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s4-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 538.5,
+      "y": 680.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s4-label",
+      "kind": "text",
+      "text": "Transition to\nDeep Learning",
+      "x": 442,
+      "y": 694,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "s5-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 744,
+      "y": 455,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s5-icon",
+      "kind": "image",
+      "asset": "icon-5.png",
+      "alt": "Gear with org chart",
+      "x": 857,
+      "y": 467,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s5-line",
+      "kind": "drawing",
+      "x": 794,
+      "y": 407,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              92
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s5-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 790.5,
+      "y": 403.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s5-label",
+      "kind": "text",
+      "text": "Natural Language\nUnderstanding &\nSentiment Analysis",
+      "x": 694,
+      "y": 315,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "s6-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 929,
+      "y": 467,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s6-icon",
+      "kind": "image",
+      "asset": "icon-6.png",
+      "alt": "Head with database",
+      "x": 1042,
+      "y": 479,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s6-line",
+      "kind": "drawing",
+      "x": 1122,
+      "y": 385,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              92
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s6-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1118.5,
+      "y": 381.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s6-label",
+      "kind": "text",
+      "text": "Visual Data\nInterpretation &\nRecognition",
+      "x": 1022,
+      "y": 293,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "s7-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 1017,
+      "y": 546,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s7-icon",
+      "kind": "image",
+      "asset": "icon-7.png",
+      "alt": "Robot arm",
+      "x": 1130,
+      "y": 558,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s7-line",
+      "kind": "drawing",
+      "x": 1284,
+      "y": 497,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              92
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s7-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1280.5,
+      "y": 493.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s7-label",
+      "kind": "text",
+      "text": "Robotics &\nAutonomous\nSystems",
+      "x": 1184,
+      "y": 405,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    },
+    {
+      "id": "s8-slab",
+      "kind": "image",
+      "asset": "slab.png",
+      "alt": "",
+      "x": 1149,
+      "y": 625,
+      "w": 311,
+      "h": 150
+    },
+    {
+      "id": "s8-icon",
+      "kind": "image",
+      "asset": "icon-8.png",
+      "alt": "Cloud with circuits",
+      "x": 1262,
+      "y": 637,
+      "w": 84,
+      "h": 84
+    },
+    {
+      "id": "s8-line",
+      "kind": "drawing",
+      "x": 1426,
+      "y": 580,
+      "w": 1,
+      "h": 92,
+      "vw": 1,
+      "vh": 92,
+      "strokes": [
+        {
+          "color": "#ffffff",
+          "width": 1.5,
+          "points": [
+            [
+              0,
+              92
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "s8-dot",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1422.5,
+      "y": 576.5,
+      "w": 7,
+      "h": 7,
+      "fill": "#ffffff",
+      "alt": ""
+    },
+    {
+      "id": "s8-label",
+      "kind": "text",
+      "text": "Cloud & Scalable\nInfrastructure",
+      "x": 1326,
+      "y": 514,
+      "fontSize": 22,
+      "color": "#ffffff",
+      "w": 200,
+      "align": "center"
+    }
+  ],
+  "tags": [
+    "stack",
+    "template",
+    "layers"
+  ],
+  "groups": [
+    {
+      "id": "intro",
+      "name": "Overview",
+      "notes": "Introduce the stack: eight layers, from data at the base to cloud infrastructure.",
+      "elements": [],
+      "props": [
+        "title-a",
+        "title-b"
+      ]
+    },
+    {
+      "id": "step1",
+      "name": "Data Storage & Organizational",
+      "notes": "The base: where the data lives and how it is organised.",
+      "elements": [],
+      "props": [
+        "s1-slab",
+        "s1-icon",
+        "s1-line",
+        "s1-dot",
+        "s1-label"
+      ]
+    },
+    {
+      "id": "step2",
+      "name": "Data Preprocessing & Feature Identification",
+      "notes": "Cleaning the data and finding the features that matter.",
+      "elements": [],
+      "props": [
+        "s2-slab",
+        "s2-icon",
+        "s2-line",
+        "s2-dot",
+        "s2-label"
+      ]
+    },
+    {
+      "id": "step3",
+      "name": "Supervised & Unsupervised Algorithms",
+      "notes": "Learning from labelled and unlabelled data.",
+      "elements": [],
+      "props": [
+        "s3-slab",
+        "s3-icon",
+        "s3-line",
+        "s3-dot",
+        "s3-label"
+      ]
+    },
+    {
+      "id": "step4",
+      "name": "Transition to Deep Learning",
+      "notes": "Moving from classic algorithms to deep neural networks.",
+      "elements": [],
+      "props": [
+        "s4-slab",
+        "s4-icon",
+        "s4-line",
+        "s4-dot",
+        "s4-label"
+      ]
+    },
+    {
+      "id": "step5",
+      "name": "Natural Language Understanding & Sentiment Analysis",
+      "notes": "Understanding language, meaning and sentiment.",
+      "elements": [],
+      "props": [
+        "s5-slab",
+        "s5-icon",
+        "s5-line",
+        "s5-dot",
+        "s5-label"
+      ]
+    },
+    {
+      "id": "step6",
+      "name": "Visual Data Interpretation & Recognition",
+      "notes": "Seeing: interpreting and recognising images and video.",
+      "elements": [],
+      "props": [
+        "s6-slab",
+        "s6-icon",
+        "s6-line",
+        "s6-dot",
+        "s6-label"
+      ]
+    },
+    {
+      "id": "step7",
+      "name": "Robotics & Autonomous Systems",
+      "notes": "Acting in the world: robots and autonomous systems.",
+      "elements": [],
+      "props": [
+        "s7-slab",
+        "s7-icon",
+        "s7-line",
+        "s7-dot",
+        "s7-label"
+      ]
+    },
+    {
+      "id": "step8",
+      "name": "Cloud & Scalable Infrastructure",
+      "notes": "The foundation that lets it all scale: cloud infrastructure.",
+      "elements": [],
+      "props": [
+        "s8-slab",
+        "s8-icon",
+        "s8-line",
+        "s8-dot",
+        "s8-label"
+      ]
+    }
+  ],
+  "references": []
+}

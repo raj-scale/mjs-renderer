@@ -1,0 +1,1459 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "n1",
+      "name": "Raw sources",
+      "notes": "Say what goes in.",
+      "elements": [],
+      "props": [
+        "node-1",
+        "badge-1",
+        "node-name-1",
+        "node-sub-1",
+        "node-desc-1",
+        "node-num-1"
+      ],
+      "effects": [
+        {
+          "id": "n1-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "n1-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 01 / 06"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "name": "Collect",
+      "notes": "Pull everything in: it receives “raw rows” from the stage before.",
+      "elements": [],
+      "props": [
+        "link-1",
+        "chip-1",
+        "chip-text-1",
+        "node-2",
+        "badge-2",
+        "node-name-2",
+        "node-sub-2",
+        "node-desc-2",
+        "node-num-2"
+      ],
+      "effects": [
+        {
+          "id": "n2-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "n2-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-1",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "n2-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 02 / 06"
+        },
+        {
+          "id": "n2-draw",
+          "type": "draw",
+          "target": "link-1",
+          "timing": "with",
+          "delay": 0.1,
+          "duration": 0.8
+        },
+        {
+          "id": "n2-travel",
+          "type": "travel",
+          "target": "link-1",
+          "timing": "with",
+          "delay": 1,
+          "duration": 2.4,
+          "color": "#FFB547"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "name": "Clean",
+      "notes": "Fix and standardize: it receives “clean rows” from the stage before.",
+      "elements": [],
+      "props": [
+        "link-2",
+        "chip-2",
+        "chip-text-2",
+        "node-3",
+        "badge-3",
+        "node-name-3",
+        "node-sub-3",
+        "node-desc-3",
+        "node-num-3"
+      ],
+      "effects": [
+        {
+          "id": "n3-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "n3-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-2",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "n3-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 03 / 06"
+        },
+        {
+          "id": "n3-draw",
+          "type": "draw",
+          "target": "link-2",
+          "timing": "with",
+          "delay": 0.1,
+          "duration": 0.8
+        },
+        {
+          "id": "n3-travel",
+          "type": "travel",
+          "target": "link-2",
+          "timing": "with",
+          "delay": 1,
+          "duration": 2.4,
+          "color": "#FFB547"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "name": "Combine",
+      "notes": "Join the sources: it receives “joined table” from the stage before.",
+      "elements": [],
+      "props": [
+        "link-3",
+        "chip-3",
+        "chip-text-3",
+        "node-4",
+        "badge-4",
+        "node-name-4",
+        "node-sub-4",
+        "node-desc-4",
+        "node-num-4"
+      ],
+      "effects": [
+        {
+          "id": "n4-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "n4-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-3",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "n4-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 04 / 06"
+        },
+        {
+          "id": "n4-draw",
+          "type": "draw",
+          "target": "link-3",
+          "timing": "with",
+          "delay": 0.1,
+          "duration": 0.8
+        },
+        {
+          "id": "n4-travel",
+          "type": "travel",
+          "target": "link-3",
+          "timing": "with",
+          "delay": 1,
+          "duration": 2.4,
+          "color": "#FFB547"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "name": "Check",
+      "notes": "Test the quality: it receives “approved data” from the stage before.",
+      "elements": [],
+      "props": [
+        "link-4",
+        "chip-4",
+        "chip-text-4",
+        "node-5",
+        "badge-5",
+        "node-name-5",
+        "node-sub-5",
+        "node-desc-5",
+        "node-num-5"
+      ],
+      "effects": [
+        {
+          "id": "n5-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-5",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "n5-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-4",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "n5-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 05 / 06"
+        },
+        {
+          "id": "n5-draw",
+          "type": "draw",
+          "target": "link-4",
+          "timing": "with",
+          "delay": 0.1,
+          "duration": 0.8
+        },
+        {
+          "id": "n5-travel",
+          "type": "travel",
+          "target": "link-4",
+          "timing": "with",
+          "delay": 1,
+          "duration": 2.4,
+          "color": "#FFB547"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "name": "Report",
+      "notes": "What people see: it receives “live report” from the stage before.",
+      "elements": [],
+      "props": [
+        "link-5",
+        "chip-5",
+        "chip-text-5",
+        "node-6",
+        "badge-6",
+        "node-name-6",
+        "node-sub-6",
+        "node-desc-6",
+        "node-num-6",
+        "probe-panel",
+        "probe-icon",
+        "probe-q",
+        "probe-label",
+        "probe-text"
+      ],
+      "effects": [
+        {
+          "id": "n6-rail-now",
+          "type": "recolor",
+          "target": "rail-dot-6",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#F3EEE4"
+        },
+        {
+          "id": "n6-rail-done",
+          "type": "recolor",
+          "target": "rail-dot-5",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "color": "#FFB547"
+        },
+        {
+          "id": "n6-rail-text",
+          "type": "settext",
+          "target": "rail-text",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "STEP 06 / 06"
+        },
+        {
+          "id": "n6-draw",
+          "type": "draw",
+          "target": "link-5",
+          "timing": "with",
+          "delay": 0.1,
+          "duration": 0.8
+        },
+        {
+          "id": "n6-travel",
+          "type": "travel",
+          "target": "link-5",
+          "timing": "with",
+          "delay": 1,
+          "duration": 2.4,
+          "color": "#FFB547"
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "background-image",
+      "kind": "image",
+      "asset": "bg-1920x1080.jpg",
+      "alt": "",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "From raw data to a live report.",
+      "x": 112,
+      "y": 150,
+      "fontSize": 96,
+      "color": "#F3EEE4",
+      "bold": true,
+      "font": "serif",
+      "w": 1700
+    },
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "31",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 56
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "—  PIPELINE",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 1000
+    },
+    {
+      "id": "ladder-0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1396,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-0",
+      "kind": "text",
+      "text": "L0 OVERVIEW",
+      "x": 1396,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1534,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#373135",
+      "alt": "",
+      "stroke": "#AC7E40",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-1",
+      "kind": "text",
+      "text": "L1 PARTS",
+      "x": 1534,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "ladder-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1672,
+      "y": 82,
+      "w": 128,
+      "h": 36,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 6
+    },
+    {
+      "id": "ladder-text-2",
+      "kind": "text",
+      "text": "L2 DETAIL",
+      "x": 1672,
+      "y": 91,
+      "fontSize": 15,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 128,
+      "align": "center"
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "COURSE NAME  ·  LESSON 03",
+      "x": 900,
+      "y": 1034,
+      "fontSize": 22,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "rail-text",
+      "kind": "text",
+      "text": "STEP 00 / 06",
+      "x": 120,
+      "y": 1028,
+      "fontSize": 19,
+      "color": "#8089A6",
+      "font": "mono",
+      "w": 220
+    },
+    {
+      "id": "rail-dot-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 360,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-1",
+      "kind": "drawing",
+      "x": 382,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 422,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-2",
+      "kind": "drawing",
+      "x": 444,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 484,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-3",
+      "kind": "drawing",
+      "x": 506,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 546,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-4",
+      "kind": "drawing",
+      "x": 568,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 608,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "rail-link-5",
+      "kind": "drawing",
+      "x": 630,
+      "y": 1039,
+      "w": 34,
+      "h": 1,
+      "vw": 34,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "rail-dot-6",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 670,
+      "y": 1031,
+      "w": 16,
+      "h": 16,
+      "fill": "#1E2748",
+      "alt": ""
+    },
+    {
+      "id": "node-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 470,
+      "w": 230,
+      "h": 150,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 3,
+      "radius": 22
+    },
+    {
+      "id": "badge-1",
+      "kind": "image",
+      "asset": "badge-folder-data.png",
+      "alt": "folder icon",
+      "x": 197,
+      "y": 432,
+      "w": 76,
+      "h": 76
+    },
+    {
+      "id": "node-name-1",
+      "kind": "text",
+      "text": "Raw sources",
+      "x": 120,
+      "y": 522,
+      "fontSize": 32,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-sub-1",
+      "kind": "text",
+      "text": "Files and APIs",
+      "x": 120,
+      "y": 568,
+      "fontSize": 19,
+      "color": "#A9B0C5",
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-desc-1",
+      "kind": "text",
+      "text": "Whatever the team has: files, exports and API feeds.",
+      "x": 120,
+      "y": 648,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 240
+    },
+    {
+      "id": "node-num-1",
+      "kind": "text",
+      "text": "01",
+      "x": 136,
+      "y": 484,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 50
+    },
+    {
+      "id": "node-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 410,
+      "y": 470,
+      "w": 230,
+      "h": 150,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 3,
+      "radius": 22
+    },
+    {
+      "id": "badge-2",
+      "kind": "image",
+      "asset": "badge-download-process.png",
+      "alt": "download icon",
+      "x": 487,
+      "y": 432,
+      "w": 76,
+      "h": 76
+    },
+    {
+      "id": "node-name-2",
+      "kind": "text",
+      "text": "Collect",
+      "x": 410,
+      "y": 522,
+      "fontSize": 32,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-sub-2",
+      "kind": "text",
+      "text": "Pull everything in",
+      "x": 410,
+      "y": 568,
+      "fontSize": 19,
+      "color": "#A9B0C5",
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-desc-2",
+      "kind": "text",
+      "text": "Fetch each source on a schedule and store it as it is.",
+      "x": 410,
+      "y": 648,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 240
+    },
+    {
+      "id": "node-num-2",
+      "kind": "text",
+      "text": "02",
+      "x": 426,
+      "y": 484,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 50
+    },
+    {
+      "id": "node-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 700,
+      "y": 470,
+      "w": 230,
+      "h": 150,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 3,
+      "radius": 22
+    },
+    {
+      "id": "badge-3",
+      "kind": "image",
+      "asset": "badge-broom-process.png",
+      "alt": "broom icon",
+      "x": 777,
+      "y": 432,
+      "w": 76,
+      "h": 76
+    },
+    {
+      "id": "node-name-3",
+      "kind": "text",
+      "text": "Clean",
+      "x": 700,
+      "y": 522,
+      "fontSize": 32,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-sub-3",
+      "kind": "text",
+      "text": "Fix and standardize",
+      "x": 700,
+      "y": 568,
+      "fontSize": 19,
+      "color": "#A9B0C5",
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-desc-3",
+      "kind": "text",
+      "text": "Remove duplicates, fix types and unify the formats.",
+      "x": 700,
+      "y": 648,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 240
+    },
+    {
+      "id": "node-num-3",
+      "kind": "text",
+      "text": "03",
+      "x": 716,
+      "y": 484,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 50
+    },
+    {
+      "id": "node-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 990,
+      "y": 470,
+      "w": 230,
+      "h": 150,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 3,
+      "radius": 22
+    },
+    {
+      "id": "badge-4",
+      "kind": "image",
+      "asset": "badge-merge-process.png",
+      "alt": "merge icon",
+      "x": 1067,
+      "y": 432,
+      "w": 76,
+      "h": 76
+    },
+    {
+      "id": "node-name-4",
+      "kind": "text",
+      "text": "Combine",
+      "x": 990,
+      "y": 522,
+      "fontSize": 32,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-sub-4",
+      "kind": "text",
+      "text": "Join the sources",
+      "x": 990,
+      "y": 568,
+      "fontSize": 19,
+      "color": "#A9B0C5",
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-desc-4",
+      "kind": "text",
+      "text": "Match records across the sources into one table.",
+      "x": 990,
+      "y": 648,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 240
+    },
+    {
+      "id": "node-num-4",
+      "kind": "text",
+      "text": "04",
+      "x": 1006,
+      "y": 484,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 50
+    },
+    {
+      "id": "node-5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1280,
+      "y": 470,
+      "w": 230,
+      "h": 150,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 3,
+      "radius": 22
+    },
+    {
+      "id": "badge-5",
+      "kind": "image",
+      "asset": "badge-shield-good.png",
+      "alt": "shield icon",
+      "x": 1357,
+      "y": 432,
+      "w": 76,
+      "h": 76
+    },
+    {
+      "id": "node-name-5",
+      "kind": "text",
+      "text": "Check",
+      "x": 1280,
+      "y": 522,
+      "fontSize": 32,
+      "color": "#F3EEE4",
+      "bold": true,
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-sub-5",
+      "kind": "text",
+      "text": "Test the quality",
+      "x": 1280,
+      "y": 568,
+      "fontSize": 19,
+      "color": "#A9B0C5",
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-desc-5",
+      "kind": "text",
+      "text": "Run rules and spot checks; stop the run on failures.",
+      "x": 1280,
+      "y": 648,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 240
+    },
+    {
+      "id": "node-num-5",
+      "kind": "text",
+      "text": "05",
+      "x": 1296,
+      "y": 484,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 50
+    },
+    {
+      "id": "node-6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1570,
+      "y": 470,
+      "w": 230,
+      "h": 150,
+      "fill": "#142639",
+      "alt": "",
+      "stroke": "#29846A",
+      "strokeWidth": 3,
+      "radius": 22
+    },
+    {
+      "id": "badge-6",
+      "kind": "image",
+      "asset": "badge-chart-good.png",
+      "alt": "chart icon",
+      "x": 1647,
+      "y": 432,
+      "w": 76,
+      "h": 76
+    },
+    {
+      "id": "node-name-6",
+      "kind": "text",
+      "text": "Report",
+      "x": 1570,
+      "y": 522,
+      "fontSize": 32,
+      "color": "#3DDC97",
+      "bold": true,
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-sub-6",
+      "kind": "text",
+      "text": "What people see",
+      "x": 1570,
+      "y": 568,
+      "fontSize": 19,
+      "color": "#A9B0C5",
+      "w": 230,
+      "align": "center"
+    },
+    {
+      "id": "node-desc-6",
+      "kind": "text",
+      "text": "The approved table, ready for the dashboard.",
+      "x": 1570,
+      "y": 648,
+      "fontSize": 20,
+      "color": "#A9B0C5",
+      "w": 240
+    },
+    {
+      "id": "node-num-6",
+      "kind": "text",
+      "text": "06",
+      "x": 1586,
+      "y": 484,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "bold": true,
+      "font": "mono",
+      "w": 50
+    },
+    {
+      "id": "link-1",
+      "kind": "drawing",
+      "x": 354,
+      "y": 553,
+      "w": 50,
+      "h": 1,
+      "vw": 50,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "chip-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 311,
+      "y": 408,
+      "w": 136,
+      "h": 36,
+      "fill": "#0A0F1F",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 18
+    },
+    {
+      "id": "chip-text-1",
+      "kind": "text",
+      "text": "raw rows",
+      "x": 311,
+      "y": 417,
+      "fontSize": 17,
+      "color": "#A9B0C5",
+      "font": "mono",
+      "w": 136,
+      "align": "center"
+    },
+    {
+      "id": "link-2",
+      "kind": "drawing",
+      "x": 644,
+      "y": 553,
+      "w": 50,
+      "h": 1,
+      "vw": 50,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "chip-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 589,
+      "y": 408,
+      "w": 160,
+      "h": 36,
+      "fill": "#0A0F1F",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 18
+    },
+    {
+      "id": "chip-text-2",
+      "kind": "text",
+      "text": "clean rows",
+      "x": 589,
+      "y": 417,
+      "fontSize": 17,
+      "color": "#A9B0C5",
+      "font": "mono",
+      "w": 160,
+      "align": "center"
+    },
+    {
+      "id": "link-3",
+      "kind": "drawing",
+      "x": 934,
+      "y": 553,
+      "w": 50,
+      "h": 1,
+      "vw": 50,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "chip-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 867,
+      "y": 408,
+      "w": 184,
+      "h": 36,
+      "fill": "#0A0F1F",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 18
+    },
+    {
+      "id": "chip-text-3",
+      "kind": "text",
+      "text": "joined table",
+      "x": 867,
+      "y": 417,
+      "fontSize": 17,
+      "color": "#A9B0C5",
+      "font": "mono",
+      "w": 184,
+      "align": "center"
+    },
+    {
+      "id": "link-4",
+      "kind": "drawing",
+      "x": 1224,
+      "y": 553,
+      "w": 50,
+      "h": 1,
+      "vw": 50,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5A6488",
+          "width": 5,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "chip-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1151,
+      "y": 408,
+      "w": 196,
+      "h": 36,
+      "fill": "#0A0F1F",
+      "alt": "",
+      "stroke": "#373D53",
+      "strokeWidth": 2,
+      "radius": 18
+    },
+    {
+      "id": "chip-text-4",
+      "kind": "text",
+      "text": "approved data",
+      "x": 1151,
+      "y": 417,
+      "fontSize": 17,
+      "color": "#A9B0C5",
+      "font": "mono",
+      "w": 196,
+      "align": "center"
+    },
+    {
+      "id": "link-5",
+      "kind": "drawing",
+      "x": 1514,
+      "y": 553,
+      "w": 50,
+      "h": 1,
+      "vw": 50,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#FFB547",
+          "width": 6,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "chip-5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1453,
+      "y": 408,
+      "w": 172,
+      "h": 36,
+      "fill": "#0A0F1F",
+      "alt": "",
+      "stroke": "#B88641",
+      "strokeWidth": 2,
+      "radius": 18
+    },
+    {
+      "id": "chip-text-5",
+      "kind": "text",
+      "text": "live report",
+      "x": 1453,
+      "y": 417,
+      "fontSize": 17,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 172,
+      "align": "center"
+    },
+    {
+      "id": "probe-panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 760,
+      "y": 930,
+      "w": 1040,
+      "h": 66,
+      "fill": "#222333",
+      "alt": "",
+      "stroke": "#88663C",
+      "strokeWidth": 2,
+      "radius": 16
+    },
+    {
+      "id": "probe-icon",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 776,
+      "y": 947,
+      "w": 32,
+      "h": 32,
+      "fill": "#111832",
+      "alt": "",
+      "stroke": "#FFB547",
+      "strokeWidth": 2
+    },
+    {
+      "id": "probe-q",
+      "kind": "text",
+      "text": "?",
+      "x": 776,
+      "y": 949,
+      "fontSize": 22,
+      "color": "#FFB547",
+      "bold": true,
+      "w": 32,
+      "align": "center"
+    },
+    {
+      "id": "probe-label",
+      "kind": "text",
+      "text": "PROBE",
+      "x": 824,
+      "y": 939,
+      "fontSize": 15,
+      "color": "#FFB547",
+      "font": "mono",
+      "w": 200
+    },
+    {
+      "id": "probe-text",
+      "kind": "text",
+      "text": "Which stage would you check first if the numbers look wrong?",
+      "x": 824,
+      "y": 959,
+      "fontSize": 25,
+      "color": "#F3EEE4",
+      "w": 960
+    }
+  ],
+  "template": {
+    "name": "EDv3/ED3-pipeline-flow"
+  }
+}

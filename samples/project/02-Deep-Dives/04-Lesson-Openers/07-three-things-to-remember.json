@@ -1,0 +1,424 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "08",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "\u2014  RECAP",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Three things to remember.",
+      "x": 112,
+      "y": 163,
+      "fontSize": 100,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1700
+    },
+    {
+      "id": "divider-0",
+      "kind": "drawing",
+      "x": 119,
+      "y": 320,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1E2028",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "numeral-1",
+      "kind": "text",
+      "text": "1",
+      "x": 114,
+      "y": 355,
+      "fontSize": 125,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 150
+    },
+    {
+      "id": "point-title-1",
+      "kind": "text",
+      "text": "Embeddings turn text into vectors.",
+      "x": 300,
+      "y": 370,
+      "fontSize": 54,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 1300
+    },
+    {
+      "id": "point-text-1",
+      "kind": "text",
+      "text": "Similar texts land near each other in the same vector space.",
+      "x": 300,
+      "y": 441,
+      "fontSize": 34,
+      "color": "#9AA0AE",
+      "w": 1400
+    },
+    {
+      "id": "check-1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1743,
+      "y": 391,
+      "w": 58,
+      "h": 58,
+      "fill": "#1F2A12",
+      "stroke": "#6E9A22",
+      "strokeWidth": 2,
+      "alt": ""
+    },
+    {
+      "id": "check-glyph-1",
+      "kind": "text",
+      "text": "\u2713",
+      "x": 1743,
+      "y": 404,
+      "fontSize": 32,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 58,
+      "align": "center"
+    },
+    {
+      "id": "divider-1",
+      "kind": "drawing",
+      "x": 119,
+      "y": 520,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1E2028",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "numeral-2",
+      "kind": "text",
+      "text": "2",
+      "x": 114,
+      "y": 555,
+      "fontSize": 125,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 150
+    },
+    {
+      "id": "point-title-2",
+      "kind": "text",
+      "text": "Close vectors mean close meaning.",
+      "x": 300,
+      "y": 570,
+      "fontSize": 54,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 1300
+    },
+    {
+      "id": "point-text-2",
+      "kind": "text",
+      "text": "The distance between vectors is how search decides what to return.",
+      "x": 300,
+      "y": 641,
+      "fontSize": 34,
+      "color": "#9AA0AE",
+      "w": 1400
+    },
+    {
+      "id": "check-2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1743,
+      "y": 591,
+      "w": 58,
+      "h": 58,
+      "fill": "#1F2A12",
+      "stroke": "#6E9A22",
+      "strokeWidth": 2,
+      "alt": ""
+    },
+    {
+      "id": "check-glyph-2",
+      "kind": "text",
+      "text": "\u2713",
+      "x": 1743,
+      "y": 604,
+      "fontSize": 32,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 58,
+      "align": "center"
+    },
+    {
+      "id": "divider-2",
+      "kind": "drawing",
+      "x": 119,
+      "y": 720,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1E2028",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "numeral-3",
+      "kind": "text",
+      "text": "3",
+      "x": 114,
+      "y": 755,
+      "fontSize": 125,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 150
+    },
+    {
+      "id": "point-title-3",
+      "kind": "text",
+      "text": "Measure recall before you tune.",
+      "x": 300,
+      "y": 770,
+      "fontSize": 54,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 1300
+    },
+    {
+      "id": "point-text-3",
+      "kind": "text",
+      "text": "Score recall on a labelled query set after every change.",
+      "x": 300,
+      "y": 841,
+      "fontSize": 34,
+      "color": "#9AA0AE",
+      "w": 1400
+    },
+    {
+      "id": "check-3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1743,
+      "y": 791,
+      "w": 58,
+      "h": 58,
+      "fill": "#1F2A12",
+      "stroke": "#6E9A22",
+      "strokeWidth": 2,
+      "alt": ""
+    },
+    {
+      "id": "check-glyph-3",
+      "kind": "text",
+      "text": "\u2713",
+      "x": 1743,
+      "y": 804,
+      "fontSize": 32,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 58,
+      "align": "center"
+    },
+    {
+      "id": "divider-3",
+      "kind": "drawing",
+      "x": 119,
+      "y": 920,
+      "w": 1681,
+      "h": 1,
+      "vw": 1681,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#1E2028",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1681,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "SEMANTIC SEARCH  \u00b7  LESSON 03",
+      "x": 900,
+      "y": 1003,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1700,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "tags": [
+    "lesson",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Recap",
+      "notes": "Name the recap.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "title",
+      "name": "Headline",
+      "notes": "Say the headline.",
+      "elements": [],
+      "props": [
+        "title",
+        "divider-0"
+      ]
+    },
+    {
+      "id": "point1",
+      "name": "Point 1",
+      "notes": "Make point 1.",
+      "elements": [],
+      "props": [
+        "numeral-1",
+        "point-title-1",
+        "point-text-1",
+        "check-1",
+        "check-glyph-1",
+        "divider-1"
+      ]
+    },
+    {
+      "id": "point2",
+      "name": "Point 2",
+      "notes": "Make point 2.",
+      "elements": [],
+      "props": [
+        "numeral-2",
+        "point-title-2",
+        "point-text-2",
+        "check-2",
+        "check-glyph-2",
+        "divider-2"
+      ]
+    },
+    {
+      "id": "point3",
+      "name": "Point 3",
+      "notes": "Make point 3.",
+      "elements": [],
+      "props": [
+        "numeral-3",
+        "point-title-3",
+        "point-text-3",
+        "check-3",
+        "check-glyph-3",
+        "divider-3"
+      ]
+    }
+  ],
+  "references": []
+}

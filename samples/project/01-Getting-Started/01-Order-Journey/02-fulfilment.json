@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "instant",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Every order is picked, packed, labelled.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#1b2440",
+      "bold": true,
+      "font": "serif"
+    }
+  ],
+  "tags": [
+    "warehouse",
+    "shipping"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Pick",
+      "notes": "A warehouse worker picks the items.",
+      "elements": [
+        "n:Order",
+        "e:L_Order_Pick_0",
+        "n:Pick"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Pack",
+      "notes": "Items are packed into one box.",
+      "elements": [
+        "e:L_Pick_Pack_0",
+        "n:Pack"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Label",
+      "notes": "The shipping label is printed.",
+      "elements": [
+        "e:L_Pack_Label_0",
+        "n:Label"
+      ]
+    }
+  ],
+  "references": []
+}

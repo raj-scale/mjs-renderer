@@ -1,0 +1,173 @@
+{
+ "title": "Marks: judge the answers live",
+ "layers": [
+  {
+   "id": "q",
+   "kind": "text",
+   "text": "Which statements are true?",
+   "x": 20,
+   "y": 10,
+   "fontSize": 44,
+   "color": "#ffffff",
+   "bold": true,
+   "font": "serif"
+  },
+  {
+   "id": "r1",
+   "kind": "text",
+   "text": "A   The capital of France is Paris",
+   "x": 40,
+   "y": 130,
+   "fontSize": 40,
+   "color": "#e6ebff"
+  },
+  {
+   "id": "r2",
+   "kind": "text",
+   "text": "B   The Sun orbits the Earth",
+   "x": 40,
+   "y": 240,
+   "fontSize": 40,
+   "color": "#e6ebff"
+  },
+  {
+   "id": "r3",
+   "kind": "text",
+   "text": "C   Water boils at 100 degrees Celsius at sea level",
+   "x": 40,
+   "y": 350,
+   "fontSize": 40,
+   "color": "#e6ebff"
+  },
+  {
+   "id": "r4",
+   "kind": "text",
+   "text": "D   Mermaid is a drawing format",
+   "x": 40,
+   "y": 460,
+   "fontSize": 40,
+   "color": "#e6ebff"
+  }
+ ],
+ "beats": [
+  {
+   "name": "Four statements",
+   "narration": "A quiz. Four statements, and the room decides.",
+   "stagger": 0.25,
+   "moves": [
+    {
+     "do": "enter",
+     "layer": "q",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "r1",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "r2",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "r3",
+     "how": "fade"
+    },
+    {
+     "do": "enter",
+     "layer": "r4",
+     "how": "fade"
+    }
+   ]
+  },
+  {
+   "name": "Marker",
+   "narration": "A marker behind the words picks out the one we start with.",
+   "moves": [
+    {
+     "do": "mark",
+     "layer": "r1",
+     "form": "marker"
+    }
+   ]
+  },
+  {
+   "name": "Check",
+   "narration": "The room says true. A check is stamped on the corner.",
+   "moves": [
+    {
+     "do": "stamp",
+     "layer": "r1",
+     "form": "check"
+    }
+   ]
+  },
+  {
+   "name": "Cross and strike",
+   "narration": "This one is wrong: a cross, and a line through it.",
+   "moves": [
+    {
+     "do": "stamp",
+     "layer": "r2",
+     "form": "cross"
+    },
+    {
+     "do": "strike",
+     "layer": "r2",
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "name": "Encircle",
+   "narration": "Encircle points at one item among many. This one needs a closer look.",
+   "moves": [
+    {
+     "do": "encircle",
+     "layer": "r3",
+     "form": "box"
+    }
+   ]
+  },
+  {
+   "name": "Underline a term",
+   "narration": "Underline the key term, then pass the verdict.",
+   "moves": [
+    {
+     "do": "mark",
+     "layer": "r4",
+     "form": "underline"
+    },
+    {
+     "do": "stamp",
+     "layer": "r4",
+     "form": "cross",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "name": "Clear the marks",
+   "narration": "Marks stay until you take them away. Remove the first two, and the box.",
+   "moves": [
+    {
+     "do": "mark",
+     "layer": "r1",
+     "off": true
+    },
+    {
+     "do": "stamp",
+     "layer": "r1",
+     "off": true
+    },
+    {
+     "do": "encircle",
+     "layer": "r3",
+     "off": true
+    }
+   ]
+  }
+ ]
+}

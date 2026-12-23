@@ -1,0 +1,134 @@
+{
+  "title": "From alert to lesson learned.",
+  "nodes": [
+    {
+      "id": "AL",
+      "title": "Alert fires",
+      "eyebrow": "DETECT",
+      "sub": "Error rate above 2%",
+      "icon": "bolt",
+      "tone": "pink",
+      "col": 0
+    },
+    {
+      "id": "TR",
+      "title": "Triage",
+      "eyebrow": "ASSESS",
+      "sub": "Severity and owner",
+      "icon": "search",
+      "tone": "indigo",
+      "col": 1
+    },
+    {
+      "id": "FX",
+      "title": "Fix or roll back",
+      "eyebrow": "MITIGATE",
+      "sub": "Smallest safe change",
+      "icon": "gear",
+      "tone": "green",
+      "col": 2,
+      "row": -0.8
+    },
+    {
+      "id": "ES",
+      "title": "Escalate",
+      "eyebrow": "SEVERE ONLY",
+      "sub": "Page the on-call lead",
+      "icon": "flag",
+      "tone": "amber",
+      "col": 2,
+      "row": 0.8
+    },
+    {
+      "id": "VF",
+      "title": "Verify",
+      "eyebrow": "CONFIRM",
+      "sub": "Metrics back to normal",
+      "icon": "chart",
+      "tone": "green",
+      "col": 3
+    },
+    {
+      "id": "PM",
+      "title": "Postmortem",
+      "eyebrow": "LEARN",
+      "sub": "Blameless write-up",
+      "icon": "book",
+      "tone": "purple",
+      "col": 4,
+      "accent": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "AL",
+      "to": "TR"
+    },
+    {
+      "from": "TR",
+      "to": "FX"
+    },
+    {
+      "from": "TR",
+      "to": "ES",
+      "label": "severe"
+    },
+    {
+      "from": "FX",
+      "to": "VF"
+    },
+    {
+      "from": "ES",
+      "to": "VF"
+    },
+    {
+      "from": "VF",
+      "to": "PM",
+      "type": "accent"
+    },
+    {
+      "from": "VF",
+      "to": "TR",
+      "type": "feedback",
+      "label": "still broken"
+    }
+  ],
+  "steps": [
+    {
+      "name": "The alert",
+      "notes": "It starts with an alert: the error rate crossed two percent, and a person is paged.",
+      "nodes": [
+        "AL"
+      ]
+    },
+    {
+      "name": "Triage",
+      "notes": "First decide how bad it is and who owns it. That one decision picks the path.",
+      "nodes": [
+        "TR"
+      ]
+    },
+    {
+      "name": "Two paths",
+      "notes": "Most incidents are fixed or rolled back by the owning team. Severe ones are escalated to the on-call lead as well.",
+      "nodes": [
+        "FX",
+        "ES"
+      ]
+    },
+    {
+      "name": "Verify",
+      "notes": "Both paths meet here: check the metrics. If it is still broken we go back to triage, not forward.",
+      "nodes": [
+        "VF"
+      ]
+    },
+    {
+      "name": "Postmortem",
+      "notes": "Once it is stable we write a blameless postmortem, so the same failure is cheaper next time.",
+      "nodes": [
+        "PM"
+      ]
+    }
+  ]
+}

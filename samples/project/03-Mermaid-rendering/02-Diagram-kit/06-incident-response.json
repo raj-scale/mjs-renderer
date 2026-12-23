@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "From alert to lesson learned.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "The alert",
+      "notes": "It starts with an alert: the error rate crossed two percent, and a person is paged.",
+      "elements": [
+        "g:n-AL"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Triage",
+      "notes": "First decide how bad it is and who owns it. That one decision picks the path.",
+      "elements": [
+        "g:n-TR",
+        "g:e-AL-TR"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Two paths",
+      "notes": "Most incidents are fixed or rolled back by the owning team. Severe ones are escalated to the on-call lead as well.",
+      "elements": [
+        "g:n-FX",
+        "g:n-ES",
+        "g:e-TR-FX",
+        "g:e-TR-ES",
+        "g:l-TR-ES"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Verify",
+      "notes": "Both paths meet here: check the metrics. If it is still broken we go back to triage, not forward.",
+      "elements": [
+        "g:n-VF",
+        "g:e-FX-VF",
+        "g:e-ES-VF",
+        "g:e-VF-TR",
+        "g:l-VF-TR"
+      ],
+      "color": "#35D39A"
+    },
+    {
+      "id": "s5",
+      "name": "Postmortem",
+      "notes": "Once it is stable we write a blameless postmortem, so the same failure is cheaper next time.",
+      "elements": [
+        "g:n-PM",
+        "g:e-VF-PM"
+      ],
+      "color": "#F0647A"
+    }
+  ],
+  "references": []
+}

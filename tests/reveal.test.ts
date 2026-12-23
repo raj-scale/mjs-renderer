@@ -26,9 +26,9 @@ describe("revealEffect", () => {
     expect(revealEffect(drawing("d", { style: "type" }))).toBeNull();
   });
   it("lists the styles each kind offers", () => {
-    expect(stylesFor("drawing")).toEqual(["instant", "fade", "pop", "pen"]);
-    expect(stylesFor("text")).toEqual(["instant", "fade", "pop", "type"]);
-    expect(stylesFor("image")).toEqual(["instant", "fade", "pop"]);
+    expect(stylesFor("drawing")).toEqual(["instant", "fade", "pop", "slide", "pen"]);
+    expect(stylesFor("text")).toEqual(["instant", "fade", "pop", "slide", "type"]);
+    expect(stylesFor("image")).toEqual(["instant", "fade", "pop", "slide"]);
   });
 });
 

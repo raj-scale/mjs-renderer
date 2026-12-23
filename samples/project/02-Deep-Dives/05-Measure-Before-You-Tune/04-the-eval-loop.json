@@ -1,0 +1,483 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "03",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "\u2014  THE LOOP",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The eval loop.",
+      "x": 112,
+      "y": 183,
+      "fontSize": 120,
+      "color": "#F4F5F7",
+      "bold": true,
+      "w": 1600
+    },
+    {
+      "id": "card-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 119,
+      "y": 420,
+      "w": 361,
+      "h": 380,
+      "fill": "#15171C",
+      "stroke": "#25272E",
+      "strokeWidth": 2,
+      "radius": 32,
+      "alt": ""
+    },
+    {
+      "id": "num-1",
+      "kind": "text",
+      "text": "01",
+      "x": 159,
+      "y": 457,
+      "fontSize": 32,
+      "color": "#B6FF3B",
+      "w": 120
+    },
+    {
+      "id": "card-title-1",
+      "kind": "text",
+      "text": "Define",
+      "x": 159,
+      "y": 560,
+      "fontSize": 60,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 300
+    },
+    {
+      "id": "card-text-1",
+      "kind": "text",
+      "text": "Turn the behavior you\nwant into test cases.",
+      "x": 159,
+      "y": 648,
+      "fontSize": 27,
+      "color": "#9AA0AE",
+      "w": 310
+    },
+    {
+      "id": "card-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 559,
+      "y": 408,
+      "w": 361,
+      "h": 380,
+      "fill": "#1B2312",
+      "stroke": "#B6FF3B",
+      "strokeWidth": 2,
+      "radius": 32,
+      "alt": ""
+    },
+    {
+      "id": "num-2",
+      "kind": "text",
+      "text": "02",
+      "x": 599,
+      "y": 445,
+      "fontSize": 32,
+      "color": "#B6FF3B",
+      "w": 120
+    },
+    {
+      "id": "card-title-2",
+      "kind": "text",
+      "text": "Run",
+      "x": 599,
+      "y": 548,
+      "fontSize": 60,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 300
+    },
+    {
+      "id": "card-text-2",
+      "kind": "text",
+      "text": "Run every test case\nthrough the prompt.",
+      "x": 599,
+      "y": 636,
+      "fontSize": 27,
+      "color": "#9AA0AE",
+      "w": 310
+    },
+    {
+      "id": "arrow-1",
+      "kind": "drawing",
+      "x": 483,
+      "y": 610,
+      "w": 38,
+      "h": 1,
+      "vw": 38,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5B5F6B",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              38,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "card-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 999,
+      "y": 420,
+      "w": 361,
+      "h": 380,
+      "fill": "#15171C",
+      "stroke": "#25272E",
+      "strokeWidth": 2,
+      "radius": 32,
+      "alt": ""
+    },
+    {
+      "id": "num-3",
+      "kind": "text",
+      "text": "03",
+      "x": 1039,
+      "y": 457,
+      "fontSize": 32,
+      "color": "#B6FF3B",
+      "w": 120
+    },
+    {
+      "id": "card-title-3",
+      "kind": "text",
+      "text": "Score",
+      "x": 1039,
+      "y": 560,
+      "fontSize": 60,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 300
+    },
+    {
+      "id": "card-text-3",
+      "kind": "text",
+      "text": "Grade each answer\npass or fail.",
+      "x": 1039,
+      "y": 648,
+      "fontSize": 27,
+      "color": "#9AA0AE",
+      "w": 310
+    },
+    {
+      "id": "arrow-2",
+      "kind": "drawing",
+      "x": 923,
+      "y": 610,
+      "w": 38,
+      "h": 1,
+      "vw": 38,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5B5F6B",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              38,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "card-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1439,
+      "y": 420,
+      "w": 361,
+      "h": 380,
+      "fill": "#15171C",
+      "stroke": "#25272E",
+      "strokeWidth": 2,
+      "radius": 32,
+      "alt": ""
+    },
+    {
+      "id": "num-4",
+      "kind": "text",
+      "text": "04",
+      "x": 1479,
+      "y": 457,
+      "fontSize": 32,
+      "color": "#B6FF3B",
+      "w": 120
+    },
+    {
+      "id": "card-title-4",
+      "kind": "text",
+      "text": "Change",
+      "x": 1479,
+      "y": 560,
+      "fontSize": 60,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 300
+    },
+    {
+      "id": "card-text-4",
+      "kind": "text",
+      "text": "Change one thing,\nthen run it again.",
+      "x": 1479,
+      "y": 648,
+      "fontSize": 27,
+      "color": "#9AA0AE",
+      "w": 310
+    },
+    {
+      "id": "arrow-3",
+      "kind": "drawing",
+      "x": 1363,
+      "y": 610,
+      "w": 38,
+      "h": 1,
+      "vw": 38,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#5B5F6B",
+          "width": 3,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              38,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true
+    },
+    {
+      "id": "loop",
+      "kind": "drawing",
+      "x": 300,
+      "y": 808,
+      "w": 1320,
+      "h": 120,
+      "vw": 1320,
+      "vh": 120,
+      "strokes": [
+        {
+          "color": "#4A4D5A",
+          "width": 3,
+          "points": [
+            [
+              1320,
+              0
+            ],
+            [
+              1320,
+              97
+            ],
+            [
+              1298,
+              120
+            ],
+            [
+              22,
+              120
+            ],
+            [
+              0,
+              97
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "arrow": true,
+      "smooth": true
+    },
+    {
+      "id": "loop-label",
+      "kind": "text",
+      "text": "REPEAT UNTIL THE SCORE IS ENOUGH",
+      "x": 358,
+      "y": 953,
+      "fontSize": 24,
+      "color": "#8A90A0",
+      "w": 1200,
+      "align": "center"
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "PROMPT EVALS  \u00b7  LESSON 03",
+      "x": 900,
+      "y": 1011,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 960,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "tags": [
+    "evals",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Loop",
+      "notes": "Name the loop.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "title",
+      "name": "Process",
+      "notes": "Name the process.",
+      "elements": [],
+      "props": [
+        "title"
+      ]
+    },
+    {
+      "id": "step1",
+      "name": "Step 1: Plan",
+      "notes": "Explain step 1.",
+      "elements": [],
+      "props": [
+        "card-1",
+        "num-1",
+        "card-title-1",
+        "card-text-1"
+      ]
+    },
+    {
+      "id": "step2",
+      "name": "Step 2: Build",
+      "notes": "Explain step 2.",
+      "elements": [],
+      "props": [
+        "arrow-1",
+        "card-2",
+        "num-2",
+        "card-title-2",
+        "card-text-2"
+      ]
+    },
+    {
+      "id": "step3",
+      "name": "Step 3: Test",
+      "notes": "Explain step 3.",
+      "elements": [],
+      "props": [
+        "arrow-2",
+        "card-3",
+        "num-3",
+        "card-title-3",
+        "card-text-3"
+      ]
+    },
+    {
+      "id": "step4",
+      "name": "Step 4: Learn",
+      "notes": "Explain step 4.",
+      "elements": [],
+      "props": [
+        "arrow-3",
+        "card-4",
+        "num-4",
+        "card-title-4",
+        "card-text-4"
+      ]
+    },
+    {
+      "id": "return",
+      "name": "Loop back",
+      "notes": "Say why the cycle repeats.",
+      "elements": [],
+      "props": [
+        "loop",
+        "loop-label"
+      ]
+    }
+  ],
+  "references": []
+}

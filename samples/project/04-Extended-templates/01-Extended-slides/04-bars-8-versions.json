@@ -1,0 +1,546 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Payoff",
+      "notes": "Name the moment.",
+      "elements": [],
+      "props": [
+        "eyebrow-number",
+        "eyebrow-label",
+        "footer",
+        "progress-track",
+        "progress-fill"
+      ]
+    },
+    {
+      "id": "number",
+      "name": "The number",
+      "notes": "Say the result.",
+      "elements": [],
+      "props": [
+        "stat",
+        "stat-label",
+        "stat-note"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "Iterations",
+      "notes": "Walk through the earlier versions.",
+      "elements": [],
+      "props": [
+        "axis-cover",
+        "axis",
+        "axis-1",
+        "axis-2",
+        "axis-3",
+        "axis-4",
+        "axis-5",
+        "axis-6",
+        "bar-1",
+        "bar-2",
+        "bar-3",
+        "bar-4",
+        "bar-5",
+        "value-1",
+        "value-2",
+        "value-3",
+        "value-4",
+        "value-5"
+      ]
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "notes": "Show the goal.",
+      "elements": [],
+      "props": [
+        "target-line",
+        "target-label"
+      ]
+    },
+    {
+      "id": "result",
+      "name": "Result",
+      "notes": "Show the last bar beating the target.",
+      "elements": [],
+      "props": [
+        "bar-6",
+        "value-6"
+      ]
+    },
+    {
+      "id": "gmxs9ede47",
+      "name": "Bar 7",
+      "notes": "Say what bar 7 shows.",
+      "elements": [],
+      "props": [
+        "bar-6-c1",
+        "value-6-c1",
+        "axis-6-c1"
+      ]
+    },
+    {
+      "id": "gmxs9ede48",
+      "name": "Bar 8",
+      "notes": "Say what bar 8 shows.",
+      "elements": [],
+      "props": [
+        "bar-6-c2",
+        "value-6-c2",
+        "axis-6-c2"
+      ]
+    }
+  ],
+  "references": [],
+  "source": "svg",
+  "props": [
+    {
+      "id": "eyebrow-number",
+      "kind": "text",
+      "text": "04",
+      "x": 120,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 60
+    },
+    {
+      "id": "eyebrow-label",
+      "kind": "text",
+      "text": "—  THE PAYOFF",
+      "x": 180,
+      "y": 98,
+      "fontSize": 26,
+      "color": "#8A90A0",
+      "w": 700
+    },
+    {
+      "id": "stat",
+      "kind": "text",
+      "text": "94%",
+      "x": 112,
+      "y": 232,
+      "fontSize": 380,
+      "color": "#B6FF3B",
+      "bold": true,
+      "w": 1000
+    },
+    {
+      "id": "stat-label",
+      "kind": "text",
+      "text": "pass rate on 200 test cases",
+      "x": 120,
+      "y": 662,
+      "fontSize": 44,
+      "color": "#FFFFFF",
+      "bold": true,
+      "w": 900
+    },
+    {
+      "id": "stat-note",
+      "kind": "text",
+      "text": "eight iterations, one change at a time",
+      "x": 120,
+      "y": 733,
+      "fontSize": 32,
+      "color": "#9AA0AE",
+      "w": 900
+    },
+    {
+      "id": "bar-1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1073.86,
+      "y": 532,
+      "w": 64.29,
+      "h": 359,
+      "fill": "#3B3D42",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-1",
+      "kind": "text",
+      "text": "62",
+      "x": 1073.86,
+      "y": 551,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "bar-2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1168.14,
+      "y": 499,
+      "w": 64.29,
+      "h": 392,
+      "fill": "#3B3D42",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-2",
+      "kind": "text",
+      "text": "68",
+      "x": 1168.14,
+      "y": 518,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "bar-3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1262.43,
+      "y": 465,
+      "w": 64.29,
+      "h": 426,
+      "fill": "#3B3D42",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-3",
+      "kind": "text",
+      "text": "74",
+      "x": 1262.43,
+      "y": 484,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "bar-4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1356.71,
+      "y": 426,
+      "w": 64.29,
+      "h": 465,
+      "fill": "#3B3D42",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-4",
+      "kind": "text",
+      "text": "81",
+      "x": 1356.71,
+      "y": 445,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "bar-5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1451,
+      "y": 392,
+      "w": 64.29,
+      "h": 499,
+      "fill": "#3B3D42",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-5",
+      "kind": "text",
+      "text": "87",
+      "x": 1451,
+      "y": 411,
+      "fontSize": 32,
+      "color": "#FFFFFF",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "bar-6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1545.29,
+      "y": 370,
+      "w": 64.29,
+      "h": 521,
+      "fill": "#3B3D42",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-6",
+      "kind": "text",
+      "text": "91",
+      "x": 1545.29,
+      "y": 389,
+      "fontSize": 32,
+      "color": "#0A0B0F",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-cover",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1040,
+      "y": 880,
+      "w": 800,
+      "h": 24,
+      "fill": "#0A0B0F",
+      "alt": ""
+    },
+    {
+      "id": "axis",
+      "kind": "drawing",
+      "x": 1040,
+      "y": 880,
+      "w": 800,
+      "h": 1,
+      "vw": 800,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#4A4D55",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              800,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "axis-1",
+      "kind": "text",
+      "text": "v1",
+      "x": 1073.86,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-2",
+      "kind": "text",
+      "text": "v2",
+      "x": 1168.14,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-3",
+      "kind": "text",
+      "text": "v3",
+      "x": 1262.43,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-4",
+      "kind": "text",
+      "text": "v4",
+      "x": 1356.71,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-5",
+      "kind": "text",
+      "text": "v5",
+      "x": 1451,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-6",
+      "kind": "text",
+      "text": "v6",
+      "x": 1545.29,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "bar-6-c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1639.57,
+      "y": 365,
+      "w": 64.29,
+      "h": 526,
+      "fill": "#3B3D42",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-6-c1",
+      "kind": "text",
+      "text": "92",
+      "x": 1639.57,
+      "y": 384,
+      "fontSize": 32,
+      "color": "#0A0B0F",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-6-c1",
+      "kind": "text",
+      "text": "v7",
+      "x": 1639.57,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "bar-6-c2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1733.86,
+      "y": 353,
+      "w": 64.29,
+      "h": 538,
+      "fill": "#B6FF3B",
+      "alt": "",
+      "radius": 12
+    },
+    {
+      "id": "value-6-c2",
+      "kind": "text",
+      "text": "94",
+      "x": 1733.86,
+      "y": 372,
+      "fontSize": 32,
+      "color": "#0A0B0F",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "axis-6-c2",
+      "kind": "text",
+      "text": "v8",
+      "x": 1733.86,
+      "y": 906,
+      "fontSize": 28,
+      "color": "#8A90A0",
+      "w": 64.29,
+      "align": "center"
+    },
+    {
+      "id": "target-line",
+      "kind": "drawing",
+      "x": 1040,
+      "y": 376,
+      "w": 800,
+      "h": 1,
+      "vw": 800,
+      "vh": 1,
+      "strokes": [
+        {
+          "color": "#8A90A0",
+          "width": 2,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              800,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": "",
+      "dash": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "target-label",
+      "kind": "text",
+      "text": "TARGET 90%",
+      "x": 1040,
+      "y": 335,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 400
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "text": "COURSE NAME  ·  LESSON 03",
+      "x": 900,
+      "y": 992,
+      "fontSize": 22,
+      "color": "#8A90A0",
+      "w": 900,
+      "align": "right"
+    },
+    {
+      "id": "progress-track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1920,
+      "h": 6,
+      "fill": "#1A1C22",
+      "alt": ""
+    },
+    {
+      "id": "progress-fill",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 1074,
+      "w": 1280,
+      "h": 6,
+      "fill": "#B6FF3B",
+      "alt": ""
+    }
+  ],
+  "template": {
+    "name": "ED-big-stat",
+    "added": {
+      "bar": 2
+    }
+  }
+}

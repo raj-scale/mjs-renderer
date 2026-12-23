@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "A model is never finished.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "Data",
+      "notes": "Everything starts from a labelled, versioned dataset, so any result can be reproduced.",
+      "elements": [
+        "g:n-DS"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Train and evaluate",
+      "notes": "We train on one split and measure on data the model has never seen.",
+      "elements": [
+        "g:n-TRN",
+        "g:n-EV",
+        "g:e-DS-TRN",
+        "g:e-TRN-EV"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Deploy",
+      "notes": "Only a model that passes the evaluation is rolled out, gradually.",
+      "elements": [
+        "g:n-DP",
+        "g:e-EV-DP",
+        "g:l-EV-DP"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Monitor and loop back",
+      "notes": "In production we watch for drift. What we learn becomes new data, and the loop starts again.",
+      "elements": [
+        "g:n-MN",
+        "g:e-DP-MN",
+        "g:e-MN-DS",
+        "g:l-MN-DS"
+      ],
+      "color": "#35D39A"
+    }
+  ],
+  "references": []
+}

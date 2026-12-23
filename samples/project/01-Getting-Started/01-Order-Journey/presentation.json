@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "01-order-placed",
+    "02-fulfilment",
+    "03-delivery",
+    "04-architecture",
+    "05-timeline",
+    "06-numbered-timeline",
+    "07-isometric-stack",
+    "08-triangle-trade-offs",
+    "test",
+    "test-template"
+  ]
+}

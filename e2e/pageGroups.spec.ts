@@ -76,7 +76,7 @@ test("the control screen reads the pages and refuses a flow with a missing page"
 });
 
 test("the New presentation dialog can add pages, in the order they are ticked", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#/library");
   await page.getByRole("button", { name: "New presentation" }).click();
   await page.getByLabel("Presentation name").fill("Flow");
   await page.getByLabel("Add page Other").check();

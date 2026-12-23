@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "The glow",
+      "notes": "Everything else in the flow is plain CSS and SVG. Three.js adds one optional layer, the Glow checkbox in the Flow section. Violet boxes are Three.js; grey ones are not.",
+      "elements": [
+        "n:Glow"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Lazy loading",
+      "notes": "A dynamic import: Three.js is its own chunk, fetched only when the glow is first needed, so the main bundle stays at 273 KB gzipped.",
+      "elements": [
+        "e:L_Glow_Lazy_0",
+        "n:Lazy"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "WebGLRenderer",
+      "notes": "An alpha canvas laid over the page, with antialiasing, so the glow floats above the diagram without hiding it.",
+      "elements": [
+        "e:L_Lazy_Ren_0",
+        "n:Ren"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "PerspectiveCamera",
+      "notes": "Same field of view and units as the CSS camera, translation only, so the glow lines up with the thumbnails during the fly and the map.",
+      "elements": [
+        "e:L_Ren_Cam_0",
+        "n:Cam"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Line2, LineGeometry, LineMaterial",
+      "notes": "Wide lines, which plain WebGL lines cannot do: a faint thick halo under a thin bright core, along the connectors between runs.",
+      "elements": [
+        "e:L_Cam_Line_0",
+        "n:Line"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "CircleGeometry pulses",
+      "notes": "Small meshes ride along the connectors from one run to the next. They keep moving even with reduced motion.",
+      "elements": [
+        "e:L_Line_Pulse_0",
+        "n:Pulse"
+      ]
+    },
+    {
+      "id": "g7",
+      "name": "RingGeometry entry ring",
+      "notes": "When a fly lands, or a map jump enters a different run, a ring pulses at the point where the new page begins.",
+      "elements": [
+        "e:L_Pulse_Ring_0",
+        "n:Ring"
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "Without WebGL",
+      "notes": "If the browser has no WebGL, the glow quietly does nothing. The flow, fly and map all still work.",
+      "elements": [
+        "e:L_Ring_Fb_0",
+        "n:Fb"
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "Considered, not used",
+      "notes": "SVGLoader cannot do text, foreignObject or filters. CSS3DRenderer works only at 100 percent zoom and adds weight. UnrealBloomPass fights the white backdrop, so a halo line does the job.",
+      "elements": [
+        "e:L_Glow_SVGL_0",
+        "n:SVGL",
+        "e:L_Glow_CSS3D_0",
+        "n:CSS3D",
+        "e:L_Glow_Bloom_0",
+        "n:Bloom"
+      ]
+    }
+  ],
+  "references": []
+}

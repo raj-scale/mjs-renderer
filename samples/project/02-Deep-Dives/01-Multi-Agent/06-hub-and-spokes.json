@@ -1,0 +1,473 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 64,
+      "y": 48,
+      "w": 72,
+      "h": 8,
+      "fill": "#4f46e5",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Example: a team that works together",
+      "x": 64,
+      "y": 72,
+      "fontSize": 40,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 1100
+    },
+    {
+      "id": "link1",
+      "kind": "drawing",
+      "x": 200,
+      "y": 270,
+      "w": 440,
+      "h": 120,
+      "vw": 440,
+      "vh": 120,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 4,
+          "points": [
+            [
+              440,
+              120
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "link2",
+      "kind": "drawing",
+      "x": 640,
+      "y": 270,
+      "w": 440,
+      "h": 120,
+      "vw": 440,
+      "vh": 120,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 4,
+          "points": [
+            [
+              0,
+              120
+            ],
+            [
+              440,
+              0
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "link3",
+      "kind": "drawing",
+      "x": 200,
+      "y": 390,
+      "w": 440,
+      "h": 170,
+      "vw": 440,
+      "vh": 170,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 4,
+          "points": [
+            [
+              440,
+              0
+            ],
+            [
+              0,
+              170
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "link4",
+      "kind": "drawing",
+      "x": 640,
+      "y": 390,
+      "w": 440,
+      "h": 170,
+      "vw": 440,
+      "vh": 170,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              440,
+              170
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "link5",
+      "kind": "drawing",
+      "x": 640,
+      "y": 390,
+      "w": 1,
+      "h": 220,
+      "vw": 1,
+      "vh": 220,
+      "strokes": [
+        {
+          "color": "#a5b4fc",
+          "width": 4,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              220
+            ]
+          ]
+        }
+      ],
+      "alt": ""
+    },
+    {
+      "id": "hub-ring",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 556,
+      "y": 306,
+      "w": 168,
+      "h": 168,
+      "fill": "#ffffff",
+      "stroke": "#4f46e5",
+      "strokeWidth": 4,
+      "alt": ""
+    },
+    {
+      "id": "hub",
+      "kind": "image",
+      "asset": "hub.png",
+      "alt": "Hub",
+      "x": 595,
+      "y": 345,
+      "w": 90,
+      "h": 90
+    },
+    {
+      "id": "card1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 200,
+      "w": 240,
+      "h": 140,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent1",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 1",
+      "x": 170,
+      "y": 214,
+      "w": 60,
+      "h": 51
+    },
+    {
+      "id": "label1",
+      "kind": "text",
+      "text": "Role 1",
+      "x": 92,
+      "y": 280,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216,
+      "align": "center"
+    },
+    {
+      "id": "card2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 960,
+      "y": 200,
+      "w": 240,
+      "h": 140,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent2",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 2",
+      "x": 1050,
+      "y": 214,
+      "w": 60,
+      "h": 51
+    },
+    {
+      "id": "label2",
+      "kind": "text",
+      "text": "Role 2",
+      "x": 972,
+      "y": 280,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216,
+      "align": "center"
+    },
+    {
+      "id": "card3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 490,
+      "w": 240,
+      "h": 140,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent3",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 3",
+      "x": 170,
+      "y": 504,
+      "w": 60,
+      "h": 51
+    },
+    {
+      "id": "label3",
+      "kind": "text",
+      "text": "Role 3",
+      "x": 92,
+      "y": 570,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216,
+      "align": "center"
+    },
+    {
+      "id": "card4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 960,
+      "y": 490,
+      "w": 240,
+      "h": 140,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent4",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 4",
+      "x": 1050,
+      "y": 504,
+      "w": 60,
+      "h": 51
+    },
+    {
+      "id": "label4",
+      "kind": "text",
+      "text": "Role 4",
+      "x": 972,
+      "y": 570,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216,
+      "align": "center"
+    },
+    {
+      "id": "card5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 520,
+      "y": 540,
+      "w": 240,
+      "h": 140,
+      "fill": "#ffffff",
+      "stroke": "#e2e8f0",
+      "strokeWidth": 2,
+      "radius": 28,
+      "shadow": {
+        "dx": 0,
+        "dy": 8,
+        "color": "#cbd5e1"
+      },
+      "alt": ""
+    },
+    {
+      "id": "agent5",
+      "kind": "image",
+      "asset": "robot.png",
+      "alt": "Agent 5",
+      "x": 610,
+      "y": 554,
+      "w": 60,
+      "h": 51
+    },
+    {
+      "id": "label5",
+      "kind": "text",
+      "text": "Role 5",
+      "x": 532,
+      "y": 620,
+      "fontSize": 24,
+      "color": "#0f172a",
+      "bold": true,
+      "w": 216,
+      "align": "center"
+    }
+  ],
+  "tags": [
+    "multi-agent",
+    "template"
+  ],
+  "groups": [
+    {
+      "id": "hub",
+      "name": "Hub",
+      "notes": "Name the hub.",
+      "elements": [],
+      "props": [
+        "accent",
+        "title",
+        "hub-ring",
+        "hub"
+      ]
+    },
+    {
+      "id": "spoke1",
+      "name": "Role 1",
+      "notes": "Describe role 1.",
+      "elements": [],
+      "props": [
+        "link1",
+        "card1",
+        "agent1",
+        "label1"
+      ]
+    },
+    {
+      "id": "spoke2",
+      "name": "Role 2",
+      "notes": "Describe role 2.",
+      "elements": [],
+      "props": [
+        "link2",
+        "card2",
+        "agent2",
+        "label2"
+      ]
+    },
+    {
+      "id": "spoke3",
+      "name": "Role 3",
+      "notes": "Describe role 3.",
+      "elements": [],
+      "props": [
+        "link3",
+        "card3",
+        "agent3",
+        "label3"
+      ]
+    },
+    {
+      "id": "spoke4",
+      "name": "Role 4",
+      "notes": "Describe role 4.",
+      "elements": [],
+      "props": [
+        "link4",
+        "card4",
+        "agent4",
+        "label4"
+      ]
+    },
+    {
+      "id": "spoke5",
+      "name": "Role 5",
+      "notes": "Describe role 5.",
+      "elements": [],
+      "props": [
+        "link5",
+        "card5",
+        "agent5",
+        "label5"
+      ]
+    }
+  ],
+  "references": []
+}

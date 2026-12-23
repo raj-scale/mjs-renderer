@@ -13,6 +13,8 @@ interface Props {
   box: { x: number; y: number; w: number; h: number } | null;
   /** Adds image files at a point (the middle of the diagram when absent). */
   onAddImages(files: File[], at?: { x: number; y: number }): void;
+  /** Opens the shared image folder (Phase 51). */
+  onPickShared?(): void;
   /** Problems adding images, shown until the next add. */
   message: string | null;
   /** Bumped when a double-click on a text prop asks to edit its text. */
@@ -26,7 +28,7 @@ const CORNER_NAMES: Record<PinCorner, string> = { tl: "Top left", tr: "Top right
 const label = (p: Prop) => `${propKindWord(p)}: ${propName(p, 28)}`;
 
 /** The props of the presentation: add text or an image, pick one to edit its fields, delete it. Moving and resizing is on the canvas. */
-export function PropsPanel({ meta, box, onAddImages, message, focusText, onPreview }: Props) {
+export function PropsPanel({ meta, box, onAddImages, onPickShared, message, focusText, onPreview }: Props) {
   const s = useSetup();
   const props = meta.props ?? [];
   const sel = props.find((p) => p.id === s.selectedProp);
@@ -40,6 +42,10 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
   const addHand = () => {
     const w = box?.w ?? 400, h = box?.h ?? 300;
     s.addHandwriting({ x: Math.round((box?.x ?? 0) + w * 0.1), y: Math.round((box?.y ?? 0) + h * 0.1) }, Math.max(8, Math.round(w / 30)));
+  };
+  const addBox = () => {
+    const w = box?.w ?? 400, h = box?.h ?? 300;
+    s.addProp({ id: newPropId(), kind: "shape", form: "rect", x: Math.round((box?.x ?? 0) + w * 0.1), y: Math.round((box?.y ?? 0) + h * 0.1), w: Math.round(w * 0.3), h: Math.round(h * 0.2), fill: "#e5e7eb", radius: Math.round(w / 60), alt: "" });
   };
   const addText = () => {
     const w = box?.w ?? 400, h = box?.h ?? 300;
@@ -70,9 +76,11 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
       <p className="hint">Text, images and drawings on the canvas. <b>Draw</b> lets you sketch on the diagram with the mouse. Drag one to move it, drag a corner of the selected one to resize. Drop an image file on the diagram to add it. Arrow keys nudge, Delete removes. An effect on a group decides when a prop appears.</p>
       <div className="create">
         <button className="primary" onClick={addText} disabled={props.length >= MAX_PROPS} data-testid="add-text">Add text</button>
+        <button onClick={addBox} disabled={props.length >= MAX_PROPS} data-testid="add-box" title="A filled box, such as a card or a band behind text">Add box</button>
         <button onClick={addHand} disabled={props.length >= MAX_PROPS} data-testid="add-handwriting" title="Type text and have it written out by hand; the pen draws it when it appears">Add handwriting</button>
         <button onClick={() => s.startSketch()} disabled={props.length >= MAX_PROPS || !!s.sketch} data-testid="add-drawing" title="Draw on the diagram with the mouse; the drawing becomes a prop">Draw</button>
         <button onClick={() => fileInput.current?.click()} disabled={props.length >= MAX_PROPS} data-testid="add-image">Add image…</button>
+        {onPickShared && <button onClick={onPickShared} disabled={props.length >= MAX_PROPS} data-testid="add-shared-image" title="Use an image from the shared image folder">Shared image…</button>}
         <input ref={fileInput} type="file" hidden multiple accept="image/png,image/jpeg,image/gif,image/webp,.png,.jpg,.jpeg,.gif,.webp" data-testid="image-file" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; if (f.length) onAddImages(f); }} />
       </div>
       {message && <div className="error" role="alert" data-testid="prop-message">{message}</div>}
@@ -114,6 +122,51 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
                   <input type="checkbox" checked={!!sel.bold} onChange={(e) => s.patchProp(sel.id, { bold: e.target.checked || undefined })} /> bold
                 </label>
               </div>
+              <div className="prop-row">
+                <label className="prop-num">
+                  wrap width
+                  <input type="number" min={1} max={100000} placeholder="none" value={sel.w ?? ""} aria-label="Text wrap width" data-testid="text-width" onChange={(e) => { const n = Number(e.target.value); s.patchProp(sel.id, e.target.value === "" ? { w: undefined, align: undefined } : Number.isFinite(n) && n >= 1 ? { w: n } : {}); }} />
+                </label>
+                <label className="prop-num">
+                  align
+                  <select aria-label="Text alignment" data-testid="text-align" disabled={!sel.w} value={sel.align ?? "left"} onChange={(e) => s.patchProp(sel.id, { align: e.target.value === "left" ? undefined : e.target.value })}>
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+              </div>
+            </>
+          ) : sel.kind === "shape" ? (
+            <>
+              <div className="prop-row">
+                <label className="prop-num">
+                  shape
+                  <select aria-label="Shape form" value={sel.form} onChange={(e) => s.patchProp(sel.id, { form: e.target.value })}>
+                    <option value="rect">Box</option>
+                    <option value="ellipse">Circle</option>
+                    <option value="triangle">Triangle</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="chevron">Chevron</option>
+                    {sel.form === "polygon" && <option value="polygon">Polygon</option>}
+                  </select>
+                </label>
+                <label className="prop-num">
+                  fill
+                  <input type="color" aria-label="Shape fill" value={sel.fill} onChange={(e) => s.patchProp(sel.id, { fill: e.target.value })} />
+                </label>
+                {sel.form === "rect" && num(sel.id, "corner", sel.radius ?? 0, 0, 1e4)}
+              </div>
+              <div className="prop-row">
+                <label className="prop-num">
+                  <input type="checkbox" checked={!!sel.stroke} aria-label="Shape outline" onChange={(e) => s.patchProp(sel.id, { stroke: e.target.checked ? "#111827" : undefined, strokeWidth: undefined })} /> outline
+                </label>
+                {sel.stroke && <input type="color" aria-label="Shape outline color" value={sel.stroke} onChange={(e) => s.patchProp(sel.id, { stroke: e.target.value })} />}
+                <label className="prop-num">
+                  <input type="checkbox" checked={!!sel.shadow} aria-label="Shape shadow" onChange={(e) => s.patchProp(sel.id, { shadow: e.target.checked ? { dx: 12, dy: 12, color: "#9ca3af" } : undefined })} /> shadow
+                </label>
+                {sel.shadow && <input type="color" aria-label="Shape shadow color" value={sel.shadow.color} onChange={(e) => s.patchProp(sel.id, { shadow: { ...sel.shadow!, color: e.target.value } })} />}
+              </div>
             </>
           ) : sel.kind === "drawing" && sel.hand ? (
             <>
@@ -139,13 +192,35 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
                 </label>
               </div>
             </>
+          ) : sel.kind === "drawing" ? (
+            <>
+              <div className="prop-row">
+                <label className="prop-num">
+                  <input type="checkbox" checked={!!sel.arrow} aria-label="Line arrowhead" onChange={(e) => s.patchProp(sel.id, { arrow: e.target.checked || undefined })} /> arrowhead
+                </label>
+                <label className="prop-num">
+                  <input type="checkbox" checked={!!sel.smooth} aria-label="Curved line" onChange={(e) => s.patchProp(sel.id, { smooth: e.target.checked || undefined })} /> curved
+                </label>
+                <label className="prop-num">
+                  <select aria-label="Line style" value={sel.dash ? (sel.dash[0] < 1 ? "dotted" : "dashed") : "solid"} onChange={(e) => s.patchProp(sel.id, { dash: e.target.value === "dotted" ? [0.1, 9] : e.target.value === "dashed" ? [12, 8] : undefined })}>
+                    <option value="solid">Solid</option>
+                    <option value="dashed">Dashed</option>
+                    <option value="dotted">Dotted</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Description (read by screen readers)
+                <input maxLength={200} value={sel.alt} aria-label="Prop description" onChange={(e) => s.patchProp(sel.id, { alt: e.target.value })} />
+              </label>
+            </>
           ) : (
             <label>
               Description (read by screen readers)
               <input maxLength={200} value={sel.alt} aria-label="Prop description" onChange={(e) => s.patchProp(sel.id, { alt: e.target.value })} />
             </label>
           )}
-          {sel.kind !== "drawing" && (
+          {(sel.kind === "text" || sel.kind === "image") && (
             <div className="pin-form" data-testid="pin-form">
               <label>
                 Pin to screen (Group 0)
@@ -187,7 +262,7 @@ export function PropsPanel({ meta, box, onAddImages, message, focusText, onPrevi
               )}
             </div>
           )}
-          {!(sel.kind !== "drawing" && sel.pin) && (
+          {!((sel.kind === "text" || sel.kind === "image") && sel.pin) && (
             <>
           <label>
             Shows with

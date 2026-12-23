@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "One decision flow, three passes.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#f6efe2",
+      "bold": true,
+      "font": "serif"
+    }
+  ],
+  "groups": [
+    {
+      "id": "dark0",
+      "name": "Start",
+      "notes": "Every call that survived cleaning enters the funnel.",
+      "elements": [
+        "n:IN"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "dark1",
+      "name": "Pass 1: one call at a time",
+      "notes": "Four quick checks on each call by itself. A call that fails any of them is dropped on the spot.",
+      "elements": [
+        "s:P1",
+        "n:R1",
+        "n:R2",
+        "n:R3",
+        "n:R4",
+        "n:D1",
+        "n:D2",
+        "n:D3",
+        "n:D4",
+        "e:L_IN_R1_0",
+        "e:L_R1_D1_0",
+        "e:L_R1_R2_0",
+        "e:L_R2_D2_0",
+        "e:L_R2_R3_0",
+        "e:L_R3_D3_0",
+        "e:L_R3_R4_0",
+        "e:L_R4_D4_0"
+      ],
+      "color": "#d97706"
+    },
+    {
+      "id": "dark2",
+      "name": "Pass 2: compare what is left",
+      "notes": "Near-duplicates of a call already kept are removed. Here none were found.",
+      "elements": [
+        "s:P2",
+        "n:R5",
+        "n:D5",
+        "e:L_R4_R5_0",
+        "e:L_R5_D5_0"
+      ],
+      "color": "#059669"
+    },
+    {
+      "id": "dark3",
+      "name": "Pass 3: quota",
+      "notes": "Seven calls are picked at random per contact reason; the rest are over quota.",
+      "elements": [
+        "s:P3",
+        "n:R6",
+        "n:D6",
+        "e:L_R5_R6_0",
+        "e:L_R6_D6_0"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "dark4",
+      "name": "Kept",
+      "notes": "72 calls make it through.",
+      "elements": [
+        "n:K",
+        "e:L_R6_K_0"
+      ],
+      "color": "#dc2626"
+    }
+  ],
+  "references": []
+}

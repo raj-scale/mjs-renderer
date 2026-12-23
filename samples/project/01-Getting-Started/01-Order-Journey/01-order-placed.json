@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "From cart to confirmed order.",
+      "x": 0,
+      "y": -90,
+      "fontSize": 44,
+      "color": "#1b2440",
+      "bold": true,
+      "font": "serif"
+    }
+  ],
+  "tags": [
+    "checkout",
+    "payment"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Checkout",
+      "notes": "The customer reaches the payment step.",
+      "elements": [
+        "n:Cart",
+        "e:L_Cart_Pay_0",
+        "n:Pay"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Approved",
+      "notes": "A successful payment places the order.",
+      "elements": [
+        "e:L_Pay_Order_0",
+        "n:Order"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Declined",
+      "notes": "A declined payment sends the customer back.",
+      "elements": [
+        "e:L_Pay_Retry_0",
+        "n:Retry"
+      ]
+    }
+  ],
+  "references": []
+}

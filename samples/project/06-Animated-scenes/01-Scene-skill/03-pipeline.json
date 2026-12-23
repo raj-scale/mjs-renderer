@@ -1,0 +1,461 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "A pipeline that plays",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "c0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 310,
+      "w": 300,
+      "h": 340,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "ic0",
+      "kind": "image",
+      "asset": "books-blue.png",
+      "alt": "Question",
+      "x": 132,
+      "y": 340,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "t0",
+      "kind": "text",
+      "text": "Question",
+      "x": 112,
+      "y": 550,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6
+      }
+    },
+    {
+      "id": "ar0",
+      "kind": "shape",
+      "form": "chevron",
+      "x": 384,
+      "y": 450,
+      "w": 50,
+      "h": 70,
+      "fill": "#8fb8ff",
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8999999999999999
+      }
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 454,
+      "y": 310,
+      "w": 300,
+      "h": 340,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 1.2
+      }
+    },
+    {
+      "id": "ic1",
+      "kind": "image",
+      "asset": "database-gear-network.png",
+      "alt": "Retrieve",
+      "x": 524,
+      "y": 340,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "delay": 1.5
+      }
+    },
+    {
+      "id": "t1",
+      "kind": "text",
+      "text": "Retrieve",
+      "x": 504,
+      "y": 550,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 1.7999999999999998
+      }
+    },
+    {
+      "id": "ar1",
+      "kind": "shape",
+      "form": "chevron",
+      "x": 776,
+      "y": 450,
+      "w": 50,
+      "h": 70,
+      "fill": "#8fb8ff",
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 2.1
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 846,
+      "y": 310,
+      "w": 300,
+      "h": 340,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 2.4
+      }
+    },
+    {
+      "id": "ic2",
+      "kind": "image",
+      "asset": "chip-claude.png",
+      "alt": "Generate",
+      "x": 916,
+      "y": 340,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "delay": 2.6999999999999997
+      }
+    },
+    {
+      "id": "t2",
+      "kind": "text",
+      "text": "Generate",
+      "x": 896,
+      "y": 550,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 3
+      }
+    },
+    {
+      "id": "ar2",
+      "kind": "shape",
+      "form": "chevron",
+      "x": 1168,
+      "y": 450,
+      "w": 50,
+      "h": 70,
+      "fill": "#8fb8ff",
+      "alt": "",
+      "reveal": {
+        "style": "fade",
+        "delay": 3.3
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1238,
+      "y": 310,
+      "w": 300,
+      "h": 340,
+      "fill": "#ffffff",
+      "radius": 24,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 3.5999999999999996
+      }
+    },
+    {
+      "id": "ic3",
+      "kind": "image",
+      "asset": "check-circle-green.png",
+      "alt": "Answer",
+      "x": 1308,
+      "y": 340,
+      "w": 160,
+      "h": 160,
+      "reveal": {
+        "style": "pop",
+        "delay": 3.9
+      }
+    },
+    {
+      "id": "t3",
+      "kind": "text",
+      "text": "Answer",
+      "x": 1288,
+      "y": 550,
+      "fontSize": 40,
+      "color": "#111111",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 4.2
+      }
+    },
+    {
+      "id": "pkt",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 192,
+      "y": 260,
+      "w": 40,
+      "h": 40,
+      "fill": "#ffb547",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "status",
+      "kind": "text",
+      "text": "Waiting for a question",
+      "x": 62,
+      "y": 710,
+      "fontSize": 44,
+      "color": "#9fb3ff",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 4.5
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Four stages",
+      "notes": "A question goes through four stages.",
+      "elements": [],
+      "props": [
+        "c0",
+        "ic0",
+        "t0",
+        "ar0",
+        "c1",
+        "ic1",
+        "t1",
+        "ar1",
+        "c2",
+        "ic2",
+        "t2",
+        "ar2",
+        "c3",
+        "ic3",
+        "t3",
+        "status"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Question asked",
+      "notes": "The learner asks a question. A packet starts at the first stage.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-2-highlight",
+          "type": "pulse",
+          "target": "c0",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.6,
+          "color": "#ffb547"
+        },
+        {
+          "id": "b2-3-text",
+          "type": "settext",
+          "target": "status",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "Question received"
+        }
+      ],
+      "props": [
+        "pkt"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Retrieve",
+      "notes": "Relevant material is retrieved from the library.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-move",
+          "type": "move",
+          "target": "pkt",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.9,
+          "dx": 392,
+          "dy": 0
+        },
+        {
+          "id": "b3-2-highlight",
+          "type": "pulse",
+          "target": "c1",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.6,
+          "color": "#ffb547"
+        },
+        {
+          "id": "b3-3-text",
+          "type": "settext",
+          "target": "status",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "Retrieving sources..."
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "4",
+      "name": "Generate",
+      "notes": "The model writes an answer from those sources.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-move",
+          "type": "move",
+          "target": "pkt",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.9,
+          "dx": 392,
+          "dy": 0
+        },
+        {
+          "id": "b4-2-highlight",
+          "type": "pulse",
+          "target": "c2",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.6,
+          "color": "#ffb547"
+        },
+        {
+          "id": "b4-3-text",
+          "type": "settext",
+          "target": "status",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.05,
+          "text": "Writing the answer..."
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "5",
+      "name": "Answer",
+      "notes": "The answer goes back to the learner.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-move",
+          "type": "move",
+          "target": "pkt",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.9,
+          "dx": 392,
+          "dy": 0
+        },
+        {
+          "id": "b5-2-scale",
+          "type": "scale",
+          "target": "c3",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.6,
+          "scale": 1.1
+        },
+        {
+          "id": "b5-3-scale",
+          "type": "scale",
+          "target": "ic3",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.6,
+          "scale": 1.1
+        },
+        {
+          "id": "b5-4-recolor",
+          "type": "recolor",
+          "target": "status",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.05,
+          "color": "#7ee0b5"
+        },
+        {
+          "id": "b5-5-text",
+          "type": "settext",
+          "target": "status",
+          "timing": "with",
+          "delay": 0.7,
+          "duration": 0.05,
+          "text": "Answer delivered"
+        }
+      ],
+      "props": []
+    }
+  ],
+  "references": []
+}

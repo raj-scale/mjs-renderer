@@ -1,0 +1,375 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The scam: the money moves, then he is caught",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "bank",
+      "kind": "image",
+      "asset": "bank.png",
+      "alt": "fake bank",
+      "x": 62,
+      "y": 210,
+      "w": 420,
+      "h": 189,
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "wired",
+      "kind": "text",
+      "text": "Wires to Latvia and Cyprus",
+      "x": 62,
+      "y": 415,
+      "fontSize": 32,
+      "color": "#ff9aa8",
+      "bold": true,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "amt",
+      "kind": "text",
+      "text": "$0M",
+      "x": 62,
+      "y": 490,
+      "fontSize": 110,
+      "color": "#ff9aa8",
+      "bold": true,
+      "font": "serif",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "d1",
+      "kind": "image",
+      "asset": "money-wire.png",
+      "alt": "money",
+      "x": 252,
+      "y": 240,
+      "w": 60,
+      "h": 60,
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "d2",
+      "kind": "image",
+      "asset": "money-wire.png",
+      "alt": "money",
+      "x": 252,
+      "y": 240,
+      "w": 60,
+      "h": 60,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.15
+      }
+    },
+    {
+      "id": "d3",
+      "kind": "image",
+      "asset": "money-wire.png",
+      "alt": "money",
+      "x": 252,
+      "y": 240,
+      "w": 60,
+      "h": 60,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "d4",
+      "kind": "image",
+      "asset": "money-wire.png",
+      "alt": "money",
+      "x": 252,
+      "y": 240,
+      "w": 60,
+      "h": 60,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.44999999999999996
+      }
+    },
+    {
+      "id": "d5",
+      "kind": "image",
+      "asset": "money-wire.png",
+      "alt": "money",
+      "x": 252,
+      "y": 240,
+      "w": 60,
+      "h": 60,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.6
+      }
+    },
+    {
+      "id": "spread",
+      "kind": "text",
+      "text": "Spread across banks in many countries",
+      "x": 562,
+      "y": 660,
+      "fontSize": 32,
+      "color": "#ffd9a0",
+      "bold": true,
+      "w": 420,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.75
+      }
+    },
+    {
+      "id": "fbi",
+      "kind": "image",
+      "asset": "fbi.png",
+      "alt": "FBI",
+      "x": 1242,
+      "y": 200,
+      "w": 260,
+      "h": 260,
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "call",
+      "kind": "text",
+      "text": "Google calls the FBI",
+      "x": 1062,
+      "y": 475,
+      "fontSize": 34,
+      "color": "#7ee0b5",
+      "bold": true,
+      "w": 476,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "o1",
+      "kind": "text",
+      "text": "Arrested in Lithuania, 2017",
+      "x": 1062,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#ffffff",
+      "w": 476,
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "o2",
+      "kind": "text",
+      "text": "Guilty plea for wire fraud, 2019",
+      "x": 1062,
+      "y": 620,
+      "fontSize": 32,
+      "color": "#ffffff",
+      "w": 476,
+      "reveal": {
+        "style": "fade",
+        "delay": 0.5
+      }
+    },
+    {
+      "id": "o3",
+      "kind": "text",
+      "text": "$0M forfeited",
+      "x": 1062,
+      "y": 670,
+      "fontSize": 32,
+      "color": "#7ee0b5",
+      "bold": true,
+      "w": 476,
+      "reveal": {
+        "style": "fade",
+        "delay": 1
+      }
+    },
+    {
+      "id": "o4",
+      "kind": "text",
+      "text": "5 years in prison",
+      "x": 1062,
+      "y": 720,
+      "fontSize": 32,
+      "color": "#ffffff",
+      "w": 476,
+      "reveal": {
+        "style": "fade",
+        "delay": 2
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "The wires go out",
+      "notes": "Wires are fast and hard to pull back.",
+      "elements": [],
+      "props": [
+        "bank",
+        "wired"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Over $120 million",
+      "notes": "The stolen total climbs past 120 million dollars.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-2-count",
+          "type": "count",
+          "target": "amt",
+          "timing": "with",
+          "delay": 0,
+          "duration": 2,
+          "text": "${n}M",
+          "from": 0,
+          "to": 120
+        }
+      ],
+      "props": [
+        "amt"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Money on the move",
+      "notes": "The funds are quickly spread across banks in several countries, which makes them hard to trace and recover.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-7-move",
+          "type": "move",
+          "target": "d1",
+          "timing": "with",
+          "delay": 0.8999999999999999,
+          "duration": 1.4,
+          "dx": 300,
+          "dy": -30
+        },
+        {
+          "id": "b3-8-move",
+          "type": "move",
+          "target": "d2",
+          "timing": "with",
+          "delay": 1.05,
+          "duration": 1.4,
+          "dx": 420,
+          "dy": 120
+        },
+        {
+          "id": "b3-9-move",
+          "type": "move",
+          "target": "d3",
+          "timing": "with",
+          "delay": 1.2,
+          "duration": 1.4,
+          "dx": 250,
+          "dy": 260
+        },
+        {
+          "id": "b3-10-move",
+          "type": "move",
+          "target": "d4",
+          "timing": "with",
+          "delay": 1.3499999999999999,
+          "duration": 1.4,
+          "dx": 560,
+          "dy": 40
+        },
+        {
+          "id": "b3-11-move",
+          "type": "move",
+          "target": "d5",
+          "timing": "with",
+          "delay": 1.5,
+          "duration": 1.4,
+          "dx": 480,
+          "dy": 230
+        }
+      ],
+      "props": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "spread"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Caught",
+      "notes": "Google noticed the problems and called the FBI.",
+      "elements": [],
+      "props": [
+        "fbi",
+        "call"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "The outcome",
+      "notes": "He was arrested in Lithuania in 2017 and sent to the United States. In 2019 he pleaded guilty to wire fraud, gave up 49.7 million dollars and got five years in prison.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-4-count",
+          "type": "count",
+          "target": "o3",
+          "timing": "with",
+          "delay": 2.4,
+          "duration": 1.6,
+          "text": "${n}M forfeited",
+          "from": 0,
+          "to": 49.7,
+          "decimals": 1
+        }
+      ],
+      "props": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    }
+  ],
+  "references": []
+}

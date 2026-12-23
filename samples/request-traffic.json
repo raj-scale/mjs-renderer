@@ -1,0 +1,177 @@
+{
+  "formatVersion": 1,
+  "diagramType": "flowchart",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Reading the traffic: blue moves, amber waits, red fails",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22,
+      "color": "#4c1d95",
+      "bold": true,
+      "pin": {
+        "corner": "tl",
+        "inset": 1.5,
+        "size": 1.5
+      }
+    },
+    {
+      "id": "people1",
+      "kind": "image",
+      "asset": "people.png",
+      "alt": "Shoppers",
+      "x": 22,
+      "y": -91,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "shield3",
+      "kind": "image",
+      "asset": "shield.png",
+      "alt": "Auth",
+      "x": 741,
+      "y": -91,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "db6",
+      "kind": "image",
+      "asset": "db.png",
+      "alt": "Database",
+      "x": 1345,
+      "y": -164,
+      "w": 150,
+      "h": 150,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    },
+    {
+      "id": "gate9",
+      "kind": "image",
+      "asset": "gate.png",
+      "alt": "Card network",
+      "x": 1698,
+      "y": -29,
+      "w": 140,
+      "h": 140,
+      "reveal": {
+        "style": "pop",
+        "duration": 0.55,
+        "delay": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "g2",
+      "name": "Healthy traffic",
+      "notes": "Shoppers send about a thousand requests a minute to the API gateway. Each dot is a request, moving toward the arrowhead. The busy link is drawn busy: more dots, and quick. Switch View to Depth (3D layers) and tick Packets to see it; the legend at the bottom left says what each colour means.",
+      "elements": [
+        "n:Shoppers",
+        "e:L_Shoppers_GW_0",
+        "n:GW"
+      ],
+      "color": "#ea580c",
+      "props": [
+        "people1"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Every request is checked",
+      "notes": "The gateway asks Auth to check the token before anything else. The link is quick and nothing fails, so nothing piles up. This is what a calm system looks like, and it is the baseline to compare the next steps against.",
+      "elements": [
+        "e:L_GW_Auth_0",
+        "n:Auth"
+      ],
+      "color": "#2563eb",
+      "props": [
+        "shield3"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Orders",
+      "notes": "Allowed requests reach the Orders service. It can take more work than arrives, so it passes everything on.",
+      "elements": [
+        "e:L_Auth_Orders_0",
+        "n:Orders"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g7",
+      "name": "The database is the bottleneck",
+      "notes": "Orders saves each order in the database, which can only serve a few writes a second. More arrive than it can take, so the extra requests wait in a pile in front of it (amber), and the pile grows. When it reaches its limit, new requests are dropped (red). Nothing is broken; one component is simply slower than the traffic it is given. That is backpressure.",
+      "elements": [
+        "e:L_Orders_DB_0",
+        "n:DB"
+      ],
+      "color": "#ca8a04",
+      "props": [
+        "db6"
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "A flaky payment service",
+      "notes": "The payment call fails about one time in three. Those dots turn red and vanish part-way, which is a failure on the way, not a wait. Retrying would add load to the database again; the two problems feed each other.",
+      "elements": [
+        "e:L_Orders_Pay_0",
+        "n:Pay"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "id": "g10",
+      "name": "A slow link out",
+      "notes": "The last hop leaves the building and crosses the internet to the card network. It is slow, so the dots crawl. A slow link adds delay to every order without losing any. Failures, queues and latency each look different, which is how you learn to tell them apart.",
+      "elements": [
+        "e:L_Pay_Bank_0",
+        "n:Bank"
+      ],
+      "color": "#7c3aed",
+      "props": [
+        "gate9"
+      ]
+    }
+  ],
+  "references": [],
+  "traffic": {
+    "e:L_Shoppers_GW_0": {
+      "load": 2,
+      "speed": 1.3
+    },
+    "e:L_Orders_DB_0": {
+      "load": 1.5
+    },
+    "n:DB": {
+      "service": 3,
+      "limit": 14
+    },
+    "e:L_Orders_Pay_0": {
+      "errors": 0.35
+    },
+    "e:L_Pay_Bank_0": {
+      "speed": 0.3
+    }
+  }
+}

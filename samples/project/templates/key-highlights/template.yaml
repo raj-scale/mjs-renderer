@@ -1,0 +1,313 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Key highlights"
+"type": "list"
+"description": "A clean light slide with a heading, four colour-coded cards (number, short heading, a few lines of detail) and a dark takeaway bar. Each card is one step."
+"when_to_use":
+  - "Summarising the key points, benefits or findings of a talk"
+  - "Introducing three or four concepts side by side, each with a short explanation"
+  - "An agenda, a set of principles or a recap before questions"
+"tags": ["highlights", "concepts", "key-points", "summary", "modern"]
+"canvas":
+  "width": 1280
+  "height": 720
+  "background": "#f8fafc"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 48
+    "w": 72
+    "h": 8
+    "fill": "#4f46e5"
+    "radius": 4
+  "title":
+    "kind": "text"
+    "x": 64
+    "y": 72
+    "text": "Key highlights"
+    "fontSize": 56
+    "color": "#0f172a"
+    "bold": true
+    "w": 1000
+  "subtitle":
+    "kind": "text"
+    "x": 64
+    "y": 148
+    "text": "Four ideas to remember from this presentation"
+    "fontSize": 26
+    "color": "#475569"
+    "w": 1000
+  "card1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 226
+    "w": 270
+    "h": 380
+    "fill": "#eef2ff"
+    "radius": 24
+  "card1-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 92
+    "y": 254
+    "w": 64
+    "h": 64
+    "fill": "#4f46e5"
+  "card1-num":
+    "kind": "text"
+    "x": 92
+    "y": 268
+    "text": "1"
+    "fontSize": 34
+    "color": "#ffffff"
+    "bold": true
+    "w": 64
+    "align": "center"
+  "card1-head":
+    "kind": "text"
+    "x": 92
+    "y": 346
+    "text": "Fast to start"
+    "fontSize": 30
+    "color": "#0f172a"
+    "bold": true
+    "w": 214
+  "card1-body":
+    "kind": "text"
+    "x": 92
+    "y": 402
+    "text": "Describe the first highlight in a sentence or two. Keep it concrete."
+    "fontSize": 20
+    "color": "#475569"
+    "w": 214
+  "card1-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 92
+    "y": 562
+    "w": 56
+    "h": 6
+    "fill": "#4f46e5"
+    "radius": 3
+  "card2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 358
+    "y": 226
+    "w": 270
+    "h": 380
+    "fill": "#e6f6f3"
+    "radius": 24
+  "card2-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 386
+    "y": 254
+    "w": 64
+    "h": 64
+    "fill": "#0f766e"
+  "card2-num":
+    "kind": "text"
+    "x": 386
+    "y": 268
+    "text": "2"
+    "fontSize": 34
+    "color": "#ffffff"
+    "bold": true
+    "w": 64
+    "align": "center"
+  "card2-head":
+    "kind": "text"
+    "x": 386
+    "y": 346
+    "text": "Easy to follow"
+    "fontSize": 30
+    "color": "#0f172a"
+    "bold": true
+    "w": 214
+  "card2-body":
+    "kind": "text"
+    "x": 386
+    "y": 402
+    "text": "Name the second concept, then say why it matters to the audience."
+    "fontSize": 20
+    "color": "#475569"
+    "w": 214
+  "card2-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 386
+    "y": 562
+    "w": 56
+    "h": 6
+    "fill": "#0f766e"
+    "radius": 3
+  "card3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 652
+    "y": 226
+    "w": 270
+    "h": 380
+    "fill": "#fff4e0"
+    "radius": 24
+  "card3-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 680
+    "y": 254
+    "w": 64
+    "h": 64
+    "fill": "#b45309"
+  "card3-num":
+    "kind": "text"
+    "x": 680
+    "y": 268
+    "text": "3"
+    "fontSize": 34
+    "color": "#ffffff"
+    "bold": true
+    "w": 64
+    "align": "center"
+  "card3-head":
+    "kind": "text"
+    "x": 680
+    "y": 346
+    "text": "Built to scale"
+    "fontSize": 30
+    "color": "#0f172a"
+    "bold": true
+    "w": 214
+  "card3-body":
+    "kind": "text"
+    "x": 680
+    "y": 402
+    "text": "Give the third idea its own short explanation, with one fact if you have it."
+    "fontSize": 20
+    "color": "#475569"
+    "w": 214
+  "card3-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 680
+    "y": 562
+    "w": 56
+    "h": 6
+    "fill": "#b45309"
+    "radius": 3
+  "card4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 946
+    "y": 226
+    "w": 270
+    "h": 380
+    "fill": "#ffeef1"
+    "radius": 24
+  "card4-dot":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 974
+    "y": 254
+    "w": 64
+    "h": 64
+    "fill": "#be123c"
+  "card4-num":
+    "kind": "text"
+    "x": 974
+    "y": 268
+    "text": "4"
+    "fontSize": 34
+    "color": "#ffffff"
+    "bold": true
+    "w": 64
+    "align": "center"
+  "card4-head":
+    "kind": "text"
+    "x": 974
+    "y": 346
+    "text": "Ready to share"
+    "fontSize": 30
+    "color": "#0f172a"
+    "bold": true
+    "w": 214
+  "card4-body":
+    "kind": "text"
+    "x": 974
+    "y": 402
+    "text": "Close with the fourth point. Delete any card you do not need."
+    "fontSize": 20
+    "color": "#475569"
+    "w": 214
+  "card4-bar":
+    "kind": "shape"
+    "form": "rect"
+    "x": 974
+    "y": 562
+    "w": 56
+    "h": 6
+    "fill": "#be123c"
+    "radius": 3
+  "takeaway":
+    "kind": "shape"
+    "form": "rect"
+    "x": 64
+    "y": 628
+    "w": 1152
+    "h": 60
+    "fill": "#0f172a"
+    "radius": 16
+  "takeaway-text":
+    "kind": "text"
+    "x": 96
+    "y": 642
+    "text": "Takeaway: say the one thing the audience should act on."
+    "fontSize": 24
+    "color": "#ffffff"
+    "bold": true
+    "w": 1088
+groups:
+  "intro":
+    "name": "Overview"
+    "notes": "Introduce the topic. Set up the four highlights before revealing them."
+    "elements": ["accent", "title", "subtitle"]
+  "point1":
+    "name": "Fast to start"
+    "notes": "Fast to start. Describe the first highlight in a sentence or two. Keep it concrete."
+    "elements": ["card1", "card1-dot", "card1-num", "card1-head", "card1-body", "card1-bar"]
+  "point2":
+    "name": "Easy to follow"
+    "notes": "Easy to follow. Name the second concept, then say why it matters to the audience."
+    "elements": ["card2", "card2-dot", "card2-num", "card2-head", "card2-body", "card2-bar"]
+  "point3":
+    "name": "Built to scale"
+    "notes": "Built to scale. Give the third idea its own short explanation, with one fact if you have it."
+    "elements": ["card3", "card3-dot", "card3-num", "card3-head", "card3-body", "card3-bar"]
+  "point4":
+    "name": "Ready to share"
+    "notes": "Ready to share. Close with the fourth point. Delete any card you do not need."
+    "elements": ["card4", "card4-dot", "card4-num", "card4-head", "card4-body", "card4-bar"]
+  "takeaway":
+    "name": "Takeaway"
+    "notes": "Finish with the single action you want from the audience."
+    "elements": ["takeaway", "takeaway-text"]
+extend:
+  "card":
+    "label": "Add a card"
+    "unit": ["card4", "card4-dot", "card4-num", "card4-head", "card4-body", "card4-bar"]
+    "axis": "x"
+    "pitch": 294
+    "count": 4
+    "max": 5
+    "layout": "fit"
+    "span": [199, 1081]
+    "family": ["card1", "card1-dot", "card1-num", "card1-head", "card1-body", "card1-bar", "card2", "card2-dot", "card2-num", "card2-head", "card2-body", "card2-bar", "card3", "card3-dot", "card3-num", "card3-head", "card3-body", "card3-bar", "card4", "card4-dot", "card4-num", "card4-head", "card4-body", "card4-bar"]
+    "squeeze": ["card1", "card1-head", "card1-body", "card2", "card2-head", "card2-body", "card3", "card3-head", "card3-body", "card4", "card4-head", "card4-body"]
+    "text":
+      "card4-head": "Another point"
+      "card4-body": "Say it in a short sentence."
+    "renumber": ["card4-num"]
+    "step_name": "Point {n}"
+    "step_notes": "Say point {n}."

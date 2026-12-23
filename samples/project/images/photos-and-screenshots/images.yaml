@@ -1,0 +1,17 @@
+# About the images in this folder. The app reads and writes it.
+images:
+  "data-stream-photo.jpeg":
+    description: "A photograph of glowing data on a dark screen"
+    tags: ["background", "data", "photo", "photos", "technology"]
+  "loading-spinner.gif":
+    description: "An animated grey loading spinner"
+    tags: ["loading", "photos", "progress", "spinner", "wait"]
+  "notebook-sidebar-screenshot.png":
+    description: "A screenshot of a notebook's dark outline sidebar"
+    tags: ["notebook", "outline", "photos", "screenshot"]
+  "prerequisite-note.jpeg":
+    description: "A yellow note reading PREREQUISITE beside a light bulb"
+    tags: ["note", "photos", "prerequisite", "requirement"]
+  "terminal-screenshot.png":
+    description: "A screenshot of a terminal in a window"
+    tags: ["command", "line", "photos", "screenshot", "terminal"]

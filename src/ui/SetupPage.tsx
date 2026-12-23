@@ -1,9 +1,11 @@
 import { allElements, allProps, findNode, numbering } from "../model/tree";
+import { ThemeToggle } from "./ThemeToggle";
 import { useObjectUrls } from "./useObjectUrls";
 import { PropsPanel } from "./PropsPanel";
 import { SketchBar } from "./SketchBar";
 import { UNASSIGNED } from "./GroupTree";
 import { addImageFiles } from "./addImages";
+import { SharedImagePicker } from "./SharedImagePicker";
 import { useAssetBlobs } from "./useAssetBlobs";
 import { useEffectView } from "./useEffectView";
 import { useGrownCanvas } from "./useRendered";
@@ -17,13 +19,19 @@ import { measureItems } from "../diagram/svg/measure";
 import { draftFlag } from "./settings";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Ribbon, RibbonButton, RibbonGroup } from "./Ribbon";
+import { TransitionOutForm } from "./TransitionOutForm";
 import { Link, useBlocker, useNavigate, useParams } from "react-router-dom";
 import { renderDiagram, type Rendered } from "../diagram/render";
-import { newPropId, sourceKind } from "../model/presentation";
+import { DEFAULT_MORPH_SECONDS, newPropId, sourceKind } from "../model/presentation";
 import type { DiagramIndex } from "../diagram/elements";
 import { reconcile } from "../model/reconcile";
 import { orderWarnings, visibleKeys } from "../model/reveal";
 import { useLibrary } from "../storage/library";
+import { useScope } from "./useScope";
+import { StylePicker } from "./StylePicker";
+import { usePresentationStyle, useStyles } from "./useStyles";
+import { themeOfSlide } from "../model/style/library";
+import { TemplateExtendGroup } from "./TemplateExtend";
 import { DiagramView, type Decoration } from "./DiagramView";
 import { GroupPanel } from "./GroupPanel";
 import { usePages } from "./usePages";
@@ -38,12 +46,16 @@ import { closePresentationWindow, currentPresentationWindow, openPresentationWin
 import { colorOf } from "./colors";
 import { describeKey } from "./describe";
 import { useSetup } from "./useSetup";
+import { InPlaceText } from "./InPlaceText";
 
 const RENDER_DELAY_MS = 300;
 const BASE_COLOR = "#64748b";
 
 export function SetupPage() {
   const name = decodeURIComponent(useParams().name ?? "");
+  const scope = useScope();
+  const styleLib = useStyles();
+  const presStyle = usePresentationStyle(scope.section, scope.presentation);
   const phase = useLibrary((l) => l.phase);
   const s = useSetup();
   const [editorHeight, setEditorHeight] = useEditorHeight();
@@ -54,7 +66,9 @@ export function SetupPage() {
   const [renderError, setRenderError] = useState<string | null>(null);
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const [tab, setTab] = useState<"groups" | "props" | "references">("groups");
-  const [focusText, setFocusText] = useState(0);
+  const [sharedOpen, setSharedOpen] = useState(false);
+  const [focusText] = useState(0);
+  const [inPlace, setInPlace] = useState<string | null>(null);
   const [propMsg, setPropMsg] = useState<string | null>(null);
   const [replay, setReplay] = useState(0);
   const [labelCovers, setLabelCovers] = useState(false);
@@ -81,12 +95,16 @@ export function SetupPage() {
   // Nodes moved on the control screen are saved for one layout; the editor shows that layout with them moved, as the presentation does.
   const savedLayout = s.meta?.positions?.layout ?? "written";
   const savedOffsets = s.meta?.positions?.offsets;
+  // The diagram style (Phase 50.7): drawn once both the styles and the presentation's setting are read. The same theme object is kept
+  // until the style itself changes, so typing in the Mermaid source does not rebuild it.
+  const stylesReady = styleLib.ready && presStyle.ready;
+  const theme = useMemo(() => themeOfSlide(s.meta?.style, presStyle.style, styleLib.files)?.theme ?? null, [s.meta?.style, presStyle.style, styleLib.files]);
   useEffect(() => {
-    if (s.status !== "ready") return;
+    if (s.status !== "ready" || !stylesReady) return;
     let stale = false;
     const t = setTimeout(
       () => {
-        renderDiagram(source, savedLayout, kind).then(
+        renderDiagram(source, savedLayout, kind, theme).then(
           (r) => !stale && (setRendered(r), setRenderError(null)),
           (e) => !stale && setRenderError(e instanceof Error ? e.message : String(e)),
         );
@@ -98,7 +116,7 @@ export function SetupPage() {
       clearTimeout(t);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source, s.status, kind, savedLayout]);
+  }, [source, s.status, kind, savedLayout, theme, stylesReady]);
 
   // The badge menu closes on Escape or on any press outside it.
   useEffect(() => {
@@ -194,7 +212,7 @@ export function SetupPage() {
     if (alreadyOpened === undefined) openPresentationWindow(); // from the click that asked for it; null means the browser blocked it
     leavingToPresent.current = true;
     setAsking(false);
-    navigate(`/control/${encodeURIComponent(name)}`);
+    navigate(scope.control(name));
   };
   const onPresent = () => {
     if (useSetup.getState().isDirty()) setAsking(true);
@@ -218,7 +236,7 @@ export function SetupPage() {
     return (
       <div className="page">
         <div className="notice">
-          The library folder is not connected. <Link to="/library">Go to the library</Link> to choose or reconnect it.
+          The library folder is not connected. <Link to={scope.home}>Go to the library</Link> to choose or reconnect it.
         </div>
       </div>
     );
@@ -228,7 +246,7 @@ export function SetupPage() {
     return (
       <div className="page">
         <div className="error" role="alert">{s.loadError}</div>
-        <Link to="/library">Back to library</Link>
+        <Link to={scope.home}>Back to library</Link>
       </div>
     );
   }
@@ -263,7 +281,7 @@ export function SetupPage() {
         onSelect: (id) => { s.selectProp(id); s.select([]); },
         onChange: (id, patch) => s.patchProp(id, patch),
         onDelete: (id) => s.deleteProp(id),
-        onEditText: (id) => { s.selectProp(id); setTab("props"); setFocusText((n) => n + 1); },
+        onEditText: (id) => { s.selectProp(id); setInPlace(id); },
         onDropOnNode: (id, nodeId) => (nodeId === UNASSIGNED ? s.unassignProp(id) : s.moveItem({ t: "prop", id }, nodeId)),
         onDropFiles: (files, at) => void addImages(files, at),
       }
@@ -278,9 +296,10 @@ export function SetupPage() {
   return (
     <div className={`setup${leftPanel === "none" ? " src-collapsed" : leftPanel === "json" ? " json-open" : ""}`}>
       <header className="titlebar">
-        <Link to="/library">← Library</Link>
+        <Link to={scope.home}>{scope.homeLabel}</Link>
         <h1>{s.name}{dirty && <span className="dirty"> • unsaved changes</span>}</h1>
         {s.saveError && <span className="error" role="alert">{s.saveError}</span>}
+        <ThemeToggle />
         <button className="primary" disabled={!dirty} onClick={() => void s.save()}>Save</button>
         <button
           className="present-btn"
@@ -302,6 +321,7 @@ export function SetupPage() {
                   <RibbonButton icon="props" label="Props" pressed={tab === "props"} onClick={() => setTab("props")} />
                   <RibbonButton icon="link" label="References" pressed={tab === "references"} onClick={() => setTab("references")} />
                 </RibbonGroup>
+                <TemplateExtendGroup meta={meta} />
                 <RibbonGroup label="Selecting">
                   <RibbonButton icon="select" label="Select ungrouped" disabled={!ungroupedCount || !recon} onClick={() => recon && s.select(recon.ungrouped)} />
                 </RibbonGroup>
@@ -318,7 +338,32 @@ export function SetupPage() {
                 <RibbonButton icon="handwriting" label="Handwriting" title="Type text and have it written out by hand" disabled={(meta.props?.length ?? 0) >= MAX_PROPS} onClick={() => { const w = canvasBox?.w ?? 400, h = canvasBox?.h ?? 300; s.addHandwriting({ x: Math.round((canvasBox?.x ?? 0) + w * 0.1), y: Math.round((canvasBox?.y ?? 0) + h * 0.1) }, Math.max(8, Math.round(w / 30))); setTab("props"); }} />
                 <RibbonButton icon="pen" label="Draw" title="Draw on the diagram with the mouse; the drawing becomes a prop" disabled={(meta.props?.length ?? 0) >= MAX_PROPS || !!s.sketch} onClick={() => s.startSketch()} />
                 <RibbonButton icon="image" label="Image" disabled={(meta.props?.length ?? 0) >= MAX_PROPS} onClick={() => ribbonImages.current?.click()} />
+                <RibbonButton icon="image" label="Shared image" title="Use an image from the shared image folder" disabled={(meta.props?.length ?? 0) >= MAX_PROPS} onClick={() => setSharedOpen(true)} />
                 <input ref={ribbonImages} type="file" hidden multiple accept="image/png,image/jpeg,image/gif,image/webp,.png,.jpg,.jpeg,.gif,.webp" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; if (f.length) void addImages(f); }} />
+              </RibbonGroup>
+            )}
+            {rt === "animations" && meta.groups.some((g) => g.page) && (
+              <RibbonGroup label="Transition out of this presentation">
+                <div className="rb-out" data-testid="host-out">
+                  <TransitionOutForm what="this presentation" value={meta.transitionOut} onChange={(out) => s.setHostOut(out)} />
+                </div>
+              </RibbonGroup>
+            )}
+            {rt === "animations" && (
+              <RibbonGroup label="Slide transition">
+                <label className="rb-check">
+                  Into this slide
+                  <select data-testid="slide-transition" value={meta.transition?.effect ?? "none"} onChange={(e) => s.setSlideTransition(e.target.value === "morph" ? { effect: "morph", seconds: meta.transition?.seconds } : null)}>
+                    <option value="none">None (cut)</option>
+                    <option value="morph">Morph</option>
+                  </select>
+                </label>
+                {meta.transition?.effect === "morph" && (
+                  <label className="rb-check">
+                    Seconds
+                    <input type="number" min={0.2} max={3} step={0.1} data-testid="slide-transition-seconds" value={meta.transition.seconds ?? DEFAULT_MORPH_SECONDS} onChange={(e) => { const v = Number(e.target.value); if (v >= 0.2 && v <= 3) s.setSlideTransition({ effect: "morph", seconds: v }); }} />
+                  </label>
+                )}
               </RibbonGroup>
             )}
             {rt === "animations" && (
@@ -338,6 +383,20 @@ export function SetupPage() {
                   {!isSvg && <RibbonButton icon="code" label="Source" pressed={sourceOpen} onClick={() => (sourceOpen ? setLeftPanel("none") : openSource())} />}
                   <RibbonButton icon="braces" label="JSON" pressed={leftPanel === "json"} onClick={() => setLeftPanel(leftPanel === "json" ? "none" : "json")} />
                 </RibbonGroup>
+                {!isSvg && scope.scoped && (
+                  <RibbonGroup label="Diagram style">
+                    <label className="rb-check">
+                      Style
+                      <StylePicker
+                        label="Diagram style for this slide"
+                        value={meta.style ?? ""}
+                        project={styleLib.project}
+                        inherit={`Same as presentation (${presStyle.style && presStyle.style !== "none" ? presStyle.style : "plain Mermaid"})`}
+                        onChange={(v) => s.setStyle(v === "" ? undefined : v)}
+                      />
+                    </label>
+                  </RibbonGroup>
+                )}
                 {isSvg && (
                   <RibbonGroup label="Check">
                     <RibbonButton icon="warn" label="Ungrouped" pressed={showUngrouped} title="Draw an amber box around every element that is not in a group" onClick={() => setShowUngrouped(!showUngrouped)} />
@@ -348,6 +407,7 @@ export function SetupPage() {
           </>
         )}
       />
+      {sharedOpen && <SharedImagePicker onClose={() => setSharedOpen(false)} onPick={(f) => void addImages(f)} />}
       {replacing && isSvg && (
         <ReplaceDiagram
           oldSource={s.source}
@@ -448,6 +508,10 @@ export function SetupPage() {
           </ul>
         ) : null}
         <SketchBar />
+        {(() => {
+          const p = inPlace ? meta.props?.find((x) => x.id === inPlace) : undefined;
+          return p && p.kind === "text" ? <InPlaceText key={p.id} prop={p} onChange={(text) => s.patchProp(p.id, { text })} onDone={() => setInPlace(null)} /> : null;
+        })()}
         {rendered ? (
           <DiagramView
             rendered={rendered}
@@ -528,7 +592,7 @@ export function SetupPage() {
           ))}
         </div>
         {tab === "groups" && <GroupPanel meta={meta} index={index} recon={recon} warnings={warnings} thumbs={thumbs} />}
-        {tab === "props" && <PropsPanel meta={meta} box={canvasBox} onAddImages={(f, at) => void addImages(f, at)} message={propMsg} focusText={focusText} onPreview={previewProp} />}
+        {tab === "props" && <PropsPanel meta={meta} box={canvasBox} onAddImages={(f, at) => void addImages(f, at)} onPickShared={() => setSharedOpen(true)} message={propMsg} focusText={focusText} onPreview={previewProp} />}
         {tab === "references" && <ReferencesPanel meta={meta} />}
       </div>
 

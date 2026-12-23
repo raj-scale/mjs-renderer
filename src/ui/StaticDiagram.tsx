@@ -1,11 +1,12 @@
 import { drawProps, reducedMotion, type EffectView } from "./propLayer";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { applyVisibility, type RevealMode } from "../diagram/apply";
 import type { DiagramIndex } from "../diagram/elements";
 import type { Rendered } from "../diagram/render";
 import type { ElementKey } from "../model/presentation";
 import type { FlowStyle } from "../sync/channel";
 import { applyOffsets, type Offsets } from "../diagram/reposition";
+import { flowTarget } from "../diagram/flowTarget";
 
 interface Props {
   rendered: Rendered;
@@ -30,6 +31,7 @@ interface Props {
 /** A read-only diagram that shows the elements revealed so far. Used by the player screens. */
 export function StaticDiagram({ rendered, visible, mode, natural = false, scale = 1, highlighted, flows, offsets, fx, onIndex }: Props) {
   const host = useRef<HTMLDivElement>(null);
+  const uid = useId().replace(/\W/g, "");
   const [index, setIndex] = useState<DiagramIndex | null>(null);
   const onIndexRef = useRef(onIndex);
   onIndexRef.current = onIndex;
@@ -46,6 +48,7 @@ export function StaticDiagram({ rendered, visible, mode, natural = false, scale 
     }
     svg.style.overflow = "visible"; // a node dragged past the layout's own box (E5-S13) must not be clipped
     const idx = rendered.buildIndex(svg);
+    rendered.styled?.(svg, idx, uid); // the diagram style, if the render was asked for one (Phase 50)
     for (const [key, { els }] of idx.elements) for (const e of els) e.dataset.dpKey = key;
     // A new diagram is at full opacity until its visibility is applied. Do that now, before the browser paints and without a
     // transition, or the whole diagram shows for a moment and then fades away.
@@ -105,21 +108,17 @@ export function StaticDiagram({ rendered, visible, mode, natural = false, scale 
     return drawProps(svg, fx, !reducedMotion() && mode === "animated");
   }, [index, fx, mode]);
 
+  // Auto highlight and arrow animation reach props too, keyed `prop:<id>`. Set after the props are (re)drawn, which is why this follows that effect.
+  useEffect(() => {
+    const layer = host.current?.querySelector("[data-dp-props]");
+    if (!layer) return;
+    for (const g of layer.querySelectorAll<SVGGElement>("[data-prop-id]")) {
+      const key = `prop:${g.getAttribute("data-prop-id")}`;
+      g.toggleAttribute("data-highlight", !!highlighted?.has(key));
+      if (flows?.[key] === "dashed") g.setAttribute("data-prop-flow", "dashed");
+      else g.removeAttribute("data-prop-flow");
+    }
+  }, [index, fx, mode, highlighted, flows]);
+
   return <div ref={host} className="static-diagram" />;
-}
-
-const FLOW_TAGS = new Set(["path", "line", "polyline"]);
-
-/**
- * The stroke an animation runs along. A Mermaid edge has one path (its label is not a stroke). An SVG arrow may be a
- * shaft plus short head strokes; the longest stroke is the shaft, so the head stays still.
- */
-function flowTarget(els: SVGElement[]): SVGElement | undefined {
-  const strokes = els.filter((e) => FLOW_TAGS.has(e.tagName.toLowerCase()));
-  if (strokes.length <= 1) return strokes[0];
-  const size = (e: SVGElement) => {
-    const b = (e as unknown as SVGGraphicsElement).getBBox?.();
-    return b ? Math.hypot(b.width, b.height) : 0;
-  };
-  return strokes.reduce((best, e) => (size(e) > size(best) ? e : best));
 }

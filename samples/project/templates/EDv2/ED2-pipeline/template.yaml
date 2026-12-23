@@ -1,0 +1,659 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Pipeline"
+"type": "flow"
+"description": "A dark, wide strip for a long left-to-right chain of stages: an input pill, numbered step cards and a amber output pill. Every arrow carries a small chip that names what is handed to the next stage, and the last arrow and the output are amber. Two phase brackets above the cards group consecutive steps, and each step has a two-line description underneath. To add a stage, copy a card with its arrow and chip and widen the canvas."
+"when_to_use":
+  - "Any process where each stage produces something the next one consumes, such as data processing, document workflows or build and release chains"
+  - "When it matters what moves between the stages, because each arrow names the handoff"
+  - "When the process is too long for one screen: widen the canvas and pan along it"
+  - "For a loop that repeats use ED-process-loop; for yes/no branching use a decision flow"
+"tags": ["v6", "pipeline", "chain", "stages", "handoff", "workflow", "data", "course", "dark", "modern"]
+"canvas":
+  "width": 2576
+  "height": 540
+  "background": "#0A0F1F"
+  "image": "bg-2576x540.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 67
+    "y": 50
+    "text": "31"
+    "fontSize": 16
+    "color": "#FFB547"
+    "w": 40
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 103
+    "y": 50
+    "text": "—  PIPELINE"
+    "fontSize": 16
+    "color": "#8089A6"
+    "w": 400
+    "font": "mono"
+  "title":
+    "kind": "text"
+    "x": 64
+    "y": 82
+    "text": "From raw data to a live report."
+    "fontSize": 60
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1600
+    "font": "serif"
+  "footer":
+    "kind": "text"
+    "x": 1900
+    "y": 494
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 14
+    "color": "#8089A6"
+    "w": 608
+    "align": "right"
+    "font": "mono"
+  "input":
+    "kind": "shape"
+    "form": "rect"
+    "x": 67
+    "y": 271
+    "w": 157
+    "h": 84
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 16
+  "badge-input":
+    "kind": "image"
+    "x": 122
+    "y": 247
+    "w": 48
+    "h": 48
+    "asset": "badge-folder-data.png"
+    "alt": "folder icon"
+  "input-title":
+    "kind": "text"
+    "x": 67
+    "y": 298
+    "text": "Raw sources"
+    "fontSize": 22
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 157
+    "align": "center"
+  "input-sub":
+    "kind": "text"
+    "x": 67
+    "y": 331
+    "text": "Files and APIs"
+    "fontSize": 14
+    "color": "#A9B0C5"
+    "w": 157
+    "align": "center"
+  "output":
+    "kind": "shape"
+    "form": "rect"
+    "x": 2352
+    "y": 271
+    "w": 156
+    "h": 84
+    "fill": "#152C3C"
+    "stroke": "#3DDC97"
+    "strokeWidth": 2
+    "radius": 16
+  "badge-output":
+    "kind": "image"
+    "x": 2406
+    "y": 247
+    "w": 48
+    "h": 48
+    "asset": "badge-chart-good.png"
+    "alt": "chart icon"
+  "output-title":
+    "kind": "text"
+    "x": 2352
+    "y": 298
+    "text": "Report"
+    "fontSize": 22
+    "color": "#3DDC97"
+    "bold": true
+    "w": 156
+    "align": "center"
+  "output-sub":
+    "kind": "text"
+    "x": 2352
+    "y": 331
+    "text": "What people see"
+    "fontSize": 14
+    "color": "#A9B0C5"
+    "w": 156
+    "align": "center"
+  "card-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 392
+    "y": 271
+    "w": 224
+    "h": 84
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 16
+  "badge-1":
+    "kind": "image"
+    "x": 480
+    "y": 247
+    "w": 48
+    "h": 48
+    "asset": "badge-download-process.png"
+    "alt": "download icon"
+  "num-1":
+    "kind": "text"
+    "x": 408
+    "y": 284
+    "text": "01"
+    "fontSize": 12
+    "color": "#FFB547"
+    "bold": true
+    "w": 40
+  "card-title-1":
+    "kind": "text"
+    "x": 392
+    "y": 298
+    "text": "Collect"
+    "fontSize": 26
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 224
+    "align": "center"
+  "card-sub-1":
+    "kind": "text"
+    "x": 392
+    "y": 331
+    "text": "Pull everything in"
+    "fontSize": 16
+    "color": "#A9B0C5"
+    "w": 224
+    "align": "center"
+  "desc-1":
+    "kind": "text"
+    "x": 392
+    "y": 381
+    "text": "Fetch each source on a\nschedule and store it as-is."
+    "fontSize": 15
+    "color": "#A9B0C5"
+    "w": 300
+  "card-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 784
+    "y": 271
+    "w": 224
+    "h": 84
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 16
+  "badge-2":
+    "kind": "image"
+    "x": 872
+    "y": 247
+    "w": 48
+    "h": 48
+    "asset": "badge-broom-process.png"
+    "alt": "broom icon"
+  "num-2":
+    "kind": "text"
+    "x": 800
+    "y": 284
+    "text": "02"
+    "fontSize": 12
+    "color": "#FFB547"
+    "bold": true
+    "w": 40
+  "card-title-2":
+    "kind": "text"
+    "x": 784
+    "y": 298
+    "text": "Clean"
+    "fontSize": 26
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 224
+    "align": "center"
+  "card-sub-2":
+    "kind": "text"
+    "x": 784
+    "y": 331
+    "text": "Fix and standardize"
+    "fontSize": 16
+    "color": "#A9B0C5"
+    "w": 224
+    "align": "center"
+  "desc-2":
+    "kind": "text"
+    "x": 784
+    "y": 381
+    "text": "Remove duplicates, fix types\nand unify the formats."
+    "fontSize": 15
+    "color": "#A9B0C5"
+    "w": 300
+  "card-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1176
+    "y": 271
+    "w": 224
+    "h": 84
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 16
+  "badge-3":
+    "kind": "image"
+    "x": 1264
+    "y": 247
+    "w": 48
+    "h": 48
+    "asset": "badge-merge-process.png"
+    "alt": "merge icon"
+  "num-3":
+    "kind": "text"
+    "x": 1192
+    "y": 284
+    "text": "03"
+    "fontSize": 12
+    "color": "#FFB547"
+    "bold": true
+    "w": 40
+  "card-title-3":
+    "kind": "text"
+    "x": 1176
+    "y": 298
+    "text": "Combine"
+    "fontSize": 26
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 224
+    "align": "center"
+  "card-sub-3":
+    "kind": "text"
+    "x": 1176
+    "y": 331
+    "text": "Join the sources"
+    "fontSize": 16
+    "color": "#A9B0C5"
+    "w": 224
+    "align": "center"
+  "desc-3":
+    "kind": "text"
+    "x": 1176
+    "y": 381
+    "text": "Match records across\nsources into one table."
+    "fontSize": 15
+    "color": "#A9B0C5"
+    "w": 300
+  "card-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1568
+    "y": 271
+    "w": 224
+    "h": 84
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 16
+  "badge-4":
+    "kind": "image"
+    "x": 1656
+    "y": 247
+    "w": 48
+    "h": 48
+    "asset": "badge-shield-good.png"
+    "alt": "shield icon"
+  "num-4":
+    "kind": "text"
+    "x": 1584
+    "y": 284
+    "text": "04"
+    "fontSize": 12
+    "color": "#FFB547"
+    "bold": true
+    "w": 40
+  "card-title-4":
+    "kind": "text"
+    "x": 1568
+    "y": 298
+    "text": "Check"
+    "fontSize": 26
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 224
+    "align": "center"
+  "card-sub-4":
+    "kind": "text"
+    "x": 1568
+    "y": 331
+    "text": "Test the quality"
+    "fontSize": 16
+    "color": "#A9B0C5"
+    "w": 224
+    "align": "center"
+  "desc-4":
+    "kind": "text"
+    "x": 1568
+    "y": 381
+    "text": "Run rules and spot checks;\nstop the run on failures."
+    "fontSize": 15
+    "color": "#A9B0C5"
+    "w": 300
+  "card-5":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1960
+    "y": 271
+    "w": 224
+    "h": 84
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 2
+    "radius": 16
+  "badge-5":
+    "kind": "image"
+    "x": 2048
+    "y": 247
+    "w": 48
+    "h": 48
+    "asset": "badge-upload-process.png"
+    "alt": "upload icon"
+  "num-5":
+    "kind": "text"
+    "x": 1976
+    "y": 284
+    "text": "05"
+    "fontSize": 12
+    "color": "#FFB547"
+    "bold": true
+    "w": 40
+  "card-title-5":
+    "kind": "text"
+    "x": 1960
+    "y": 298
+    "text": "Publish"
+    "fontSize": 26
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 224
+    "align": "center"
+  "card-sub-5":
+    "kind": "text"
+    "x": 1960
+    "y": 331
+    "text": "Make it available"
+    "fontSize": 16
+    "color": "#A9B0C5"
+    "w": 224
+    "align": "center"
+  "desc-5":
+    "kind": "text"
+    "x": 1960
+    "y": 381
+    "text": "Write the approved table\nwhere reports can read it."
+    "fontSize": 15
+    "color": "#A9B0C5"
+    "w": 300
+  "link-1":
+    "kind": "line"
+    "points": [224, 313, 388, 313]
+    "color": "#8089A6"
+    "width": 2
+    "arrow": true
+  "chip-1":
+    "kind": "shape"
+    "form": "rect"
+    "x": 268
+    "y": 270
+    "w": 78
+    "h": 26
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 1.5
+    "radius": 13
+  "chip-text-1":
+    "kind": "text"
+    "x": 268
+    "y": 276
+    "text": "exports"
+    "fontSize": 13
+    "color": "#A9B0C5"
+    "w": 78
+    "align": "center"
+    "font": "mono"
+  "link-2":
+    "kind": "line"
+    "points": [616, 313, 780, 313]
+    "color": "#8089A6"
+    "width": 2
+    "arrow": true
+  "chip-2":
+    "kind": "shape"
+    "form": "rect"
+    "x": 655
+    "y": 270
+    "w": 86
+    "h": 26
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 1.5
+    "radius": 13
+  "chip-text-2":
+    "kind": "text"
+    "x": 655
+    "y": 276
+    "text": "raw rows"
+    "fontSize": 13
+    "color": "#A9B0C5"
+    "w": 86
+    "align": "center"
+    "font": "mono"
+  "link-3":
+    "kind": "line"
+    "points": [1008, 313, 1172, 313]
+    "color": "#8089A6"
+    "width": 2
+    "arrow": true
+  "chip-3":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1040
+    "y": 270
+    "w": 100
+    "h": 26
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 1.5
+    "radius": 13
+  "chip-text-3":
+    "kind": "text"
+    "x": 1040
+    "y": 276
+    "text": "clean rows"
+    "fontSize": 13
+    "color": "#A9B0C5"
+    "w": 100
+    "align": "center"
+    "font": "mono"
+  "link-4":
+    "kind": "line"
+    "points": [1400, 313, 1564, 313]
+    "color": "#8089A6"
+    "width": 2
+    "arrow": true
+  "chip-4":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1424
+    "y": 270
+    "w": 117
+    "h": 26
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 1.5
+    "radius": 13
+  "chip-text-4":
+    "kind": "text"
+    "x": 1424
+    "y": 276
+    "text": "joined table"
+    "fontSize": 13
+    "color": "#A9B0C5"
+    "w": 117
+    "align": "center"
+    "font": "mono"
+  "link-5":
+    "kind": "line"
+    "points": [1792, 313, 1956, 313]
+    "color": "#8089A6"
+    "width": 2
+    "arrow": true
+  "chip-5":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1812
+    "y": 270
+    "w": 124
+    "h": 26
+    "fill": "#0A0F1F"
+    "stroke": "#373D53"
+    "strokeWidth": 1.5
+    "radius": 13
+  "chip-text-5":
+    "kind": "text"
+    "x": 1812
+    "y": 276
+    "text": "approved data"
+    "fontSize": 13
+    "color": "#A9B0C5"
+    "w": 124
+    "align": "center"
+    "font": "mono"
+  "link-6":
+    "kind": "line"
+    "points": [2184, 313, 2348, 313]
+    "color": "#FFB547"
+    "width": 2
+    "arrow": true
+  "chip-6":
+    "kind": "shape"
+    "form": "rect"
+    "x": 2212
+    "y": 270
+    "w": 107
+    "h": 26
+    "fill": "#0A0F1F"
+    "stroke": "#FFB547"
+    "strokeWidth": 1.5
+    "radius": 13
+  "chip-text-6":
+    "kind": "text"
+    "x": 2212
+    "y": 276
+    "text": "live report"
+    "fontSize": 13
+    "color": "#FFB547"
+    "w": 107
+    "align": "center"
+    "font": "mono"
+  "phase-1-label":
+    "kind": "text"
+    "x": 392
+    "y": 204
+    "text": "PHASE 1  ·  PREPARE"
+    "fontSize": 15
+    "color": "#8089A6"
+    "w": 500
+    "font": "mono"
+  "phase-1-bracket":
+    "kind": "line"
+    "points": [392, 239, 392, 231, 1400, 231, 1400, 239]
+    "color": "#8089A6"
+    "width": 2
+  "phase-2-label":
+    "kind": "text"
+    "x": 1568
+    "y": 204
+    "text": "PHASE 2  ·  RELEASE"
+    "fontSize": 15
+    "color": "#8089A6"
+    "w": 500
+    "font": "mono"
+  "phase-2-bracket":
+    "kind": "line"
+    "points": [1568, 239, 1568, 231, 2184, 231, 2184, 239]
+    "color": "#8089A6"
+    "width": 2
+groups:
+  "frame":
+    "name": "Pipeline"
+    "notes": "Say what the pipeline turns into what."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer"]
+  "title":
+    "name": "From input to output"
+    "notes": "Name the pipeline."
+    "elements": ["title"]
+  "input":
+    "name": "Input"
+    "notes": "Say what goes in."
+    "elements": ["input", "badge-input", "input-title", "input-sub"]
+  "phase1":
+    "name": "Phase 1"
+    "notes": "Name the first phase."
+    "elements": ["phase-1-label", "phase-1-bracket"]
+  "step1":
+    "name": "Step 1"
+    "notes": "Explain step 1 and what it hands on."
+    "elements": ["link-1", "chip-1", "chip-text-1", "card-1", "badge-1", "num-1", "card-title-1", "card-sub-1", "desc-1"]
+  "step2":
+    "name": "Step 2"
+    "notes": "Explain step 2 and what it hands on."
+    "elements": ["link-2", "chip-2", "chip-text-2", "card-2", "badge-2", "num-2", "card-title-2", "card-sub-2", "desc-2"]
+  "step3":
+    "name": "Step 3"
+    "notes": "Explain step 3 and what it hands on."
+    "elements": ["link-3", "chip-3", "chip-text-3", "card-3", "badge-3", "num-3", "card-title-3", "card-sub-3", "desc-3"]
+  "phase2":
+    "name": "Phase 2"
+    "notes": "Name the second phase."
+    "elements": ["phase-2-label", "phase-2-bracket"]
+  "step4":
+    "name": "Step 4"
+    "notes": "Explain step 4 and what it hands on."
+    "elements": ["link-4", "chip-4", "chip-text-4", "card-4", "badge-4", "num-4", "card-title-4", "card-sub-4", "desc-4"]
+  "step5":
+    "name": "Step 5"
+    "notes": "Explain step 5 and what it hands on."
+    "elements": ["link-5", "chip-5", "chip-text-5", "card-5", "badge-5", "num-5", "card-title-5", "card-sub-5", "desc-5"]
+  "output":
+    "name": "Output"
+    "notes": "Say what comes out at the end."
+    "elements": ["link-6", "chip-6", "chip-text-6", "output", "badge-output", "output-title", "output-sub"]
+extend:
+  "step":
+    "label": "Add a step"
+    "unit": ["card-5", "badge-5", "num-5", "card-title-5", "card-sub-5", "desc-5", "link-5", "chip-5", "chip-text-5"]
+    "axis": "x"
+    "pitch": 392
+    "count": 5
+    "max": 9
+    "layout": "grow"
+    "move": ["link-6", "chip-6", "chip-text-6", "output", "output-title", "output-sub", "footer"]
+    "stretch": ["phase-2-bracket"]
+    "text":
+      "card-title-5": "New step"
+      "card-sub-5": "What it does"
+      "desc-5": "Say what happens\nin this step."
+      "chip-text-5": "handoff"
+    "renumber": ["num-5"]
+    "step_name": "Step {n}"
+    "step_notes": "Explain step {n} and what it hands on."

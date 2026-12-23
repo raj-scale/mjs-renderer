@@ -36,14 +36,14 @@ interface Box {
 
 /** A prop's drawn box in diagram units: the real bounding box of its text, or the image's own rectangle. */
 function boxOf(p: Prop, g: SVGGElement | null): Box {
-  if (p.kind === "image" || p.kind === "drawing") return { x: p.x, y: p.y, w: p.w, h: p.h };
+  if (p.kind !== "text") return { x: p.x, y: p.y, w: p.w, h: p.h };
   try {
     const b = (g?.querySelector("text") as SVGGraphicsElement | null)?.getBBox();
     if (b && b.width > 0) return { x: b.x, y: b.y, w: b.width, h: b.height };
   } catch {
     /* not laid out yet */
   }
-  return { x: p.x, y: p.y, w: p.fontSize * 0.6 * p.text.length, h: p.fontSize * 1.25 };
+  return { x: p.x, y: p.y, w: p.w ?? p.fontSize * 0.6 * p.text.length, h: p.fontSize * 1.25 };
 }
 
 const rect = (parent: Element, b: Box, attrs: Record<string, string>) => {
@@ -59,10 +59,13 @@ const rect = (parent: Element, b: Box, attrs: Record<string, string>) => {
 
 /**
  * The editing layer for props, drawn above them: a hit box on each prop (press and drag to move, with snapping to the diagram's edges
- * and centre lines), and on the selected one a frame with four corner handles (drag to resize in proportion). While a drag is going
+ * and centre lines), and on the selected one a frame with four corner handles (drag to resize in proportion; a text box changes its width instead, and Shift scales the font). While a drag is going
  * the prop and its frame are moved in the DOM only; the values are committed once, on release, so the diagram is not rebuilt
  * mid-drag. Positions are diagram units, so everything follows zoom. Returns the cleanup.
  */
+const DOUBLE_MS = 450;
+let lastPress = { id: "", at: 0 };
+
 export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => void {
   const layer = document.createElementNS(NS, "g");
   layer.setAttribute("data-dp-prop-edit", "");
@@ -119,6 +122,14 @@ export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => vo
       if (ev.button !== 0) return;
       ev.stopPropagation();
       ev.preventDefault();
+      // A second press on the same text soon after the first opens its text for editing. The browser's own dblclick cannot be relied on: the
+      // first click selects the prop, which redraws this layer and replaces the element the second click lands on.
+      if (p.kind === "text" && lastPress.id === p.id && ev.timeStamp - lastPress.at < DOUBLE_MS) {
+        lastPress = { id: "", at: 0 };
+        hooks.onEditText(p.id);
+        return;
+      }
+      lastPress = { id: "", at: 0 }; // only a click that did not move starts a double (set on release below)
       hooks.onGrab();
       // Selecting redraws this layer, which would end the drag: it is done on release instead.
       const start = toUnits(ev);
@@ -155,6 +166,7 @@ export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => vo
         setDrop(null);
         if (to && moved) return void hooks.onDropOnNode?.(p.id, to);
         hooks.onSelect(p.id);
+        if (!moved) lastPress = { id: p.id, at: performance.now() };
         if (moved) hooks.onChange(p.id, { x: round(p.x + dx), y: round(p.y + dy) });
       };
       cancelDrag = up;
@@ -185,6 +197,31 @@ export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => vo
         ev.preventDefault();
         hooks.onGrab();
         const start = toUnits(ev);
+        if (p.kind === "text" && !ev.shiftKey) {
+          // A text box is resized by its width: the words keep their size and wrap to the new width, like a text box in a slide editor.
+          // (Holding Shift scales the font with the box instead.) The height follows the text.
+          const w0 = p.w ?? b.w;
+          const left = c.sx < 0;
+          let width = w0;
+          const move = (m: MouseEvent) => {
+            width = Math.max(MIN_PX * 2 * unit, w0 + (toUnits(m).x - start.x) * c.sx);
+            const x = left ? b.x + (w0 - width) : b.x;
+            hit.setAttribute("x", String(x)); hit.setAttribute("width", String(b.w + (width - w0)));
+            frame?.setAttribute("x", String(x - 2 * unit)); frame?.setAttribute("width", String(b.w + (width - w0) + 4 * unit));
+            h.setAttribute("x", String((left ? x : x + b.w + (width - w0)) - size / 2));
+          };
+          const up = () => {
+            window.removeEventListener("mousemove", move);
+            window.removeEventListener("mouseup", up);
+            cancelDrag = null;
+            if (Math.abs(width - w0) < 0.5) return;
+            hooks.onChange(p.id, { w: round(width), x: round(left ? p.x + (w0 - width) : p.x) });
+          };
+          cancelDrag = up;
+          window.addEventListener("mousemove", move);
+          window.addEventListener("mouseup", up);
+          return;
+        }
         let scale = 1;
         const move = (m: MouseEvent) => {
           const now = toUnits(m);
@@ -200,8 +237,8 @@ export function drawPropEditor(svg: SVGSVGElement, hooks: EditorHooks): () => vo
           cancelDrag = null;
           if (scale === 1) return;
           const nb: Box = { x: c.ax + (b.x - c.ax) * scale, y: c.ay + (b.y - c.ay) * scale, w: b.w * scale, h: b.h * scale };
-          if (p.kind === "image" || p.kind === "drawing") hooks.onChange(p.id, { x: round(nb.x), y: round(nb.y), w: round(nb.w), h: round(nb.h) });
-          else hooks.onChange(p.id, { x: round(nb.x - (b.x - p.x) * scale), y: round(nb.y - (b.y - p.y) * scale), fontSize: Math.min(500, Math.max(4, round(p.fontSize * scale))) });
+          if (p.kind !== "text") hooks.onChange(p.id, { x: round(nb.x), y: round(nb.y), w: round(nb.w), h: round(nb.h) });
+          else hooks.onChange(p.id, { x: round(nb.x - (b.x - p.x) * scale), y: round(nb.y - (b.y - p.y) * scale), fontSize: Math.min(500, Math.max(4, round(p.fontSize * scale))), ...(p.w ? { w: round(p.w * scale) } : {}) });
         };
         cancelDrag = up;
         window.addEventListener("mousemove", move);

@@ -1,11 +1,11 @@
-import { DEFAULT_PEN_SPEED, MAX_SECONDS, PEN_LEVELS, drawingLength, makesPropAppear, penLevelOf, penSpeedOf, penTime, stylesFor, type Effect, type Prop, type Reveal, type RevealStyle } from "../model/effects";
+import { DEFAULT_PEN_SPEED, MAX_SECONDS, PEN_LEVELS, drawingLength, makesPropAppear, penLevelOf, penSpeedOf, penTime, stylesFor, type Direction, type Effect, type Prop, type Reveal, type RevealStyle } from "../model/effects";
 import { propName } from "./propText";
 import type { Meta } from "../model/presentation";
 import { findNode, locate } from "../model/tree";
 import { useSetup } from "./useSetup";
 
-const STYLE_LABEL: Record<RevealStyle, string> = { instant: "Appears with its group", fade: "Fade in", pop: "Pop up", pen: "Pen drawing", type: "Type out" };
-const FROM_EFFECT: Partial<Record<Effect["type"], RevealStyle>> = { show: "fade", pop: "pop", draw: "pen", type: "type" };
+const STYLE_LABEL: Record<RevealStyle, string> = { instant: "Appears with its group", fade: "Fade in", pop: "Pop up", slide: "Slide in", pen: "Pen drawing", type: "Type out" };
+const FROM_EFFECT: Partial<Record<Effect["type"], RevealStyle>> = { show: "fade", pop: "pop", slide: "slide", draw: "pen", type: "type" };
 
 /**
  * How the selected prop appears when its group is reached (Phase 34): a style, and the settings that style has. Older files (and
@@ -21,7 +21,7 @@ export function RevealForm({ meta, prop, onPreview, scope = "props" }: { meta: M
   const current: Reveal =
     prop.reveal ??
     (legacy && legacyStyle
-      ? { style: legacyStyle, timing: legacy.timing, delay: legacy.delay, duration: legacy.duration, ...(legacy.trigger === "click" ? { trigger: "click" as const } : {}), ...(legacy.showPen === false ? { showPen: false } : {}) }
+      ? { style: legacyStyle, timing: legacy.timing, delay: legacy.delay, duration: legacy.duration, ...(legacy.trigger === "click" ? { trigger: "click" as const } : {}), ...(legacy.showPen === false ? { showPen: false } : {}), ...(legacy.dir ? { dir: legacy.dir } : {}) }
       : { style: "instant" });
   // In the group editor there is one form per prop, so every control names its prop; in the Props tab there is just one
   const who = scope === "group" ? `${propName(prop, 20)}: ` : "";
@@ -37,6 +37,7 @@ export function RevealForm({ meta, prop, onPreview, scope = "props" }: { meta: M
       else if (next.duration) clean.duration = next.duration;
       if (next.trigger === "click") clean.trigger = "click";
       if (next.style === "pen" && next.showPen === false) clean.showPen = false;
+      if (next.style === "slide" && next.dir && next.dir !== "left") clean.dir = next.dir;
     }
     s.setReveal(prop.id, clean.style === "instant" ? null : clean);
   };
@@ -86,6 +87,17 @@ export function RevealForm({ meta, prop, onPreview, scope = "props" }: { meta: M
             <input type="checkbox" aria-label={label("Reveal waits for a click", "waits for a click")} checked={current.trigger === "click"} onChange={(e) => set({ trigger: e.target.checked ? "click" : undefined })} />
             wait for a click
           </label>
+          {current.style === "slide" && (
+            <label className="fx-num">
+              from
+              <select aria-label={label("Slide in from", "slides in from")} data-testid={tid("reveal-dir")} value={current.dir ?? "left"} onChange={(e) => set({ dir: e.target.value as Direction })}>
+                <option value="left">the left</option>
+                <option value="right">the right</option>
+                <option value="top">above</option>
+                <option value="bottom">below</option>
+              </select>
+            </label>
+          )}
           {current.style === "pen" && (
             <label className="check plain">
               <input type="checkbox" aria-label={label("Reveal shows a pen", "shows a pen")} checked={current.showPen !== false} onChange={(e) => set({ showPen: e.target.checked })} />

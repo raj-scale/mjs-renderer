@@ -1,0 +1,762 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "ED2-Metric card"
+"type": "metric"
+"description": "A midnight-navy 16:9 slide that introduces one metric. The headline is the metric name with a one-sentence definition under it. A left card shows the formula as a fraction; a right card holds a worked example: a 50-dot grid (amber for correct, rose for wrong), the arithmetic and the result in large amber type. A three-band scale (poor, fair, good) runs along the bottom with a marker at the example's value and a one-line reading guide. To change the numbers, recolour the dots (the first N amber), and update the legend and the result; the marker's x is 120 + 1680 times the value."
+"when_to_use":
+  - "To teach a new measure or KPI for the first time, with its name, definition, formula and a number the learner can follow"
+  - "When what a good value is matters as much as the formula"
+  - "To follow with a dashboard or threshold slide once the learner knows the metric"
+  - "For a lower-is-better metric, flip the band colours and change the guide sentence"
+"tags": ["v6", "metric", "kpi", "formula", "precision", "worked example", "scale", "course", "dark", "modern"]
+"canvas":
+  "width": 1920
+  "height": 1080
+  "background": "#0A0F1F"
+  "image": "bg-1920x1080.jpg"
+elements:
+  "eyebrow-number":
+    "kind": "text"
+    "x": 121
+    "y": 93
+    "text": "22"
+    "fontSize": 27
+    "color": "#FFB547"
+    "w": 45
+    "font": "mono"
+  "eyebrow-label":
+    "kind": "text"
+    "x": 179
+    "y": 93
+    "text": "—  METRIC"
+    "fontSize": 27
+    "color": "#8089A6"
+    "w": 447
+    "font": "mono"
+  "title":
+    "kind": "text"
+    "x": 112
+    "y": 153
+    "text": "Precision."
+    "fontSize": 125
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 1193
+    "font": "serif"
+  "definition":
+    "kind": "text"
+    "x": 119
+    "y": 285
+    "text": "Of everything we flagged, how much was actually right?"
+    "fontSize": 40
+    "color": "#A9B0C5"
+    "w": 1565
+  "footer":
+    "kind": "text"
+    "x": 969
+    "y": 1000
+    "text": "COURSE NAME  ·  LESSON 03"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 830
+    "align": "right"
+    "font": "mono"
+  "progress-track":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 1920
+    "h": 6
+    "fill": "#1A2140"
+  "progress-fill":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 1074
+    "w": 900
+    "h": 6
+    "fill": "#FFB547"
+  "formula-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 380
+    "w": 762
+    "h": 300
+    "fill": "#111832"
+    "stroke": "#373D53"
+    "strokeWidth": 3
+    "radius": 22
+  "formula-label":
+    "kind": "text"
+    "x": 160
+    "y": 411
+    "text": "THE FORMULA"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 447
+    "font": "mono"
+  "formula-name":
+    "kind": "text"
+    "x": 160
+    "y": 534
+    "text": "Precision ="
+    "fontSize": 54
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 313
+  "formula-top":
+    "kind": "text"
+    "x": 458
+    "y": 510
+    "text": "correct flags"
+    "fontSize": 48
+    "color": "#FFB547"
+    "bold": true
+    "w": 364
+    "align": "center"
+  "formula-bar":
+    "kind": "line"
+    "points": [458, 569, 822, 569]
+    "color": "#8089A6"
+    "width": 4
+  "formula-bottom":
+    "kind": "text"
+    "x": 458
+    "y": 590
+    "text": "all flags"
+    "fontSize": 48
+    "color": "#F3EEE4"
+    "bold": true
+    "w": 364
+    "align": "center"
+  "example-card":
+    "kind": "shape"
+    "form": "rect"
+    "x": 919
+    "y": 380
+    "w": 882
+    "h": 300
+    "fill": "#1F2133"
+    "stroke": "#A0763F"
+    "strokeWidth": 4
+    "radius": 22
+  "example-label":
+    "kind": "text"
+    "x": 959
+    "y": 411
+    "text": "WORKED EXAMPLE"
+    "fontSize": 22
+    "color": "#FFB547"
+    "w": 522
+    "font": "mono"
+  "dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-3":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-4":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-5":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-6":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-7":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-8":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-9":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-10":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 479
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-11":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-12":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-13":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-14":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-15":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-16":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-17":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-18":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-19":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-20":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 507
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-21":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-22":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-23":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-24":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-25":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-26":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-27":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-28":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-29":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-30":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 535
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-31":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-32":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-33":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-34":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-35":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-36":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-37":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-38":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-39":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-40":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 563
+    "w": 21
+    "h": 21
+    "fill": "#3DDC97"
+  "dot-41":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 965
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-42":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 993
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-43":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1021
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-44":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1050
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-45":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1078
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-46":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1106
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-47":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1134
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-48":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1162
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-49":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1190
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "dot-50":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1218
+    "y": 591
+    "w": 21
+    "h": 21
+    "fill": "#FF6B81"
+  "legend-dot-1":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 967
+    "y": 645
+    "w": 16
+    "h": 16
+    "fill": "#3DDC97"
+  "legend-1":
+    "kind": "text"
+    "x": 996
+    "y": 641
+    "text": "40 correct"
+    "fontSize": 21
+    "color": "#F3EEE4"
+    "w": 194
+  "legend-dot-2":
+    "kind": "shape"
+    "form": "ellipse"
+    "x": 1152
+    "y": 645
+    "w": 16
+    "h": 16
+    "fill": "#FF6B81"
+  "legend-2":
+    "kind": "text"
+    "x": 1181
+    "y": 641
+    "text": "10 wrong"
+    "fontSize": 21
+    "color": "#F3EEE4"
+    "w": 194
+  "arith":
+    "kind": "text"
+    "x": 1340
+    "y": 484
+    "text": "40 ÷ 50"
+    "fontSize": 40
+    "color": "#A9B0C5"
+    "w": 373
+  "result":
+    "kind": "text"
+    "x": 1340
+    "y": 533
+    "text": "0.80"
+    "fontSize": 131
+    "color": "#3DDC97"
+    "bold": true
+    "w": 417
+  "scale-label":
+    "kind": "text"
+    "x": 119
+    "y": 721
+    "text": "WHAT GOOD LOOKS LIKE"
+    "fontSize": 22
+    "color": "#8089A6"
+    "w": 522
+    "font": "mono"
+  "tick-1":
+    "kind": "text"
+    "x": 119
+    "y": 772
+    "text": "0"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+  "tick-2":
+    "kind": "text"
+    "x": 941
+    "y": 772
+    "text": "0.5"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+  "tick-3":
+    "kind": "text"
+    "x": 1446
+    "y": 772
+    "text": "0.8"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+  "tick-4":
+    "kind": "text"
+    "x": 1726
+    "y": 772
+    "text": "1.0"
+    "fontSize": 19
+    "color": "#8089A6"
+    "w": 75
+    "align": "right"
+  "band-poor":
+    "kind": "shape"
+    "form": "rect"
+    "x": 119
+    "y": 804
+    "w": 837
+    "h": 40
+    "fill": "#FF6B81"
+    "radius": 20
+  "band-fair":
+    "kind": "shape"
+    "form": "rect"
+    "x": 963
+    "y": 804
+    "w": 498
+    "h": 40
+    "fill": "#7C8CFF"
+    "radius": 7
+  "band-good":
+    "kind": "shape"
+    "form": "rect"
+    "x": 1467
+    "y": 804
+    "w": 333
+    "h": 40
+    "fill": "#3DDC97"
+    "radius": 20
+  "band-poor-text":
+    "kind": "text"
+    "x": 119
+    "y": 812
+    "text": "POOR"
+    "fontSize": 20
+    "color": "#0A0F1F"
+    "w": 837
+    "align": "center"
+    "font": "mono"
+  "band-fair-text":
+    "kind": "text"
+    "x": 963
+    "y": 812
+    "text": "FAIR"
+    "fontSize": 20
+    "color": "#0A0F1F"
+    "w": 498
+    "align": "center"
+    "font": "mono"
+  "band-good-text":
+    "kind": "text"
+    "x": 1467
+    "y": 812
+    "text": "GOOD"
+    "fontSize": 20
+    "color": "#0A0F1F"
+    "w": 333
+    "align": "center"
+    "font": "mono"
+  "marker":
+    "kind": "shape"
+    "form": "triangle"
+    "x": 1452
+    "y": 853
+    "w": 24
+    "h": 19
+    "fill": "#FFB547"
+  "marker-text":
+    "kind": "text"
+    "x": 1319
+    "y": 883
+    "text": "THIS EXAMPLE  ·  0.80"
+    "fontSize": 24
+    "color": "#FFB547"
+    "w": 373
+    "font": "mono"
+  "guide":
+    "kind": "text"
+    "x": 119
+    "y": 923
+    "text": "Higher is better. Below 0.5, more flags are wrong than right."
+    "fontSize": 30
+    "color": "#A9B0C5"
+    "w": 1267
+groups:
+  "frame":
+    "name": "Metric"
+    "notes": "Say this introduces one metric."
+    "elements": ["eyebrow-number", "eyebrow-label", "footer", "progress-track", "progress-fill"]
+  "title":
+    "name": "The metric"
+    "notes": "Name the metric."
+    "elements": ["title"]
+  "definition":
+    "name": "Definition"
+    "notes": "Define it in one plain sentence."
+    "elements": ["definition"]
+  "formula":
+    "name": "The formula"
+    "notes": "Show the formula as a fraction."
+    "elements": ["formula-card", "formula-label", "formula-name", "formula-top", "formula-bar", "formula-bottom"]
+  "example":
+    "name": "Worked example"
+    "notes": "Show the example as a share of 50."
+    "elements": ["example-card", "example-label", "dot-1", "dot-2", "dot-3", "dot-4", "dot-5", "dot-6", "dot-7", "dot-8", "dot-9", "dot-10", "dot-11", "dot-12", "dot-13", "dot-14", "dot-15", "dot-16", "dot-17", "dot-18", "dot-19", "dot-20", "dot-21", "dot-22", "dot-23", "dot-24", "dot-25", "dot-26", "dot-27", "dot-28", "dot-29", "dot-30", "dot-31", "dot-32", "dot-33", "dot-34", "dot-35", "dot-36", "dot-37", "dot-38", "dot-39", "dot-40", "dot-41", "dot-42", "dot-43", "dot-44", "dot-45", "dot-46", "dot-47", "dot-48", "dot-49", "dot-50", "legend-dot-1", "legend-1", "legend-dot-2", "legend-2"]
+  "result":
+    "name": "The result"
+    "notes": "Do the arithmetic and give the number."
+    "elements": ["arith", "result"]
+  "scale":
+    "name": "What good looks like"
+    "notes": "Show the poor, fair and good bands."
+    "elements": ["scale-label", "tick-1", "tick-2", "tick-3", "tick-4", "band-poor", "band-fair", "band-good", "band-poor-text", "band-fair-text", "band-good-text"]
+  "marker":
+    "name": "This example"
+    "notes": "Place the example on the scale."
+    "elements": ["marker", "marker-text"]
+  "guide":
+    "name": "How to read it"
+    "notes": "Say what a good value is."
+    "elements": ["guide"]
