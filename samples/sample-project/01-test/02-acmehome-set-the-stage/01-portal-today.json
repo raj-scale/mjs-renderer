@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Acme Home: how the portal works.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "Customers and the portal",
+      "notes": "Start with the people. Customers shop in the Acme Home portal, in a browser: they search for products, fill a cart and check their orders.",
+      "elements": [
+        "g:n-U",
+        "g:n-UI",
+        "g:e-U-UI"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "The web app",
+      "notes": "The portal talks to a web app, the middle tier. It holds the business logic and decides what to ask the back end for.",
+      "elements": [
+        "g:n-W",
+        "g:e-UI-W"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Gateway and APIs",
+      "notes": "The web app never reaches the data directly. Every call goes through an API gateway, which handles authentication and routing to the backend APIs.",
+      "elements": [
+        "g:n-GW",
+        "g:n-API",
+        "g:e-W-GW",
+        "g:e-GW-API"
+      ],
+      "color": "#A98BFF"
+    }
+  ],
+  "references": []
+}

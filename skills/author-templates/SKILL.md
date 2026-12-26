@@ -109,6 +109,8 @@ Element ids: letter first, then letters, digits, `-`, `_`; up to 64. Name them b
 
 `name` (1 to 4 words), `notes` (placeholder narration written as real guidance for whoever fills it), `elements` (ids revealed by this step, **each element in at most one group**). Put a card, its icon, number, heading and body in the same step, and the arrow leading to it. Elements that stay put (title, background shapes) go in the first step or in none.
 
+**Narration rule**: every `notes`/`narration` is the words the instructor says aloud, in their voice, never an instruction to the instructor ("Ask the learners...", "Pause", "Point out..."). `dp validate` notes sentences that read as instructions; rewrite them (see `write-narration`).
+
 A group may carry `motion` (animation); this is for advanced templates, so read `ED3-` examples in `templates/EDv3/` before writing one.
 
 ### Extensions (optional)
@@ -116,6 +118,8 @@ A group may carry `motion` (animation); this is for advanced templates, so read 
 Lets a slide add one more unit (a card, a row). Only for layouts where the units are in an even row or column. Copy and adapt an existing one (`key-highlights` for a row of cards that squeeze closer, `ED-pipeline` for a canvas that grows). Each entry: `label`, `unit` (the element ids of the last unit), `axis`, `pitch` (distance between units), `count`, `max`, `layout` (`fit` with `span`, `family`, `squeeze`; or `grow` with `move`, `stretch`), `text` (placeholder text for the copy), `renumber`, `step_name`, `step_notes`. Test it: make a slide with `--extend` and read the result.
 
 ## Design rules for a good template
+
+- **Every project needs a title-slide template** (type `title`, with elements `title`, `subtitle`, `learn-heading`, `learn-1` to `learn-3`), because every presentation starts with one. `dp title-init $PROJECT` writes the two defaults; edit them or add your own to match the project's look.
 
 - **Placeholder text that models the real thing**: realistic length, not "Lorem ipsum". The AI keeps replacements near the placeholder's length, so what you write sets the limit.
 - **Slack**: leave about 30% room in every text box, so a slightly longer sentence still fits.

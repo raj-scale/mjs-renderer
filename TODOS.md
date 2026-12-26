@@ -1281,6 +1281,7 @@ The AI that builds slides with `dp` cannot see them. `dp preview` renders every 
 Decisions: preview works from the repository (it needs the app's code and Playwright's Chromium). An installed copy of the skills has no app code, so there `dp preview` and `dp lint` say so and point at the app. The lint is advisory for AI authoring; it does not block `validate`.
 - [x] 63.6 New first slide `00-scenario` (the scenario: the company, you as the AI application engineer, your task, Evaluation Driven Development; 4 steps with a one-line caption each; spec `temp/ppt1/s0.json`), so the architecture slides are now slides 2 and 3 (`01-today`, `02-target`); checked with `dp preview` and `dp lint`
 - [x] 63.7 Bridge step on `01-today`: a first step "The system you will extend" (a statement and a line under it, which a hide effect clears when the diagram starts), so the architecture slide opens from the scenario; `temp/ppt1/captions.py` updated for the extra step
+- [x] 63.8 Lesson 1 part 3 of `temp/ppt1.md` (the golden dataset): `03-golden-data` (the question and a hint, a custom slide), `04-spot-it` (the end-state architecture again with a spotlight on the call center and the transcript store; morphs in from `02-target`), `05-calls-to-chats` (call center, transcripts, transform, golden dataset; a kit slide). All on the `night` palette with a footnote on every step; specs in `temp/ppt1/s3.json` and `s5.json`
 
 
 ## Phase 65: Morph slide transition (request 2026-12-23)
@@ -1309,3 +1310,68 @@ Each step can carry a one-line footnote (`Group.footnote`, at most 200 character
 - [x] 66.4 Setup screen: a Footnote field in the group editor
 - [x] 66.5 `dp set-footnote`, skill table; `ppt1` moved from caption props to footnotes
 - [x] 66.6 Tests (unit, `dp`, e2e) and `DESIGN.md` section 42
+
+## Phase 67: Save state (request 2026-12-23)
+
+The control screen's "Save zoom" becomes "Save state": it saves the zoom and the presenter's other settings (layout, glow, depth view, packets, footnotes, transparent background, slide transitions, auto highlight, arrow animation, pen color and width) into the presentation's JSON (`Meta.state`), and the control screen starts with them. Moved nodes keep their own Save positions button.
+
+- [x] 67.1 Model: `Meta.state` (`PresenterStateSchema`), `setSavedState`
+- [x] 67.2 Control screen: start from the saved state, "Save state" and "Clear" buttons
+- [x] 67.3 e2e (`savedZoom.spec.ts` renamed buttons, new state test), `DESIGN.md`, README
+
+## Phase 68: Colour palette standard (request 2026-12-24)
+
+One JSON file says which colours a slide may use and what each means: surfaces, text, lines, six tones and six roles. The diagram kit takes its colours from the palette, custom and scene specs write `$tone.indigo`-style tokens, `dp validate` notes colours outside the slide's palette, and a `color-palette` skill tells the AI how to use it and how a new palette is added.
+
+- [x] 68.1 `src/model/palette/` (`PaletteSchema`, `night` and `daylight` palette files, `lookupPalette`, tokens, `paletteToKit`, `colorsUsed`)
+- [x] 68.2 The kit's default colours, tones and edge colours come from `night`; `Kit.roles`; node `role`; `loadKit(..., palette)`
+- [x] 68.3 `Meta.palette`, `project.yaml` `palette:`; `dp palettes`, `--palette` on `new-diagram-slide`, `new-custom-slide`, `new-scene-slide`, `diagram-svg`; token resolution; `validate` note
+- [x] 68.4 Skill `color-palette`; `build-presentation`, `diagram-kit`, `custom-slides`, `animated-scene` and README updated
+- [x] 68.5 Tests (`tests/palette.test.ts`, `tests/dp.test.ts`) and `DESIGN.md` section 44
+
+## Phase 69: Narration is a spoken script (request 2026-12-24)
+
+- [x] 69.1 `src/model/narration.ts` (`directionsIn`) and a `dp validate` note per step
+- [x] 69.2 The rule added to every skill that writes narration; shipped template and sample placeholders rewritten
+- [x] 69.3 Tests (`tests/narration.test.ts`, `tests/dp.test.ts`) and `DESIGN.md` section 45
+
+## Phase 70: Story file to slides (request 2026-12-25)
+
+- [x] 70.1 Story file format (`skills/story-to-slides/story-template.md`): title, prefix, name, episode, scenes, optional pages with on-screen bullets and footnote
+- [x] 70.2 Skill `story-to-slides` (reads the file, decides pages when absent, carries content so slides morph, writes spoken narration); linked from `build-presentation` and the skills README
+- [x] 70.3 Sample deck built from `story-template-sample.md` with the skill: `samples/project/09-Story-sample/01-acmehome-set-the-stage` (5 slides: 3 pages from scenes 1 and 2, 2 slides chosen by the AI for scene 3; morph on the slides that carry the picture over, a pulse and a footnote on slide 2)
+- [x] 70.4 Scene 4 added to the story sample (How a call becomes a chat, from `temp/ed.md` Voice to Chat 1) and built as slides 06 to 08 of the sample deck
+
+## Phase 71: Story files beside their presentations (request 2026-12-26)
+
+Each section folder holds `<name>.story.md` and the presentation folder `<name>/` built from it, side by side with one name.
+
+- [x] 71.1 `dp new-story`, `dp new-presentation --story`, and `dp validate` notes for a story with no folder or a `# Name` that differs from its file name
+- [x] 71.2 `story-to-slides` and `build-presentation` describe the layout; the template drops the Section field (the file's folder is the section)
+- [x] 71.3 The sample deck has its story file (`samples/project/09-Story-sample/01-acmehome-set-the-stage.story.md`); test in `tests/dp.test.ts`
+- [x] 71.4 Documented in `README.md` (Projects tree, Story files), `USER_STORIES.md` (E7-S10), `DESIGN.md` section 33 tree, `CLAUDE.md`, `skills/README.md` and `build-presentation`
+- [x] 71.5 Fix: switching projects showed the old project's sections. A refresh of the old project (started when the window regained focus as the folder picker closed) finished after the new project opened and painted over it; `refresh` now drops a result for a project that is no longer open, the tree is cleared on switch, and "Open another project folder" returns to `/project` (`projectStore.ts`, `ProjectPage.tsx`)
+
+## Phase 72: Author a story in the app (request 2026-12-26)
+
+The instructor writes a story file (`<name>.story.md`, see Phase 71 and `skills/story-to-slides/story-template.md`) in a guided editor instead of by hand: the template's structure is built in (fixed fields, add/remove/reorder scenes and pages, one bullet per click) and the text fields are rich (bold, italic, code). No new dependency. Decisions: guided form plus rich text; lives on the section page.
+
+- [x] 72.1 `src/model/story.ts`: `Story`, `newStory`, `parseStory`, `serializeStory`, `validateStory`; the file keeps the template's headings so the `story-to-slides` skill reads it unchanged (`tests/story.test.ts`)
+- [x] 72.2 `ProjectRepository`: `listStories`, `readStory`, `writeStory`, `createStory` (next number shared with the presentation folders), `deleteStory`; contract test on the in-memory fake
+- [x] 72.3 `RichText`: a small contenteditable field with Bold, Italic and Code, stored as inline Markdown (`src/ui/inlineMarkdown.ts`, `RichText.tsx`), paste as plain text
+- [x] 72.4 `StoryPage` (`/story/:section/:name`): fixed fields, scenes and pages with add, remove and move, bullets for the clicks, footnote, Save (and Ctrl/Cmd+S), unsaved-change guard, link to the presentation when its folder exists
+- [x] 72.5 Section page: a Stories list (number, title, presentation built or not) with **+ New story** and Delete
+- [x] 72.6 e2e (`e2e/story.spec.ts`): create, edit, save, the file on disk, reopen
+- [x] 72.7 Docs: `DESIGN.md` section 48, `README.md`, `USER_STORIES.md` (E7-S11), skill `story-to-slides` (the app can write the file)
+- [x] 72.8 Delete a story: **Delete story…** in the editor (confirmation names the file; the presentation folder is not touched); **+ New story** also in the section's sidebar and at the top of the section page
+- [x] 70.5 Call center data analysis story (`samples/sample-project/01-test/03-call-center-data-analysis.story.md`) and its 7-slide presentation built with `story-to-slides`; the notebook walkthrough is a separate recording and not part of it
+- [x] 72.9 The presentation page has **Open story** beside Present (no story links in the sidebar); the sidebar still refreshes when a story is created, saved or deleted
+
+## Phase 73: Every presentation starts with a title slide (request 2026-12-26)
+
+- [x] 73.1 Default title-slide templates (`title-slide-dark`, `title-slide-light`) in `src/model/kit/frame.ts`; `dp title-init <project>`; `dp kit-init` writes them too; added to `samples/project/templates/` and `samples/sample-project/templates/`
+- [x] 73.2 `dp validate` notes a presentation whose first slide is not a title slide (`tests/dp.test.ts`)
+- [x] 73.3 Skills: the rule in `build-presentation` (command table, workflow, mistakes), `story-to-slides` (title slide from Title, Episode, scene summaries), `fill-templates`, `author-templates`
+- [x] 73.6 The app seeds the title-slide templates when a project is created (first save of `project.yaml`); test in `tests/storage/project.test.ts`
+- [x] 73.4 The three sample decks get a `00-title` slide
+- [x] 73.5 Docs: `DESIGN.md` section 49, `README.md`, `USER_STORIES.md` (E7-S12), `CLAUDE.md`

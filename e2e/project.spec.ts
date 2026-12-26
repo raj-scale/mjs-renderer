@@ -56,7 +56,8 @@ test("a project root can be created by name in a place the user picks", async ({
   await page.getByRole("button", { name: "Choose location…" }).click();
   await expect(page.getByTestId("project-empty")).toBeVisible();
   await expect(page.getByTestId("project-name")).toHaveText("Sales decks");
-  expect(await tree(page)).toEqual(["Sales decks/", "Sales decks/project.yaml"]);
+  // a new project also gets the title-slide templates every presentation starts from (Phase 73)
+  expect(await tree(page)).toEqual(["Sales decks/", "Sales decks/project.yaml", "Sales decks/templates/", "Sales decks/templates/title-slide-dark/", "Sales decks/templates/title-slide-dark/template.yaml", "Sales decks/templates/title-slide-light/", "Sales decks/templates/title-slide-light/template.yaml"]);
 });
 
 test("sections and presentations are numbered folders, and no two siblings share a number", async ({ page }) => {

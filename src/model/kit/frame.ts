@@ -29,6 +29,39 @@ export const DEFAULT_DIAGRAM_TEMPLATES: Record<string, Template> = {
   "diagram-light": diagramTemplate("Diagram on light", "#ffffff", "#111111", ["light", "black"]),
 };
 
+/** The title slide every presentation starts with (Phase 73): what the deck is called and what the learner will be able to do after it. Elements: `title`, `subtitle`, `learn-heading`, `learn-1`..`learn-3`. */
+export const TITLE_SLIDE_ELEMENTS = ["title", "subtitle", "learn-heading", "learn-1", "learn-2", "learn-3"] as const;
+export const DEFAULT_TITLE_TEMPLATE = "title-slide-dark";
+
+function titleTemplate(title: string, background: string, ink: string, soft: string, accent: string, extra: string): Template {
+  const t = emptyTemplate(title);
+  t.type = "title";
+  t.description = `The first slide of every presentation, on a ${extra} background: the presentation's title, one line on what it is about, and up to three things the learner will be able to do after it (\`learn-1\` to \`learn-3\`; delete the ones you do not need).`;
+  t.whenToUse = ["The first slide of every presentation: it tells the learner what they will learn", `Choose this one when the rest of the deck is ${extra}`];
+  t.tags = ["title", "opener", "learning goals", extra];
+  t.canvas = { width: 1600, height: 900, background };
+  const text = (y: number, text: string, fontSize: number, color: string, bold = false) => ({ kind: "text" as const, x: 120, y, text, fontSize, color, w: 1360, ...(bold ? { bold: true } : {}) });
+  t.elements = {
+    accent: { kind: "shape", form: "rect", x: 120, y: 150, w: 96, h: 10, fill: accent, radius: 5 },
+    title: text(190, "Presentation title", 84, ink, true),
+    subtitle: text(330, "One line on what this is about", 36, soft),
+    "learn-heading": text(500, "What you will learn", 30, accent, true),
+    "learn-1": text(560, "1. The first thing you will be able to do", 34, ink),
+    "learn-2": text(620, "2. The second thing you will be able to do", 34, ink),
+    "learn-3": text(680, "3. The third thing you will be able to do", 34, ink),
+  };
+  t.groups = {
+    welcome: { name: "Welcome", notes: "Welcome. In this lesson we look at the topic named on the screen.", elements: ["title", "subtitle"] },
+    goals: { name: "What you will learn", notes: "By the end of this lesson you will be able to do these things.", elements: ["learn-heading", "learn-1", "learn-2", "learn-3"] },
+  };
+  return t;
+}
+
+export const DEFAULT_TITLE_TEMPLATES: Record<string, Template> = {
+  "title-slide-dark": titleTemplate("Title slide on dark", "#0b1020", "#ffffff", "#9aa7c7", "#7aa2ff", "dark"),
+  "title-slide-light": titleTemplate("Title slide on light", "#ffffff", "#111111", "#4b5563", "#2f5fd0", "light"),
+};
+
 export interface KitSlide {
   svg: string;
   /** Props (the template's, title filled in) and the steps; the caller adds the rest of the Meta. */

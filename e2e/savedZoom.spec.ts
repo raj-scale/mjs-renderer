@@ -10,8 +10,8 @@ test.beforeEach(async ({ page }) => {
 
 const readout = (page: Page) => page.getByTestId("zoom-readout");
 const saved = (page: Page) => page.getByTestId("saved-zoom");
-const saveButton = (page: Page) => page.getByRole("button", { name: "Save zoom", exact: true });
-const clearButton = (page: Page) => page.getByRole("button", { name: "Clear saved zoom" });
+const saveButton = (page: Page) => page.getByRole("button", { name: "Save state", exact: true });
+const clearButton = (page: Page) => page.getByRole("button", { name: "Clear saved state" });
 const fileZoom = async (page: Page, name = "sample") => JSON.parse((await diskFiles(page))[`${name}.json`]).zoom as number | undefined;
 /** The diagram's zoom as drawn: its on-screen width over its natural width. */
 const drawnZoom = (p: Page) => p.evaluate(() => { const s = document.querySelector<SVGSVGElement>(".present .static-diagram svg")!; return s.getBoundingClientRect().width / s.viewBox.baseVal.width; });
@@ -163,7 +163,7 @@ test("Auto highlight and Arrow animation emphasise only the newest group, and le
   await expect.poll(() => marked("data-flow")).toBe("");
 });
 
-test("Save zoom writes the zoom into the presentation's JSON, says so, and is disabled when there is nothing new to save", async ({ page }) => {
+test("Save state writes the zoom into the presentation's JSON, says so, and is disabled when there is nothing new to save", async ({ page }) => {
   await present(page);
   expect(await fileZoom(page)).toBeUndefined();
   await expect(saved(page)).toHaveText("No saved zoom (opens at 100%)");
@@ -487,4 +487,26 @@ test("the diagram is not clipped at its original box, so a node can be dragged p
   await present(page);
   await page.getByRole("button", { name: "Next" }).click();
   expect(await page.getByTestId("partial-view").locator(".static-diagram svg").evaluate((s) => getComputedStyle(s).overflow)).toBe("visible");
+});
+
+// Phase 67: Save state keeps the control screen's other settings with the presentation.
+test("Save state also saves the other settings, and they come back even when the browser's own memory is gone", async ({ page }) => {
+  await present(page);
+  await expect(saveButton(page)).toBeDisabled();
+  await page.getByTestId("footnotes-toggle").uncheck();
+  await page.getByLabel("Auto highlight").check();
+  await expect(saveButton(page)).toBeEnabled();
+  await saveButton(page).click();
+  await expect(page.getByTestId("saved-state")).toHaveText("Settings saved");
+  const state = JSON.parse((await diskFiles(page))["sample.json"]).state;
+  expect(state.footnotes).toBe(false);
+  expect(state.autoHighlight).toBe(true);
+  await expect(saveButton(page)).toBeDisabled();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByTestId("footnotes-toggle")).not.toBeChecked();
+  await expect(page.getByLabel("Auto highlight")).toBeChecked();
+  await clearButton(page).click();
+  await expect(page.getByTestId("saved-state")).toHaveText("No saved settings");
+  expect(JSON.parse((await diskFiles(page))["sample.json"]).state).toBeUndefined();
 });

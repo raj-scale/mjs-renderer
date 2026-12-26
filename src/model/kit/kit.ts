@@ -2,6 +2,10 @@
 // steps) and `buildDiagram` draws it from the kit, so every slide looks alike. A project can carry its own kit (`diagram-kit/kit.json`
 // and `diagram-kit/icons/*.svg`); it is merged over the default, so it only has to name what it changes.
 import { DEFAULT_ICONS } from "./icons";
+import { BUNDLED_PALETTES, DEFAULT_PALETTE, paletteToKit, type Palette } from "../palette";
+
+// The colours, tones, roles and edge colours come from the default palette (`src/model/palette/palettes/night.palette.json`), so there is one place to change them.
+const NIGHT = paletteToKit(BUNDLED_PALETTES[DEFAULT_PALETTE]!);
 
 export interface Kit {
   version: number;
@@ -14,6 +18,8 @@ export interface Kit {
   };
   /** Tone name to colour: the colour of a node's icon, label and badge. */
   tones: Record<string, string>;
+  /** Role name to the tone that shows it (`new` is amber with an accent outline): a spec can say what a node means and let the palette pick the colour. */
+  roles: Record<string, { tone: string; accent?: boolean }>;
   layout: { margin: number; headerBottom: number; rowHeight: number; columnGap: number; lane: number; footer: number };
   header: { eyebrowSize: number; titleSize: number };
   sizes: {
@@ -31,13 +37,9 @@ export const DEFAULT_KIT: Kit = {
     serif: "'Source Serif 4', 'Iowan Old Style', Georgia, serif",
     mono: "'JetBrains Mono', Menlo, Consolas, monospace",
   },
-  colors: {
-    bg: "#0A0F1F", glowA: "#27358F", glowB: "#6B4A1C",
-    title: "#F4EFE2", ink: "#F4F6FB", sub: "#A3ADC6", muted: "#7C86A0",
-    card: "#111832", cardStroke: "#2B3452", chipStroke: "#5A6585", chipInk: "#D5DAE8",
-    line: "#5A6585", accent: "#E8A33D", accentLine: "#FFB347",
-  },
-  tones: { amber: "#E8A33D", indigo: "#7C8CFF", purple: "#A98BFF", green: "#35D39A", pink: "#F0647A", grey: "#A3ADC6" },
+  colors: NIGHT.colors,
+  tones: NIGHT.tones,
+  roles: NIGHT.roles,
   layout: { margin: 62, headerBottom: 160, rowHeight: 77, columnGap: 64, lane: 52, footer: 62 },
   header: { eyebrowSize: 15, titleSize: 60 },
   sizes: {
@@ -46,9 +48,9 @@ export const DEFAULT_KIT: Kit = {
     hub: { w: 217, radius: 14, badge: 56, title: 36, chipW: 83, chipH: 20 },
   },
   edges: {
-    flow: { color: "#5A6585", width: 2.5 },
-    accent: { color: "#FFB347", width: 4 },
-    feedback: { color: "#5A6585", width: 2.5, dash: [9, 7] },
+    flow: { ...NIGHT.edges.flow, width: 2.5 },
+    accent: { ...NIGHT.edges.accent, width: 4 },
+    feedback: { ...NIGHT.edges.feedback, width: 2.5, dash: [9, 7] },
   },
 };
 
@@ -65,7 +67,11 @@ export function mergeKit<T>(base: T, over: unknown): T {
 
 export interface LoadedKit { kit: Kit; icons: Record<string, string> }
 
-/** The default kit with a project's changes (`kit.json`, already parsed) and extra icons (name to inner markup) laid over it. */
-export function loadKit(projectKit?: unknown, projectIcons: Record<string, string> = {}): LoadedKit {
-  return { kit: mergeKit(DEFAULT_KIT, projectKit), icons: { ...DEFAULT_ICONS, ...projectIcons } };
+/**
+ * The default kit, with a palette's colours laid over it (when one is given) and then a project's changes (`kit.json`, already parsed)
+ * and extra icons (name to inner markup).
+ */
+export function loadKit(projectKit?: unknown, projectIcons: Record<string, string> = {}, palette?: Palette): LoadedKit {
+  const base = palette ? mergeKit(DEFAULT_KIT, paletteToKit(palette)) : DEFAULT_KIT;
+  return { kit: mergeKit(base, projectKit), icons: { ...DEFAULT_ICONS, ...projectIcons } };
 }

@@ -1,0 +1,97 @@
+{
+ "title": "From a phone call to a chat.",
+ "palette": "night",
+ "nodes": [
+  {
+   "id": "G",
+   "title": "Golden call",
+   "eyebrow": "INPUT",
+   "sub": "A phone call + its labels",
+   "icon": "folder",
+   "role": "record",
+   "col": 0
+  },
+  {
+   "id": "L",
+   "title": "LLM rewrite",
+   "eyebrow": "ONE CALL AT A TIME",
+   "sub": "Sees the whole call",
+   "icon": "sparkle",
+   "role": "logic",
+   "col": 1
+  },
+  {
+   "id": "M",
+   "title": "Chat messages",
+   "eyebrow": "OUTPUT",
+   "sub": "Customer lines + replies",
+   "icon": "users",
+   "role": "people",
+   "col": 2,
+   "row": -1.2
+  },
+  {
+   "id": "K",
+   "title": "Customer card",
+   "eyebrow": "OUTPUT",
+   "sub": "Facts given when asked",
+   "icon": "lock",
+   "role": "record",
+   "col": 2
+  },
+  {
+   "id": "Q",
+   "title": "Grading criteria",
+   "eyebrow": "OUTPUT",
+   "sub": "Should / should not",
+   "icon": "target",
+   "role": "new",
+   "col": 2,
+   "row": 1.2
+  }
+ ],
+ "edges": [
+  {
+   "from": "G",
+   "to": "L"
+  },
+  {
+   "from": "L",
+   "to": "M"
+  },
+  {
+   "from": "L",
+   "to": "K"
+  },
+  {
+   "from": "L",
+   "to": "Q",
+   "type": "accent"
+  }
+ ],
+ "steps": [
+  {
+   "name": "A golden call goes in",
+   "notes": "We start with a golden call: a phone conversation that the experts have already labelled, turn by turn. Those labels are what we must not lose.",
+   "nodes": [
+    "G"
+   ]
+  },
+  {
+   "name": "The LLM rewrites it",
+   "notes": "A language model rewrites the whole call as the chat the same customer would have typed. It reads one call at a time, all of it, so it can tell which lines stand on their own.",
+   "nodes": [
+    "L"
+   ]
+  },
+  {
+   "name": "Chat, card and criteria",
+   "notes": "Out come three things: the chat itself, with the assistant's replies; a customer card with the private facts the customer only gave when asked; and the grading criteria, the answer key for the bot's reply later.",
+   "nodes": [
+    "M",
+    "K",
+    "Q"
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { stubPicker } from "./helpers";
 
 // Phase 65: the Morph slide transition between two slides of a presentation.
-async function seed(page: Page, secondTransition: object | null = { effect: "morph", seconds: 1.2 }) {
+async function seed(page: Page, secondTransition: object | null = { effect: "morph", seconds: 1.2 }, svgs?: { a: string; b: string; base: string[] }) {
   await page.setViewportSize({ width: 1400, height: 900 });
   await stubPicker(page);
   await page.goto("/#/project");
@@ -22,17 +22,18 @@ async function seed(page: Page, secondTransition: object | null = { effect: "mor
   await expect(page).toHaveURL(/#\/project\/01-S\/01-P$/);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect x="0" y="0" width="1600" height="900" fill="#0b1020"/></svg>`;
   const meta = (props: object[], extra: object = {}) => ({ formatVersion: 1, diagramType: "svg", source: "svg", defaultRevealMode: "animated", references: [], groups: [{ id: "g1", name: "Later", footnote: "A line for the audience", notes: "", elements: [], props: ["later"] }], props: [...props, { id: "later", kind: "text", text: "later", x: 100, y: 800, fontSize: 30, color: "#ffffff" }], ...extra });
-  await page.evaluate(async ({ svg, a, b }) => {
+  await page.evaluate(async ({ svg, svgs, a, b }) => {
     let dir = await (await navigator.storage.getDirectory()).getDirectoryHandle("e2e-library");
     dir = await (await dir.getDirectoryHandle("01-S")).getDirectoryHandle("01-P");
     const put = async (f: string, d: string) => { const w = await (await dir.getFileHandle(f, { create: true })).createWritable(); await w.write(d); await w.close(); };
-    await put("a.svg", svg); await put("a.json", JSON.stringify(a));
-    await put("b.svg", svg); await put("b.json", JSON.stringify(b));
+    await put("a.svg", svgs ? svgs.a : svg); await put("a.json", JSON.stringify(a));
+    await put("b.svg", svgs ? svgs.b : svg); await put("b.json", JSON.stringify(b));
     await put("presentation.json", JSON.stringify({ formatVersion: 1, slides: ["a", "b"] }));
   }, {
     svg,
-    a: meta([{ id: "box", kind: "shape", form: "rect", x: 100, y: 100, w: 200, h: 100, fill: "#cc3333" }, { id: "gone", kind: "text", text: "leaving", x: 900, y: 600, fontSize: 40, color: "#ffffff" }]),
-    b: meta([{ id: "box", kind: "shape", form: "rect", x: 1000, y: 500, w: 400, h: 200, fill: "#3366cc" }, { id: "fresh", kind: "text", text: "arriving", x: 200, y: 600, fontSize: 40, color: "#ffffff" }], secondTransition ? { transition: secondTransition } : {}),
+    svgs,
+    a: meta([{ id: "box", kind: "shape", form: "rect", x: 100, y: 100, w: 200, h: 100, fill: "#cc3333" }, { id: "gone", kind: "text", text: "leaving", x: 900, y: 600, fontSize: 40, color: "#ffffff" }], svgs ? { base: svgs.base } : {}),
+    b: meta([{ id: "box", kind: "shape", form: "rect", x: 1000, y: 500, w: 400, h: 200, fill: "#3366cc" }, { id: "fresh", kind: "text", text: "arriving", x: 200, y: 600, fontSize: 40, color: "#ffffff" }], { ...(secondTransition ? { transition: secondTransition } : {}), ...(svgs ? { base: svgs.base } : {}) }),
   });
 }
 
@@ -98,4 +99,86 @@ test("the footnote of the current step shows at the bottom, and the presenter ca
   await expect(pres.getByTestId("footnote")).toHaveCount(0);
   await page.getByTestId("footnotes-toggle").check();
   await expect(pres.getByTestId("footnote")).toHaveCount(1);
+});
+
+// The glide must start exactly where the old slide was, even when the diagram element sits inside a transformed group and the viewBox does
+// not start at 0 (a kit or custom slide): the first frame must not jump, and the old and new copies must travel together.
+test("a diagram element inside a transformed group glides from exactly where it was", async ({ page }) => {
+  const wrap = (inner: string, vb: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="1600" height="900"><rect x="-200" y="-100" width="2000" height="1100" fill="#0b1020"/>${inner}</svg>`;
+  await seed(page, { effect: "morph", seconds: 1.2 }, {
+    a: wrap(`<g id="diagram" transform="translate(300 200) scale(0.8)"><g id="card"><rect x="0" y="0" width="300" height="120" fill="#cc3333"/><text x="20" y="60" fill="#fff">old</text></g><g id="other"><rect x="400" y="0" width="50" height="50" fill="#888"/></g></g>`, "-100 -50 1700 950"),
+    b: wrap(`<g id="diagram" transform="translate(900 450) scale(1.2)"><g id="card"><rect x="0" y="0" width="200" height="80" fill="#3366cc"/><text x="20" y="40" fill="#fff">old</text></g><g id="other"><rect x="400" y="0" width="50" height="50" fill="#888"/></g></g>`, "-100 -50 1700 950"),
+    base: ["g:card", "g:other"],
+  });
+  const pres = await toSecondSlide(page);
+  await page.getByRole("button", { name: /Next/ }).first().click();
+  await page.getByRole("button", { name: /Next slide/ }).first().click();
+  await expect(pres.getByTestId("morph-overlay")).toHaveCount(1);
+  await pres.waitForFunction(() => document.getAnimations().some((x) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime)) && Number(x.effect?.getComputedTiming().endTime) > 500), null, { timeout: 5000 });
+  const gap = await pres.evaluate(() => {
+    const fin = (x: Animation) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime));
+    document.getAnimations().filter(fin).forEach((x) => x.pause());
+    const rect = (root: Element) => { const r = (root.querySelector("[data-dp-key*='card']") ?? (() => { throw new Error("no card in " + root.className + ": " + Array.from(root.querySelectorAll("[data-dp-key]")).map((e) => e.getAttribute("data-dp-key")).join(",")); })()).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; };
+    const live = document.querySelector("[data-testid=presentation]")!, old = document.querySelector("[data-testid=morph-overlay]")!;
+    const out: number[] = [];
+    for (const f of [0, 0.4, 0.8, 1]) {
+      document.getAnimations().filter(fin).forEach((x) => { x.currentTime = f * 1199; });
+      const a = rect(live), b = rect(old);
+      out.push(Math.max(...a.map((v, i) => Math.abs(v - b[i]!))));
+    }
+    return out;
+  });
+  for (const g of gap) expect(g).toBeLessThan(2); // the old and the new copy are in the same place all the way
+});
+
+// Two slides whose same-place thing says different words (a title): the old words must be gone before the new ones show, never both at once.
+test("other words in the same place do not show over the old ones during the morph", async ({ page }) => {
+  const wrap = (word: string, x: number) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect x="0" y="0" width="1600" height="900" fill="#0b1020"/><g id="diagram" transform="translate(40 60)"><g id="card"><rect x="${x}" y="0" width="300" height="120" fill="#33557a"/><text x="${x + 20}" y="60" fill="#fff" font-size="40">${word}</text></g><g id="other"><rect x="900" y="0" width="50" height="50" fill="#775533"/></g></g></svg>`;
+  await seed(page, { effect: "morph", seconds: 1.2 }, { a: wrap("first title", 0), b: wrap("second heading", 40), base: ["g:card", "g:other"] });
+  const pres = await toSecondSlide(page);
+  await page.getByRole("button", { name: /Next/ }).first().click();
+  await page.getByRole("button", { name: /Next slide/ }).first().click();
+  await expect(pres.getByTestId("morph-overlay")).toHaveCount(1);
+  await pres.waitForFunction(() => document.getAnimations().some((x) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime)) && Number(x.effect?.getComputedTiming().endTime) > 500), null, { timeout: 5000 });
+  const worst = await pres.evaluate(() => {
+    const fin = (x: Animation) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime));
+    document.getAnimations().filter(fin).forEach((x) => x.pause());
+    const seen = (root: Element) => { let el: Element | null = root.querySelector("[data-dp-key*='card']"); let o = 1; while (el && el !== document.body) { o *= parseFloat(getComputedStyle(el).opacity); el = el.parentElement; } return o; };
+    const live = document.querySelector("[data-testid=presentation]")!, old = document.querySelector("[data-testid=morph-overlay]")!;
+    let w = 0;
+    for (let f = 0; f <= 1.0001; f += 0.05) {
+      document.getAnimations().filter(fin).forEach((x) => { x.currentTime = Math.min(f, 1) * 1199; });
+      w = Math.max(w, Math.min(seen(live), seen(old)));
+    }
+    return w;
+  });
+  expect(worst).toBeLessThan(0.1);
+});
+
+// A card's icon sits in a small group of its own that is moved and scaled. Every part must glide as one piece with the card: the icon
+// must keep its place inside the card all the way, not float on its own and join at the end.
+test("the parts of a card, including an icon in a group of its own, glide together", async ({ page }) => {
+  const wrap = (card: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect x="0" y="0" width="1600" height="900" fill="#0b1020"/><g id="diagram" transform="translate(40 60) scale(0.8)">${card}<g id="other"><rect x="900" y="0" width="50" height="50" fill="#888"/></g></g></svg>`;
+  const card = (x: number, y: number, w: number, h: number, fill: string) => `<g id="card"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/><g transform="translate(${x + 20} ${y + 20}) scale(0.5)"><path d="M0 0H40V40H0z" fill="#fff"/></g></g>`;
+  await seed(page, { effect: "morph", seconds: 1.2 }, { a: wrap(card(60, 100, 300, 120, "#cc3333")), b: wrap(card(500, 400, 240, 100, "#3366cc")), base: ["g:card", "g:other"] });
+  const pres = await toSecondSlide(page);
+  await page.getByRole("button", { name: /Next/ }).first().click();
+  await page.getByRole("button", { name: /Next slide/ }).first().click();
+  await expect(pres.getByTestId("morph-overlay")).toHaveCount(1);
+  await pres.waitForFunction(() => document.getAnimations().some((x) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime)) && Number(x.effect?.getComputedTiming().endTime) > 500), null, { timeout: 5000 });
+  const drift = await pres.evaluate(() => {
+    const fin = (x: Animation) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime));
+    document.getAnimations().filter(fin).forEach((x) => x.pause());
+    const live = document.querySelector("[data-testid=presentation]")!;
+    const out: number[] = [];
+    for (const f of [0, 0.3, 0.6, 1]) {
+      document.getAnimations().filter(fin).forEach((x) => { x.currentTime = f * 1199; });
+      const box = live.querySelector("[data-dp-key='g:card'] , rect[data-dp-key='g:card']")!.getBoundingClientRect();
+      const icon = live.querySelector("path[data-dp-key='g:card']")!.getBoundingClientRect();
+      out.push((icon.left - box.left) / box.width, (icon.top - box.top) / box.height);
+    }
+    return out;
+  });
+  // the icon's place as a fraction of the card is the same at the start, in the middle and at the end
+  for (let i = 2; i < drift.length; i++) expect(Math.abs(drift[i]! - drift[i % 2]!)).toBeLessThan(0.04);
 });

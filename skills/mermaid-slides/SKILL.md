@@ -74,6 +74,8 @@ How to order them:
 
 `groups.json` holds the steps in order. `elements` are the keys; `notes` is the narration (see `write-narration`).
 
+**Narration rule**: every `notes`/`narration` is the words the instructor says aloud, in their voice, never an instruction to the instructor ("Ask the learners...", "Pause", "Point out..."). `dp validate` notes sentences that read as instructions; rewrite them (see `write-narration`).
+
 ```json
 {
   "groups": [

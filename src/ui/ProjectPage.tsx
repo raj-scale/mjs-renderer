@@ -10,7 +10,7 @@ import { useProject, type SectionNode } from "../storage/projectStore";
 import { searchTemplates } from "../model/template";
 import { StylePicker } from "./StylePicker";
 import { useStyles } from "./useStyles";
-import type { SlideList, TemplateInfo } from "../storage/project";
+import type { SlideList, StoryInfo, TemplateInfo } from "../storage/project";
 import { Modal } from "./Modal";
 import { useThumbnail } from "./useThumbnail";
 import { useTemplateThumbnail, ensureTemplateThumbnail } from "./useTemplateThumbnail";
@@ -29,7 +29,14 @@ export function ProjectPage() {
   const [params, setParams] = useSearchParams();
   const { phase, rootName, tree, error, init, chooseRoot, reconnect, refresh } = useProject();
   const navigate = useNavigate();
-  const [dialog, setDialog] = useState<"new-root" | "new-section" | { presentationIn: string } | null>(null);
+  const [dialog, setDialog] = useState<"new-root" | "new-section" | { presentationIn: string } | { storyIn: string } | null>(null);
+
+  // a different project has different sections: leave the address of the old project's section or presentation
+  const openAnother = async () => {
+    const before = useProject.getState().repo;
+    await chooseRoot();
+    if (useProject.getState().repo !== before) navigate("/project");
+  };
 
   useEffect(() => { void init(); }, [init]);
   useEffect(() => {
@@ -95,7 +102,7 @@ export function ProjectPage() {
         <details className="proj-menu">
           <summary>Change project</summary>
           <div className="proj-menu-body">
-            <button onClick={() => void chooseRoot()}>Open another project folder…</button>
+            <button onClick={() => void openAnother()}>Open another project folder…</button>
             <button onClick={() => setDialog("new-root")}>Create new project folder…</button>
             <Link to="/library">Open an older flat library</Link>
           </div>
@@ -140,6 +147,7 @@ export function ProjectPage() {
                   </li>
                 ))}
                 <li><button className="tree-add" onClick={() => setDialog({ presentationIn: n.section.folder })}>+ New presentation</button></li>
+                <li><button className="tree-add" onClick={() => setDialog({ storyIn: n.section.folder })} data-testid={`tree-new-story-${n.section.folder}`}>+ New story</button></li>
               </ul>
             </li>
           ))}
@@ -149,7 +157,8 @@ export function ProjectPage() {
       <main className="proj-main">{main}</main>
       {dialog === "new-root" && <NewRoot onClose={() => setDialog(null)} />}
       {dialog === "new-section" && <NewNumbered kind="section" onClose={() => setDialog(null)} />}
-      {typeof dialog === "object" && dialog && <NewNumbered kind="presentation" section={dialog.presentationIn} onClose={() => setDialog(null)} />}
+      {typeof dialog === "object" && dialog && "presentationIn" in dialog && <NewNumbered kind="presentation" section={dialog.presentationIn} onClose={() => setDialog(null)} />}
+      {typeof dialog === "object" && dialog && "storyIn" in dialog && <NewStory section={dialog.storyIn} onClose={() => setDialog(null)} />}
     </div>
   );
 }
@@ -232,6 +241,10 @@ function SectionView({ node, onNewPresentation }: { node: SectionNode; onNewPres
   const [saved, setSaved] = useState<SectionMeta | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [stories, setStories] = useState<StoryInfo[]>([]);
+  const [newStory, setNewStory] = useState(false);
+  const loadStories = useCallback(async () => { if (repo) setStories(await repo.listStories(folder).catch(() => [])); }, [repo, folder]);
+  useEffect(() => { void loadStories(); }, [loadStories, node.presentations.length]);
 
   useEffect(() => {
     let dead = false;
@@ -251,6 +264,11 @@ function SectionView({ node, onNewPresentation }: { node: SectionNode; onNewPres
     <div className="section-view">
       <p className="crumb"><Link to="/project">Project</Link> / <span className="nn">{pad(node.section.nn)}</span> {folder}</p>
       <h2>{saved.title}</h2>
+      <div className="row section-actions">
+        <button className="primary" onClick={() => setNewStory(true)} data-testid="section-new-story">+ New story</button>
+        <button onClick={onNewPresentation}>+ New presentation</button>
+        <span className="hint">{plural(stories.length, "story", "stories")} and {plural(node.presentations.length, "presentation")} below.</span>
+      </div>
       <div className="form">
         <label>Name<input value={meta.title} onChange={(e) => set({ title: e.target.value })} aria-label="Section title" /></label>
         <label>Description<input value={meta.description} onChange={(e) => set({ description: e.target.value })} aria-label="Section description" placeholder="One line about this section" /></label>
@@ -259,6 +277,27 @@ function SectionView({ node, onNewPresentation }: { node: SectionNode; onNewPres
         {msg && <div className="error" role="alert">{msg}</div>}
         <div className="row"><button className="primary" disabled={!dirty} onClick={() => void save()}>Save section</button><span className="hint">Saved as <code>{folder}/section.md</code>. The folder name and number do not change.</span></div>
       </div>
+      <div className="list-head">
+        <h3>Stories</h3>
+        <button onClick={() => setNewStory(true)} data-testid="new-story">+ New story</button>
+      </div>
+      {stories.length === 0 ? (
+        <div className="empty-state small"><p>No stories in this section yet. A story describes a presentation (title, episode, scenes) for the AI to build.</p></div>
+      ) : (
+        <ul className="cards" data-testid="stories">
+          {stories.map((s) => (
+            <li key={s.name}>
+              <Link to={`/story/${enc(folder)}/${enc(s.name)}`} className="card" data-testid={`story-${s.name}`}>
+                <span className="nn">{pad(s.nn)}</span>
+                <span className="card-title">{s.title}</span>
+                <span className="card-meta">{s.presentation ? "Presentation built" : "Not built yet"}</span>
+              </Link>
+              {s.presentation && <p className="hint"><Link to={`/project/${enc(folder)}/${enc(s.name)}`}>Open {s.name}/</Link></p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {newStory && <NewStory section={folder} onClose={() => setNewStory(false)} />}
       <div className="list-head">
         <h3>Presentations</h3>
         <button onClick={onNewPresentation} data-testid="new-presentation">+ New presentation</button>
@@ -345,6 +384,7 @@ function PresentationView({ node, presentation }: { node: SectionNode; presentat
       <div className="pres-head">
         <h2>{info.title}</h2>
         <div className="row">
+          {node.stories.some((s) => s.name === presentation) && <Link to={`/story/${enc(section)}/${enc(presentation)}`} className="button" data-testid="open-story">Open story</Link>}
           <button className="primary" disabled={!firstOk} title={firstOk ? "Open the presenter screen on the first slide" : "The first slide needs groups before it can be presented"} onClick={() => first && navigate(`${slideBase}/control/${enc(first.name)}`)}>Present ▶</button>
           <button onClick={() => setCreating(true)} data-testid="new-slide">+ New slide</button>
         </div>
@@ -581,6 +621,38 @@ function NewNumbered({ kind, section, onClose }: { kind: "section" | "presentati
       {numMsg && <div className="error" role="alert">{numMsg}</div>}
       {ready && <p className="preview">Folder: <code>{folderName(nn, title)}</code></p>}
       <div className="msg" role="alert">{serverMsg}</div>
+      <div className="buttons">
+        <button onClick={onClose}>Cancel</button>
+        <button className="primary" disabled={!ready} onClick={() => void submit()}>Create</button>
+      </div>
+    </Modal>
+  );
+}
+
+function NewStory({ section, onClose }: { section: string; onClose: () => void }) {
+  const { repo } = useProject();
+  const navigate = useNavigate();
+  const [title, setTitle] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const bad = title ? validateTitle(title) : null;
+  const ready = title.trim() !== "" && !bad;
+  const submit = async () => {
+    if (!ready || !repo) return;
+    try {
+      const name = await repo.createStory(section, title);
+      await useProject.getState().refresh(); // the sidebar lists stories too
+      onClose();
+      navigate(`/story/${enc(section)}/${enc(name)}`);
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : String(e));
+    }
+  };
+  return (
+    <Modal title="New story" onClose={onClose}>
+      <label>Story title<input autoFocus value={title} onChange={(e) => { setTitle(e.target.value); setMsg(null); }} onKeyDown={(e) => e.key === "Enter" && void submit()} aria-label="Story title" /></label>
+      {bad && <div className="error" role="alert">{bad}</div>}
+      <p className="hint">The story file gets the next free number in this section. The presentation built from it has the same name.</p>
+      <div className="msg" role="alert">{msg}</div>
       <div className="buttons">
         <button onClick={onClose}>Cancel</button>
         <button className="primary" disabled={!ready} onClick={() => void submit()}>Create</button>

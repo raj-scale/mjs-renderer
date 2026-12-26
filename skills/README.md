@@ -7,10 +7,12 @@ Diagram Player presentations are built by an AI that the user prompts ("make a 1
 | Skill | Read it when |
 |---|---|
 | [`build-presentation`](build-presentation/SKILL.md) | **Always first.** The workflow, the folder layout, the commands, the rules that apply to every slide. |
+| [`story-to-slides`](story-to-slides/SKILL.md) | The user gives you a filled-in story file (title, episode, scenes, optional pages) to turn into a presentation. Format: `story-to-slides/story-template.md`. The story file sits in the section folder beside its presentation folder, same name. |
 | [`write-narration`](write-narration/SKILL.md) | Planning the outline of a talk and writing the step names and narration. |
 | [`fill-templates`](fill-templates/SKILL.md) | A slide can start from a template (most slides should). Choosing one, filling it, adding stages or rows. |
 | [`choose-images`](choose-images/SKILL.md) | Putting a picture, icon or logo on a slide from the project's image library. |
 | [`mermaid-slides`](mermaid-slides/SKILL.md) | The slide is a flowchart the presenter reveals piece by piece. |
+| [`color-palette`](color-palette/SKILL.md) | **Before choosing any colour.** The palette standard: roles (new, people, logic, service, record, context), `$tokens`, how slides are checked against it, how to add a palette. |
 | [`diagram-kit`](diagram-kit/SKILL.md) | The slide is a process or pipeline that should look designed: cards, icons, curved connectors. Also: asking for a missing icon, colour or edge type. |
 | [`animated-scene`](animated-scene/SKILL.md) | The slide should tell a story with motion: pictures and text that enter, move, scale, count up, and a camera that flies to them. |
 | [`effects`](effects/SKILL.md) | A step should do more than appear: count up, move, dim, pulse, zoom the view. The list of all 24 effects and how to add any of them to any slide. |

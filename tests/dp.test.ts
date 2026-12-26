@@ -290,11 +290,76 @@ describe("dp", () => {
     expect(json("clean.json").transition).toBeUndefined();
   });
 
+  it("validate notes narration that instructs the instructor", () => {
+    expect(run("set-footnote", pres, "clean", "--footnote", "@1=").code).toBe(0);
+    const f = path.join(pres, "clean.json");
+    const m = JSON.parse(fs.readFileSync(f, "utf8"));
+    m.groups[0].notes = "Pause here. Ask the learners what they think.";
+    fs.writeFileSync(f, JSON.stringify(m));
+    expect(run("validate", pres).out).toMatch(/instructions to the instructor/);
+    m.groups[0].notes = "So what do you think happens next?";
+    fs.writeFileSync(f, JSON.stringify(m));
+    expect(run("validate", pres).out).not.toMatch(/instructions to the instructor/);
+  }, 60_000);
+
+  it("a story file and its presentation folder share one name", () => {
+    const made = run("new-story", section, "Acme Home: Set the stage");
+    expect(made.code).toBe(0);
+    const file = made.out.split("\n")[0]!.trim();
+    expect(path.basename(file)).toMatch(/^\d\d-Acme-Home-Set-the-stage\.story\.md$/);
+    const text = fs.readFileSync(file, "utf8");
+    const name = path.basename(file).replace(/\.story\.md$/, "");
+    expect(text).toContain(`# Name\n${name}`);
+    expect(run("validate", section).out).toMatch(/has no presentation folder/);
+    const folder = run("new-presentation", section, "--story", file).out.trim();
+    expect(path.basename(folder)).toBe(name);
+    expect(run("validate", section).out).not.toMatch(/has no presentation folder/);
+    expect(run("new-presentation", section, "--story", file).code).toBe(1);
+    fs.writeFileSync(file, text.replace(`# Name\n${name}`, "# Name\n05-other"));
+    expect(run("validate", section).out).toMatch(/They must match/);
+  }, 60_000);
+
+  it("every presentation starts with a title slide", () => {
+    const note = /is not a title slide/;
+    expect(run("validate", pres).out).toMatch(note);
+    expect(run("title-init", project).code).toBe(0);
+    expect(fs.existsSync(path.join(project, "templates", "title-slide-dark", "template.yaml"))).toBe(true);
+    expect(run("title-init", project).out).toMatch(/already exists/);
+    expect(run("new-slide", pres, "00-title", "--template", "title-slide-dark", "--project", project, "--text", "title=Hello", "--text", "learn-1=1. Do a thing").code).toBe(0);
+    const idx = path.join(pres, "presentation.json");
+    const index = JSON.parse(fs.readFileSync(idx, "utf8"));
+    index.slides = ["00-title", ...index.slides.filter((x: string) => x !== "00-title")];
+    fs.writeFileSync(idx, JSON.stringify(index));
+    expect(run("validate", pres).out).not.toMatch(note);
+  }, 60_000);
+
   it("sets and removes a step's footnote", () => {
     expect(run("set-footnote", pres, "clean", "--footnote", "@1=One line for step one").code).toBe(0);
     expect(json("clean.json").groups[0].footnote).toBe("One line for step one");
     expect(run("set-footnote", pres, "clean", "--footnote", "@1=").code).toBe(0);
     expect(json("clean.json").groups[0].footnote).toBeUndefined();
     expect(run("set-footnote", pres, "clean", "--footnote", "@9=x").code).toBe(1);
+  });
+
+  it("draws and checks slides against a colour palette", () => {
+    const spec = path.join(project, "pal.json");
+    fs.writeFileSync(spec, JSON.stringify({ title: "Palette", nodes: [{ id: "A", title: "New", icon: "bolt", role: "new", col: 0 }, { id: "B", title: "API", icon: "database", role: "service", col: 1 }], edges: [{ from: "A", to: "B" }], steps: [{ name: "All", notes: "n", nodes: ["A", "B"] }] }));
+    expect(run("new-diagram-slide", pres, "pal-night", "--project", project, "--spec", spec).code).toBe(0);
+    expect(fs.readFileSync(path.join(pres, "pal-night.svg"), "utf8")).toContain("#E8A33D");
+    expect(run("new-diagram-slide", pres, "pal-day", "--project", project, "--spec", spec, "--palette", "daylight").code).toBe(0);
+    expect(fs.readFileSync(path.join(pres, "pal-day.svg"), "utf8")).toContain("#D97706");
+    expect(json("pal-day.json").palette).toBe("daylight");
+    expect(run("new-diagram-slide", pres, "pal-bad", "--project", project, "--spec", spec, "--palette", "nope").code).toBe(1);
+    const custom = path.join(project, "tok.json");
+    fs.writeFileSync(custom, JSON.stringify({ props: [{ id: "t", kind: "text", text: "Hello", x: 64, y: 64, fontSize: 40, color: "$tone.indigo", w: 600 }, { id: "c", kind: "shape", form: "rect", x: 64, y: 200, w: 200, h: 100, fill: "$surface.card", stroke: "#123456" }], groups: [{ id: "s", name: "One", notes: "n", elements: [], props: ["t", "c"] }] }));
+    expect(run("new-custom-slide", pres, "tok", "--project", project, "--spec", custom, "--palette", "night").code).toBe(0);
+    const m = json("tok.json");
+    expect(m.props[0].color).toBe("#7C8CFF");
+    expect(m.palette).toBe("night");
+    expect(fs.readFileSync(path.join(pres, "tok.svg"), "utf8")).toContain("#0A0F1F"); // the page takes the palette's background
+    expect(run("validate", pres).out).toMatch(/tok: 1 colour\(s\) are outside the "night" palette: #123456/);
+    const list = run("palettes", project);
+    expect(list.out).toContain("$tone.amber");
+    expect(list.out).toContain("daylight");
   });
 });

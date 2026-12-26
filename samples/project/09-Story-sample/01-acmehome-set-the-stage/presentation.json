@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "00-title",
+    "01-portal-today",
+    "02-data-behind-apis",
+    "03-chatbot-architecture",
+    "04-golden-data",
+    "05-calls-to-chats",
+    "06-the-rewrite",
+    "07-change-the-channel",
+    "08-checking-each-chat"
+  ]
+}

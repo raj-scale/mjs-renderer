@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [
+    "g:e-GW-API",
+    "g:e-U-UI",
+    "g:e-UI-W",
+    "g:e-W-GW",
+    "g:n-API",
+    "g:n-GW",
+    "g:n-U",
+    "g:n-UI",
+    "g:n-W"
+  ],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "transition": {
+    "effect": "morph",
+    "seconds": 1.2
+  },
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Acme Home: the data behind the APIs.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s2",
+      "name": "The databases",
+      "notes": "Behind the APIs sit the databases: the product catalog, the orders and the customers. The product data itself comes from the open source WANDS dataset.",
+      "elements": [
+        "g:n-DB",
+        "g:e-API-DB"
+      ],
+      "color": "#7C8CFF",
+      "footnote": "Product data comes from the open source WANDS dataset."
+    },
+    {
+      "id": "s3",
+      "name": "The call center",
+      "notes": "Customers also phone in. The call center agents use the same APIs, so they see the same orders and products as the portal does.",
+      "elements": [
+        "g:n-CC",
+        "g:e-CC-API",
+        "g:l-CC-API"
+      ],
+      "color": "#A98BFF",
+      "footnote": "Product data comes from the open source WANDS dataset."
+    },
+    {
+      "id": "s4",
+      "name": "Call transcripts",
+      "notes": "Every call is transcribed, and the text is saved in a persistent store. Keep an eye on that store, because it matters a lot once we add the chatbot.",
+      "elements": [
+        "g:n-TS",
+        "g:e-CC-TS",
+        "g:l-CC-TS"
+      ],
+      "color": "#35D39A",
+      "footnote": "Product data comes from the open source WANDS dataset."
+    }
+  ],
+  "references": []
+}

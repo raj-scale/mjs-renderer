@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Arial, sans-serif",
+    "serif": "'Source Serif 4', 'Iowan Old Style', Georgia, serif",
+    "mono": "'JetBrains Mono', Menlo, Consolas, monospace"
+  },
+  "colors": {
+    "bg": "#0A0F1F",
+    "glowA": "#27358F",
+    "glowB": "#6B4A1C",
+    "title": "#F4EFE2",
+    "ink": "#F4F6FB",
+    "sub": "#A3ADC6",
+    "muted": "#7C86A0",
+    "card": "#111832",
+    "cardStroke": "#2B3452",
+    "chipStroke": "#5A6585",
+    "chipInk": "#D5DAE8",
+    "line": "#5A6585",
+    "accent": "#E8A33D",
+    "accentLine": "#FFB347"
+  },
+  "tones": {
+    "amber": "#E8A33D",
+    "indigo": "#7C8CFF",
+    "purple": "#A98BFF",
+    "green": "#35D39A",
+    "pink": "#F0647A",
+    "grey": "#A3ADC6"
+  },
+  "roles": {
+    "new": {
+      "tone": "amber",
+      "accent": true
+    },
+    "people": {
+      "tone": "indigo"
+    },
+    "logic": {
+      "tone": "purple"
+    },
+    "service": {
+      "tone": "green"
+    },
+    "record": {
+      "tone": "pink"
+    },
+    "context": {
+      "tone": "grey"
+    }
+  },
+  "layout": {
+    "margin": 62,
+    "headerBottom": 160,
+    "rowHeight": 77,
+    "columnGap": 64,
+    "lane": 52,
+    "footer": 62
+  },
+  "header": {
+    "eyebrowSize": 15,
+    "titleSize": 60
+  },
+  "sizes": {
+    "card": {
+      "h": 63,
+      "minW": 216,
+      "radius": 10,
+      "badge": 42,
+      "eyebrow": 10,
+      "title": 15.5,
+      "sub": 12
+    },
+    "accent": {
+      "h": 73,
+      "minW": 226
+    },
+    "hub": {
+      "w": 217,
+      "radius": 14,
+      "badge": 56,
+      "title": 36,
+      "chipW": 83,
+      "chipH": 20
+    }
+  },
+  "edges": {
+    "flow": {
+      "color": "#5A6585",
+      "width": 2.5
+    },
+    "accent": {
+      "color": "#FFB347",
+      "width": 4
+    },
+    "feedback": {
+      "color": "#5A6585",
+      "width": 2.5,
+      "dash": [
+        9,
+        7
+      ]
+    }
+  }
+}

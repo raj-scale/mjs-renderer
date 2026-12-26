@@ -1,0 +1,318 @@
+{
+ "props": [
+  {
+   "id": "title",
+   "kind": "text",
+   "text": "200 phone calls of history.",
+   "x": 0,
+   "y": 0,
+   "fontSize": 60,
+   "color": "$text.title",
+   "bold": true,
+   "font": "serif",
+   "pin": {
+    "corner": "tl",
+    "inset": 3.9,
+    "size": 3.75
+   }
+  },
+  {
+   "id": "a-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 210,
+   "w": 700,
+   "h": 300,
+   "fill": "$surface.card",
+   "stroke": "$role.people",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "a-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 210,
+   "w": 10,
+   "h": 300,
+   "fill": "$role.people",
+   "stroke": "$role.people",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "a-e",
+   "kind": "text",
+   "text": "THE HISTORY",
+   "x": 124,
+   "y": 242,
+   "fontSize": 20,
+   "color": "$role.people",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "n200",
+   "kind": "text",
+   "text": "200",
+   "x": 124,
+   "y": 280,
+   "fontSize": 150,
+   "color": "$text.title",
+   "font": "serif",
+   "bold": true
+  },
+  {
+   "id": "a-t",
+   "kind": "text",
+   "text": "phone calls, December 2025 to June 2026",
+   "x": 124,
+   "y": 450,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif"
+  },
+  {
+   "id": "b-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 820,
+   "y": 210,
+   "w": 700,
+   "h": 140,
+   "fill": "$surface.card",
+   "stroke": "$role.service",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "b-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 820,
+   "y": 210,
+   "w": 10,
+   "h": 140,
+   "fill": "$role.service",
+   "stroke": "$role.service",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "b-n",
+   "kind": "text",
+   "text": "37 customers",
+   "x": 864,
+   "y": 250,
+   "fontSize": 48,
+   "color": "$text.title",
+   "font": "serif",
+   "bold": true
+  },
+  {
+   "id": "c-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 820,
+   "y": 370,
+   "w": 700,
+   "h": 140,
+   "fill": "$surface.card",
+   "stroke": "$role.logic",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "c-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 820,
+   "y": 370,
+   "w": 10,
+   "h": 140,
+   "fill": "$role.logic",
+   "stroke": "$role.logic",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "c-n",
+   "kind": "text",
+   "text": "18 human agents",
+   "x": 864,
+   "y": 410,
+   "fontSize": 48,
+   "color": "$text.title",
+   "font": "serif",
+   "bold": true
+  },
+  {
+   "id": "d-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 540,
+   "w": 1440,
+   "h": 130,
+   "fill": "$surface.card",
+   "stroke": "$role.record",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "d-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 540,
+   "w": 10,
+   "h": 130,
+   "fill": "$role.record",
+   "stroke": "$role.record",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "d-e",
+   "kind": "text",
+   "text": "WHAT EACH CALL CARRIES",
+   "x": 124,
+   "y": 562,
+   "fontSize": 20,
+   "color": "$role.record",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "d-t",
+   "kind": "text",
+   "text": "Queue wait, handle time, outcome, survey score, agent notes and the old contact-reason tag",
+   "x": 124,
+   "y": 604,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 1340
+  },
+  {
+   "id": "e-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 690,
+   "w": 1440,
+   "h": 120,
+   "fill": "$surface.card",
+   "stroke": "$role.new",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "e-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 690,
+   "w": 10,
+   "h": 120,
+   "fill": "$role.new",
+   "stroke": "$role.new",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "e-e",
+   "kind": "text",
+   "text": "MESSY ON PURPOSE",
+   "x": 124,
+   "y": 710,
+   "fontSize": 20,
+   "color": "$role.new",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "e-1",
+   "kind": "text",
+   "text": "27 angry callers",
+   "x": 124,
+   "y": 748,
+   "fontSize": 34,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 600
+  },
+  {
+   "id": "e-2",
+   "kind": "text",
+   "text": "15 calls where the agent broke the policy",
+   "x": 700,
+   "y": 748,
+   "fontSize": 34,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 780
+  }
+ ],
+ "groups": [
+  {
+   "id": "n",
+   "name": "200 calls",
+   "notes": "We start with the history Acme already has: two hundred phone calls, from December 2025 to June 2026. This is the raw material we will study before we build anything.",
+   "elements": [],
+   "props": [
+    "a-card",
+    "a-bar",
+    "a-e",
+    "n200",
+    "a-t"
+   ],
+   "footnote": "The history is synthetic: code decides every fact, an LLM only writes the words."
+  },
+  {
+   "id": "who",
+   "name": "Customers and agents",
+   "notes": "They come from thirty-seven customers and eighteen human agents, so the same people show up more than once, just like in a real call center.",
+   "elements": [],
+   "props": [
+    "b-card",
+    "b-bar",
+    "b-n",
+    "c-card",
+    "c-bar",
+    "c-n"
+   ],
+   "footnote": "The history is synthetic: code decides every fact, an LLM only writes the words."
+  },
+  {
+   "id": "meta",
+   "name": "What each call carries",
+   "notes": "Each call is more than a conversation. It carries how long the customer waited, how long it took, how it ended, the survey score, the agent's notes, and a contact reason tag from the old system.",
+   "elements": [],
+   "props": [
+    "d-card",
+    "d-bar",
+    "d-e",
+    "d-t"
+   ],
+   "footnote": "The history is synthetic: code decides every fact, an LLM only writes the words."
+  },
+  {
+   "id": "mess",
+   "name": "Messy on purpose",
+   "notes": "And it is messy on purpose, like real history: twenty-seven angry callers, and fifteen calls where the agent broke the policy. We will need to handle both.",
+   "elements": [],
+   "props": [
+    "e-card",
+    "e-bar",
+    "e-e",
+    "e-1",
+    "e-2"
+   ],
+   "footnote": "The history is synthetic: code decides every fact, an LLM only writes the words."
+  }
+ ],
+ "palette": "night"
+}

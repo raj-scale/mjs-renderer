@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 150,
+      "w": 96,
+      "h": 10,
+      "fill": "#7aa2ff",
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Call center data analysis",
+      "x": 120,
+      "y": 190,
+      "fontSize": 84,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 1360
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "What 200 past phone calls tell us before we build anything",
+      "x": 120,
+      "y": 330,
+      "fontSize": 36,
+      "color": "#9aa7c7",
+      "w": 1360
+    },
+    {
+      "id": "learn-heading",
+      "kind": "text",
+      "text": "What you will learn",
+      "x": 120,
+      "y": 500,
+      "fontSize": 30,
+      "color": "#7aa2ff",
+      "bold": true,
+      "w": 1360
+    },
+    {
+      "id": "learn-1",
+      "kind": "text",
+      "text": "1. Know what is in the 200 phone calls",
+      "x": 120,
+      "y": 560,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "w": 1360
+    },
+    {
+      "id": "learn-2",
+      "kind": "text",
+      "text": "2. Read how the calls are distributed",
+      "x": 120,
+      "y": 620,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "w": 1360
+    },
+    {
+      "id": "learn-3",
+      "kind": "text",
+      "text": "3. State the bar the AI chatbot has to beat",
+      "x": 120,
+      "y": 680,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "w": 1360
+    }
+  ],
+  "template": {
+    "name": "title-slide-dark"
+  },
+  "groups": [
+    {
+      "id": "welcome",
+      "name": "Welcome",
+      "notes": "Welcome. Before we build anything, we look at what two hundred past phone calls can tell us.",
+      "elements": [],
+      "props": [
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "goals",
+      "name": "What you will learn",
+      "notes": "By the end you will know what is in the calls, how they are distributed, and the bar the AI chatbot has to beat.",
+      "elements": [],
+      "props": [
+        "learn-heading",
+        "learn-1",
+        "learn-2",
+        "learn-3"
+      ]
+    }
+  ],
+  "references": []
+}

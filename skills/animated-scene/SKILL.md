@@ -57,7 +57,7 @@ Save it outside the project (a scratch folder). Shape:
 - `text`: `text`, `x`, `y`, `fontSize`, `color`, optional `bold`, `font` (`serif` or `mono`), `w`, `align`.
 - `shape`: `form` (`rect` by default, and the other forms `dp` lists in its error if you get one wrong), `x`, `y`, `w`, `h`, `fill`, optional `stroke`, `radius`, `opacity`.
 
-Colours are `#rrggbb`. A layer no beat enters is **always visible** (a backdrop card, a caption); a layer a beat enters is hidden until that beat. Layers draw in the order listed, so list backgrounds first.
+Colours are `#rrggbb` or a palette token (`$text.ink`, `$tone.green`, `$role.new`; see `color-palette`: prefer tokens). A layer no beat enters is **always visible** (a backdrop card, a caption); a layer a beat enters is hidden until that beat. Layers draw in the order listed, so list backgrounds first.
 
 **Moves** (the whole vocabulary; each has an optional `delay`, `duration` in seconds, `after`, and `ease`: `smooth`, `linear`, `snap`, `spring`):
 
@@ -85,6 +85,8 @@ Colours are `#rrggbb`. A layer no beat enters is **always visible** (a backdrop 
 | `camera` | `layer`, optional `zoom` (0.25 to 4) | The view flies to the layer. `zoom` is a multiple of the whole slide (1 or none = the wide shot). A later beat with no `camera` move returns to the wide shot. |
 
 **Beats**: `name` (a short label), `narration` (what the presenter says, in their voice; see `write-narration`), optional `stagger` (seconds between one move and the next, 0 = together), and `moves`. Up to 60 layers, 40 beats, 20 moves per beat. One idea per beat; 4 to 8 beats per slide.
+
+**Narration rule**: every `notes`/`narration` is the words the instructor says aloud, in their voice, never an instruction to the instructor ("Ask the learners...", "Pause", "Point out..."). `dp validate` notes sentences that read as instructions; rewrite them (see `write-narration`).
 
 Rules that make it work:
 

@@ -275,7 +275,7 @@
     {
       "id": "3",
       "name": "A hidden answer",
-      "notes": "The answer is behind a panel. Ask the room first.",
+      "notes": "The answer is behind a panel. What would you expect to find here? Think about it first.",
       "elements": [],
       "props": [
         "ans",

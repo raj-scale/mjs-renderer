@@ -203,7 +203,7 @@
     {
       "id": "3",
       "name": "Blur the answer",
-      "notes": "The numbers are on screen but unreadable. Ask the room to guess. Blur only hides them visually; the words are still in the file.",
+      "notes": "The numbers are on screen but unreadable. What do you think it says? Take a guess. Blur only hides them visually; the words are still in the file.",
       "elements": [],
       "effects": [
         {

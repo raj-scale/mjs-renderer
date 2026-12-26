@@ -1,0 +1,215 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Change the channel, not the person.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#F4EFE2",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "b-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 210,
+      "w": 700,
+      "h": 300,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "b-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 210,
+      "w": 10,
+      "h": 300,
+      "fill": "#A3ADC6",
+      "stroke": "#A3ADC6",
+      "strokeWidth": 0.5,
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "b-eye",
+      "kind": "text",
+      "text": "BEFORE: SAID ON THE PHONE",
+      "x": 124,
+      "y": 242,
+      "fontSize": 20,
+      "color": "#A3ADC6",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "b-text",
+      "kind": "text",
+      "text": "\"it's A-10054? A-10054 i think. like a dash a\"",
+      "x": 124,
+      "y": 300,
+      "fontSize": 38,
+      "color": "#F4F6FB",
+      "font": "serif",
+      "w": 620
+    },
+    {
+      "id": "a-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 820,
+      "y": 210,
+      "w": 700,
+      "h": 300,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "a-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 820,
+      "y": 210,
+      "w": 10,
+      "h": 300,
+      "fill": "#E8A33D",
+      "stroke": "#E8A33D",
+      "strokeWidth": 0.5,
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "a-eye",
+      "kind": "text",
+      "text": "AFTER: TYPED IN A CHAT",
+      "x": 864,
+      "y": 242,
+      "fontSize": 20,
+      "color": "#E8A33D",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "a-text",
+      "kind": "text",
+      "text": "\"my order number is A-10054\"",
+      "x": 864,
+      "y": 300,
+      "fontSize": 38,
+      "color": "#F4F6FB",
+      "font": "serif",
+      "w": 620
+    },
+    {
+      "id": "k-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 550,
+      "w": 1440,
+      "h": 230,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "k-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 550,
+      "w": 10,
+      "h": 230,
+      "fill": "#A98BFF",
+      "stroke": "#A98BFF",
+      "strokeWidth": 0.5,
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "k-eye",
+      "kind": "text",
+      "text": "WHAT STAYS THE SAME",
+      "x": 124,
+      "y": 582,
+      "fontSize": 20,
+      "color": "#A98BFF",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "k-text",
+      "kind": "text",
+      "text": "Every fact, every label and every doubt is kept. Nothing is added. Only how it is said changes.",
+      "x": 124,
+      "y": 628,
+      "fontSize": 34,
+      "color": "#F4F6FB",
+      "font": "serif",
+      "w": 1300
+    }
+  ],
+  "groups": [
+    {
+      "id": "b",
+      "name": "As spoken",
+      "notes": "Here is how a customer sounds on the phone. They read the number out and then say it again, because the agent has to write it down. It is full of repeats and spelled-out letters.",
+      "elements": [],
+      "props": [
+        "b-card",
+        "b-bar",
+        "b-eye",
+        "b-text"
+      ]
+    },
+    {
+      "id": "a",
+      "name": "As typed",
+      "notes": "And here is the same customer in a chat. The order number appears once, as digits, because nobody is writing it down. Short, casual, still the same person.",
+      "elements": [],
+      "props": [
+        "a-card",
+        "a-bar",
+        "a-eye",
+        "a-text"
+      ]
+    },
+    {
+      "id": "k",
+      "name": "What stays the same",
+      "notes": "The rule is that we change the channel, not the person. Every fact stays, every label the experts gave stays, and so does any doubt, like an order the customer does not remember. We add nothing.",
+      "elements": [],
+      "props": [
+        "k-card",
+        "k-bar",
+        "k-eye",
+        "k-text"
+      ],
+      "footnote": "The customer's words change; what they said does not."
+    }
+  ],
+  "references": []
+}

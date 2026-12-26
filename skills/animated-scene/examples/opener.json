@@ -127,7 +127,7 @@
  "beats": [
   {
    "name": "Describe",
-   "narration": "The instructor describes the scene in plain words. There is no code to write.",
+   "narration": "Let me describe the scene in plain words. There is no code to write.",
    "moves": [
     {
      "do": "enter",

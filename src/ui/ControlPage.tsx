@@ -7,7 +7,7 @@ import { writtenLayout, type Layout } from "../diagram/direction";
 import { DEFAULT_PEN, type PenSettings } from "../model/drawing";
 import { PenControls } from "./PenControls";
 import { activeGroup, groupStates } from "../model/playback";
-import { displayName, roundZoom, setSavedPositions, setSavedZoom, sourceKind, type Meta, type Presentation } from "../model/presentation";
+import { displayName, roundZoom, setSavedPositions, setSavedState, setSavedZoom, sourceKind, type Meta, type PresenterState, type Presentation } from "../model/presentation";
 import { BASE_ID, reconcile } from "../model/reconcile";
 import { visibleKeys } from "../model/reveal";
 import { allEffects, allElements, allProps } from "../model/tree";
@@ -106,8 +106,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   const [audienceZoom, setAudienceZoom] = useState<number | null>(null); // what the presentation window is zoomed to now
   const [zoomError, setZoomError] = useState<string | null>(null);
   const [mode, setMode] = useState<RevealMode>(loaded.meta.defaultRevealMode);
-  const [layout, setLayout] = useState<Layout>("written");
-  const [pen, setPen] = useState<PenSettings>(DEFAULT_PEN);
+  const [layout, setLayout] = useState<Layout>(loaded.meta.state?.layout ?? "written");
+  const [pen, setPen] = useState<PenSettings>(() => ({ ...DEFAULT_PEN, ...(loaded.meta.state?.pen ?? {}) }));
   const [fullOpen, setFullOpen] = useState(false);
   const expandButton = useRef<HTMLButtonElement>(null);
   const closeFull = () => {
@@ -141,8 +141,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   const [flows, setFlows] = useState<Record<string, FlowStyle>>({}); // animated arrows, by element key
   // Auto emphasis: with the switches on, the newest group's elements are highlighted and its arrows animated (dashed). They
   // follow the step, so the earlier group's are gone as soon as the next group appears. Hand-made ones are kept as they are.
-  const [autoHighlight, setAutoHighlight] = useState(false);
-  const [autoArrows, setAutoArrows] = useState(false);
+  const [autoHighlight, setAutoHighlight] = useState(loaded.meta.state?.autoHighlight ?? false);
+  const [autoArrows, setAutoArrows] = useState(loaded.meta.state?.autoArrows ?? false);
   // a prop's reveal style is shown in the strip as the effect it stands for
   const revealed = useMemo(() => withReveals(meta), [meta]);
   const activeNow = activeGroup(meta, step);
@@ -205,6 +205,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   const mapToggleRef = useRef<() => void>(() => undefined);
   // The glow (Phase 43.6) is off until the presenter switches it on, and remembered. It loads a 3D library in the presentation window.
   const [glowOn, setGlowOn] = useState(() => {
+    const saved = loaded.meta.state?.glow;
+    if (saved !== undefined) return saved;
     try { return localStorage.getItem("dp-flow-glow") === "1"; } catch { return false; }
   });
   const changeGlow = (on: boolean) => {
@@ -245,6 +247,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   const thumbKey = thumb ? `${thumb.size}:${thumb.open}` : "";
   // The depth view (Phase 45): the presentation window draws the diagram as 3D layers. Off until chosen, and remembered.
   const [depthOn, setDepthOn] = useState(() => {
+    const saved = loaded.meta.state?.depth;
+    if (saved !== undefined) return saved;
     try { return localStorage.getItem("dp-depth") === "1"; } catch { return false; }
   });
   const changeDepth = (on: boolean) => {
@@ -255,6 +259,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     channel.current?.send({ type: "depth", on: depthOn });
   }, [depthOn]);
   const [packetsOn, setPacketsOn] = useState(() => {
+    const saved = loaded.meta.state?.packets;
+    if (saved !== undefined) return saved;
     try { return localStorage.getItem("dp-packets") === "1"; } catch { return false; }
   });
   const changePackets = (on: boolean) => {
@@ -265,6 +271,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     channel.current?.send({ type: "packets", on: packetsOn });
   }, [packetsOn]);
   const [footnotes, setFootnotes] = useState(() => {
+    const saved = loaded.meta.state?.footnotes;
+    if (saved !== undefined) return saved;
     try { return localStorage.getItem("dp-no-footnotes") !== "1"; } catch { return true; }
   });
   const changeFootnotes = (on: boolean) => {
@@ -275,6 +283,8 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
     channel.current?.send({ type: "footnotes", on: footnotes });
   }, [footnotes]);
   const [transparent, setTransparent] = useState(() => {
+    const saved = loaded.meta.state?.transparent;
+    if (saved !== undefined) return saved;
     try { return localStorage.getItem("dp-transparent") === "1"; } catch { return false; }
   });
   const changeTransparent = (on: boolean) => {
@@ -287,6 +297,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   const arrivedBack = useRef(/[?&]end=1\b/.test(window.location.hash)); // reached with Previous: the slide opens with a cut, not a morph
   // Slide transitions (Phase 65): on unless the presenter switches them off, and remembered. A slide that asks for a morph then opens with a cut.
   const [noTransitions, setNoTransitions] = useState(() => {
+    if (loaded.meta.state?.transitions !== undefined) return !loaded.meta.state.transitions;
     try { return localStorage.getItem("dp-no-transitions") === "1"; } catch { return false; }
   });
   const changeTransitions = (off: boolean) => {
@@ -622,7 +633,17 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
       setZoomError(`Could not save the ${what}: ${e instanceof Error ? e.message : String(e)}`);
     }
   };
-  const saveZoom = (zoom: number | undefined) => persistMeta((m) => setSavedZoom(m, zoom), "zoom");
+  // ---- saving the state (Phase 67): the zoom and the control screen's other settings, so the next presentation starts the same way ----
+  const currentState: PresenterState = { layout, glow: glowOn, depth: depthOn, packets: packetsOn, footnotes, transparent, transitions: !noTransitions, autoHighlight, autoArrows, pen: { color: pen.color, width: pen.width } };
+  const stateKey = (s: PresenterState | undefined) => JSON.stringify([s?.layout ?? "written", !!s?.glow, !!s?.depth, !!s?.packets, s?.footnotes ?? true, !!s?.transparent, s?.transitions ?? true, !!s?.autoHighlight, !!s?.autoArrows, s?.pen?.color ?? DEFAULT_PEN.color, s?.pen?.width ?? DEFAULT_PEN.width]);
+  const savedState = meta.state;
+  const stateDiffers = stateKey(currentState) !== stateKey(savedState);
+  const saveState = () => persistMeta((m) => {
+    let next = setSavedState(m, currentState);
+    if (audienceZoom !== null && windowOpen) next = setSavedZoom(next, audienceZoom);
+    return next;
+  }, "state");
+  const clearState = () => persistMeta((m) => setSavedZoom(setSavedState(m, undefined), undefined), "state");
   const savePositions = (p: Record<string, { dx: number; dy: number }> | undefined) =>
     persistMeta((m) => setSavedPositions(m, p ? { layout, offsets: p } : undefined), "positions");
   const savedHere = presentation.meta.positions?.layout === layout ? presentation.meta.positions.offsets : undefined;
@@ -635,6 +656,7 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
   useEffect(() => snapshot(), [host, hostAssets, pagesObj, slideStyles, snapshot]); // eslint-disable-line react-hooks/exhaustive-deps
   const percent = (z: number) => `${Math.round(z * 100)}%`;
   const canSaveZoom = windowOpen && audienceZoom !== null && roundZoom(audienceZoom) !== (savedZoom ?? 1);
+  const canSave = canSaveZoom || stateDiffers;
 
   const sendToOtherDisplay = async () => {
     try {
@@ -1046,17 +1068,19 @@ function Control({ presentation: loaded }: { presentation: Presentation }) {
           <div className="zoom-save">
             <button
               className="primary small"
-              disabled={!canSaveZoom}
-              onClick={() => void saveZoom(audienceZoom!)}
-              title={windowOpen ? (canSaveZoom ? `Save ${percent(audienceZoom!)} as this presentation's zoom` : "The window is already at the saved zoom") : "Open the presentation window first"}
+              disabled={!canSave}
+              data-testid="save-state"
+              onClick={() => void saveState()}
+              title={canSave ? "Save the zoom and these settings (layout, glow, depth view, packets, footnotes, transparent background, transitions, auto highlight, arrow animation, pen color and width) with this presentation, so it starts the same way every time" : "Nothing has changed since the saved state"}
             >
-              Save zoom
+              Save state
             </button>
             <span className="saved-zoom" data-testid="saved-zoom">
               {savedZoom !== undefined ? `Saved zoom: ${percent(savedZoom)}` : "No saved zoom (opens at 100%)"}
             </span>
-            {savedZoom !== undefined && (
-              <button className="small" aria-label="Clear saved zoom" title="Remove the saved zoom: the window opens at 100% again" onClick={() => void saveZoom(undefined)}>Clear</button>
+            <span className="saved-zoom" data-testid="saved-state">{savedState ? "Settings saved" : "No saved settings"}</span>
+            {(savedZoom !== undefined || savedState) && (
+              <button className="small" aria-label="Clear saved state" title="Remove the saved zoom and settings: the presentation starts at 100% with your own remembered settings" onClick={() => void clearState()}>Clear</button>
             )}
           </div>
           {zoomError && <p className="msg-error" role="alert">{zoomError}</p>}

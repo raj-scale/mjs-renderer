@@ -257,7 +257,7 @@ groups:
     "elements": ["card4", "dot4", "letter4", "option4"]
   "answers":
     "name": "Answers"
-    "notes": "Reveal which are correct."
+    "notes": "Here are the correct ones, and here is why."
     "elements": ["check1", "check2", "check3", "check4"]
 extend:
   "option":

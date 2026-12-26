@@ -1,0 +1,43 @@
+{
+  "id": "daylight",
+  "name": "Daylight",
+  "version": 1,
+  "mode": "light",
+  "description": "The same six tones and roles on a light page, darkened so they read on white. Use it for printed handouts and bright rooms.",
+  "surface": {
+    "bg": "#F8FAFC",
+    "glowA": "#DBEAFE",
+    "glowB": "#FEF3C7",
+    "card": "#FFFFFF",
+    "cardStroke": "#CBD5E1"
+  },
+  "text": {
+    "title": "#0F172A",
+    "ink": "#0F172A",
+    "sub": "#475569",
+    "muted": "#64748B",
+    "chipInk": "#334155"
+  },
+  "line": {
+    "flow": "#94A3B8",
+    "chipStroke": "#94A3B8",
+    "accent": "#F59E0B"
+  },
+  "accentTone": "amber",
+  "tones": {
+    "amber": { "hex": "#D97706", "use": "New or changed. Nothing else on a slide is amber." },
+    "indigo": { "hex": "#4F46E5", "use": "People and what they touch: customers, agents, users, front ends." },
+    "purple": { "hex": "#7C3AED", "use": "Application logic and orchestration: middle tier, gateways, workflows." },
+    "green": { "hex": "#059669", "use": "Back-end services and where data lives: APIs, databases, queues." },
+    "pink": { "hex": "#E11D48", "use": "Records, evidence and care: transcripts, logs, audit, risk." },
+    "grey": { "hex": "#64748B", "use": "Background and de-emphasised: third parties, references, what is not the point." }
+  },
+  "roles": {
+    "new": { "tone": "amber", "accent": true, "meaning": "Added or changed by this proposal. Use it once per slide for the thing the slide is about, or for the set of new parts." },
+    "people": { "tone": "indigo", "meaning": "Customers, agents, users and the front ends they use." },
+    "logic": { "tone": "purple", "meaning": "Application logic: the middle tier, gateways, orchestration." },
+    "service": { "tone": "green", "meaning": "Back-end services and data stores: APIs, databases, queues." },
+    "record": { "tone": "pink", "meaning": "Records and things to handle with care: transcripts, logs, audit trails, risks." },
+    "context": { "tone": "grey", "meaning": "Background, third parties, references, anything that is not the point of the slide." }
+  }
+}

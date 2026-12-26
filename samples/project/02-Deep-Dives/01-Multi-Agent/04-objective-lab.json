@@ -155,7 +155,7 @@
     {
       "id": "note",
       "name": "Requirement",
-      "notes": "Mention any requirement.",
+      "notes": "What requirement would you add? Say it out loud.",
       "elements": [],
       "props": [
         "note-pill",

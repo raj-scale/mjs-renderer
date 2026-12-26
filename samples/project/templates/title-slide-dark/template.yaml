@@ -1,0 +1,79 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Title slide on dark"
+"type": "title"
+"description": "The first slide of every presentation, on a dark background: the presentation's title, one line on what it is about, and up to three things the learner will be able to do after it (`learn-1` to `learn-3`; delete the ones you do not need)."
+"when_to_use": ["The first slide of every presentation: it tells the learner what they will learn", "Choose this one when the rest of the deck is dark"]
+"tags": ["title", "opener", "learning goals", "dark"]
+"canvas":
+  "width": 1600
+  "height": 900
+  "background": "#0b1020"
+elements:
+  "accent":
+    "kind": "shape"
+    "form": "rect"
+    "x": 120
+    "y": 150
+    "w": 96
+    "h": 10
+    "fill": "#7aa2ff"
+    "radius": 5
+  "title":
+    "kind": "text"
+    "x": 120
+    "y": 190
+    "text": "Presentation title"
+    "fontSize": 84
+    "color": "#ffffff"
+    "w": 1360
+    "bold": true
+  "subtitle":
+    "kind": "text"
+    "x": 120
+    "y": 330
+    "text": "One line on what this is about"
+    "fontSize": 36
+    "color": "#9aa7c7"
+    "w": 1360
+  "learn-heading":
+    "kind": "text"
+    "x": 120
+    "y": 500
+    "text": "What you will learn"
+    "fontSize": 30
+    "color": "#7aa2ff"
+    "w": 1360
+    "bold": true
+  "learn-1":
+    "kind": "text"
+    "x": 120
+    "y": 560
+    "text": "1. The first thing you will be able to do"
+    "fontSize": 34
+    "color": "#ffffff"
+    "w": 1360
+  "learn-2":
+    "kind": "text"
+    "x": 120
+    "y": 620
+    "text": "2. The second thing you will be able to do"
+    "fontSize": 34
+    "color": "#ffffff"
+    "w": 1360
+  "learn-3":
+    "kind": "text"
+    "x": 120
+    "y": 680
+    "text": "3. The third thing you will be able to do"
+    "fontSize": 34
+    "color": "#ffffff"
+    "w": 1360
+groups:
+  "welcome":
+    "name": "Welcome"
+    "notes": "Welcome. In this lesson we look at the topic named on the screen."
+    "elements": ["title", "subtitle"]
+  "goals":
+    "name": "What you will learn"
+    "notes": "By the end of this lesson you will be able to do these things."
+    "elements": ["learn-heading", "learn-1", "learn-2", "learn-3"]

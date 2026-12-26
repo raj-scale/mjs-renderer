@@ -283,6 +283,23 @@ A presentation is a pair of files with the same base name in a library folder on
 - The `.json` file is plain, human-readable JSON with a format version field.
 - Backing up or moving a presentation means copying its two files. There is no separate export format.
 
+**E7-S10 (Later)** As an Instructor, I want to describe a presentation in a story file kept next to it, so that I can say what goes into it without laying out slides, and tell which story built which presentation.
+- A section folder holds `<name>.story.md` beside the presentation folder `<name>/`, with the same `NN-name`.
+- A story has a title, prefix, name, episode and scenes; pages (what appears on each click, and an optional footnote) are optional, and the AI decides them when absent.
+- The story has no narration; the AI writes it as the words the instructor speaks.
+- `dp new-story` creates the file from the template, `dp new-presentation --story` the matching folder, and `dp validate` notes a story with no folder or a mismatched name.
+
+**E7-S11 (Later)** As an Instructor, I want to write a story in the app, in a rich editor built from the template, so that I do not have to remember the file's format.
+- A section page lists its stories and has **+ New story**; a new story takes the next number in the section.
+- The editor has fixed fields (title, episode) and scenes, pages, clicks and footnotes that I can add, remove and reorder, with bold, italic and code in the text.
+- Saving writes `<name>.story.md` in the template's format, so `story-to-slides` reads it; a hand-written file opens too.
+- **Delete story…** at the bottom of the editor asks for confirmation, names the file, and removes only the story file (the presentation folder is left alone).
+- Leaving with unsaved changes asks first. The editor shows whether the presentation of the same name is built.
+
+**E7-S12 (Later)** As a Learner, I want every presentation to open with a title slide that tells me what I will learn, so that I know what to expect before the content starts.
+- The first slide has the title, a line on the topic and up to three outcomes, built from a project's title-slide template (`title-slide-dark` or `title-slide-light`, written by `dp title-init`).
+- The skills build it as slide 1 of every presentation, and `dp validate` notes a presentation that does not start with one.
+
 **E7-S7 (Later)** As a Presenter, I want to rename and duplicate library entries so that I can create variations without starting over.
 - Both files are renamed or copied together, with the same name rules as E7-S1.
 

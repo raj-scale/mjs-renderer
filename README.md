@@ -78,6 +78,7 @@ The app opens on a **project**: one folder you choose (or have the app create) t
       overview.mmd + overview.json     a slide (a diagram and its groups, narration and props)
       overview.assets/         the slide's images
     02-Deep-dive/
+    01-Intro.story.md          optional: the instructor's story file for a presentation, with the same name as its folder (01-Intro/)
 ```
 
 On the project page, the tree on the left lists sections and presentations; **+ New section** and **+ New presentation** suggest the next free number, and you can type another (one that is taken is refused, and the folder name is shown before you create it). Open a presentation to see its slides: **drag the handle** to change the order they are presented in, **+ New slide** to add one, **Edit** or **Present** on a row. While presenting, **Previous slide / Next slide** on the presenter screen move through the presentation in that order. Older flat libraries are not imported; they still open from *Open an older flat library*.
@@ -336,3 +337,13 @@ For a process or pipeline slide in the look of the templates (icon badges, small
 ## Building presentations with an AI
 
 Open **AI skills** in the project screen's top bar and press **Install into this project**. It puts instructions and a command line for an AI agent into the project folder (`.claude/skills`, `.claude/tools`, and a short block in `AGENTS.md`). Start your agent (Claude Code, for one) in that folder and ask for a talk; the page has a starter prompt. The agent builds sections, presentations and slides from the project's templates and images, writes the narration, and checks its work, and you open the result here. Press **Update** on the same page when the app has newer skills: files you changed are kept, and files that are not ours are never touched. It needs Node 20 or later; flowchart slides and SVG icons also need Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`, once, in the project folder). `skills/README.md` has the details and how to work on the skills; `node skills/tools/dp.mjs validate samples/project` checks a project from this repository.
+
+### Title slide
+
+Every presentation starts with a title slide that tells the learner what they will learn: the title, one line on the topic and up to three outcomes. Projects carry the templates `title-slide-dark` and `title-slide-light` (a new project gets them when it is created; `node skills/tools/dp.mjs title-init <project>` adds them to an existing one), and `dp validate` notes a presentation whose first slide is not a title slide. The `story-to-slides` skill builds it from the story's Title, Episode and scene summaries.
+
+### Story files
+
+You can write a story in the app: open a section and press **+ New story**, or open one from the section's Stories list. The editor has the template's structure built in (title, episode, scenes, pages, one line per click, footnote) with bold, italic and code in the text fields; **Save** (or Ctrl/Cmd+S) writes `<name>.story.md`. The AI skill reads that file.
+
+An instructor can describe a presentation in a **story file** instead of slide by slide: a title, an episode, scenes, and optionally the pages of each scene with what appears on each click. The file sits in the section folder next to the presentation built from it, and the two share one name: `01-acmehome-set-the-stage.story.md` and `01-acmehome-set-the-stage/`. The AI skill `story-to-slides` turns the file into the slides, writes the spoken narration, and makes slides that continue the previous one morph. `story-template.md` shows the format and `story-template-sample.md` a filled-in example (both in `skills/story-to-slides/`, and installed with the skills). `dp new-story <section-dir> "Title"` creates the file, `dp new-presentation <section-dir> --story <file>` the matching folder, and `dp validate` notes a story with no folder or a name that does not match.

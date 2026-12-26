@@ -196,6 +196,8 @@ export interface ProjectMeta {
   images?: string;
   /** The diagram style slides use unless they say otherwise (Phase 50.5): a style name, or `none`. Read from `presentation.yaml`; the project's own file ignores it. */
   style?: string;
+  /** The colour palette new slides use (Phase 68): a palette id. Read by `dp`; absent means the default (`night`). */
+  palette?: string;
 }
 
 /** A presentation's `presentation.yaml`: the same fields as the project's, and the diagram style. */
@@ -235,14 +237,14 @@ export function parseProjectYaml(text: string | null, fallbackTitle: string): Pr
       fields.set(key, yamlScalar(m[2]!));
     }
   }
-  return { title: fields.get("title") || fallbackTitle, description: fields.get("description") ?? "", notes: fields.get("notes") ?? "", tags: parseTagsValue(fields.get("tags") ?? ""), ...(fields.get("images") ? { images: fields.get("images")! } : {}), ...(isStyleName(fields.get("style") ?? "") || fields.get("style") === "none" ? { style: fields.get("style")! } : {}) };
+  return { title: fields.get("title") || fallbackTitle, description: fields.get("description") ?? "", notes: fields.get("notes") ?? "", tags: parseTagsValue(fields.get("tags") ?? ""), ...(fields.get("images") ? { images: fields.get("images")! } : {}), ...(isStyleName(fields.get("style") ?? "") || fields.get("style") === "none" ? { style: fields.get("style")! } : {}), ...(/^[a-z][a-z0-9-]{0,23}$/.test(fields.get("palette") ?? "") ? { palette: fields.get("palette")! } : {}) };
 }
 
 export function serializeProjectYaml(m: ProjectMeta): string {
   const one = (v: string) => JSON.stringify(v.replace(/\s*\r?\n\s*/g, " ").trim());
   const notes = m.notes.trim();
   const tags = normalizeTags(m.tags ?? []);
-  const out = `# Metadata. The app reads and writes it.\ntitle: ${one(m.title)}\ndescription: ${one(m.description)}\n${tags.length ? `tags: ${serializeTags(tags)}\n` : ""}${m.images ? `images: ${one(m.images)}\n` : ""}${m.style ? `style: ${one(m.style)}\n` : ""}`;
+  const out = `# Metadata. The app reads and writes it.\ntitle: ${one(m.title)}\ndescription: ${one(m.description)}\n${tags.length ? `tags: ${serializeTags(tags)}\n` : ""}${m.images ? `images: ${one(m.images)}\n` : ""}${m.style ? `style: ${one(m.style)}\n` : ""}${m.palette ? `palette: ${one(m.palette)}\n` : ""}`;
   return notes ? `${out}notes: |\n${notes.split(/\r?\n/).map((l) => (l ? `  ${l}` : "")).join("\n")}\n` : out;
 }
 

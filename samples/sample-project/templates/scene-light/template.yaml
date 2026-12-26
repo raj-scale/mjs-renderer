@@ -1,0 +1,29 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Scene on light"
+"type": "scene"
+"description": "A pinned title on top and a content area under it, on a light background with a black title. `dp new-scene-slide` fills it: the title changes per slide and the scene's layers are placed inside the content area (1476x640, layer x and y count from its top-left corner)."
+"when_to_use": ["Every animated scene built from a scene spec (images, text and shapes that enter, move, count and zoom)", "Choose this one when the rest of the deck is light"]
+"tags": ["scene", "animation", "light"]
+"canvas":
+  "width": 1600
+  "height": 900
+  "background": "#ffffff"
+"diagram":
+  "x": 62
+  "y": 190
+  "w": 1476
+  "h": 640
+elements:
+  "title":
+    "kind": "text"
+    "x": 0
+    "y": 0
+    "text": "Title"
+    "fontSize": 60
+    "color": "#111111"
+    "bold": true
+    "font": "serif"
+    "pin":
+      "corner": "tl"
+      "inset": 3.9
+      "size": 3.75

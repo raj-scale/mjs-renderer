@@ -1,0 +1,96 @@
+{
+ "title": "Checking every chat.",
+ "palette": "night",
+ "nodes": [
+  {
+   "id": "V",
+   "title": "Converted chat",
+   "eyebrow": "FROM THE LLM",
+   "sub": "Plus its flag or unsure",
+   "icon": "sparkle",
+   "role": "logic",
+   "col": 0
+  },
+  {
+   "id": "C",
+   "title": "13 code checks",
+   "eyebrow": "NO MODEL CALL",
+   "sub": "Nothing lost, nothing added",
+   "icon": "shield",
+   "role": "service",
+   "col": 1
+  },
+  {
+   "id": "R",
+   "title": "Close review",
+   "eyebrow": "A PERSON READS IT",
+   "sub": "Failed, flagged or unsure",
+   "icon": "flag",
+   "role": "record",
+   "col": 3,
+   "row": -1.2
+  },
+  {
+   "id": "Z",
+   "title": "Quick check",
+   "eyebrow": "RANDOM 20%",
+   "sub": "A random 20% of the rest",
+   "icon": "search",
+   "role": "people",
+   "col": 3
+  },
+  {
+   "id": "P",
+   "title": "Passed",
+   "eyebrow": "TRUSTED",
+   "sub": "The rest, into golden v1.1",
+   "icon": "database",
+   "role": "new",
+   "col": 3,
+   "row": 1.2
+  }
+ ],
+ "edges": [
+  {
+   "from": "V",
+   "to": "C"
+  },
+  {
+   "from": "C",
+   "to": "R"
+  },
+  {
+   "from": "C",
+   "to": "Z"
+  },
+  {
+   "from": "C",
+   "to": "P"
+  }
+ ],
+ "steps": [
+  {
+   "name": "13 code checks",
+   "notes": "Every conversion goes through thirteen checks written in code, with no model involved. Is every turn accounted for? Is every fact kept? Did anything get invented? Does it read like a chat?",
+   "nodes": [
+    "V",
+    "C"
+   ]
+  },
+  {
+   "name": "Close review",
+   "notes": "If a check fails, or the model itself flags the call or says it is unsure, the chat goes to close review, with the reasons listed so the reviewer knows where to look.",
+   "nodes": [
+    "R"
+   ]
+  },
+  {
+   "name": "Quick check and passed",
+   "notes": "Of the rest, a random fifth gets a quick check. It is random on purpose: that sample finds what no check covers, and tells us how far to trust the chats nobody reads.",
+   "nodes": [
+    "Z",
+    "P"
+   ]
+  }
+ ]
+}

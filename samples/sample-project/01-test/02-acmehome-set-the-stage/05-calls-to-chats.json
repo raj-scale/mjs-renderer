@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "From call transcripts to chatbot data.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "The call center transcripts",
+      "notes": "We already have real conversations: every call to the call center is transcribed and saved in the persistent store. Those transcripts are a good starting point for the golden dataset.",
+      "elements": [
+        "g:n-CC",
+        "g:n-TS",
+        "g:e-CC-TS"
+      ],
+      "color": "#E8A33D",
+      "footnote": "Every call is transcribed and saved, so the transcripts are a starting point for the golden dataset."
+    },
+    {
+      "id": "s2",
+      "name": "Not chatbot conversations, yet",
+      "notes": "There is a catch. These transcripts are customers talking to a call center agent, not to a chatbot. So they are a starting point, not the finished dataset, and they need to be prepared.",
+      "elements": [
+        "g:n-TR",
+        "g:e-TS-TR"
+      ],
+      "color": "#7C8CFF",
+      "footnote": "They are customers talking to a call center agent, not to a chatbot, so they need preparing."
+    },
+    {
+      "id": "s3",
+      "name": "Same kind of conversation",
+      "notes": "But in essence the transcripts carry the same kind of conversations a customer would have with a chatbot. So to prepare the chatbot golden dataset, we transform the call transcripts into chatbot data.",
+      "elements": [
+        "g:n-GD",
+        "g:e-TR-GD"
+      ],
+      "color": "#A98BFF",
+      "footnote": "In essence they hold the conversations a customer would have with a chatbot."
+    }
+  ],
+  "references": []
+}

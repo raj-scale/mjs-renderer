@@ -1,0 +1,4 @@
+# About the shared images. The app reads and writes it.
+description: "Images for this project's slides"
+tags: ["project"]
+folders: {}

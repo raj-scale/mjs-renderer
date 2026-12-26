@@ -195,7 +195,7 @@
     {
       "id": "answers",
       "name": "Answers",
-      "notes": "Reveal which are correct.",
+      "notes": "Here are the correct ones, and here is why.",
       "elements": [],
       "props": [
         "check2"

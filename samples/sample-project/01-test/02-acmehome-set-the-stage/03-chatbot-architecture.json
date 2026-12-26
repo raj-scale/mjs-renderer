@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [
+    "g:e-API-DB",
+    "g:e-CC-API",
+    "g:e-CC-TS",
+    "g:e-GW-API",
+    "g:e-U-UI",
+    "g:e-UI-W",
+    "g:e-W-GW",
+    "g:l-CC-API",
+    "g:l-CC-TS",
+    "g:n-API",
+    "g:n-CC",
+    "g:n-DB",
+    "g:n-GW",
+    "g:n-TS",
+    "g:n-U",
+    "g:n-UI",
+    "g:n-W"
+  ],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "transition": {
+    "effect": "morph",
+    "seconds": 1.2
+  },
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Adding a chatbot to Acme Home.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s2",
+      "name": "The chatbot",
+      "notes": "Now the new part. A chat panel sits inside the existing portal, and behind it a chatbot service. To fetch facts it calls the same API gateway and the same APIs as the portal, so there is no second back end to build or secure.",
+      "elements": [
+        "g:n-CH",
+        "g:n-AG",
+        "g:e-CH-AG",
+        "g:e-AG-GW",
+        "g:l-AG-GW"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "The AI parts",
+      "notes": "The chatbot never calls a model directly. It goes through a LiteLLM gateway, one API in front of every model provider, so swapping models is a configuration change. Langfuse sits beside it and records every request as a trace.",
+      "elements": [
+        "g:n-LL",
+        "g:n-MP",
+        "g:n-LF",
+        "g:e-AG-LL",
+        "g:e-LL-MP",
+        "g:e-AG-LF",
+        "g:l-AG-LF"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Saved traces",
+      "notes": "Those traces are saved in a database. That is your raw material for analysis: find failures, build test sets and measure every change before you ship it.",
+      "elements": [
+        "g:n-TD",
+        "g:e-LF-TD"
+      ],
+      "color": "#35D39A"
+    }
+  ],
+  "references": []
+}

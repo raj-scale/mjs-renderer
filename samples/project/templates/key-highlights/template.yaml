@@ -283,7 +283,7 @@ groups:
     "elements": ["card2", "card2-dot", "card2-num", "card2-head", "card2-body", "card2-bar"]
   "point3":
     "name": "Built to scale"
-    "notes": "Built to scale. Give the third idea its own short explanation, with one fact if you have it."
+    "notes": "Built to scale. Here is the third idea, with one fact that shows why it matters."
     "elements": ["card3", "card3-dot", "card3-num", "card3-head", "card3-body", "card3-bar"]
   "point4":
     "name": "Ready to share"

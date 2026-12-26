@@ -1,0 +1,163 @@
+{
+  "title": "Acme Home: how the portal works today.",
+  "nodes": [
+    {
+      "id": "U",
+      "title": "Shoppers",
+      "eyebrow": "CUSTOMERS",
+      "sub": "Browse and order",
+      "icon": "users",
+      "tone": "indigo",
+      "col": 0
+    },
+    {
+      "id": "UI",
+      "title": "Portal UI",
+      "eyebrow": "FRONT END",
+      "sub": "Search, cart, orders",
+      "icon": "globe",
+      "tone": "indigo",
+      "col": 1
+    },
+    {
+      "id": "W",
+      "title": "Web app",
+      "eyebrow": "MIDDLE TIER",
+      "sub": "Business logic",
+      "icon": "layers",
+      "tone": "purple",
+      "col": 2
+    },
+    {
+      "id": "GW",
+      "title": "API gateway",
+      "eyebrow": "ONE ENTRY",
+      "sub": "Auth and routing",
+      "icon": "shield",
+      "tone": "purple",
+      "col": 3
+    },
+    {
+      "id": "API",
+      "title": "Backend APIs",
+      "eyebrow": "SERVICES",
+      "sub": "Products, orders",
+      "icon": "gear",
+      "tone": "green",
+      "col": 4
+    },
+    {
+      "id": "DB",
+      "kind": "hub",
+      "title": "Databases",
+      "eyebrow": "DATA",
+      "icon": "database",
+      "chips": [
+        "products",
+        "orders",
+        "customers"
+      ],
+      "col": 5,
+      "tone": "green"
+    },
+    {
+      "id": "CC",
+      "title": "Call center",
+      "eyebrow": "AGENTS",
+      "sub": "Phone support",
+      "icon": "headset",
+      "tone": "indigo",
+      "col": 3,
+      "row": 2.2
+    },
+    {
+      "id": "TS",
+      "title": "Transcript store",
+      "eyebrow": "PERSISTENT",
+      "sub": "Saved call text",
+      "icon": "folder",
+      "tone": "pink",
+      "col": 4,
+      "row": 3.8
+    }
+  ],
+  "edges": [
+    {
+      "from": "U",
+      "to": "UI"
+    },
+    {
+      "from": "UI",
+      "to": "W"
+    },
+    {
+      "from": "W",
+      "to": "GW"
+    },
+    {
+      "from": "GW",
+      "to": "API"
+    },
+    {
+      "from": "API",
+      "to": "DB"
+    },
+    {
+      "from": "CC",
+      "to": "API",
+      "enter": "bottom",
+      "label": "uses the APIs"
+    },
+    {
+      "from": "CC",
+      "to": "TS",
+      "label": "transcribed"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Shoppers and the portal",
+      "notes": "Start with the people. Shoppers use the Acme Home portal in a browser to search products, fill a cart and check their orders. This is the customer-facing front end.",
+      "nodes": [
+        "U",
+        "UI"
+      ]
+    },
+    {
+      "name": "The middle tier",
+      "notes": "The portal talks to a web app. It holds the business logic and decides what to ask the back end for.",
+      "nodes": [
+        "W"
+      ]
+    },
+    {
+      "name": "Gateway and APIs",
+      "notes": "The web app never reaches the data directly. Every call goes through the API gateway, which handles authentication and routing to the backend APIs for products, orders and customers.",
+      "nodes": [
+        "GW",
+        "API"
+      ]
+    },
+    {
+      "name": "The data",
+      "notes": "The APIs read and write the databases that hold the product catalog, the orders and the customers. The product data comes from the open-source Wands database from Wayfair.",
+      "nodes": [
+        "DB"
+      ]
+    },
+    {
+      "name": "The call center",
+      "notes": "Customers also phone in. The call center agents use the same APIs, so they see the same orders and products as the portal does.",
+      "nodes": [
+        "CC"
+      ]
+    },
+    {
+      "name": "Call transcripts",
+      "notes": "Every call is transcribed, and the text is saved in a persistent store. Remember it: it becomes useful when we add the chatbot. This is the system you will extend as the AI application engineer.",
+      "nodes": [
+        "TS"
+      ]
+    }
+  ]
+}

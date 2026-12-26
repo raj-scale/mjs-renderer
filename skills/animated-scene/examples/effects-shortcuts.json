@@ -183,7 +183,7 @@
   },
   {
    "name": "A hidden answer",
-   "narration": "The answer is behind a panel. Ask the room first.",
+   "narration": "The answer is behind a panel. What would you expect to find here? Think about it first.",
    "stagger": 0.2,
    "moves": [
     {

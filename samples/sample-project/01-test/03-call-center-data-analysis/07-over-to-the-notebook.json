@@ -1,0 +1,165 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Over to the notebook.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#F4EFE2",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "a-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 210,
+      "w": 1440,
+      "h": 240,
+      "fill": "#111832",
+      "stroke": "#A98BFF",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "a-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 210,
+      "w": 10,
+      "h": 240,
+      "fill": "#A98BFF",
+      "stroke": "#A98BFF",
+      "strokeWidth": 0.5,
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "a-e",
+      "kind": "text",
+      "text": "WHERE THE NUMBERS CAME FROM",
+      "x": 124,
+      "y": 236,
+      "fontSize": 20,
+      "color": "#A98BFF",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "a-t",
+      "kind": "text",
+      "text": "Notebook 01: the call center analysis",
+      "x": 124,
+      "y": 284,
+      "fontSize": 52,
+      "color": "#F4EFE2",
+      "bold": true,
+      "font": "serif",
+      "w": 1340
+    },
+    {
+      "id": "a-s",
+      "kind": "text",
+      "text": "No model calls, about 10 seconds to run, saved with its results.",
+      "x": 124,
+      "y": 372,
+      "fontSize": 30,
+      "color": "#A3ADC6",
+      "font": "serif",
+      "w": 1340
+    },
+    {
+      "id": "b-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 490,
+      "w": 1440,
+      "h": 200,
+      "fill": "#111832",
+      "stroke": "#E8A33D",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "b-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 490,
+      "w": 10,
+      "h": 200,
+      "fill": "#E8A33D",
+      "stroke": "#E8A33D",
+      "strokeWidth": 0.5,
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "b-e",
+      "kind": "text",
+      "text": "THE WALKTHROUGH",
+      "x": 124,
+      "y": 516,
+      "fontSize": 20,
+      "color": "#E8A33D",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "b-t",
+      "kind": "text",
+      "text": "A separate recording walks through the code.",
+      "x": 124,
+      "y": 562,
+      "fontSize": 44,
+      "color": "#F4F6FB",
+      "font": "serif",
+      "w": 1340
+    }
+  ],
+  "groups": [
+    {
+      "id": "n",
+      "name": "The notebook",
+      "notes": "Every number you just saw came from notebook zero one, the call center analysis. It makes no model calls, runs in about ten seconds, and is saved with its results.",
+      "elements": [],
+      "props": [
+        "a-card",
+        "a-bar",
+        "a-e",
+        "a-t",
+        "a-s"
+      ]
+    },
+    {
+      "id": "w",
+      "name": "The walkthrough",
+      "notes": "If you want to see how each number is computed, I walk through the code in a separate recording. It is not part of this presentation.",
+      "elements": [],
+      "props": [
+        "b-card",
+        "b-bar",
+        "b-e",
+        "b-t"
+      ]
+    }
+  ],
+  "references": []
+}

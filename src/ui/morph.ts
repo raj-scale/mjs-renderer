@@ -52,6 +52,9 @@ function look(els: Element[]): string {
   return bits.join("|").slice(0, 4000);
 }
 
+/** The words in some parts, with white space squeezed, to tell whether the text itself changed. */
+const wordsOf = (els: Element[]) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()).join("|");
+
 function union(els: Element[]): Box | null {
   let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
   for (const el of els) {
@@ -116,9 +119,17 @@ function backdropOf(root: ParentNode): { el: SVGRectElement; fill: string } | nu
 const measured = (items: Map<string, Item>): Map<string, Measured> => new Map([...items].map(([id, i]) => [id, { box: i.box, look: i.look }]));
 
 /** The units of the space an item is drawn in: an SVG's user units (from its screen matrix), or plain pixels for HTML. */
-function spaceOf(svg: SVGSVGElement | null): { k: number; ox: number; oy: number } {
-  const m = svg?.getScreenCTM();
-  return m && m.a > 0 ? { k: m.a, ox: m.e, oy: m.f } : { k: 1, ox: 0, oy: 0 };
+type Space = { k: number; ox: number; oy: number };
+function spaceOf(it: Item, el: Element): Space {
+  const svg = it.svg;
+  // an element is drawn in its parent's coordinates, which can carry transforms of their own (a card's icon sits in a group that is
+  // moved and scaled), so the matrix of that element's own parent is the one that counts: each part of a card gets its own
+  const parent = el.parentNode as SVGGraphicsElement | null;
+  const m = (parent && typeof parent.getScreenCTM === "function" ? parent.getScreenCTM() : null) ?? svg?.getScreenCTM();
+  if (!svg || !m || !(m.a > 0)) return { k: 1, ox: 0, oy: 0 };
+  // `transform-box: view-box` puts the origin at the corner of the viewBox, which is not user (0, 0) when the viewBox was grown to hold props
+  const vb = svg.viewBox.baseVal;
+  return { k: m.a, ox: m.e + m.a * (vb?.x ?? 0), oy: m.f + m.a * (vb?.y ?? 0) };
 }
 
 /**
@@ -126,13 +137,15 @@ function spaceOf(svg: SVGSVGElement | null): { k: number; ox: number; oy: number
  * element can carry a `transform` attribute of its own (a card's icon is placed with one), and a CSS `transform` would replace it, so
  * those use the separate `translate` and `scale` properties, which are applied on top of it. A prop or a pinned item has none.
  */
-const IDENT_SEPARATE: Keyframe = { translate: "0px 0px", scale: "1 1" };
 const separate = (it: Item) => !!it.svg && it.id.startsWith("k:");
-const frameAt = (it: Item, m: Matrix): Keyframe => (separate(it) ? { translate: `${m.tx}px ${m.ty}px`, scale: `${m.a} ${m.d}` } : { transform: cssMatrix(m) });
-const frameRest = (it: Item): Keyframe => (separate(it) ? { ...IDENT_SEPARATE } : { transform: "none" });
+/** A move that does not change the size is a plain translation: scaling is what makes text and strokes redraw on every frame. */
+const sameSize = (m: Matrix) => Math.abs(m.a - 1) < 0.004 && Math.abs(m.d - 1) < 0.004;
+const frameAt = (it: Item, m: Matrix): Keyframe =>
+  separate(it) ? (sameSize(m) ? { translate: `${m.tx}px ${m.ty}px` } : { translate: `${m.tx}px ${m.ty}px`, scale: `${m.a} ${m.d}` }) : { transform: sameSize(m) ? `translate(${m.tx}px, ${m.ty}px)` : cssMatrix(m) };
+const frameRest = (it: Item, like?: Keyframe): Keyframe => (separate(it) ? { translate: "0px 0px", ...(like && "scale" in like ? { scale: "1 1" } : {}) } : { transform: "none" });
 
 /** Animates every part of the items between two keyframes, setting the origin the matrix is about for the length of the animation. */
-function run(items: Item[], frames: (i: Item) => Keyframe[], ms: number, delay = 0): Animation[] {
+function run(items: Item[], frames: (i: Item, space: Space) => Keyframe[], ms: number, delay = 0): Animation[] {
   const anims: Animation[] = [];
   for (const it of items) {
     for (const el of it.els) {
@@ -140,7 +153,7 @@ function run(items: Item[], frames: (i: Item) => Keyframe[], ms: number, delay =
       const prevBox = h.style.transformBox, prevOrigin = h.style.transformOrigin;
       if (it.svg) h.style.transformBox = "view-box";
       h.style.transformOrigin = "0 0";
-      const a = h.animate(frames(it), { duration: ms, delay, easing: EASE, fill: "both" });
+      const a = h.animate(frames(it, spaceOf(it, el)), { duration: ms, delay, easing: EASE, fill: "both" });
       const restore = () => { h.style.transformBox = prevBox; h.style.transformOrigin = prevOrigin; };
       a.addEventListener("finish", () => { a.cancel(); restore(); });
       a.addEventListener("cancel", restore);
@@ -162,15 +175,18 @@ export async function playMorph(source: MorphSource, root: HTMLElement, seconds:
   try {
     const ms = Math.max(1, seconds * 1000);
     const next = collectItems(root);
-    const plan = planMorph(measured(source.items), measured(next));
     const copy = collectItems(source.copy);
+    // where the old things are is where the frozen copy really draws them, which is what the audience sees (not where they were measured)
+    const from = measured(source.items);
+    for (const [id, c] of copy) { const m = from.get(id); if (m) from.set(id, { box: c.box, look: m.look }); }
+    const plan = planMorph(from, measured(next));
     const finish: Promise<unknown>[] = [];
     // the old slide's page colour and backdrop would hide the new slide underneath: the same colour is simply taken away, a different one fades
     source.copy.style.background = "transparent";
     const was = backdropOf(source.copy), now = backdropOf(root);
     if (was) {
       if (now && now.fill === was.fill) was.el.style.display = "none";
-      else finish.push(...fade([was.el], 1, 0, ms * 0.7).map((a) => a.finished));
+      else finish.push(...fade([was.el], 1, 0, ms * 0.5).map((a) => a.finished));
     }
 
     // the old slide's own background goes at the start only when the new one is a different colour; otherwise it is simply not drawn
@@ -180,14 +196,21 @@ export async function playMorph(source: MorphSource, root: HTMLElement, seconds:
     const movers = moving.map((m) => ({ m, now: next.get(m.id)!, was: copy.get(m.id) })).filter((x) => x.now);
     // the new copy of a moved thing glides from where the old one was; if its look changed the old copy glides to the new place and fades out
     for (const { m, now, was } of movers) {
-      const toNew = (i: Item) => matrixBetween(m.from, m.to, spaceOf(i.svg));
-      if (!m.still) finish.push(...run([now], (i) => [{ ...frameAt(i, toNew(i)), ...(m.changed ? { opacity: 0 } : {}) }, { ...frameRest(i), ...(m.changed ? { opacity: 1 } : {}) }], ms).map((a) => a.finished));
-      else if (m.changed) finish.push(...fade(now.els, 0, 1, ms).map((a) => a.finished));
+      const toNew = (sp: Space) => matrixBetween(m.from, m.to, sp);
+      // the new copy is opaque all the way: fading it in while the old one fades out would let the page show through both halfway
+      if (!m.still) finish.push(...run([now], (i, sp) => { const f = frameAt(i, toNew(sp)); return [f, frameRest(i, f)]; }, ms).map((a) => a.finished));
+      // other words in the same place (a slide's title, a card's heading): the old ones fade out first and the new ones fade in after, so the two never show at once
+      if (was && wordsOf(was.els) !== wordsOf(now.els)) {
+        finish.push(...fade(was.els, 1, 0, ms * 0.35).map((a) => a.finished));
+        finish.push(...fade(now.els, 0, 1, ms * 0.5, ms * 0.4).map((a) => a.finished));
+        continue;
+      }
       if (was) {
         if (m.changed) {
           // runs the other way: from the old box to the new one, fading out
-          const toOld = (i: Item) => matrixBetween(m.to, m.from, spaceOf(i.svg));
-          finish.push(...run([was], (i) => [{ ...frameRest(i), opacity: 1 }, { ...frameAt(i, toOld(i)), opacity: 0 }], ms).map((a) => a.finished));
+          const toOld = (sp: Space) => matrixBetween(m.to, m.from, sp);
+          // it fades with the rest of the old slide (the copy's own fade below), so it needs none of its own
+          finish.push(...run([was], (i, sp) => { const f = frameAt(i, toOld(sp)); return [frameRest(i, f), f]; }, ms).map((a) => a.finished));
         } else for (const el of was.els) (el as HTMLElement).style.visibility = "hidden";
       }
     }
@@ -195,9 +218,9 @@ export async function playMorph(source: MorphSource, root: HTMLElement, seconds:
     for (const m of plan.moves) if (m.still && !m.changed) for (const el of copy.get(m.id)?.els ?? []) (el as HTMLElement).style.visibility = "hidden";
     // what only the old slide had fades out with the rest of the old slide; what only the new slide has fades in
     for (const id of plan.entering) finish.push(...fade(next.get(id)!.els, 0, 1, ms, ms * 0.3).map((a) => a.finished));
-    for (const el of old) finish.push(...fade([el], 1, 0, ms * 0.7).map((a) => a.finished));
+    for (const el of old) finish.push(...fade([el], 1, 0, ms * 0.5).map((a) => a.finished));
     // pinned items and anything else in the copy that is not a diagram: fade the frozen copy's pinned layer
-    for (const id of plan.leaving) if (id.startsWith("pin:")) finish.push(...fade(copy.get(id)?.els ?? [], 1, 0, ms * 0.7).map((a) => a.finished));
+    for (const id of plan.leaving) if (id.startsWith("pin:")) finish.push(...fade(copy.get(id)?.els ?? [], 1, 0, ms * 0.5).map((a) => a.finished));
     await Promise.race([Promise.allSettled(finish), new Promise((r) => setTimeout(r, ms + 1500))]);
   } catch {
     /* the new slide is already there */

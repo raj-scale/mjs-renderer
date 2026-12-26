@@ -13,12 +13,14 @@
  *   images    <project> [words...]            search the shared image library (always search first)
  *   new-image <project> <name> --svg f --description d --tags a,b [--reason why]   add a picture you drew (SVG) when nothing in the library fits
  *   new-section <project> <title>             create NN-Title/ with section.md
- *   new-presentation <section-dir> <title>    create NN-Title/ with presentation.json
+ *   new-presentation <section-dir> <title>    create NN-Title/ with presentation.json (--story <file.story.md> takes the folder name from the story file)
+ *   new-story <section-dir> <title>           create NN-title.story.md in the section from the story template; its presentation folder has the same name
  *   new-slide <presentation-dir> <name> --template <folder> --project <project> [options]
  *   new-mermaid-slide <presentation-dir> <name> --source <file.mmd> --groups <groups.json>
  *   delete-slide <presentation-dir> <name>    remove a slide you made (its files and its place in the order)
  *   new-custom-slide <presentation-dir> <name> --project <project> --spec <slide.json>   build a slide from props and steps you write
  *   kit <project>                             print the diagram kit: node kinds, tones, icons, edge types, the spec format
+ *   title-init <project>                      write the title-slide templates (title-slide-dark, title-slide-light) into <project>/templates/ (the first slide of every presentation)
  *   kit-init <project>                        write the default kit into <project>/diagram-kit/ and the default diagram templates into <project>/templates/ so they can be edited
  *   suggest <project> --type icon|tone|edge-type|feature --name <n> --reason "..." [--svg f.svg] [--color #rrggbb] [--width n] [--dash 8,6] [--description "..."] [--slide name]
  *                                             file a suggestion for the kit (the AI never edits the kit); a person accepts or declines it
@@ -28,8 +30,9 @@
  *   diagram-svg --project <project> --spec <diagram.json> --out <file.svg>   draw just the flow (no title or background)
  *   add-title <presentation-dir> <slide> --title <headline> [--color #rrggbb]   give a Mermaid slide the default title (always visible, above the diagram)
  *   new-scene-slide <presentation-dir> <name> --project <project> --spec <scene.json> [--template <folder>] [--title t] [--dry-run]   an animated scene in a template (default scene-dark: pinned white title on dark; scene-light)
- *   new-diagram-slide <presentation-dir> <name> --project <project> --spec <diagram.json> [--template <folder>] [--title t]   the flow placed in a template (default diagram-dark: white title on dark; diagram-light: black on light)
+ *   new-diagram-slide <presentation-dir> <name> --project <project> --spec <diagram.json> [--template <folder>] [--title t] [--palette id]   the flow placed in a template (default diagram-dark: white title on dark; diagram-light: black on light)
  *   effects <presentation-dir> <slide>         list the slide's steps, its props, and the effects each step has
+ *   palettes [project] [--palette id]   list the colour palettes and print one (tones, roles, tokens); a slide uses --palette on new-diagram-slide, new-custom-slide or new-scene-slide
  *   set-footnote <presentation-dir> <slide> --footnote <id|@N>="one line" [--footnote ...]   the one line shown at the bottom while a step is current (kit specs take "footnote" on a step)
  *   add-effect <presentation-dir> <slide> --step <id|@N|name> --type <effect> --target <prop id | element key>[,more targets] [--timing with|after] [--delay s] [--duration s] [--trigger auto|click] [--dx n] [--dy n] [--text t] [--color #rrggbb] [--scale n] [--from n] [--to n] [--decimals n] [--dir left|right|top|bottom] [--px 0..1] [--py 0..1] [--form ring|box|check|cross|marker|underline] [--via "x,y;x,y"] [--stagger s] [--ease smooth|linear|snap|spring] [--pen true|false]   add any of the 24 effects to a step of any slide
  *   swap <presentation-dir> <slide> --step <id|@N|name> --from <prop id> --to <prop id> [--duration s] [--keep-position]   one prop crossfades into another in the same place
@@ -462,9 +465,43 @@ const commands = {
     console.log(path.join(project, folder));
   },
 
-  async "new-presentation"() {
+  async "new-story"() {
     const [section, ...title] = options(args).pos;
     const P = await model("project");
+    const t = title.join(" ");
+    const bad = P.validateTitle(t);
+    if (bad) throw new Error(bad);
+    const tpl = [path.join(HERE, "..", "story-to-slides", "story-template.md"), path.join(HERE, "..", "skills", "story-to-slides", "story-template.md")].find(exists);
+    if (!tpl) throw new Error("The story template (story-to-slides/story-template.md) was not found.");
+    const stories = isDir(section) ? fs.readdirSync(section).filter((f) => f.endsWith(".story.md")).map((f) => f.slice(0, -".story.md".length)) : [];
+    const used = [...subdirs(section), ...stories].map(P.parseFolder).filter(Boolean).map((n) => n.nn);
+    const nn = P.nextNumber(used);
+    if (nn === null) throw new Error("All 99 numbers are used in this section.");
+    const name = P.folderName(nn, t);
+    const text = read(tpl)
+      .replace(/(# Title\n)[^\n]*/, `$1${t.trim()}`)
+      .replace(/(# Prefix\n)[^\n]*/, `$1${String(nn).padStart(2, "0")}`)
+      .replace(/(# Name\n)[^\n]*/, `$1${name}`);
+    const file = path.join(section, `${name}.story.md`);
+    fs.writeFileSync(file, text);
+    console.log(`${file}\nIts presentation goes in ${path.join(section, name)}/ (dp new-presentation ${section} --story ${file}).`);
+  },
+
+  async "new-presentation"() {
+    const { pos, opt } = options(args);
+    const [section, ...title] = pos;
+    const P = await model("project");
+    if (opt.story?.length) {
+      const base = path.basename(opt.story[0]);
+      if (!base.endsWith(".story.md")) throw new Error("A story file is named <name>.story.md.");
+      const folder = base.slice(0, -".story.md".length);
+      if (!P.parseFolder(folder)) throw new Error(`"${folder}" is not NN-name (two digits, a dash, a name).`);
+      if (exists(path.join(section, folder))) throw new Error(`${path.join(section, folder)} already exists.`);
+      fs.mkdirSync(path.join(section, folder));
+      writeJson(path.join(section, folder, "presentation.json"), { formatVersion: 1, slides: [] });
+      console.log(path.join(section, folder));
+      return;
+    }
     const t = title.join(" ");
     const bad = P.validateTitle(t);
     if (bad) throw new Error(bad);
@@ -829,7 +866,7 @@ const commands = {
     const { pos, opt } = options(args);
     const [pdir, name] = pos;
     const spec = opt.spec?.[0], project = opt.project?.[0];
-    if (!pdir || !name || !spec || !project) throw new Error("usage: new-custom-slide <presentation-dir> <name> --project <project> --spec <slide.json> [--width 1280] [--height 720] [--background #ffffff]");
+    if (!pdir || !name || !spec || !project) throw new Error("usage: new-custom-slide <presentation-dir> <name> --project <project> --spec <slide.json> [--width 1280] [--height 720] [--background #ffffff|$surface.bg] [--palette id]");
     const M = await model("presentation");
     const T = await model("template");
     const P = await model("project");
@@ -838,8 +875,12 @@ const commands = {
     const indexFile = path.join(pdir, "presentation.json");
     const index = P.PresentationIndexSchema.parse(JSON.parse(read(indexFile)));
     if (index.slides.some((s) => s.toLowerCase() === name.toLowerCase())) throw new Error(`A slide named "${name}" already exists here.`);
-    const raw = JSON.parse(read(spec));
-    const w = Number(opt.width?.[0] ?? 1280), h = Number(opt.height?.[0] ?? 720), bg = opt.background?.[0] ?? "#ffffff";
+    const raw0 = JSON.parse(read(spec));
+    const pick = await palettePick(project, opt, raw0);
+    const raw = pick.PAL.resolveTokens(raw0, pick.palette);
+    const tokens = JSON.stringify(raw) !== JSON.stringify(raw0) || /^\$/.test(opt.background?.[0] ?? "");
+    const w = Number(opt.width?.[0] ?? 1280), h = Number(opt.height?.[0] ?? 720);
+    const bg = opt.background?.[0] ? pick.PAL.resolveTokens(opt.background[0], pick.palette) : pick.explicit ? pick.palette.surface.bg : "#ffffff";
     const props = raw.props ?? [];
     const assets = new Map();
     for (const p of props) {
@@ -853,7 +894,7 @@ const commands = {
       else if (p.w === undefined) p.w = round2((p.h * img.dims[0]) / img.dims[1]);
       p.asset = file;
     }
-    const meta = M.MetaSchema.parse({ ...M.emptySvgMeta(), defaultRevealMode: "animated", ...raw, formatVersion: 1, diagramType: "svg", source: "svg", props, groups: raw.groups ?? [], references: raw.references ?? [] });
+    const meta = M.MetaSchema.parse({ ...M.emptySvgMeta(), defaultRevealMode: "animated", ...raw, formatVersion: 1, diagramType: "svg", source: "svg", props, groups: raw.groups ?? [], references: raw.references ?? [], ...(pick.explicit || tokens ? { palette: pick.palette.id } : {}) });
     const svg = T.templateSvg({ canvas: { width: w, height: h, background: bg } });
     fs.writeFileSync(path.join(pdir, `${name}.svg`), svg);
     if (assets.size) {
@@ -866,16 +907,31 @@ const commands = {
     printSlide(meta);
   },
 
+  async "palettes"() {
+    const { pos, opt } = options(args);
+    const project = pos[0];
+    const PAL = await load("model/palette/index");
+    const extra = project && exists(project) ? projectPalettes(project, PAL) : {};
+    const all = { ...PAL.BUNDLED_PALETTES, ...extra };
+    const yaml = project && exists(path.join(project, "project.yaml")) ? (await model("project")).parseProjectYaml(read(path.join(project, "project.yaml")), "").palette : undefined;
+    console.log(`Palettes: ${Object.values(all).map((p) => `${p.id}${p.id === (yaml ?? PAL.DEFAULT_PALETTE) ? " (this project's default)" : ""}`).join(", ")}`);
+    const show = opt.palette?.[0] ? [PAL.lookupPalette(opt.palette[0], extra)] : [PAL.lookupPalette(yaml ?? PAL.DEFAULT_PALETTE, extra)];
+    for (const p of show) console.log(`\n${PAL.describePalette(p)}`);
+    console.log("\nIn a spec write a token for a colour: $tone.indigo, $role.new, $text.ink, $surface.card, $line.flow. In a diagram spec give a node a role (\"role\": \"service\") or a tone.");
+    console.log("Pick one for new slides with --palette <id> (or \"palette\" in the spec, or `palette:` in project.yaml). Add your own as <project>/palettes/<id>.palette.json.");
+  },
+
   async "kit"() {
     const [project] = options(args).pos;
     if (!project) throw new Error("usage: kit <project>");
     const K = await load("model/kit/index");
-    const { kit, icons } = K.loadKit(...Object.values(readKitFiles(project, K)));
+    const { kit, icons } = K.loadKit(...Object.values(readKitFiles(project, K)), (await palettePick(project, {}, {})).palette);
     console.log(`Diagram kit (version ${kit.version}${exists(path.join(project, "diagram-kit")) ? ", with the project's own changes" : ", default"})`);
     const waiting = readSuggestions(project, K).filter((x) => x.status === "pending").length;
     if (waiting) console.log(`${waiting} suggestion(s) are waiting for a person to decide (dp suggestions ${project}).`);
     console.log("\nNode kinds:  card (icon badge, eyebrow, title, sub), hub (large centre node with chips and a serif title)");
     console.log(`Tones:       ${Object.entries(kit.tones).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+    console.log(`Roles:       ${Object.entries(kit.roles).map(([k, v]) => `${k} (${v.tone}${v.accent ? ", accent" : ""})`).join(", ")}  (give a node "role" and the palette picks its colour; see: dp palettes ${project})`);
     console.log(`Icons:       ${Object.keys(icons).join(", ")}`);
     console.log(`Edge types:  ${Object.entries(kit.edges).map(([k, v]) => `${k} (${v.dash ? "dashed" : "solid"}, ${v.color})`).join(", ")}`);
     console.log("Sides:       an edge leaves a node's right (default) and enters its left; give exit/enter (left, right, top, bottom) for elbows; type feedback loops under the nodes");
@@ -896,12 +952,26 @@ const commands = {
     console.log(`wrote ${dir}/kit.json and ${Object.keys(K.DEFAULT_ICONS).length} icons`);
     const T = await model("template");
     const S = await load("model/scene/index");
-    for (const [folder, tpl] of Object.entries({ ...K.DEFAULT_DIAGRAM_TEMPLATES, ...S.DEFAULT_SCENE_TEMPLATES })) {
+    for (const [folder, tpl] of Object.entries({ ...K.DEFAULT_DIAGRAM_TEMPLATES, ...S.DEFAULT_SCENE_TEMPLATES, ...K.DEFAULT_TITLE_TEMPLATES })) {
       const tdir = path.join(project, "templates", folder);
       if (exists(path.join(tdir, "template.yaml"))) continue;
       fs.mkdirSync(tdir, { recursive: true });
       fs.writeFileSync(path.join(tdir, "template.yaml"), T.serializeTemplate(tpl));
       console.log(`wrote template ${folder} (the page a diagram slide sits in: edit it, or add your own and pass --template)`);
+    }
+  },
+
+  async "title-init"() {
+    const [project] = options(args).pos;
+    if (!project) throw new Error("usage: title-init <project>");
+    const K = await load("model/kit/index");
+    const T = await model("template");
+    for (const [folder, tpl] of Object.entries(K.DEFAULT_TITLE_TEMPLATES)) {
+      const tdir = path.join(project, "templates", folder);
+      if (exists(path.join(tdir, "template.yaml"))) { console.log(`template ${folder} already exists`); continue; }
+      fs.mkdirSync(tdir, { recursive: true });
+      fs.writeFileSync(path.join(tdir, "template.yaml"), T.serializeTemplate(tpl));
+      console.log(`wrote template ${folder} (the first slide of every presentation: title, one line, what the learner will learn)`);
     }
   },
 
@@ -946,7 +1016,7 @@ const commands = {
     const { pos, opt } = options(args);
     const [pdir, name] = pos;
     const spec = opt.spec?.[0], project = opt.project?.[0];
-    if (!pdir || !name || !spec || !project) throw new Error("usage: new-diagram-slide <presentation-dir> <name> --project <project> --spec <diagram.json> [--template <folder>] [--title t] [--dry-run]");
+    if (!pdir || !name || !spec || !project) throw new Error("usage: new-diagram-slide <presentation-dir> <name> --project <project> --spec <diagram.json> [--template <folder>] [--title t] [--palette id] [--dry-run]");
     const M = await model("presentation");
     const P = await model("project");
     const K = await load("model/kit/index");
@@ -955,9 +1025,12 @@ const commands = {
     const indexFile = path.join(pdir, "presentation.json");
     const index = P.PresentationIndexSchema.parse(JSON.parse(read(indexFile)));
     if (index.slides.some((s) => s.toLowerCase() === name.toLowerCase())) throw new Error(`A slide named "${name}" already exists here.`);
-    const { kit, icons } = K.loadKit(...Object.values(readKitFiles(project, K)));
+    const rawSpec = JSON.parse(read(spec));
+    const pick = await palettePick(project, opt, rawSpec);
+    const kitFiles = readKitFiles(project, K);
+    const { kit, icons } = K.loadKit(kitFiles.kit, kitFiles.icons, pick.palette);
     let built;
-    try { built = K.buildDiagram(JSON.parse(read(spec)), kit, icons); }
+    try { built = K.buildDiagram(rawSpec, kit, icons); }
     catch (e) { throw new Error(e?.issues ? e.issues.map((i) => `${i.path.join(".") || "(spec)"}: ${i.message}`).join("\n") : e.message); }
     // The slide is made from a template: the project's own (templates/<folder>, which a person can edit) or, when it has none of that name, the kit's default.
     const folder = opt.template?.[0] ?? K.DEFAULT_DIAGRAM_TEMPLATE;
@@ -966,7 +1039,7 @@ const commands = {
     const title = opt.title?.[0] ?? built.title;
     if (!title) throw new Error("The slide needs a title: put \"title\" in the spec or pass --title.");
     const slide = K.buildKitSlide(built, t, title);
-    const meta = M.MetaSchema.parse({ ...M.emptySvgMeta(), defaultRevealMode: "animated", formatVersion: 1, base: [], groups: slide.groups, props: slide.props, references: [], template: { name: folder } });
+    const meta = M.MetaSchema.parse({ ...M.emptySvgMeta(), defaultRevealMode: "animated", formatVersion: 1, base: [], groups: slide.groups, props: slide.props, references: [], template: { name: folder }, ...(pick.explicit ? { palette: pick.palette.id } : {}) });
     for (const w of [...built.warnings, ...slide.warnings]) console.log(`warning: ${w}`);
     if (opt["dry-run"]) { console.log(`dry run: ${t.canvas.width}x${t.canvas.height} on template ${folder}, ${slide.groups.length} step(s), nothing written`); return; }
     fs.writeFileSync(path.join(pdir, `${name}.svg`), slide.svg);
@@ -980,7 +1053,7 @@ const commands = {
     const { pos, opt } = options(args);
     const [pdir, name] = pos;
     const spec = opt.spec?.[0], project = opt.project?.[0];
-    if (!pdir || !name || !spec || !project) throw new Error("usage: new-scene-slide <presentation-dir> <name> --project <project> --spec <scene.json> [--template <folder>] [--title t] [--dry-run]");
+    if (!pdir || !name || !spec || !project) throw new Error("usage: new-scene-slide <presentation-dir> <name> --project <project> --spec <scene.json> [--template <folder>] [--title t] [--palette id] [--dry-run]");
     const M = await model("presentation");
     const P = await model("project");
     const S = await load("model/scene/index");
@@ -989,7 +1062,9 @@ const commands = {
     const indexFile = path.join(pdir, "presentation.json");
     const index = P.PresentationIndexSchema.parse(JSON.parse(read(indexFile)));
     if (index.slides.some((s) => s.toLowerCase() === name.toLowerCase())) throw new Error(`A slide named "${name}" already exists here.`);
-    const raw = JSON.parse(read(spec));
+    const raw0 = JSON.parse(read(spec));
+    const pick = await palettePick(project, opt, raw0);
+    const raw = pick.PAL.resolveTokens(raw0, pick.palette);
     // images come from the project's library (or a path); an svg becomes a png, so the layer's file name can change
     const assets = new Map();
     for (const l of raw.layers ?? []) {
@@ -1006,7 +1081,7 @@ const commands = {
     const r = S.compileScene(raw, t);
     if (r.errors) throw new Error(r.errors.join("\n"));
     const { scene } = r;
-    const meta = M.MetaSchema.parse({ ...M.emptySvgMeta(), defaultRevealMode: "animated", formatVersion: 1, base: [], groups: scene.groups, props: scene.props, references: [], template: { name: folder } });
+    const meta = M.MetaSchema.parse({ ...M.emptySvgMeta(), defaultRevealMode: "animated", formatVersion: 1, base: [], groups: scene.groups, props: scene.props, references: [], template: { name: folder }, ...(pick.explicit || JSON.stringify(raw) !== JSON.stringify(raw0) ? { palette: pick.palette.id } : {}) });
     for (const w of scene.warnings) console.log(`warning: ${w}`);
     if (opt["dry-run"]) { console.log(`dry run: ${scene.groups.length} beat(s), ${scene.props.length} layer(s), ${assets.size} image(s), nothing written`); return; }
     fs.writeFileSync(path.join(pdir, `${name}.svg`), scene.svg);
@@ -1023,11 +1098,14 @@ const commands = {
   async "diagram-svg"() {
     const { opt } = options(args);
     const spec = opt.spec?.[0], project = opt.project?.[0], out = opt.out?.[0];
-    if (!spec || !project || !out) throw new Error("usage: diagram-svg --project <project> --spec <diagram.json> --out <file.svg>");
+    if (!spec || !project || !out) throw new Error("usage: diagram-svg --project <project> --spec <diagram.json> --out <file.svg> [--palette id]");
     const K = await load("model/kit/index");
-    const { kit, icons } = K.loadKit(...Object.values(readKitFiles(project, K)));
+    const rawSpec = JSON.parse(read(spec));
+    const pick = await palettePick(project, opt, rawSpec);
+    const kitFiles = readKitFiles(project, K);
+    const { kit, icons } = K.loadKit(kitFiles.kit, kitFiles.icons, pick.palette);
     let built;
-    try { built = K.buildDiagram(JSON.parse(read(spec)), kit, icons); }
+    try { built = K.buildDiagram(rawSpec, kit, icons); }
     catch (e) { throw new Error(e?.issues ? e.issues.map((i) => `${i.path.join(".") || "(spec)"}: ${i.message}`).join("\n") : e.message); }
     for (const w of built.warnings) console.log(`warning: ${w}`);
     fs.writeFileSync(out, built.svg);
@@ -1083,6 +1161,8 @@ const commands = {
     const M = await model("presentation");
     const P = await model("project");
     const F = await model("effects");
+    const PALV = await load("model/palette/index");
+    const NARR = await load("model/narration");
     const problems = [], notes = [], mermaidChecks = [];
     const slideJson = (file) => {
       const base = file.replace(/\.json$/, "");
@@ -1120,14 +1200,34 @@ const commands = {
           }
         }
       }
+      if (meta.palette) {
+        try {
+          const root = findProjectRoot(path.dirname(file));
+          const pal = PALV.lookupPalette(meta.palette, projectPalettes(root, PALV));
+          const ok = PALV.paletteHexes(pal);
+          const off = PALV.colorsUsed(meta).filter((c) => !ok.has(c.hex));
+          if (off.length) notes.push(`${where}: ${off.length} colour(s) are outside the "${pal.id}" palette: ${[...new Set(off.map((c) => `${c.hex} (${c.where})`))].slice(0, 5).join(", ")}. Use a token such as $tone.indigo or $text.ink.`);
+        } catch (e) { notes.push(`${where}: palette "${meta.palette}" was not checked: ${e.message.split(".")[0]}.`); }
+      }
       if (meta.groups.length === 0) notes.push(`${where}: has no steps, so it cannot be played step by step.`);
-      meta.groups.forEach((g) => { if (!g.notes.trim() && !g.page) notes.push(`${where}: step "${g.name}" has no narration.`); });
+      meta.groups.forEach((g) => {
+        if (!g.notes.trim() && !g.page) notes.push(`${where}: step "${g.name}" has no narration.`);
+        const dir = NARR.directionsIn(g.notes);
+        if (dir.length) notes.push(`${where}: step "${g.name}" narration has instructions to the instructor, not words to speak: "${dir[0]}"${dir.length > 1 ? ` (+${dir.length - 1} more)` : ""}. Rewrite it as what the instructor says.`);
+      });
       void F;
     };
     const presentation = (dir) => {
       let idx;
       try { idx = P.PresentationIndexSchema.parse(JSON.parse(read(path.join(dir, "presentation.json")))); } catch (e) { problems.push(`${dir}: presentation.json: ${e.message}`); return; }
       const on = new Set(idx.slides);
+      if (idx.slides.length) {
+        // every presentation starts with a title slide that says what the learner will learn (Phase 73)
+        const first = idx.slides[0];
+        let tpl = "";
+        try { tpl = M.parseMeta(read(path.join(dir, `${first}.json`))).template?.name ?? ""; } catch { /* reported below */ }
+        if (!/title/i.test(first) && !/title/i.test(tpl)) notes.push(`${path.basename(dir)}: the first slide "${first}" is not a title slide. Every presentation starts with one that says what the learner will learn: build it from a title template (dp title-init <project>, then dp new-slide ... --template title-slide-dark) and name it NN-title.`);
+      }
       idx.slides.forEach((s) => (exists(path.join(dir, `${s}.json`)) ? slideJson(path.join(dir, `${s}.json`)) : problems.push(`${path.basename(dir)}: slide "${s}" is in presentation.json but ${s}.json is missing.`)));
       fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "presentation.json" && !on.has(f.replace(/\.json$/, ""))).forEach((f) => notes.push(`${path.basename(dir)}: ${f} is not listed in presentation.json, so it is not shown.`));
       // a slide that morphs in from the one before it should share something with it (a prop id, or a diagram element)
@@ -1146,7 +1246,16 @@ const commands = {
       }
       console.log(`${path.basename(dir)}: ${idx.slides.length} slide(s)`);
     };
-    const section = (dir) => subdirs(dir).filter((d) => P.parseFolder(d)).forEach((d) => presentation(path.join(dir, d)));
+    const section = (dir) => {
+      subdirs(dir).filter((d) => P.parseFolder(d)).forEach((d) => presentation(path.join(dir, d)));
+      // a story file (<name>.story.md) and its presentation folder share one name
+      for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".story.md"))) {
+        const base = f.slice(0, -".story.md".length);
+        if (!exists(path.join(dir, base, "presentation.json"))) notes.push(`${path.basename(dir)}: story ${f} has no presentation folder ${base}/ yet. Build it (story-to-slides); dp new-presentation ${dir} --story ${path.join(dir, f)} makes the folder.`);
+        const m = /^# Name\s*\n([^\n]*)/m.exec(read(path.join(dir, f)));
+        if (m && m[1].trim() && m[1].trim() !== base && !m[1].includes("<")) notes.push(`${path.basename(dir)}: ${f} says "# Name ${m[1].trim()}" but its file name is ${base}. They must match.`);
+      }
+    };
     if (target.endsWith(".json")) slideJson(target);
     else if (exists(path.join(target, "presentation.json"))) presentation(target);
     else if (exists(path.join(target, "section.md"))) section(target);
@@ -1187,6 +1296,44 @@ const commands = {
     });
   },
 };
+
+/** The folder with `project.yaml`, at or above `from`; null when there is none. */
+function findProjectRoot(from) {
+  let d = path.resolve(from);
+  for (;;) {
+    if (exists(path.join(d, "project.yaml"))) return d;
+    const up = path.dirname(d);
+    if (up === d) return null;
+    d = up;
+  }
+}
+
+/** The project's own palettes (`palettes/*.palette.json`), by id. A shipped id cannot be reused. */
+function projectPalettes(project, PAL) {
+  const out = {};
+  const dir = project && path.join(project, "palettes");
+  if (!dir || !exists(dir)) return out;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".palette.json")).sort()) {
+    const p = PAL.parsePalette(JSON.parse(read(path.join(dir, f))), `palettes/${f}`);
+    if (PAL.BUNDLED_PALETTES[p.id]) throw new Error(`palettes/${f}: "${p.id}" is a palette that ships with the app; give yours another id.`);
+    if (p.id !== f.replace(/\.palette\.json$/, "")) throw new Error(`palettes/${f}: the id "${p.id}" must match the file name.`);
+    out[p.id] = p;
+  }
+  return out;
+}
+
+/**
+ * The palette for a new slide: --palette, else the spec's own "palette", else the project's (`palette:` in project.yaml), else the default.
+ * `explicit` is true when someone named one, so the slide records it and `validate` checks its colours.
+ */
+async function palettePick(project, opt, raw) {
+  const PAL = await load("model/palette/index");
+  const P = await model("project");
+  const extra = projectPalettes(project, PAL);
+  const yaml = exists(path.join(project, "project.yaml")) ? P.parseProjectYaml(read(path.join(project, "project.yaml")), "").palette : undefined;
+  const id = opt?.palette?.[0] ?? raw?.palette ?? yaml;
+  return { palette: PAL.lookupPalette(id ?? PAL.DEFAULT_PALETTE, extra), explicit: !!id, PAL, extra };
+}
 
 /** The project's own kit changes (`diagram-kit/kit.json`) and icons (`diagram-kit/icons/*.svg`), if it has any. Returns [kit, icons] for `loadKit`. */
 function readKitFiles(project, K) {
@@ -1246,7 +1393,7 @@ function printSlide(meta) {
 }
 
 if (!cmd || !commands[cmd]) {
-  console.log(read(fileURLToPath(import.meta.url)).split("\n").slice(2, 46).join("\n").replace(/^ \* ?/gm, ""));
+  console.log(read(fileURLToPath(import.meta.url)).split("\n").slice(2, 48).join("\n").replace(/^ \* ?/gm, ""));
   await done(cmd ? 1 : 0);
 }
 try {

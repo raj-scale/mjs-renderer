@@ -1,9 +1,11 @@
 import { emptyMeta, emptySvgMeta, type SourceKind } from "../model/presentation";
 import { isStyleName } from "../model/style/resolve";
 import { STYLES_FOLDER, styleFileName, styleNameOf, validateStyleName, type StyleFile } from "../model/style/library";
+import { DEFAULT_TITLE_TEMPLATES } from "../model/kit/frame";
 import { folderName, INDEX_FILE, normalizeTags, parseTagsInput, PRESENTATION_FILE, type PresentationMeta, type SearchEntry, parseProjectYaml, PROJECT_FILE, serializeProjectYaml, type ProjectMeta, parseFolder, parseIndex, parseSectionMd, pad, reconcileOrder, serializeIndex, serializeSectionMd, slugOf, sortNumbered, titleOf, validateNumber, validateTitle, nextNumber, type SectionMeta } from "../model/project";
 import { animatedSteps, emptyTemplate, extensionsOf, parseTemplate, serializeTemplate, templateAssets, templateFolderName, templateSvg, templateToMeta, TEMPLATE_FILE, TEMPLATES_FOLDER, type Template } from "../model/template";
 export const TEMPLATE_THUMBNAIL = "thumbnail.png";
+import { newStory, parseStory, serializeStory, storyFile, storyNameOf, validateStory, type Story } from "../model/story";
 import { checkAsset, mimeOf } from "./assets";
 import { FsRepository, type DirLike } from "./fsRepository";
 import { LibraryError, type LibraryEntry, type LibraryRepository } from "./repository";
@@ -21,6 +23,15 @@ export interface SectionInfo {
   description: string;
   tags: string[];
   presentations: number;
+}
+
+export interface StoryInfo {
+  /** The file's name without `.story.md`: also the name of the presentation folder built from it. */
+  name: string;
+  nn: number;
+  title: string;
+  /** The presentation folder of the same name exists. */
+  presentation: boolean;
 }
 
 export interface PresentationInfo {
@@ -97,7 +108,19 @@ export class ProjectRepository {
   async writeProject(meta: ProjectMeta): Promise<void> {
     const bad = validateTitle(meta.title);
     if (bad) throw new LibraryError("name-invalid", bad);
+    const created = (await readText(this.root, PROJECT_FILE)) === null;
     await writeText(this.root, PROJECT_FILE, serializeProjectYaml(meta));
+    if (created) await this.seedTitleTemplates();
+  }
+
+  /** Every presentation starts with a title slide (Phase 73), so a new project gets the title-slide templates. Existing folders are left alone. */
+  async seedTitleTemplates(): Promise<void> {
+    const root = (await this.templatesDir(true))!;
+    const have = new Set((await subfolders(root)).map((n) => n.toLowerCase()));
+    for (const [folder, tpl] of Object.entries(DEFAULT_TITLE_TEMPLATES)) {
+      if (have.has(folder)) continue;
+      await writeText(await root.getDirectoryHandle(folder, { create: true }), TEMPLATE_FILE, serializeTemplate(tpl));
+    }
   }
 
   /** Folders in the project root that do not follow `NN-Name`, so the app leaves them out. */
@@ -450,7 +473,10 @@ export class ProjectRepository {
     if (bad) throw new LibraryError("name-invalid", bad);
     const dir = await this.sectionDir(section);
     const siblings = sortNumbered(await subfolders(dir));
-    const number = nn ?? nextNumber(siblings.map((n) => n.nn));
+    // a story file's number counts too, so the next presentation does not share a number with an unrelated story
+    const storyNumbers: number[] = [];
+    for await (const e of dir.values()) { const sn = e.kind === "file" ? storyNameOf(e.name) : null; const n = sn ? parseFolder(sn) : null; if (n) storyNumbers.push(n.nn); }
+    const number = nn ?? nextNumber([...siblings.map((n) => n.nn), ...storyNumbers]);
     if (number === null) throw new LibraryError("name-invalid", "All 99 presentation numbers are used.");
     const clash = validateNumber(number, siblings);
     if (clash) throw new LibraryError("name-taken", clash);
@@ -459,6 +485,55 @@ export class ProjectRepository {
     const pdir = await dir.getDirectoryHandle(folder, { create: true });
     await writeText(pdir, INDEX_FILE, serializeIndex([]));
     return folder;
+  }
+
+  // ---- stories (Phase 72): <section>/<name>.story.md beside the presentation folder <name>/ ----
+
+  /** The section's story files, in number order, with whether the presentation folder of the same name exists. */
+  async listStories(section: string): Promise<StoryInfo[]> {
+    const dir = await this.sectionDir(section);
+    const folders = new Set(await subfolders(dir));
+    const out: StoryInfo[] = [];
+    for await (const e of dir.values()) {
+      const name = e.kind === "file" ? storyNameOf(e.name) : null;
+      const n = name ? parseFolder(name) : null;
+      if (!name || !n) continue;
+      const story = parseStory((await readText(dir, e.name)) ?? "");
+      out.push({ name, nn: n.nn, title: story.title || titleOf(n.slug), presentation: folders.has(name) });
+    }
+    return out.sort((a, b) => a.nn - b.nn || a.name.localeCompare(b.name));
+  }
+
+  async readStory(section: string, name: string): Promise<Story> {
+    const text = await readText(await this.sectionDir(section), storyFile(name));
+    if (text === null) throw new LibraryError("not-found", `No story "${name}" in ${section}.`);
+    const s = parseStory(text);
+    return { ...s, name: s.name || name, prefix: s.prefix || (parseFolder(name)?.nn ?? 0).toString().padStart(2, "0") };
+  }
+
+  async writeStory(section: string, name: string, story: Story): Promise<void> {
+    const bad = validateStory(story, name);
+    if (bad) throw new LibraryError("name-invalid", bad);
+    await writeText(await this.sectionDir(section), storyFile(name), serializeStory({ ...story, name }));
+  }
+
+  /** A new story file with the next number, shared with the presentation folders so the two pair up. Returns its name. */
+  async createStory(section: string, title: string): Promise<string> {
+    const bad = validateTitle(title);
+    if (bad) throw new LibraryError("name-invalid", bad);
+    const dir = await this.sectionDir(section);
+    const used = [...(await subfolders(dir))];
+    for await (const e of dir.values()) if (e.kind === "file" && storyNameOf(e.name)) used.push(storyNameOf(e.name)!);
+    const number = nextNumber(used.map(parseFolder).filter((n): n is NonNullable<typeof n> => !!n).map((n) => n.nn));
+    if (number === null) throw new LibraryError("name-invalid", "All 99 numbers are used in this section.");
+    const name = folderName(number, title);
+    if (used.some((u) => u.toLowerCase() === name.toLowerCase())) throw new LibraryError("name-taken", `"${name}" already exists.`);
+    await writeText(dir, storyFile(name), serializeStory(newStory(title, number, name)));
+    return name;
+  }
+
+  async deleteStory(section: string, name: string): Promise<void> {
+    await (await this.sectionDir(section)).removeEntry(storyFile(name));
   }
 
   async deletePresentation(section: string, folder: string): Promise<void> {

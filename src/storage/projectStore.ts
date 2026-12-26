@@ -3,7 +3,7 @@ import { validateName } from "../model/presentation";
 import type { ProjectMeta, SearchEntry, SectionMeta } from "../model/project";
 import { createChildFolder, folderPermission, imagesKey, isSupported, loadFolder, pickFolder, PROJECT_KEY, requestAccess, saveFolder } from "./folder";
 import { ImageLibrary } from "./images";
-import { ProjectRepository, type PresentationInfo, type SectionInfo } from "./project";
+import { ProjectRepository, type PresentationInfo, type SectionInfo, type StoryInfo } from "./project";
 import { LibraryError } from "./repository";
 
 export type ProjectPhase = "loading" | "unsupported" | "no-folder" | "needs-permission" | "ready";
@@ -11,6 +11,8 @@ export type ProjectPhase = "loading" | "unsupported" | "no-folder" | "needs-perm
 export interface SectionNode {
   section: SectionInfo;
   presentations: PresentationInfo[];
+  /** The section's story files (`<name>.story.md`); one with the name of a presentation folder is that presentation's story. */
+  stories: StoryInfo[];
 }
 
 interface ProjectState {
@@ -58,7 +60,7 @@ let indexCache: Promise<SearchEntry[]> | null = null;
 export const useProject = create<ProjectState>((set, get) => {
   const attach = async (h: FileSystemDirectoryHandle) => {
     handle = h;
-    set({ repo: new ProjectRepository(h as never, h.name), rootName: h.name, phase: "ready", error: null, imagePhase: "none", imageName: "", images: null });
+    set({ repo: new ProjectRepository(h as never, h.name), rootName: h.name, phase: "ready", error: null, tree: [], project: null, others: [], imagePhase: "none", imageName: "", images: null });
     await get().refresh();
     await openImages(h.name);
   };
@@ -165,10 +167,13 @@ export const useProject = create<ProjectState>((set, get) => {
       if (!repo) return;
       try {
         const tree: SectionNode[] = [];
-        for (const section of await repo.listSections()) tree.push({ section, presentations: await repo.listPresentations(section.folder) });
-        set({ tree, project: await repo.readProject(), others: await repo.otherFolders(), error: null });
+        for (const section of await repo.listSections()) tree.push({ section, presentations: await repo.listPresentations(section.folder), stories: await repo.listStories(section.folder) });
+        const project = await repo.readProject(), others = await repo.otherFolders();
+        // a refresh of the project that was open before another one was chosen (the window gaining focus as the folder picker closes) must not paint over the new one
+        if (get().repo !== repo) return;
+        set({ tree, project, others, error: null });
       } catch (e) {
-        fail(e);
+        if (get().repo === repo) fail(e);
       }
     },
 

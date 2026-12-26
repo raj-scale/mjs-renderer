@@ -176,3 +176,46 @@ describe("styles", () => {
     expect(await repo.readStyles()).toEqual([]);
   });
 });
+
+describe("stories", () => {
+  it("take the next number across presentation folders and stories, and pair with the folder of the same name", async () => {
+    const { repo, root } = make();
+    const sec = await repo.createSection("S");
+    const name = await repo.createStory(sec, "Set the stage");
+    expect(name).toBe("01-Set-the-stage");
+    expect(await repo.createStory(sec, "Next")).toBe("02-Next");
+    expect(await repo.createPresentation(sec, "Other")).toBe("03-Other");
+    expect(await repo.createStory(sec, "Fourth")).toBe("04-Fourth");
+    expect(root.dirs.get(sec)!.files.get("01-Set-the-stage.story.md")!.data).toContain("# Name\n01-Set-the-stage");
+    expect((await repo.listStories(sec)).map((s) => [s.name, s.title, s.presentation])).toEqual([["01-Set-the-stage", "Set the stage", false], ["02-Next", "Next", false], ["04-Fourth", "Fourth", false]]);
+    expect(await repo.createPresentation(sec, "Set the stage", 1)).toBe("01-Set-the-stage");
+    expect((await repo.listStories(sec))[0]!.presentation).toBe(true);
+  });
+  it("save what is written and refuse a name that does not match the file", async () => {
+    const { repo } = make();
+    const sec = await repo.createSection("S");
+    const name = await repo.createStory(sec, "T");
+    const s = await repo.readStory(sec, name);
+    s.episode = "About **it**.";
+    s.scenes[0]!.title = "One";
+    await repo.writeStory(sec, name, s);
+    expect((await repo.readStory(sec, name)).episode).toBe("About **it**.");
+    expect(await code(repo.writeStory(sec, name, { ...s, name: "02-other" }))).toBe("name-invalid");
+    expect(await code(repo.writeStory(sec, name, { ...s, title: "" }))).toBe("name-invalid");
+    expect(await code(repo.readStory(sec, "09-none"))).toBe("not-found");
+    await repo.deleteStory(sec, name);
+    expect(await repo.listStories(sec)).toEqual([]);
+  });
+});
+
+describe("a new project", () => {
+  it("gets the title-slide templates once, when project.yaml is first written", async () => {
+    const { repo } = make();
+    await repo.writeProject({ ...(await repo.readProject()), title: "Fresh" });
+    const t = await repo.listTemplates();
+    expect(t.map((x) => x.folder)).toEqual(expect.arrayContaining(["title-slide-dark", "title-slide-light"]));
+    await repo.deleteTemplate("title-slide-light");
+    await repo.writeProject({ ...(await repo.readProject()), title: "Fresh again" });
+    expect((await repo.listTemplates()).map((x) => x.folder)).not.toContain("title-slide-light");
+  });
+});

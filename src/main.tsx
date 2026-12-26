@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { createHashRouter, RouterProvider, Navigate } from "react-router-dom";
 import { LibraryPage } from "./ui/LibraryPage";
 import { ProjectPage } from "./ui/ProjectPage";
+import { StoryPage } from "./ui/StoryPage";
 import { ScopeGate } from "./ui/ScopeGate";
 import { SetupPage } from "./ui/SetupPage";
 import { ControlPage } from "./ui/ControlPage";
@@ -35,6 +36,7 @@ const router = createHashRouter([
   { path: "/styles/:name", element: <StylesPage /> },
   { path: "/project/:section", element: <ProjectPage /> },
   { path: "/project/:section/:presentation", element: <ProjectPage /> },
+  { path: "/story/:section/:name", element: <StoryPage /> },
   {
     path: "/p/:section/:presentation",
     element: <ScopeGate />,

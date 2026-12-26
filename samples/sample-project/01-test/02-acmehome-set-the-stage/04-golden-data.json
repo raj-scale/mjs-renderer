@@ -1,0 +1,154 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Where does the golden dataset come from?",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#F4EFE2",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "q-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 210,
+      "w": 1440,
+      "h": 240,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "q-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 210,
+      "w": 10,
+      "h": 240,
+      "fill": "#A98BFF",
+      "stroke": "#A98BFF",
+      "strokeWidth": 0.5,
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "q-eye",
+      "kind": "text",
+      "text": "THE QUESTION",
+      "x": 124,
+      "y": 242,
+      "fontSize": 20,
+      "color": "#A98BFF",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "q-text",
+      "kind": "text",
+      "text": "To evaluate the chatbot we need a golden dataset: real examples of what customers ask. Where can we get that data from?",
+      "x": 124,
+      "y": 288,
+      "fontSize": 40,
+      "color": "#F4F6FB",
+      "font": "serif",
+      "w": 1340
+    },
+    {
+      "id": "h-card",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 490,
+      "w": 1440,
+      "h": 240,
+      "fill": "#111832",
+      "stroke": "#F0647A",
+      "strokeWidth": 1.5,
+      "radius": 14,
+      "alt": ""
+    },
+    {
+      "id": "h-bar",
+      "kind": "shape",
+      "form": "rect",
+      "x": 80,
+      "y": 490,
+      "w": 10,
+      "h": 240,
+      "fill": "#F0647A",
+      "stroke": "#F0647A",
+      "strokeWidth": 0.5,
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "h-eye",
+      "kind": "text",
+      "text": "A HINT",
+      "x": 124,
+      "y": 522,
+      "fontSize": 20,
+      "color": "#F0647A",
+      "bold": true,
+      "font": "mono"
+    },
+    {
+      "id": "h-text",
+      "kind": "text",
+      "text": "Take a closer look at the end-state architecture we just built. Do you see it?",
+      "x": 124,
+      "y": 568,
+      "fontSize": 40,
+      "color": "#F4F6FB",
+      "font": "serif",
+      "w": 1340
+    }
+  ],
+  "groups": [
+    {
+      "id": "q",
+      "name": "The question",
+      "notes": "Evaluation Driven Development starts with a golden dataset: real examples of what customers ask. So let's think about it. Where can we get that data from?",
+      "elements": [],
+      "props": [
+        "q-card",
+        "q-bar",
+        "q-eye",
+        "q-text"
+      ],
+      "footnote": "Where can we get the data for the golden dataset?"
+    },
+    {
+      "id": "h",
+      "name": "A hint",
+      "notes": "Here is a hint. The answer is already in the end-state architecture we just built. Take a closer look. Do you see it?",
+      "elements": [],
+      "props": [
+        "h-card",
+        "h-bar",
+        "h-eye",
+        "h-text"
+      ],
+      "footnote": "Take a closer look at the end state. Do you see it?"
+    }
+  ],
+  "references": []
+}

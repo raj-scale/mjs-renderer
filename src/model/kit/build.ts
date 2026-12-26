@@ -15,6 +15,8 @@ export const NodeSpec = z.object({
   sub: Text(48).optional(),
   icon: z.string().optional(),
   tone: z.string().optional(),
+  /** What the node means (`new`, `people`, `logic`, `service`, `record`, `context` in every palette): the palette picks the colour. A `tone` wins over a role. */
+  role: z.string().optional(),
   /** The column, left to right from 0. */
   col: z.number().int().min(0).max(7),
   /** The row within the column, 0 on the main line, negative above, positive below (halves are fine). */
@@ -82,12 +84,15 @@ const port = (b: Box, side: "left" | "right" | "top" | "bottom"): [number, numbe
 
 export function buildDiagram(input: unknown, kit: Kit, icons: Record<string, string>): BuiltDiagram {
   const spec = DiagramSpecSchema.parse(input);
+  // a role that carries an accent outline (`new`) gives it to the node unless the node says otherwise
+  spec.nodes = spec.nodes.map((n) => (n.role && kit.roles[n.role]?.accent && n.accent === undefined ? { ...n, accent: true } : n));
   const warnings: string[] = [];
   const byId = new Map<string, Node>();
   for (const n of spec.nodes) {
     if (byId.has(n.id)) throw new Error(`Two nodes have the id "${n.id}".`);
     byId.set(n.id, n);
     if (n.icon && !icons[n.icon]) throw new Error(`Node ${n.id}: no icon "${n.icon}" in the kit. Icons: ${Object.keys(icons).join(", ")}. (Not in the kit? File a suggestion with the dp suggest command and use the closest icon meanwhile.)`);
+    if (n.role && !kit.roles[n.role]) throw new Error(`Node ${n.id}: no role "${n.role}". Roles: ${Object.keys(kit.roles).join(", ")}.`);
     if (n.tone && !kit.tones[n.tone]) throw new Error(`Node ${n.id}: no tone "${n.tone}". Tones: ${Object.keys(kit.tones).join(", ")}.`);
   }
   for (const e of spec.edges) {
@@ -104,7 +109,7 @@ export function buildDiagram(input: unknown, kit: Kit, icons: Record<string, str
   for (const n of spec.nodes) if (!stepOf.has(n.id)) throw new Error(`Node "${n.id}" is in no step, so it would never appear.`);
 
   const L = kit.layout, S = kit.sizes, C = kit.colors;
-  const tone = (n: Node) => kit.tones[n.tone ?? (n.kind === "hub" ? "amber" : "indigo")];
+  const tone = (n: Node) => kit.tones[n.tone ?? (n.role ? kit.roles[n.role]!.tone : n.kind === "hub" ? "amber" : "indigo")];
 
   // ---- sizes
   const sizeOf = (n: Node): { w: number; h: number } => {

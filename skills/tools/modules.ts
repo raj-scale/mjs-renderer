@@ -7,6 +7,8 @@ import * as images from "../../src/model/images";
 import * as miniYaml from "../../src/model/miniYaml";
 import * as effects from "../../src/model/effects";
 import * as kit from "../../src/model/kit/index";
+import * as narration from "../../src/model/narration";
+import * as palette from "../../src/model/palette/index";
 import * as stripComments from "../../src/diagram/stripComments";
 
 (globalThis as Record<string, unknown>).__DP_MODULES__ = {
@@ -18,5 +20,7 @@ import * as stripComments from "../../src/diagram/stripComments";
   "model/miniYaml": miniYaml,
   "model/effects": effects,
   "model/kit/index": kit,
+  "model/palette/index": palette,
+  "model/narration": narration,
   "diagram/stripComments": stripComments,
 };

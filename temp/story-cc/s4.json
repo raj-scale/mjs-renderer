@@ -1,0 +1,245 @@
+{
+ "props": [
+  {
+   "id": "title",
+   "kind": "text",
+   "text": "How calls end.",
+   "x": 0,
+   "y": 0,
+   "fontSize": 60,
+   "color": "$text.title",
+   "bold": true,
+   "font": "serif",
+   "pin": {
+    "corner": "tl",
+    "inset": 3.9,
+    "size": 3.75
+   }
+  },
+  {
+   "id": "res-l",
+   "kind": "text",
+   "text": "Marked resolved",
+   "x": 120,
+   "y": 262,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 380
+  },
+  {
+   "id": "res-t",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 260,
+   "w": 860,
+   "h": 40,
+   "fill": "$surface.cardStroke",
+   "radius": 8
+  },
+  {
+   "id": "res-f",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 260,
+   "w": 628,
+   "h": 40,
+   "fill": "$role.service",
+   "radius": 8
+  },
+  {
+   "id": "res-v",
+   "kind": "text",
+   "text": "73%",
+   "x": 1404,
+   "y": 262,
+   "fontSize": 32,
+   "color": "$text.title",
+   "font": "serif",
+   "w": 160,
+   "bold": true
+  },
+  {
+   "id": "fc-l",
+   "kind": "text",
+   "text": "Solved on first contact",
+   "x": 120,
+   "y": 342,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 380
+  },
+  {
+   "id": "fc-t",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 340,
+   "w": 860,
+   "h": 40,
+   "fill": "$surface.cardStroke",
+   "radius": 8
+  },
+  {
+   "id": "fc-f",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 340,
+   "w": 533,
+   "h": 40,
+   "fill": "$role.new",
+   "radius": 8
+  },
+  {
+   "id": "fc-v",
+   "kind": "text",
+   "text": "62%",
+   "x": 1404,
+   "y": 342,
+   "fontSize": 32,
+   "color": "$text.title",
+   "font": "serif",
+   "w": 160,
+   "bold": true
+  },
+  {
+   "id": "tr-l",
+   "kind": "text",
+   "text": "Transferred",
+   "x": 120,
+   "y": 472,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 380
+  },
+  {
+   "id": "tr-t",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 470,
+   "w": 860,
+   "h": 40,
+   "fill": "$surface.cardStroke",
+   "radius": 8
+  },
+  {
+   "id": "tr-f",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 470,
+   "w": 43,
+   "h": 40,
+   "fill": "$role.logic",
+   "radius": 8
+  },
+  {
+   "id": "tr-v",
+   "kind": "text",
+   "text": "10 calls",
+   "x": 1404,
+   "y": 472,
+   "fontSize": 32,
+   "color": "$text.title",
+   "font": "serif",
+   "w": 160,
+   "bold": true
+  },
+  {
+   "id": "ab-l",
+   "kind": "text",
+   "text": "Abandoned",
+   "x": 120,
+   "y": 542,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 380
+  },
+  {
+   "id": "ab-t",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 540,
+   "w": 860,
+   "h": 40,
+   "fill": "$surface.cardStroke",
+   "radius": 8
+  },
+  {
+   "id": "ab-f",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 540,
+   "w": 39,
+   "h": 40,
+   "fill": "$role.record",
+   "radius": 8
+  },
+  {
+   "id": "ab-v",
+   "kind": "text",
+   "text": "9 calls",
+   "x": 1404,
+   "y": 542,
+   "fontSize": 32,
+   "color": "$text.title",
+   "font": "serif",
+   "w": 160,
+   "bold": true
+  }
+ ],
+ "groups": [
+  {
+   "id": "r",
+   "name": "Marked resolved",
+   "notes": "Seventy-three percent of calls are marked resolved. On its face, that sounds like most customers get what they need.",
+   "elements": [],
+   "props": [
+    "res-l",
+    "res-t",
+    "res-f",
+    "res-v"
+   ]
+  },
+  {
+   "id": "f",
+   "name": "Solved on first contact",
+   "notes": "But only sixty-two percent are solved on the first contact. The gap is repeat callers: the same problem comes back, and the call is marked resolved each time.",
+   "elements": [],
+   "props": [
+    "fc-l",
+    "fc-t",
+    "fc-f",
+    "fc-v"
+   ],
+   "footnote": "Resolved overstates success: repeat calls hide in the gap."
+  },
+  {
+   "id": "o",
+   "name": "Transferred and abandoned",
+   "notes": "Some calls never get resolved at all: ten were transferred to another department and nine were abandoned. That is nineteen of the two hundred calls we cannot count as wins.",
+   "elements": [],
+   "props": [
+    "tr-l",
+    "tr-t",
+    "tr-f",
+    "tr-v",
+    "ab-l",
+    "ab-t",
+    "ab-f",
+    "ab-v"
+   ],
+   "footnote": "Resolved overstates success: repeat calls hide in the gap."
+  }
+ ],
+ "palette": "night"
+}

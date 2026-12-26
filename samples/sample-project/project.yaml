@@ -1,0 +1,8 @@
+# Metadata. The app reads and writes it.
+title: "sample-project"
+description: "A new project: sections hold presentations, each built from a story file."
+tags: ["sample"]
+images: "images"
+notes: |
+  Choose this folder with "Choose project folder…". Add a section, then a story file
+  (dp new-story <section-dir> "Title") and build its presentation (skills/story-to-slides).

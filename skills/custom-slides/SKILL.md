@@ -44,9 +44,9 @@ Each prop has a unique `id` (letters, digits, `-`, `_`; up to 64). At most 160 p
 ### text
 ```json
 { "id": "heading", "kind": "text", "text": "Retrieval keeps answers fresh", "x": 64, "y": 56,
-  "fontSize": 52, "color": "#0f172a", "bold": true, "w": 1100, "align": "left", "font": "serif" }
+  "fontSize": 52, "color": "$text.ink", "bold": true, "w": 1100, "align": "left", "font": "serif" }
 ```
-`w` is the wrap width (omit for a single line); `align` left/center/right works within `w`; `font` is `serif` or `mono` (omit for sans); `\n` starts a new line. Up to 500 characters. Colours are `#rrggbb` only.
+`w` is the wrap width (omit for a single line); `align` left/center/right works within `w`; `font` is `serif` or `mono` (omit for sans); `\n` starts a new line. Up to 500 characters. Colours are `#rrggbb` or, better, a palette token such as `$text.ink` or `$tone.indigo` (`color-palette`): `dp` replaces it when the slide is built, so the slide follows the project's palette.
 
 ### shape
 ```json
@@ -80,6 +80,8 @@ For a general line from (x1,y1) to (x2,y2): `x=min`, `y=min`, `w=max(1,|dx|)`, `
 { "id": "problem", "name": "The problem", "notes": "Narration the presenter reads.", "elements": [],
   "props": ["card1", "db", "label1", "arrow1"] }
 ```
+
+**Narration rule**: every `notes`/`narration` is the words the instructor says aloud, in their voice, never an instruction to the instructor ("Ask the learners...", "Pause", "Point out..."). `dp validate` notes sentences that read as instructions; rewrite them (see `write-narration`).
 
 - `elements` is always `[]` on a custom slide (it is for diagram parts). Props go in `props`.
 - A prop belongs to **at most one** step. A prop in no step is **visible from the start**; use that for the title and backdrop, deliberately.
@@ -122,7 +124,7 @@ Keep it to one or two effects per step. Motion should explain something (what mo
 
 - `dp preview "$PRES" <slide>` draws each step so you can look at it, and its lint reports text boxes that overlap, text that runs past its box and props past the slide edge (shapes layered on purpose, such as a badge on a card or a cover over a bar, are not reported). A big faint watermark behind a title is reported too; that one is expected.
 - `dp validate "$PRES"` flags props that stick out of the canvas, estimated text overflow, props in two steps, unknown ids, missing images, and notes.
-- Check yourself: no two props' boxes overlap unless one is a background card; text inside a card is inset at least 20; line count x line height fits the card; font sizes are consistent for the same role; colours: one accent plus neutrals, with text contrast high (dark `#0f172a` on light, white on dark).
+- Check yourself: no two props' boxes overlap unless one is a background card; text inside a card is inset at least 20; line count x line height fits the card; font sizes are consistent for the same role; colours: from the palette (`color-palette`): `$text.*` for text, `$surface.*` for cards and the page, one `$role.*` or `$tone.*` accent plus neutrals; the contrast is already set, do not invent hex codes.
 - Read `dp outline` for typos.
 
 ## 9. Not available here

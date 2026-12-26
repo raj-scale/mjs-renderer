@@ -463,9 +463,15 @@ export function PresentationPage() {
     const pm = morphRef.current;
     if (!pm || pm.started || !rendered || !eff || indexVersion === 0 || eff.presentation.name !== pm.name || !rootRef.current) return;
     if (!(source === pm.fromSource || rendered[0] !== pm.fromRendered)) return;
-    let raf = 0, n = 0;
+    let raf = 0, n = 0, still = 0, last = "";
     const tick = () => {
-      if (++n < 3) { raf = requestAnimationFrame(tick); return; }
+      // settled: three frames at least, then until the window has stopped scrolling and the diagram has stopped moving (the view centres on the
+      // new slide, and may glide there); the morph measures where things end up, so it must not start while they are still on their way
+      const r = document.querySelector(".static-diagram svg")?.getBoundingClientRect();
+      const here = `${window.scrollX},${window.scrollY},${Math.round((r?.left ?? 0) * 2)},${Math.round((r?.top ?? 0) * 2)},${Math.round((r?.width ?? 0) * 2)}`;
+      still = here === last ? still + 1 : 0;
+      last = here;
+      if (++n < 3 || (still < 4 && n < 90)) { raf = requestAnimationFrame(tick); return; }
       if (morphRef.current !== pm || pm.started || !rootRef.current) return;
       pm.started = true;
       void playMorph(pm.src, rootRef.current, pm.seconds).then(() => { if (morphRef.current === pm) morphRef.current = null; });

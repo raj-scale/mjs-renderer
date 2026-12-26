@@ -1,0 +1,251 @@
+{
+ "props": [
+  {
+   "id": "title",
+   "kind": "text",
+   "text": "Why customers call.",
+   "x": 0,
+   "y": 0,
+   "fontSize": 60,
+   "color": "$text.title",
+   "bold": true,
+   "font": "serif",
+   "pin": {
+    "corner": "tl",
+    "inset": 3.9,
+    "size": 3.75
+   }
+  },
+  {
+   "id": "a-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 210,
+   "w": 1440,
+   "h": 150,
+   "fill": "$surface.card",
+   "stroke": "$role.context",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "a-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 210,
+   "w": 10,
+   "h": 150,
+   "fill": "$role.context",
+   "stroke": "$role.context",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "a-e",
+   "kind": "text",
+   "text": "THE OLD TAG",
+   "x": 124,
+   "y": 236,
+   "fontSize": 20,
+   "color": "$role.context",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "a-t",
+   "kind": "text",
+   "text": "Every call has a contact reason, set by the old keyword-based system.",
+   "x": 124,
+   "y": 282,
+   "fontSize": 36,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 1340
+  },
+  {
+   "id": "r-l",
+   "kind": "text",
+   "text": "Tag was right",
+   "x": 120,
+   "y": 422,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 380
+  },
+  {
+   "id": "r-t",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 420,
+   "w": 860,
+   "h": 40,
+   "fill": "$surface.cardStroke",
+   "radius": 8
+  },
+  {
+   "id": "r-f",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 420,
+   "w": 679,
+   "h": 40,
+   "fill": "$role.service",
+   "radius": 8
+  },
+  {
+   "id": "r-v",
+   "kind": "text",
+   "text": "79%",
+   "x": 1404,
+   "y": 422,
+   "fontSize": 32,
+   "color": "$text.title",
+   "font": "serif",
+   "w": 160,
+   "bold": true
+  },
+  {
+   "id": "w-l",
+   "kind": "text",
+   "text": "Tag was wrong",
+   "x": 120,
+   "y": 492,
+   "fontSize": 30,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 380
+  },
+  {
+   "id": "w-t",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 490,
+   "w": 860,
+   "h": 40,
+   "fill": "$surface.cardStroke",
+   "radius": 8
+  },
+  {
+   "id": "w-f",
+   "kind": "shape",
+   "form": "rect",
+   "x": 520,
+   "y": 490,
+   "w": 181,
+   "h": 40,
+   "fill": "$role.record",
+   "radius": 8
+  },
+  {
+   "id": "w-v",
+   "kind": "text",
+   "text": "21%",
+   "x": 1404,
+   "y": 492,
+   "fontSize": 32,
+   "color": "$text.title",
+   "font": "serif",
+   "w": 160,
+   "bold": true
+  },
+  {
+   "id": "c-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 580,
+   "w": 1440,
+   "h": 170,
+   "fill": "$surface.card",
+   "stroke": "$role.new",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "c-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 580,
+   "w": 10,
+   "h": 170,
+   "fill": "$role.new",
+   "stroke": "$role.new",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "c-e",
+   "kind": "text",
+   "text": "WRONG FOR HONEST REASONS",
+   "x": 124,
+   "y": 606,
+   "fontSize": 20,
+   "color": "$role.new",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "c-t",
+   "kind": "text",
+   "text": "A customer says \"return\" about a damaged item, and the keyword tags it as a return.",
+   "x": 124,
+   "y": 652,
+   "fontSize": 34,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 1340
+  }
+ ],
+ "groups": [
+  {
+   "id": "t",
+   "name": "The old tag",
+   "notes": "Before the chat assistant, every call got a contact reason from the old keyword system. That tag is what most charts of why customers call are built on.",
+   "elements": [],
+   "props": [
+    "a-card",
+    "a-bar",
+    "a-e",
+    "a-t"
+   ]
+  },
+  {
+   "id": "acc",
+   "name": "How often it is right",
+   "notes": "When we spot-check the tags against the calls they label, the tag is right about seventy-nine percent of the time. That is a lot of calls where the reason is wrong.",
+   "elements": [],
+   "props": [
+    "r-l",
+    "r-t",
+    "r-f",
+    "r-v",
+    "w-l",
+    "w-t",
+    "w-f",
+    "w-v"
+   ],
+   "footnote": "The old tags are good enough for charts, not for a golden set."
+  },
+  {
+   "id": "why",
+   "name": "Why it is wrong",
+   "notes": "And it is wrong for honest reasons. A customer says the word return about a damaged item, so the keyword files it as a return, when the real problem is the damage.",
+   "elements": [],
+   "props": [
+    "c-card",
+    "c-bar",
+    "c-e",
+    "c-t"
+   ],
+   "footnote": "The old tags are good enough for charts, not for a golden set."
+  }
+ ],
+ "palette": "night"
+}

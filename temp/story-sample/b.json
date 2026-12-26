@@ -1,0 +1,151 @@
+{
+ "title": "Acme Home: the data behind the APIs.",
+ "nodes": [
+  {
+   "id": "U",
+   "title": "Shoppers",
+   "eyebrow": "CUSTOMERS",
+   "sub": "Browse and order",
+   "icon": "users",
+   "tone": "indigo",
+   "col": 0
+  },
+  {
+   "id": "UI",
+   "title": "Portal UI",
+   "eyebrow": "FRONT END",
+   "sub": "Search, cart, orders",
+   "icon": "globe",
+   "tone": "indigo",
+   "col": 1
+  },
+  {
+   "id": "W",
+   "title": "Web app",
+   "eyebrow": "MIDDLE TIER",
+   "sub": "Business logic",
+   "icon": "layers",
+   "tone": "purple",
+   "col": 2
+  },
+  {
+   "id": "GW",
+   "title": "API gateway",
+   "eyebrow": "ONE ENTRY",
+   "sub": "Auth and routing",
+   "icon": "shield",
+   "tone": "purple",
+   "col": 3
+  },
+  {
+   "id": "API",
+   "title": "Backend APIs",
+   "eyebrow": "SERVICES",
+   "sub": "Products, orders",
+   "icon": "gear",
+   "tone": "green",
+   "col": 4
+  },
+  {
+   "id": "DB",
+   "kind": "hub",
+   "title": "Databases",
+   "eyebrow": "DATA",
+   "icon": "database",
+   "chips": [
+    "products",
+    "orders",
+    "customers"
+   ],
+   "col": 5,
+   "tone": "green"
+  },
+  {
+   "id": "CC",
+   "title": "Call center",
+   "eyebrow": "AGENTS",
+   "sub": "Phone support",
+   "icon": "headset",
+   "tone": "indigo",
+   "col": 3,
+   "row": 2.2
+  },
+  {
+   "id": "TS",
+   "title": "Transcript store",
+   "eyebrow": "PERSISTENT",
+   "sub": "Saved call text",
+   "icon": "folder",
+   "tone": "pink",
+   "col": 4,
+   "row": 3.8
+  }
+ ],
+ "edges": [
+  {
+   "from": "U",
+   "to": "UI"
+  },
+  {
+   "from": "UI",
+   "to": "W"
+  },
+  {
+   "from": "W",
+   "to": "GW"
+  },
+  {
+   "from": "GW",
+   "to": "API"
+  },
+  {
+   "from": "API",
+   "to": "DB"
+  },
+  {
+   "from": "CC",
+   "to": "API",
+   "enter": "bottom",
+   "label": "uses the APIs"
+  },
+  {
+   "from": "CC",
+   "to": "TS",
+   "label": "transcribed"
+  }
+ ],
+ "steps": [
+  {
+   "name": "The portal so far",
+   "notes": "",
+   "nodes": [
+    "U",
+    "UI",
+    "W",
+    "GW",
+    "API"
+   ]
+  },
+  {
+   "name": "The databases",
+   "notes": "Behind the APIs sit the databases: the product catalog, the orders and the customers. The product data itself comes from the open source WANDS dataset.",
+   "nodes": [
+    "DB"
+   ]
+  },
+  {
+   "name": "The call center",
+   "notes": "Customers also phone in. The call center agents use the same APIs, so they see the same orders and products as the portal does.",
+   "nodes": [
+    "CC"
+   ]
+  },
+  {
+   "name": "Call transcripts",
+   "notes": "Every call is transcribed, and the text is saved in a persistent store. Keep an eye on that store, because it matters a lot once we add the chatbot.",
+   "nodes": [
+    "TS"
+   ]
+  }
+ ]
+}

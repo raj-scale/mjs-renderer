@@ -1,0 +1,203 @@
+{
+ "props": [
+  {
+   "id": "title",
+   "kind": "text",
+   "text": "Who answers the survey.",
+   "x": 0,
+   "y": 0,
+   "fontSize": 60,
+   "color": "$text.title",
+   "bold": true,
+   "font": "serif",
+   "pin": {
+    "corner": "tl",
+    "inset": 3.9,
+    "size": 3.75
+   }
+  },
+  {
+   "id": "a-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 210,
+   "w": 700,
+   "h": 300,
+   "fill": "$surface.card",
+   "stroke": "$role.people",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "a-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 210,
+   "w": 10,
+   "h": 300,
+   "fill": "$role.people",
+   "stroke": "$role.people",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "a-e",
+   "kind": "text",
+   "text": "AVERAGE SATISFACTION",
+   "x": 124,
+   "y": 242,
+   "fontSize": 20,
+   "color": "$role.people",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "a-n",
+   "kind": "text",
+   "text": "3.99",
+   "x": 124,
+   "y": 290,
+   "fontSize": 150,
+   "color": "$text.title",
+   "font": "serif",
+   "bold": true
+  },
+  {
+   "id": "b-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 820,
+   "y": 210,
+   "w": 700,
+   "h": 300,
+   "fill": "$surface.card",
+   "stroke": "$role.record",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "b-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 820,
+   "y": 210,
+   "w": 10,
+   "h": 300,
+   "fill": "$role.record",
+   "stroke": "$role.record",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "b-e",
+   "kind": "text",
+   "text": "ANSWERED THE SURVEY",
+   "x": 864,
+   "y": 242,
+   "fontSize": 20,
+   "color": "$role.record",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "b-n",
+   "kind": "text",
+   "text": "39%",
+   "x": 864,
+   "y": 290,
+   "fontSize": 150,
+   "color": "$text.title",
+   "font": "serif",
+   "bold": true
+  },
+  {
+   "id": "c-card",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 550,
+   "w": 1440,
+   "h": 160,
+   "fill": "$surface.card",
+   "stroke": "$role.new",
+   "strokeWidth": 1.5,
+   "radius": 14
+  },
+  {
+   "id": "c-bar",
+   "kind": "shape",
+   "form": "rect",
+   "x": 80,
+   "y": 550,
+   "w": 10,
+   "h": 160,
+   "fill": "$role.new",
+   "stroke": "$role.new",
+   "strokeWidth": 0.5,
+   "radius": 5
+  },
+  {
+   "id": "c-e",
+   "kind": "text",
+   "text": "BIASED",
+   "x": 124,
+   "y": 576,
+   "fontSize": 20,
+   "color": "$role.new",
+   "font": "mono",
+   "bold": true
+  },
+  {
+   "id": "c-t",
+   "kind": "text",
+   "text": "Unhappy callers answer more, so the score is not the whole picture.",
+   "x": 124,
+   "y": 620,
+   "fontSize": 36,
+   "color": "$text.ink",
+   "font": "serif",
+   "w": 1340
+  }
+ ],
+ "groups": [
+  {
+   "id": "s",
+   "name": "Satisfaction",
+   "notes": "Customer satisfaction averages three point nine nine. Keep that number in mind, it is part of the bar the chatbot has to clear.",
+   "elements": [],
+   "props": [
+    "a-card",
+    "a-bar",
+    "a-e",
+    "a-n"
+   ]
+  },
+  {
+   "id": "p",
+   "name": "Who answers",
+   "notes": "But only thirty-nine percent of customers answer the survey at all. So this score comes from a minority.",
+   "elements": [],
+   "props": [
+    "b-card",
+    "b-bar",
+    "b-e",
+    "b-n"
+   ]
+  },
+  {
+   "id": "b",
+   "name": "Why it is biased",
+   "notes": "And unhappy callers are more likely to answer, so the survey is biased. Treat the score as a signal, not the whole truth.",
+   "elements": [],
+   "props": [
+    "c-card",
+    "c-bar",
+    "c-e",
+    "c-t"
+   ]
+  }
+ ],
+ "palette": "night"
+}

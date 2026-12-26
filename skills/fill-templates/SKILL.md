@@ -11,6 +11,8 @@ Work with the `dp` command (`node skills/tools/dp.mjs`, run from the repository 
 
 ## 1. Choose
 
+The first slide of every presentation comes from a template of type `title` (`title-slide-dark` or `title-slide-light`; `dp title-init $PROJECT` writes them): the title, one line on the topic and up to three things the learner will be able to do. See `build-presentation`.
+
 ```bash
 dp templates $PROJECT                 # everything
 dp templates $PROJECT timeline        # words match title, type, description, when-to-use and tags; best first
@@ -54,6 +56,8 @@ dp new-slide "$PRES" 03-sequential --project "$PROJECT" --template sequential-fl
 - Options can repeat. `--notes` and `--name` take a step id from `dp template`, or `@N` for the Nth step. Text values with quotes or `$` need shell quoting; use single quotes around the value when in doubt.
 - The command prints the finished slide (steps, element ids, text, narration). **Read that output**: it is your proof that every placeholder was replaced.
 - The same command with different values makes a second slide from the same template.
+
+**Narration rule**: every `notes`/`narration` is the words the instructor says aloud, in their voice. Never an instruction to the instructor ("Ask the learners...", "Pause", "Point out..."). `dp validate` notes sentences that read as instructions; rewrite them (see `write-narration`).
 
 ### Fitting text
 

@@ -56,6 +56,7 @@ for (const name of names) {
   text = text.split(TOOL_REPO).join(TOOL_PROJECT);
   if (/npm run dev|skills\/tools|repository root/.test(text)) throw new Error(`build-skills: skills/${name}/SKILL.md still has a repository-only instruction after rewriting.`);
   put(`.claude/skills/${name}/SKILL.md`, text);
+  for (const extra of fs.readdirSync(path.join(SKILLS, name)).filter((f) => /^story-template.*\.md$/.test(f))) put(`.claude/skills/${name}/${extra}`, fs.readFileSync(path.join(SKILLS, name, extra)));
 }
 put(".claude/tools/dp.mjs", bundle);
 put(".claude/tools/vendor/mermaid.min.js", fs.readFileSync(path.join(root, "node_modules", "mermaid", "dist", "mermaid.min.js")));

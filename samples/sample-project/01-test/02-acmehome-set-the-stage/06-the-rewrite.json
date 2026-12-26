@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "From a phone call to a chat.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "A golden call goes in",
+      "notes": "We start with a golden call: a phone conversation that the experts have already labelled, turn by turn. Those labels are what we must not lose.",
+      "elements": [
+        "g:n-G"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "The LLM rewrites it",
+      "notes": "A language model rewrites the whole call as the chat the same customer would have typed. It reads one call at a time, all of it, so it can tell which lines stand on their own.",
+      "elements": [
+        "g:n-L",
+        "g:e-G-L"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Chat, card and criteria",
+      "notes": "Out come three things: the chat itself, with the assistant's replies; a customer card with the private facts the customer only gave when asked; and the grading criteria, the answer key for the bot's reply later.",
+      "elements": [
+        "g:n-M",
+        "g:n-K",
+        "g:n-Q",
+        "g:e-L-M",
+        "g:e-L-K",
+        "g:e-L-Q"
+      ],
+      "color": "#A98BFF"
+    }
+  ],
+  "references": []
+}

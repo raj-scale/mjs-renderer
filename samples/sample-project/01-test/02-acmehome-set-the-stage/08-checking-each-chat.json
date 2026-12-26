@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Checking every chat.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "13 code checks",
+      "notes": "Every conversion goes through thirteen checks written in code, with no model involved. Is every turn accounted for? Is every fact kept? Did anything get invented? Does it read like a chat?",
+      "elements": [
+        "g:n-V",
+        "g:n-C",
+        "g:e-V-C"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Close review",
+      "notes": "If a check fails, or the model itself flags the call or says it is unsure, the chat goes to close review, with the reasons listed so the reviewer knows where to look.",
+      "elements": [
+        "g:n-R",
+        "g:e-C-R"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Quick check and passed",
+      "notes": "Of the rest, a random fifth gets a quick check. It is random on purpose: that sample finds what no check covers, and tells us how far to trust the chats nobody reads.",
+      "elements": [
+        "g:n-Z",
+        "g:n-P",
+        "g:e-C-Z",
+        "g:e-C-P"
+      ],
+      "color": "#A98BFF"
+    }
+  ],
+  "references": []
+}

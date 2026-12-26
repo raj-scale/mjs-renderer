@@ -66,10 +66,13 @@ Save it outside the project (a scratch folder). Example, a data pipeline:
 Rules that make it look right:
 
 - **Ids** are letters, digits, `-`, `_`, starting with a letter (`W`, `store`, `step-2`).
-- **Tones** carry meaning: pick them by role (all sources one tone, the outcome pink or amber), and keep to 3 or 4 on a slide. `accent: true` outlines the one node the slide is about; use it once.
+- **Colour comes from the palette** (`color-palette`): give each node a `"role"` (`new`, `people`, `logic`, `service`, `record`, `context`) and the palette picks its colour; the same thing keeps the same role on every slide. A `"tone"` also works and wins over a role. Keep to 3 or 4 colours on a slide. `"role": "new"` is amber with the accent outline: use it for what the slide adds, and nowhere else. `accent: true` on its own outlines the one node the slide is about; use it once. `--palette id` on `dp new-diagram-slide` chooses another palette.
 - **Edges** go from a node's right side to the next node's left. Types: `flow` (grey), `accent` (thick amber: the main path or the payoff), `feedback` (dashed, loops underneath, takes a `label`). Use `accent` once or twice, `feedback` once or twice (two feedback edges share one lane and overlap).
 - **Elbows**: `"enter": "bottom"` (or `"top"`) makes an edge turn and enter from below or above: use it for a reference or side input joining a node.
 - **Steps** reveal nodes in order; every node is in exactly one step, in the order the presenter tells the story. An edge appears together with the later of its two nodes, so you never list edges. Group what is told together (three sources in one step). 4 to 8 steps. Write real `notes` for each step: what to say, in the presenter's voice.
+
+**Narration rule**: every `notes`/`narration` is the words the instructor says aloud, in their voice, never an instruction to the instructor ("Ask the learners...", "Pause", "Point out..."). `dp validate` notes sentences that read as instructions; rewrite them (see `write-narration`).
+
 - The slide `title` is a statement (`From raw data to annotated set.`), not a topic (`Data pipeline`).
 
 ## 4. Build and check

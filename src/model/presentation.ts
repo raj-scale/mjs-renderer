@@ -115,6 +115,22 @@ export const SlideTransitionSchema = z.object({
 });
 export type SlideTransition = z.infer<typeof SlideTransitionSchema>;
 
+/** The control screen's settings that can be saved with a presentation, so it is presented the same way every time. The zoom is `Meta.zoom`, the moved nodes `Meta.positions`. */
+export const PresenterStateSchema = z.object({
+  layout: z.enum(["written", "vertical", "horizontal"]).optional(),
+  glow: z.boolean().optional(),
+  depth: z.boolean().optional(),
+  packets: z.boolean().optional(),
+  footnotes: z.boolean().optional(),
+  transparent: z.boolean().optional(),
+  /** Slide transitions on (true) or off. */
+  transitions: z.boolean().optional(),
+  autoHighlight: z.boolean().optional(),
+  autoArrows: z.boolean().optional(),
+  pen: z.object({ color: z.string().regex(/^#[0-9a-fA-F]{6}$/), width: z.number().min(1).max(40) }).optional(),
+});
+export type PresenterState = z.infer<typeof PresenterStateSchema>;
+
 export const MetaSchema = z.object({
   formatVersion: z.literal(1),
   diagramType: z.enum(["flowchart", "svg"]),
@@ -125,6 +141,10 @@ export const MetaSchema = z.object({
   defaultRevealMode: z.enum(["animated", "instant"]),
   /** The zoom the presentation window opens at (1 is 100%). Absent means 100%. */
   zoom: z.number().min(MIN_ZOOM).max(MAX_ZOOM).optional(),
+  /** The colour palette this slide was made with (Phase 68): `dp validate` notes colours outside it. Absent means unchecked. */
+  palette: z.string().max(24).optional(),
+  /** The presenter's settings to start with (Phase 67): saved with "Save state", applied when the control screen opens. Absent means the presenter's own remembered settings. */
+  state: PresenterStateSchema.optional(),
   /** Nodes the presenter moved in the control screen's audience view, valid for one layout (E5-S13). */
   positions: z
     .object({
@@ -404,6 +424,14 @@ export function setSavedZoom(meta: Meta, zoom: number | undefined): Meta {
   const next = { ...meta };
   if (zoom === undefined) delete next.zoom;
   else next.zoom = roundZoom(zoom);
+  return next;
+}
+
+/** Sets or, with `undefined`, removes the saved presenter state. */
+export function setSavedState(meta: Meta, state: PresenterState | undefined): Meta {
+  const next = { ...meta };
+  if (state === undefined) delete next.state;
+  else next.state = PresenterStateSchema.parse(state);
   return next;
 }
 

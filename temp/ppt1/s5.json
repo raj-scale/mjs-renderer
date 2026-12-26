@@ -1,0 +1,84 @@
+{
+ "title": "From call transcripts to chatbot data.",
+ "palette": "night",
+ "nodes": [
+  {
+   "id": "CC",
+   "title": "Call center",
+   "eyebrow": "CUSTOMER + AGENT",
+   "sub": "Phone conversations",
+   "icon": "headset",
+   "role": "people",
+   "col": 0
+  },
+  {
+   "id": "TS",
+   "title": "Call transcripts",
+   "eyebrow": "PERSISTENT STORE",
+   "sub": "Saved call text",
+   "icon": "folder",
+   "role": "record",
+   "col": 1
+  },
+  {
+   "id": "TR",
+   "title": "Transform",
+   "eyebrow": "PREPARE",
+   "sub": "Call format to chat format",
+   "icon": "loop",
+   "role": "logic",
+   "col": 2
+  },
+  {
+   "id": "GD",
+   "title": "Golden dataset",
+   "eyebrow": "CHATBOT DATA",
+   "sub": "Customer and chatbot chats",
+   "icon": "target",
+   "role": "new",
+   "col": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "CC",
+   "to": "TS"
+  },
+  {
+   "from": "TS",
+   "to": "TR"
+  },
+  {
+   "from": "TR",
+   "to": "GD",
+   "type": "accent"
+  }
+ ],
+ "steps": [
+  {
+   "name": "The call center transcripts",
+   "nodes": [
+    "CC",
+    "TS"
+   ],
+   "footnote": "Every call is transcribed and saved, so the transcripts are a starting point for the golden dataset.",
+   "notes": "We already have real conversations: every call to the call center is transcribed and saved in the persistent store. Those transcripts are a good starting point for the golden dataset."
+  },
+  {
+   "name": "Not chatbot conversations, yet",
+   "nodes": [
+    "TR"
+   ],
+   "footnote": "They are customers talking to a call center agent, not to a chatbot, so they need preparing.",
+   "notes": "Be honest about the gap: the transcripts are customers talking to a call center agent, not interactions with a chatbot. They are a starting point, not the finished dataset, so they need to be prepared."
+  },
+  {
+   "name": "Same kind of conversation",
+   "nodes": [
+    "GD"
+   ],
+   "footnote": "In essence they hold the conversations a customer would have with a chatbot.",
+   "notes": "But in essence the transcripts carry the same kind of conversations a customer would have with a chatbot. So to prepare the chatbot golden dataset, we transform the call transcripts into chatbot data."
+  }
+ ]
+}

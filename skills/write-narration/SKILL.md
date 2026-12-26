@@ -35,7 +35,7 @@ So a slide's words must stand alone as short labels, and the narration carries t
 - Say what the audience should *notice* or *conclude*, and connect it to the previous step ("So the retriever hands those three chunks to the model."). Do not read the label back to them.
 - Name one concrete detail or example where you can. Numbers only if the user supplied them or they are common knowledge you are certain of; otherwise leave them out.
 - The last step of a slide may end with a bridge to the next slide.
-- No markdown, no bullet lists, no emoji, no stage directions in narration; it is plain text (a newline starts a new paragraph). Keep it under 2000 characters.
+- No markdown, no bullet lists, no emoji, no stage directions in narration, and no instructions to the instructor ("Ask the learners…", "Pause here", "Give the hint", "Be honest about…"): write the words the instructor actually says, in their voice ("Let's think about it. Where can we get that data from?"); it is plain text (a newline starts a new paragraph). Keep it under 2000 characters.
 
 **Weak**: `"Agent 2"` → "This is the second agent."
 **Better**: "The second agent doesn't start from scratch: it builds on the first one's draft, which is why the order matters."

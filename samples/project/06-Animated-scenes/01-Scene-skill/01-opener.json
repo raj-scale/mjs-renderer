@@ -198,7 +198,7 @@
     {
       "id": "1",
       "name": "Describe",
-      "notes": "The instructor describes the scene in plain words. There is no code to write.",
+      "notes": "Let me describe the scene in plain words. There is no code to write.",
       "elements": [],
       "props": [
         "line1"

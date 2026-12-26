@@ -145,7 +145,7 @@
     {
       "id": "notice1",
       "name": "Notice 1: the row",
-      "notes": "Point out the outlined row.",
+      "notes": "Look at the outlined row. That is the one to notice.",
       "elements": [],
       "props": [
         "hl-row",
@@ -161,7 +161,7 @@
     {
       "id": "notice2",
       "name": "Notice 2: the cell",
-      "notes": "Point out the outlined cell.",
+      "notes": "Now the outlined cell. This single value is the point.",
       "elements": [],
       "props": [
         "hl-cell",

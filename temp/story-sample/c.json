@@ -1,0 +1,256 @@
+{
+ "title": "Adding a chatbot to Acme Home.",
+ "nodes": [
+  {
+   "id": "U",
+   "title": "Shoppers",
+   "eyebrow": "CUSTOMERS",
+   "sub": "Browse and order",
+   "icon": "users",
+   "tone": "indigo",
+   "col": 0
+  },
+  {
+   "id": "UI",
+   "title": "Portal UI",
+   "eyebrow": "FRONT END",
+   "sub": "Search, cart, orders",
+   "icon": "globe",
+   "tone": "indigo",
+   "col": 1
+  },
+  {
+   "id": "W",
+   "title": "Web app",
+   "eyebrow": "MIDDLE TIER",
+   "sub": "Business logic",
+   "icon": "layers",
+   "tone": "purple",
+   "col": 2
+  },
+  {
+   "id": "GW",
+   "title": "API gateway",
+   "eyebrow": "ONE ENTRY",
+   "sub": "Auth and routing",
+   "icon": "shield",
+   "tone": "purple",
+   "col": 3
+  },
+  {
+   "id": "API",
+   "title": "Backend APIs",
+   "eyebrow": "SERVICES",
+   "sub": "Products, orders",
+   "icon": "gear",
+   "tone": "green",
+   "col": 4
+  },
+  {
+   "id": "DB",
+   "kind": "hub",
+   "title": "Databases",
+   "eyebrow": "DATA",
+   "icon": "database",
+   "chips": [
+    "products",
+    "orders",
+    "customers"
+   ],
+   "col": 5,
+   "tone": "green"
+  },
+  {
+   "id": "CC",
+   "title": "Call center",
+   "eyebrow": "AGENTS",
+   "sub": "Phone support",
+   "icon": "headset",
+   "tone": "indigo",
+   "col": 3,
+   "row": 2.2
+  },
+  {
+   "id": "TS",
+   "title": "Transcript store",
+   "eyebrow": "PERSISTENT",
+   "sub": "Saved call text",
+   "icon": "folder",
+   "tone": "pink",
+   "col": 4,
+   "row": 3.8
+  },
+  {
+   "id": "CH",
+   "title": "Chatbot UI",
+   "eyebrow": "NEW \u00b7 CHAT UI",
+   "sub": "Chat panel in the portal",
+   "icon": "sparkle",
+   "tone": "amber",
+   "col": 1,
+   "row": -2.6,
+   "accent": true
+  },
+  {
+   "id": "AG",
+   "title": "Chatbot service",
+   "eyebrow": "NEW \u00b7 ORCHESTRATION",
+   "sub": "Prompts, tools, retrieval",
+   "icon": "loop",
+   "tone": "amber",
+   "col": 2,
+   "row": -2.6,
+   "accent": true
+  },
+  {
+   "id": "LL",
+   "title": "LiteLLM gateway",
+   "eyebrow": "NEW \u00b7 MODEL GATEWAY",
+   "sub": "One API for all models",
+   "icon": "bolt",
+   "tone": "amber",
+   "col": 4,
+   "row": -2.6,
+   "accent": true
+  },
+  {
+   "id": "MP",
+   "title": "Model providers",
+   "eyebrow": "NEW \u00b7 MODELS",
+   "icon": "target",
+   "col": 5,
+   "row": -2.6,
+   "sub": "OpenAI, Anthropic, Google, open",
+   "tone": "amber",
+   "accent": true
+  },
+  {
+   "id": "LF",
+   "title": "Langfuse",
+   "eyebrow": "NEW \u00b7 OBSERVABILITY",
+   "sub": "Traces, scores, evals",
+   "icon": "chart",
+   "tone": "amber",
+   "col": 4,
+   "row": -4,
+   "accent": true
+  },
+  {
+   "id": "TD",
+   "title": "Trace database",
+   "eyebrow": "NEW \u00b7 TRACE STORE",
+   "sub": "Traces kept for analysis",
+   "icon": "book",
+   "tone": "amber",
+   "col": 5,
+   "row": -4,
+   "accent": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "U",
+   "to": "UI"
+  },
+  {
+   "from": "UI",
+   "to": "W"
+  },
+  {
+   "from": "W",
+   "to": "GW"
+  },
+  {
+   "from": "GW",
+   "to": "API"
+  },
+  {
+   "from": "API",
+   "to": "DB"
+  },
+  {
+   "from": "CC",
+   "to": "API",
+   "enter": "bottom",
+   "label": "uses the APIs"
+  },
+  {
+   "from": "CC",
+   "to": "TS",
+   "label": "transcribed"
+  },
+  {
+   "from": "CH",
+   "to": "AG",
+   "type": "accent"
+  },
+  {
+   "from": "AG",
+   "to": "LL",
+   "type": "accent"
+  },
+  {
+   "from": "LL",
+   "to": "MP",
+   "type": "accent"
+  },
+  {
+   "from": "AG",
+   "to": "LF",
+   "type": "accent",
+   "label": "traces"
+  },
+  {
+   "from": "LF",
+   "to": "TD",
+   "type": "accent"
+  },
+  {
+   "from": "AG",
+   "to": "GW",
+   "type": "accent",
+   "enter": "top",
+   "label": "same APIs"
+  }
+ ],
+ "steps": [
+  {
+   "name": "Today's system",
+   "notes": "Start from the architecture on the last slide, same components and same positions, now in grey: shoppers, portal, web app, API gateway, backend APIs, databases, and the call center with its transcript store. Everything new is drawn in amber and labelled NEW, so the chatbot is added beside the existing system, not instead of it.",
+   "nodes": [
+    "U",
+    "UI",
+    "W",
+    "GW",
+    "API",
+    "DB",
+    "CC",
+    "TS"
+   ]
+  },
+  {
+   "name": "The chatbot",
+   "notes": "Now the new part. A chat panel sits inside the existing portal, and behind it a chatbot service. To fetch facts it calls the same API gateway and the same APIs as the portal, so there is no second back end to build or secure.",
+   "nodes": [
+    "CH",
+    "AG"
+   ]
+  },
+  {
+   "name": "The AI parts",
+   "notes": "The chatbot never calls a model directly. It goes through a LiteLLM gateway, one API in front of every model provider, so swapping models is a configuration change. Langfuse sits beside it and records every request as a trace.",
+   "nodes": [
+    "LL",
+    "MP",
+    "LF"
+   ]
+  },
+  {
+   "name": "Saved traces",
+   "notes": "Those traces are saved in a database. That is your raw material for analysis: find failures, build test sets and measure every change before you ship it.",
+   "nodes": [
+    "TD"
+   ]
+  }
+ ]
+}

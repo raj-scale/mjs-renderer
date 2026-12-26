@@ -1,0 +1,93 @@
+{
+ "title": "Acme Home: how the portal works.",
+ "nodes": [
+  {
+   "id": "U",
+   "title": "Shoppers",
+   "eyebrow": "CUSTOMERS",
+   "sub": "Browse and order",
+   "icon": "users",
+   "tone": "indigo",
+   "col": 0
+  },
+  {
+   "id": "UI",
+   "title": "Portal UI",
+   "eyebrow": "FRONT END",
+   "sub": "Search, cart, orders",
+   "icon": "globe",
+   "tone": "indigo",
+   "col": 1
+  },
+  {
+   "id": "W",
+   "title": "Web app",
+   "eyebrow": "MIDDLE TIER",
+   "sub": "Business logic",
+   "icon": "layers",
+   "tone": "purple",
+   "col": 2
+  },
+  {
+   "id": "GW",
+   "title": "API gateway",
+   "eyebrow": "ONE ENTRY",
+   "sub": "Auth and routing",
+   "icon": "shield",
+   "tone": "purple",
+   "col": 3
+  },
+  {
+   "id": "API",
+   "title": "Backend APIs",
+   "eyebrow": "SERVICES",
+   "sub": "Products, orders",
+   "icon": "gear",
+   "tone": "green",
+   "col": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "U",
+   "to": "UI"
+  },
+  {
+   "from": "UI",
+   "to": "W"
+  },
+  {
+   "from": "W",
+   "to": "GW"
+  },
+  {
+   "from": "GW",
+   "to": "API"
+  }
+ ],
+ "steps": [
+  {
+   "name": "Customers and the portal",
+   "notes": "Start with the people. Customers shop in the Acme Home portal, in a browser: they search for products, fill a cart and check their orders.",
+   "nodes": [
+    "U",
+    "UI"
+   ]
+  },
+  {
+   "name": "The web app",
+   "notes": "The portal talks to a web app, the middle tier. It holds the business logic and decides what to ask the back end for.",
+   "nodes": [
+    "W"
+   ]
+  },
+  {
+   "name": "Gateway and APIs",
+   "notes": "The web app never reaches the data directly. Every call goes through an API gateway, which handles authentication and routing to the backend APIs.",
+   "nodes": [
+    "GW",
+    "API"
+   ]
+  }
+ ]
+}
