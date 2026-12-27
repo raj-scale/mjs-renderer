@@ -338,11 +338,19 @@ For a process or pipeline slide in the look of the templates (icon badges, small
 
 Open **AI skills** in the project screen's top bar and press **Install into this project**. It puts instructions and a command line for an AI agent into the project folder (`.claude/skills`, `.claude/tools`, and a short block in `AGENTS.md`). Start your agent (Claude Code, for one) in that folder and ask for a talk; the page has a starter prompt. The agent builds sections, presentations and slides from the project's templates and images, writes the narration, and checks its work, and you open the result here. Press **Update** on the same page when the app has newer skills: files you changed are kept, and files that are not ours are never touched. It needs Node 20 or later; flowchart slides and SVG icons also need Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`, once, in the project folder). `skills/README.md` has the details and how to work on the skills; `node skills/tools/dp.mjs validate samples/project` checks a project from this repository.
 
+### Walkthroughs
+
+A scene can have **walkthroughs** besides its pages: places where you leave the slides to show something live (a notebook, a tool). A walkthrough has a title, a description, learning objectives and references to the components shown on the screen. Add one with **+ Add a walkthrough** on the story screen; the AI can suggest one (`dp suggest-walkthrough`), and it waits for you to **Accept** or **Decline** it. A walkthrough becomes a slide made from `walkthrough-slide-dark` or `-light` that says WALKTHROUGH and lists the objectives and what will be on screen, and it carries a Walkthrough badge in the presenter's slide set.
+
 ### Title slide
 
 Every presentation starts with a title slide that tells the learner what they will learn: the title, one line on the topic and up to three outcomes. Projects carry the templates `title-slide-dark` and `title-slide-light` (a new project gets them when it is created; `node skills/tools/dp.mjs title-init <project>` adds them to an existing one), and `dp validate` notes a presentation whose first slide is not a title slide. The `story-to-slides` skill builds it from the story's Title, Episode and scene summaries.
 
 ### Story files
+
+Each page in the editor shows its slide's thumbnail on the left (a TBD picture while the slide is not made).
+
+On the section page and on the project home a story and the presentation built from it are one box, with **Open story** and **Open presentation** (the home shows no section cards; sections are in the left panel).
 
 You can write a story in the app: open a section and press **+ New story**, or open one from the section's Stories list. The editor has the template's structure built in (title, episode, scenes, pages, one line per click, footnote) with bold, italic and code in the text fields; **Save** (or Ctrl/Cmd+S) writes `<name>.story.md`. The AI skill reads that file.
 

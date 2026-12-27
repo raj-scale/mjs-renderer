@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { sourceKind } from "../model/presentation";
-import { renderThumbnail } from "../diagram/thumbnail";
+import { renderThumbnail, THUMB_WIDTH } from "../diagram/thumbnail";
 import { useProject } from "../storage/projectStore";
 import type { LibraryEntry } from "../storage/repository";
 
@@ -10,6 +10,18 @@ import type { LibraryEntry } from "../storage/repository";
  * for a slide that cannot be drawn.
  */
 const jobs = new Map<string, Promise<Blob>>();
+
+/** A thumbnail saved when they were smaller (480 px) is drawn again, so that it is readable when enlarged. */
+async function wideEnough(blob: Blob): Promise<boolean> {
+  try {
+    const bmp = await createImageBitmap(blob);
+    const ok = bmp.width >= THUMB_WIDTH;
+    bmp.close();
+    return ok;
+  } catch {
+    return true; // cannot tell (no bitmap support): keep it
+  }
+}
 
 export function useThumbnail(section: string, presentation: string, entry: LibraryEntry): string | null {
   const repo = useProject((s) => s.repo);
@@ -31,7 +43,7 @@ export function useThumbnail(section: string, presentation: string, entry: Libra
       // one reader or writer per slide at a time: a second effect (StrictMode, a re-render) would otherwise read a half-written file
       job = (async () => {
         const have = await repo.readThumbnail(section, presentation, entry.name);
-        if (have && have.blob.size > 0 && have.lastModified >= entry.lastModified) return have.blob;
+        if (have && have.blob.size > 0 && have.lastModified >= entry.lastModified && (await wideEnough(have.blob))) return have.blob;
         const loaded = await (await repo.slideRepo(section, presentation)).get(entry.name);
         const slides = await repo.slideRepo(section, presentation);
         const props = loaded.presentation.meta.props ?? [];

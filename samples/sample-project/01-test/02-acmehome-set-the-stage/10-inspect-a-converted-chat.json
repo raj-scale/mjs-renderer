@@ -1,0 +1,198 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "walkthrough": true,
+  "props": [
+    {
+      "id": "band",
+      "kind": "shape",
+      "form": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 112,
+      "fill": "#2dd4bf",
+      "alt": ""
+    },
+    {
+      "id": "badge",
+      "kind": "text",
+      "text": "WALKTHROUGH",
+      "x": 120,
+      "y": 30,
+      "fontSize": 44,
+      "color": "#062b27",
+      "bold": true,
+      "w": 700
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Inspect a converted chat",
+      "x": 120,
+      "y": 160,
+      "fontSize": 72,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 1360
+    },
+    {
+      "id": "description",
+      "kind": "text",
+      "text": "Open one real call and the chat made from it, side by side, to see what the rewrite kept and what it changed.",
+      "x": 120,
+      "y": 270,
+      "fontSize": 32,
+      "color": "#9aa7c7",
+      "w": 1300
+    },
+    {
+      "id": "objectives-heading",
+      "kind": "text",
+      "text": "What you will learn",
+      "x": 120,
+      "y": 440,
+      "fontSize": 30,
+      "color": "#2dd4bf",
+      "bold": true,
+      "w": 700
+    },
+    {
+      "id": "objective-1",
+      "kind": "text",
+      "text": "1. Compare a call transcript with its chat",
+      "x": 120,
+      "y": 500,
+      "fontSize": 30,
+      "color": "#ffffff",
+      "w": 700
+    },
+    {
+      "id": "objective-2",
+      "kind": "text",
+      "text": "2. Spot what the rewrite removed",
+      "x": 120,
+      "y": 580,
+      "fontSize": 30,
+      "color": "#ffffff",
+      "w": 700
+    },
+    {
+      "id": "objective-3",
+      "kind": "text",
+      "text": "3. Judge whether the chat is still true to the call",
+      "x": 120,
+      "y": 660,
+      "fontSize": 30,
+      "color": "#ffffff",
+      "w": 700
+    },
+    {
+      "id": "panel",
+      "kind": "shape",
+      "form": "rect",
+      "x": 900,
+      "y": 420,
+      "w": 580,
+      "h": 380,
+      "fill": "#16213e",
+      "radius": 20,
+      "alt": ""
+    },
+    {
+      "id": "see-heading",
+      "kind": "text",
+      "text": "You will see",
+      "x": 940,
+      "y": 450,
+      "fontSize": 30,
+      "color": "#2dd4bf",
+      "bold": true,
+      "w": 500
+    },
+    {
+      "id": "ref-1",
+      "kind": "text",
+      "text": "Call transcript store",
+      "x": 940,
+      "y": 510,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "w": 500
+    },
+    {
+      "id": "ref-2",
+      "kind": "text",
+      "text": "Chat rewrite step",
+      "x": 940,
+      "y": 570,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "w": 500
+    },
+    {
+      "id": "ref-3",
+      "kind": "text",
+      "text": "Chat transcript store",
+      "x": 940,
+      "y": 630,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "w": 500
+    },
+    {
+      "id": "ref-4",
+      "kind": "text",
+      "text": "Quality check results",
+      "x": 940,
+      "y": 690,
+      "fontSize": 28,
+      "color": "#ffffff",
+      "w": 500
+    }
+  ],
+  "template": {
+    "name": "walkthrough-slide-dark"
+  },
+  "groups": [
+    {
+      "id": "walkthrough",
+      "name": "Walkthrough",
+      "notes": "Now we leave the slides and look at one real call next to the chat made from it. We want to see what the rewrite kept and what it changed.",
+      "elements": [],
+      "props": [
+        "title",
+        "description"
+      ]
+    },
+    {
+      "id": "objectives",
+      "name": "What you will learn",
+      "notes": "By the end you will be able to compare a call with its chat, spot what the rewrite removed, and judge whether the chat is still true to the call.",
+      "elements": [],
+      "props": [
+        "objectives-heading",
+        "objective-1",
+        "objective-2",
+        "objective-3"
+      ]
+    },
+    {
+      "id": "see",
+      "name": "You will see",
+      "notes": "On the screen you will see the call transcript store, the rewrite step, the chat transcript store and the quality check results.",
+      "elements": [],
+      "props": [
+        "panel",
+        "see-heading",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4"
+      ]
+    }
+  ],
+  "references": []
+}

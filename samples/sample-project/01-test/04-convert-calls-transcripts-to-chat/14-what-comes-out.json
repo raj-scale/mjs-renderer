@@ -1,0 +1,468 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "What comes out",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 209.6,
+      "y": 437,
+      "w": 1180.8,
+      "h": 8,
+      "fill": "#2B3452",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "line",
+      "kind": "shape",
+      "form": "rect",
+      "x": 209.6,
+      "y": 437,
+      "w": 1180.8,
+      "h": 8,
+      "fill": "#E8A33D",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "c0",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 119.6,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "i0",
+      "kind": "image",
+      "asset": "book-indigo.png",
+      "alt": "book",
+      "x": 157.6,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "l0",
+      "kind": "text",
+      "text": "A draft chat",
+      "x": 72,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "n0",
+      "kind": "text",
+      "text": "Per call",
+      "x": 72,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 414.79999999999995,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i1",
+      "kind": "image",
+      "asset": "layers-green.png",
+      "alt": "layers",
+      "x": 452.79999999999995,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l1",
+      "kind": "text",
+      "text": "A review group",
+      "x": 367.19999999999993,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n1",
+      "kind": "text",
+      "text": "Per call",
+      "x": 367.19999999999993,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 710,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i2",
+      "kind": "image",
+      "asset": "folder-green.png",
+      "alt": "folder",
+      "x": 748,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l2",
+      "kind": "text",
+      "text": "The session record",
+      "x": 662.4,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n2",
+      "kind": "text",
+      "text": "Prompt, model, cost",
+      "x": 662.4,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1005.1999999999998,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i3",
+      "kind": "image",
+      "asset": "chart-green.png",
+      "alt": "chart",
+      "x": 1043.1999999999998,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l3",
+      "kind": "text",
+      "text": "The v4 run",
+      "x": 957.5999999999998,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n3",
+      "kind": "text",
+      "text": "72 calls, 304 messages",
+      "x": 957.5999999999998,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1300.3999999999999,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i4",
+      "kind": "image",
+      "asset": "flag-green.png",
+      "alt": "flag",
+      "x": 1338.3999999999999,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l4",
+      "kind": "text",
+      "text": "Where they went",
+      "x": 1252.8,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n4",
+      "kind": "text",
+      "text": "4 close, 14 quick, 54 passed",
+      "x": 1252.8,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "A draft chat",
+      "notes": "For every call you get a draft chat: the messages with their source turns and labels, the removed turns, the customer card, the criteria, any flag or unsure, and every check.",
+      "elements": [],
+      "props": [
+        "c0",
+        "i0",
+        "l0",
+        "n0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "A review group",
+      "notes": "Every call also lands in a review group: close review, quick check, or passed.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0,
+          "to": 0.25
+        }
+      ],
+      "props": [
+        "c1",
+        "i1",
+        "l1",
+        "n1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "The session record",
+      "notes": "And the session record keeps the prompt, the model, the cost and the per-call results, so runs can be compared later.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.25,
+          "to": 0.5
+        }
+      ],
+      "props": [
+        "c2",
+        "i2",
+        "l2",
+        "n2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "The v4 run",
+      "notes": "In our version-four run, seventy-two calls became three hundred four customer messages, two hundred thirty-two assistant replies and two hundred four grading criteria.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.5,
+          "to": 0.75
+        }
+      ],
+      "props": [
+        "c3",
+        "i3",
+        "l3",
+        "n3"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Where they went",
+      "notes": "Four calls went to close review, fourteen were the quick-check sample, and fifty-four passed.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.75,
+          "to": 1
+        }
+      ],
+      "props": [
+        "c4",
+        "i4",
+        "l4",
+        "n4"
+      ]
+    }
+  ],
+  "references": []
+}

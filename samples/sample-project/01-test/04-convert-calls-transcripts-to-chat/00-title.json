@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "accent",
+      "kind": "shape",
+      "form": "rect",
+      "x": 120,
+      "y": 150,
+      "w": 96,
+      "h": 10,
+      "fill": "#7aa2ff",
+      "radius": 5,
+      "alt": ""
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Convert call transcripts to chat",
+      "x": 120,
+      "y": 190,
+      "fontSize": 84,
+      "color": "#ffffff",
+      "bold": true,
+      "w": 1360
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "text": "How 72 labelled phone calls become the chats customers would have typed, with every label kept",
+      "x": 120,
+      "y": 330,
+      "fontSize": 36,
+      "color": "#9aa7c7",
+      "w": 1360
+    },
+    {
+      "id": "learn-heading",
+      "kind": "text",
+      "text": "What you will learn",
+      "x": 120,
+      "y": 500,
+      "fontSize": 30,
+      "color": "#7aa2ff",
+      "bold": true,
+      "w": 1360
+    },
+    {
+      "id": "learn-1",
+      "kind": "text",
+      "text": "1. Explain why the bot must be tested on chats, not calls",
+      "x": 120,
+      "y": 560,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "w": 1360
+    },
+    {
+      "id": "learn-2",
+      "kind": "text",
+      "text": "2. Describe what the conversion writes and the rules it follows",
+      "x": 120,
+      "y": 620,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "w": 1360
+    },
+    {
+      "id": "learn-3",
+      "kind": "text",
+      "text": "3. Read how a conversion is graded by code and improved one change at a time",
+      "x": 120,
+      "y": 680,
+      "fontSize": 34,
+      "color": "#ffffff",
+      "w": 1360
+    }
+  ],
+  "template": {
+    "name": "title-slide-dark"
+  },
+  "groups": [
+    {
+      "id": "welcome",
+      "name": "Welcome",
+      "notes": "Welcome. In this lesson we turn phone calls into chats: how the seventy-two golden calls become the chats the same customers would have typed, with every expert label kept.",
+      "elements": [],
+      "props": [
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "goals",
+      "name": "What you will learn",
+      "notes": "By the end you will be able to explain why the bot must be tested on chats, describe what the conversion writes and the rules it follows, and read how a conversion is graded by code and improved one change at a time.",
+      "elements": [],
+      "props": [
+        "learn-heading",
+        "learn-1",
+        "learn-2",
+        "learn-3"
+      ]
+    }
+  ],
+  "references": []
+}

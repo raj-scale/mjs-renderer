@@ -62,6 +62,51 @@ export const DEFAULT_TITLE_TEMPLATES: Record<string, Template> = {
   "title-slide-light": titleTemplate("Title slide on light", "#ffffff", "#111111", "#4b5563", "#2f5fd0", "light"),
 };
 
+/**
+ * The slide for a walkthrough (Phase 75), where the instructor leaves the slides to show something live. It looks unlike a regular slide on purpose:
+ * a full-width coloured band that says WALKTHROUGH, the title and what it is for, the learning objectives, and a "screen" panel listing the components
+ * that will be shown. Elements: `title`, `description`, `objectives-heading`, `objective-1..3`, `see-heading`, `ref-1..4`.
+ */
+export const WALKTHROUGH_ELEMENTS = ["title", "description", "objectives-heading", "objective-1", "objective-2", "objective-3", "see-heading", "ref-1", "ref-2", "ref-3", "ref-4"] as const;
+export const DEFAULT_WALKTHROUGH_TEMPLATE = "walkthrough-slide-dark";
+
+function walkthroughTemplate(title: string, c: { bg: string; ink: string; soft: string; band: string; bandInk: string; panel: string; accent: string }, extra: string): Template {
+  const t = emptyTemplate(title);
+  t.type = "walkthrough";
+  t.description = `A walkthrough slide, on a ${extra} background: a coloured WALKTHROUGH band, the title, what the walkthrough is for, up to three learning objectives and a panel listing up to four components that will be shown on screen. Delete the \`objective-N\` and \`ref-N\` elements you do not need.`;
+  t.whenToUse = ["Where the instructor leaves the slides to show something live (a notebook, a tool, a console)", `Choose this one when the rest of the deck is ${extra}`];
+  t.tags = ["walkthrough", "live demo", "learning objectives", extra];
+  t.canvas = { width: 1600, height: 900, background: c.bg };
+  const text = (x: number, y: number, text: string, fontSize: number, color: string, w: number, bold = false) => ({ kind: "text" as const, x, y, text, fontSize, color, w, ...(bold ? { bold: true } : {}) });
+  t.elements = {
+    band: { kind: "shape", form: "rect", x: 0, y: 0, w: 1600, h: 112, fill: c.band },
+    badge: text(120, 30, "WALKTHROUGH", 44, c.bandInk, 700, true),
+    title: text(120, 160, "Walkthrough title", 72, c.ink, 1360, true),
+    description: text(120, 270, "What this walkthrough is for", 32, c.soft, 1300),
+    "objectives-heading": text(120, 440, "What you will learn", 30, c.accent, 700, true),
+    "objective-1": text(120, 500, "1. First learning objective", 30, c.ink, 700),
+    "objective-2": text(120, 580, "2. Second learning objective", 30, c.ink, 700),
+    "objective-3": text(120, 660, "3. Third learning objective", 30, c.ink, 700),
+    panel: { kind: "shape", form: "rect", x: 900, y: 420, w: 580, h: 380, fill: c.panel, radius: 20 },
+    "see-heading": text(940, 450, "You will see", 30, c.accent, 500, true),
+    "ref-1": text(940, 510, "First component", 28, c.ink, 500),
+    "ref-2": text(940, 570, "Second component", 28, c.ink, 500),
+    "ref-3": text(940, 630, "Third component", 28, c.ink, 500),
+    "ref-4": text(940, 690, "Fourth component", 28, c.ink, 500),
+  };
+  t.groups = {
+    walkthrough: { name: "Walkthrough", notes: "Now we leave the slides and look at this live.", elements: ["title", "description"] },
+    objectives: { name: "What you will learn", notes: "By the end of this walkthrough you will be able to do these things.", elements: ["objectives-heading", "objective-1", "objective-2", "objective-3"] },
+    see: { name: "You will see", notes: "Here is what we will have open on the screen.", elements: ["panel", "see-heading", "ref-1", "ref-2", "ref-3", "ref-4"] },
+  };
+  return t;
+}
+
+export const DEFAULT_WALKTHROUGH_TEMPLATES: Record<string, Template> = {
+  "walkthrough-slide-dark": walkthroughTemplate("Walkthrough on dark", { bg: "#0b1020", ink: "#ffffff", soft: "#9aa7c7", band: "#2dd4bf", bandInk: "#062b27", panel: "#16213e", accent: "#2dd4bf" }, "dark"),
+  "walkthrough-slide-light": walkthroughTemplate("Walkthrough on light", { bg: "#ffffff", ink: "#111111", soft: "#4b5563", band: "#0f766e", bandInk: "#ffffff", panel: "#e6f4f1", accent: "#0f766e" }, "light"),
+};
+
 export interface KitSlide {
   svg: string;
   /** Props (the template's, title filled in) and the steps; the caller adds the rest of the Meta. */

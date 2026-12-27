@@ -57,7 +57,7 @@ test("a project root can be created by name in a place the user picks", async ({
   await expect(page.getByTestId("project-empty")).toBeVisible();
   await expect(page.getByTestId("project-name")).toHaveText("Sales decks");
   // a new project also gets the title-slide templates every presentation starts from (Phase 73)
-  expect(await tree(page)).toEqual(["Sales decks/", "Sales decks/project.yaml", "Sales decks/templates/", "Sales decks/templates/title-slide-dark/", "Sales decks/templates/title-slide-dark/template.yaml", "Sales decks/templates/title-slide-light/", "Sales decks/templates/title-slide-light/template.yaml"]);
+  expect(await tree(page)).toEqual(["Sales decks/", "Sales decks/project.yaml", "Sales decks/templates/", "Sales decks/templates/title-slide-dark/", "Sales decks/templates/title-slide-dark/template.yaml", "Sales decks/templates/title-slide-light/", "Sales decks/templates/title-slide-light/template.yaml", "Sales decks/templates/walkthrough-slide-dark/", "Sales decks/templates/walkthrough-slide-dark/template.yaml", "Sales decks/templates/walkthrough-slide-light/", "Sales decks/templates/walkthrough-slide-light/template.yaml"]);
 });
 
 test("sections and presentations are numbered folders, and no two siblings share a number", async ({ page }) => {
@@ -314,7 +314,10 @@ test("the project home shows project.yaml and links to the sections", async ({ p
   await expect.poll(() => readFile(page, "project.yaml")).toContain('title: "Field kit"');
   await page.reload();
   await expect(page.getByRole("heading", { name: "Field kit" })).toBeVisible();
-  await page.getByTestId("section-card").click();
+  // the home shows stories and presentations, not sections; a section is reached from the left panel
+  await expect(page.getByTestId("section-card")).toHaveCount(0);
+  await expect(page.getByTestId("project-no-items")).toBeVisible();
+  await page.getByRole("link", { name: /Sales/ }).first().click();
   await expect(page).toHaveURL(/#\/project\/01-Sales/);
 });
 
@@ -348,6 +351,15 @@ test("each slide shows a thumbnail, saved as <slide>.png and redrawn when the sl
   await expect.poll(async () => (await tree(page)).includes("01-S/01-P/intro.png")).toBe(true);
   const size = await page.getByTestId("slide-thumb").locator("img").evaluate((i: HTMLImageElement) => [i.naturalWidth, i.naturalHeight]);
   expect(size[0]).toBeGreaterThan(100);
+  // a click on the thumbnail opens it large, inside its dialog, so it can be read
+  await page.getByRole("button", { name: "Enlarge slide intro" }).click();
+  const big = page.getByRole("img", { name: /intro, large/ });
+  await expect(big).toBeVisible();
+  const [d, i] = [await page.getByRole("dialog").boundingBox(), await big.boundingBox()];
+  expect(i!.width).toBeGreaterThan(300);
+  expect(i!.x + i!.width).toBeLessThanOrEqual(d!.x + d!.width + 1);
+  await page.keyboard.press("Escape");
+  await expect(big).toHaveCount(0);
 });
 
 test("tags on every level make the project searchable", async ({ page }) => {
@@ -384,4 +396,31 @@ test("tags on every level make the project searchable", async ({ page }) => {
   await expect(page.getByTestId("search-hit").first()).toContainText("Sales");
   await page.getByTestId("search-hit").first().getByRole("link").first().click();
   await expect(page).toHaveURL(/#\/project\/01-Sales$/);
+});
+
+test("a walkthrough slide is marked in the slide list and in the presenter's progress area", async ({ page }) => {
+  await freshProject(page);
+  await addSection(page, "Lessons");
+  await page.getByRole("button", { name: "Create", exact: true }).click();
+  await page.getByRole("button", { name: "+ New presentation" }).first().click();
+  await page.getByLabel("Presentation name").fill("Talk");
+  await page.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(page).toHaveURL(/#\/project\/01-Lessons\/01-Talk$/);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#0b1020"/></svg>`;
+  const meta = (extra: object) => JSON.stringify({ formatVersion: 1, diagramType: "svg", source: "svg", defaultRevealMode: "animated", references: [], groups: [{ id: "g1", name: "One", notes: "Hello.", elements: [] }], props: [], ...extra });
+  await page.evaluate(async ({ svg, a, b }) => {
+    let dir = await (await navigator.storage.getDirectory()).getDirectoryHandle("e2e-library");
+    dir = await (await dir.getDirectoryHandle("01-Lessons")).getDirectoryHandle("01-Talk");
+    const put = async (f: string, d: string) => { const w = await (await dir.getFileHandle(f, { create: true })).createWritable(); await w.write(d); await w.close(); };
+    await put("a.svg", svg); await put("a.json", a); await put("b.svg", svg); await put("b.json", b);
+    await put("presentation.json", JSON.stringify({ formatVersion: 1, slides: ["a", "b"] }));
+  }, { svg, a: meta({}), b: meta({ walkthrough: true }) });
+  await page.reload();
+  const rows = page.getByTestId("slide-row");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0).getByTestId("walkthrough-badge")).toHaveCount(0);
+  await expect(rows.nth(1).getByTestId("walkthrough-badge")).toBeVisible();
+  await page.goto("/#/p/01-Lessons/01-Talk/control/a");
+  await expect(page.getByTestId("slide-strip").locator("[data-walkthrough=true]")).toHaveCount(1);
+  await expect(page.getByTestId("slide-strip").locator("li").nth(1)).toHaveAttribute("data-walkthrough", "true");
 });

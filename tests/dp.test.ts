@@ -333,6 +333,33 @@ describe("dp", () => {
     expect(run("validate", pres).out).not.toMatch(note);
   }, 60_000);
 
+  it("builds a walkthrough slide that is marked as one, and suggests walkthroughs for the instructor to accept", () => {
+    expect(run("walkthrough-init", project).code).toBe(0);
+    expect(run("walkthrough-init", project).out).toMatch(/already exists/);
+    const made = run("new-slide", pres, "wt", "--template", "walkthrough-slide-dark", "--project", project, "--text", "title=Inspect a chat", "--text", "objective-3=", "--text", "ref-4=");
+    expect(made.code).toBe(0);
+    const meta = json("wt.json");
+    expect(meta.walkthrough).toBe(true);
+    const ids = (meta.props as { id: string }[]).map((p) => p.id);
+    expect(ids).toContain("objective-2");
+    expect(ids).not.toContain("objective-3");
+    expect(ids).not.toContain("ref-4");
+    expect(meta.groups.flatMap((g: { props?: string[] }) => g.props ?? [])).not.toContain("objective-3");
+    expect(json("clean.json").walkthrough).toBeUndefined();
+
+    const story = path.join(section, "99-w.story.md");
+    fs.writeFileSync(story, "# Title\nW\n\n# Prefix\n99\n\n# Name\n99-w\n\n# Episode\nE\n\n## Scene 1: One\nWhy\n");
+    expect(run("suggest-walkthrough", story, "--scene", "1", "--title", "The notebook", "--description", "Show the data.", "--objective", "Run it", "--reference", "Notebook 01").code).toBe(0);
+    expect(run("suggest-walkthrough", story, "--scene", "1", "--title", "the notebook", "--description", "x").code).toBe(1);
+    expect(run("suggest-walkthrough", story, "--scene", "5", "--title", "T", "--description", "x").code).toBe(1);
+    const text = fs.readFileSync(story, "utf8");
+    expect(text).toContain("#### Walkthrough 1.1: The notebook");
+    expect(text).toContain("**Suggested**");
+    expect(run("validate", section).out).toMatch(/1 walkthrough\(s\) suggested by the AI/);
+    fs.writeFileSync(story, text.replace("**Suggested**\n", ""));
+    expect(run("validate", section).out).not.toMatch(/suggested by the AI/);
+  }, 60_000);
+
   it("sets and removes a step's footnote", () => {
     expect(run("set-footnote", pres, "clean", "--footnote", "@1=One line for step one").code).toBe(0);
     expect(json("clean.json").groups[0].footnote).toBe("One line for step one");

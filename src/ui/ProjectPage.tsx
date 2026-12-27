@@ -13,6 +13,7 @@ import { useStyles } from "./useStyles";
 import type { SlideList, StoryInfo, TemplateInfo } from "../storage/project";
 import { Modal } from "./Modal";
 import { useThumbnail } from "./useThumbnail";
+import { ThumbZoom } from "./ThumbZoom";
 import { useTemplateThumbnail, ensureTemplateThumbnail } from "./useTemplateThumbnail";
 import { TagChips, TagsField } from "./tags";
 import { ThemeToggle } from "./ThemeToggle";
@@ -167,6 +168,36 @@ function NotFound({ what, back = "/project" }: { what: string; back?: string }) 
   return <div className="notice">{what} is not in this project (it may have been moved or deleted). <Link to={back}>Go back</Link></div>;
 }
 
+// ---- a story and its presentation: one box ----
+
+type SectionPresentation = SectionNode["presentations"][number];
+interface Item { name: string; nn: number; title: string; story?: StoryInfo; presentation?: SectionPresentation }
+
+/** A story and the presentation built from it share one name, so they are one item; one without the other is still an item. In number order. */
+function sectionItems(presentations: SectionPresentation[], stories: StoryInfo[]): Item[] {
+  const out = new Map<string, Item>();
+  for (const p of presentations) out.set(p.folder, { name: p.folder, nn: p.nn, title: p.title, presentation: p });
+  for (const st of stories) { const cur = out.get(st.name); out.set(st.name, { name: st.name, nn: st.nn, title: st.title, ...(cur ? { presentation: cur.presentation } : {}), story: st }); }
+  return [...out.values()].sort((x, y) => x.nn - y.nn || x.name.localeCompare(y.name));
+}
+
+function ItemBox({ folder, item, where }: { folder: string; item: Item; where?: string }) {
+  return (
+    <div className="card item-card" data-testid={`item-${item.name}`}>
+      <span className="nn">{pad(item.nn)}{where ? <span className="item-where"> · {where}</span> : null}</span>
+      <span className="card-title">{item.title}</span>
+      <span className="card-meta">
+        {item.presentation ? plural(item.presentation.slides, "slide") : "Not built yet"}
+        {item.story ? "" : " · no story"}
+      </span>
+      <span className="item-actions">
+        {item.story ? <Link className="button" to={`/story/${enc(folder)}/${enc(item.name)}`} data-testid={`open-story-${item.name}`}>Open story</Link> : <span className="button disabled" aria-disabled="true" title="This presentation has no story file">Open story</span>}
+        {item.presentation ? <Link className="button primary" to={`/project/${enc(folder)}/${enc(item.presentation.folder)}`} data-testid={`open-presentation-${item.name}`}>Open presentation</Link> : <span className="button disabled" aria-disabled="true" title="Build the presentation from the story first">Open presentation</span>}
+      </span>
+    </div>
+  );
+}
+
 // ---- project home ----
 
 function ProjectHome({ tree, onNewSection }: { tree: SectionNode[]; onNewSection: () => void }) {
@@ -174,6 +205,7 @@ function ProjectHome({ tree, onNewSection }: { tree: SectionNode[]; onNewSection
   const [meta, setMeta] = useState<ProjectMeta | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => { if (project) setMeta({ title: project.title, description: project.description, notes: project.notes, tags: project.tags }); }, [project]);
+  const boxes = tree.flatMap((n) => sectionItems(n.presentations, n.stories ?? []).map((item) => ({ folder: n.section.folder, where: n.section.title, item })));
   if (!project || !meta) return <div>Loading…</div>;
   const dirty = !project.exists || meta.title !== project.title || meta.description !== project.description || meta.notes !== project.notes || meta.tags.join("|") !== project.tags.join("|");
   const set = (patch: Partial<ProjectMeta>) => { setMeta({ ...meta, ...patch }); setMsg(null); };
@@ -196,32 +228,22 @@ function ProjectHome({ tree, onNewSection }: { tree: SectionNode[]; onNewSection
         Shared images: {project.images ? <><strong>{project.images}</strong> · <Link to="/images">Browse</Link></> : <>none connected. <Link to="/images">Connect an image folder</Link></>}
       </p>
       <div className="list-head">
-        <h3>Sections</h3>
+        <h3>Stories and presentations</h3>
         <button onClick={onNewSection} data-testid="new-section">+ New section</button>
       </div>
       {tree.length === 0 ? (
         <div className="empty-state small" data-testid="project-empty">
-          <p>No sections yet. A section is a folder named like <code>01-Sales</code>; presentations go inside it.</p>
+          <p>No sections yet. A section is a folder named like <code>01-Sales</code>; stories and presentations go inside it.</p>
           <button className="primary" onClick={onNewSection}>Create the first section</button>
         </div>
+      ) : boxes.length === 0 ? (
+        <div className="empty-state small" data-testid="project-no-items"><p>No stories or presentations yet. Add a story or a presentation to a section in the panel on the left.</p></div>
       ) : (
-        <ul className="cards" data-testid="section-cards">
-          {tree.map((n) => (
-            <li key={n.section.folder}>
-              <Link to={`/project/${enc(n.section.folder)}`} className="card" data-testid="section-card">
-                <span className="nn">{pad(n.section.nn)}</span>
-                <span className="card-title">{n.section.title}</span>
-                {n.section.description && <span className="card-text">{n.section.description}</span>}
-                <span className="card-meta">{plural(n.presentations.length, "presentation")}</span>
-              </Link>
-              <TagChips tags={n.section.tags} />
-              {n.presentations.length > 0 && (
-                <ul className="card-links">
-                  {n.presentations.map((p) => (
-                    <li key={p.folder}><Link to={`/project/${enc(n.section.folder)}/${enc(p.folder)}`}><span className="nn">{pad(p.nn)}</span> {p.title} <small>{plural(p.slides, "slide")}</small></Link></li>
-                  ))}
-                </ul>
-              )}
+        <ul className="cards" data-testid="project-items">
+          {boxes.map((b) => (
+            <li key={`${b.folder}/${b.item.name}`}>
+              <ItemBox folder={b.folder} item={b.item} where={tree.length > 1 ? b.where : undefined} />
+              {b.item.presentation && <TagChips tags={b.item.presentation.tags} />}
             </li>
           ))}
         </ul>
@@ -252,6 +274,8 @@ function SectionView({ node, onNewPresentation }: { node: SectionNode; onNewPres
     return () => { dead = true; };
   }, [repo, folder]);
 
+  const items = sectionItems(node.presentations, stories);
+
   if (!meta || !saved) return <div>Loading…</div>;
   const dirty = JSON.stringify(meta) !== JSON.stringify(saved);
   const set = (patch: Partial<SectionMeta>) => { setMeta({ ...meta, ...patch }); setMsg(null); };
@@ -278,46 +302,25 @@ function SectionView({ node, onNewPresentation }: { node: SectionNode; onNewPres
         <div className="row"><button className="primary" disabled={!dirty} onClick={() => void save()}>Save section</button><span className="hint">Saved as <code>{folder}/section.md</code>. The folder name and number do not change.</span></div>
       </div>
       <div className="list-head">
-        <h3>Stories</h3>
-        <button onClick={() => setNewStory(true)} data-testid="new-story">+ New story</button>
+        <h3>Stories and presentations</h3>
+        <span className="list-head-actions">
+          <button onClick={() => setNewStory(true)} data-testid="new-story">+ New story</button>
+          <button onClick={onNewPresentation} data-testid="new-presentation">+ New presentation</button>
+        </span>
       </div>
-      {stories.length === 0 ? (
-        <div className="empty-state small"><p>No stories in this section yet. A story describes a presentation (title, episode, scenes) for the AI to build.</p></div>
+      {items.length === 0 ? (
+        <div className="empty-state small"><p>Nothing in this section yet. A story describes a presentation (title, episode, scenes) for the AI to build; a presentation holds its slides.</p></div>
       ) : (
-        <ul className="cards" data-testid="stories">
-          {stories.map((s) => (
-            <li key={s.name}>
-              <Link to={`/story/${enc(folder)}/${enc(s.name)}`} className="card" data-testid={`story-${s.name}`}>
-                <span className="nn">{pad(s.nn)}</span>
-                <span className="card-title">{s.title}</span>
-                <span className="card-meta">{s.presentation ? "Presentation built" : "Not built yet"}</span>
-              </Link>
-              {s.presentation && <p className="hint"><Link to={`/project/${enc(folder)}/${enc(s.name)}`}>Open {s.name}/</Link></p>}
+        <ul className="cards" data-testid="section-items">
+          {items.map((it) => (
+            <li key={it.name}>
+              <ItemBox folder={folder} item={it} />
+              {it.presentation && <TagChips tags={it.presentation.tags} />}
             </li>
           ))}
         </ul>
       )}
       {newStory && <NewStory section={folder} onClose={() => setNewStory(false)} />}
-      <div className="list-head">
-        <h3>Presentations</h3>
-        <button onClick={onNewPresentation} data-testid="new-presentation">+ New presentation</button>
-      </div>
-      {node.presentations.length === 0 ? (
-        <div className="empty-state small"><p>No presentations in this section yet.</p></div>
-      ) : (
-        <ul className="cards">
-          {node.presentations.map((p) => (
-            <li key={p.folder}>
-              <Link to={`/project/${enc(folder)}/${enc(p.folder)}`} className="card">
-                <span className="nn">{pad(p.nn)}</span>
-                <span className="card-title">{p.title}</span>
-                <span className="card-meta">{plural(p.slides, "slide")}</span>
-              </Link>
-              <TagChips tags={p.tags} />
-            </li>
-          ))}
-        </ul>
-      )}
       <div className="danger-zone"><button className="danger" onClick={() => setDeleting(true)}>Delete section…</button></div>
       {deleting && (
         <Modal title={`Delete section "${saved.title}"?`} onClose={() => setDeleting(false)}>
@@ -457,8 +460,8 @@ function SlideRow({ index, entry, section, presentation, onEdit, onPresent, onDe
     <li ref={setNodeRef} className={`slide${isDragging ? " dragging" : ""}`} style={{ transform: CSS.Transform.toString(transform), transition }} data-testid="slide-row" data-name={entry.name}>
       <button className="handle" aria-label={`Move slide ${entry.name}`} title="Drag to reorder (or press Space, then the arrow keys)" {...attributes} {...listeners}>⠿</button>
       <span className="slide-num">{index + 1}</span>
-      <span className="slide-thumb" data-testid="slide-thumb">{thumb ? <img src={thumb} alt={`Thumbnail of ${entry.name}`} /> : null}</span>
-      <span className="slide-name">{entry.name}<small>{entry.source === "svg" ? "SVG" : "Mermaid"}</small><TagChips tags={entry.tags ?? []} /></span>
+      <span className="slide-thumb" data-testid="slide-thumb">{thumb ? <ThumbZoom url={thumb} name={entry.name} /> : null}</span>
+      <span className="slide-name">{entry.name}{entry.walkthrough && <span className="wt-badge" data-testid="walkthrough-badge">Walkthrough</span>}<small>{entry.source === "svg" ? "SVG" : "Mermaid"}</small><TagChips tags={entry.tags ?? []} /></span>
       <span className={`slide-status${entry.status === "ok" ? "" : " warn"}`}>{status}</span>
       <span className="slide-actions">
         <button disabled={!openable} title={openable ? undefined : entry.message} onClick={onEdit}>Edit</button>

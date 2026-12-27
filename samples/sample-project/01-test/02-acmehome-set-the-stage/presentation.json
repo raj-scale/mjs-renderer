@@ -7,8 +7,10 @@
     "03-chatbot-architecture",
     "04-golden-data",
     "05-calls-to-chats",
-    "06-the-rewrite",
-    "07-change-the-channel",
-    "08-checking-each-chat"
+    "06-inside-a-golden-call",
+    "07-the-rewrite",
+    "08-change-the-channel",
+    "09-checking-each-chat",
+    "10-inspect-a-converted-chat"
   ]
 }

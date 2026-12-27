@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "One call in, one chat out.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "One call in",
+      "notes": "Each golden call goes in with its labels. One model call per call, and the model is given the whole call, so it can judge which lines stand on their own.",
+      "elements": [
+        "g:n-G",
+        "g:n-L",
+        "g:e-G-L"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Customer messages",
+      "notes": "It writes the customer's messages. Each is either a message that stands on its own, or an answer to what the assistant just asked, like an order number.",
+      "elements": [
+        "g:n-M",
+        "g:e-L-M"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Assistant replies",
+      "notes": "Between them go the assistant's replies: what a correct Acme assistant would say at that point. Where the human agent was wrong, the reply is corrected and marked.",
+      "elements": [
+        "g:n-R",
+        "g:e-L-R"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Removed turns",
+      "notes": "Some call turns do not become anything. Each removed turn gets a reason: a goodbye, an echo of the agent, or a question that only followed a wrong answer.",
+      "elements": [
+        "g:n-T",
+        "g:e-L-T"
+      ],
+      "color": "#35D39A"
+    },
+    {
+      "id": "s5",
+      "name": "Customer card",
+      "notes": "It also writes a customer card: the private facts the customer gave only because they were asked, so a test can hand them over when the bot asks, and never invent them.",
+      "elements": [
+        "g:n-K",
+        "g:e-L-K"
+      ],
+      "color": "#F0647A"
+    },
+    {
+      "id": "s6",
+      "name": "Grading criteria",
+      "notes": "Then one to four grading criteria, should and should-not statements about what the assistant's reply must get right in this chat.",
+      "elements": [
+        "g:n-Q",
+        "g:e-L-Q"
+      ],
+      "color": "#A3ADC6"
+    },
+    {
+      "id": "s7",
+      "name": "Flag or unsure",
+      "notes": "Finally, a flag for a call that cannot fully happen in a chat, and unsure, with a reason, when the model could not decide. The call is still converted.",
+      "elements": [
+        "g:n-F",
+        "g:e-L-F"
+      ],
+      "color": "#E8A33D"
+    }
+  ],
+  "references": []
+}

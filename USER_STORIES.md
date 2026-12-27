@@ -295,10 +295,16 @@ A presentation is a pair of files with the same base name in a library folder on
 - Saving writes `<name>.story.md` in the template's format, so `story-to-slides` reads it; a hand-written file opens too.
 - **Delete story…** at the bottom of the editor asks for confirmation, names the file, and removes only the story file (the presentation folder is left alone).
 - Leaving with unsaved changes asks first. The editor shows whether the presentation of the same name is built.
+- Each page shows the thumbnail of its slide on the left; a page with no slide yet shows a TBD placeholder. A page can name its slide (a Slide menu, saved as `**Slide**` in the file), otherwise the slide is found by the page title.
 
 **E7-S12 (Later)** As a Learner, I want every presentation to open with a title slide that tells me what I will learn, so that I know what to expect before the content starts.
 - The first slide has the title, a line on the topic and up to three outcomes, built from a project's title-slide template (`title-slide-dark` or `title-slide-light`, written by `dp title-init`).
 - The skills build it as slide 1 of every presentation, and `dp validate` notes a presentation that does not start with one.
+
+**E7-S13 (Later)** As an Instructor, I want walkthroughs in a scene, where I leave the slides to show something live, so that the audience knows what they will see and learn before I switch to it.
+- A scene can have one or more walkthroughs besides its pages. A walkthrough has a title, a description of what it is for, learning objectives and references to the components shown on the screen.
+- I add one with **+ Add a walkthrough** in the story screen, and the AI can suggest one: it appears marked as suggested until I accept it (or decline it), and no slide is built for it before that.
+- A walkthrough is a slide that looks different from a regular one: it says "Walkthrough" and lists my objectives and what will be shown. In the presenter's slide set it carries a Walkthrough badge.
 
 **E7-S7 (Later)** As a Presenter, I want to rename and duplicate library entries so that I can create variations without starting over.
 - Both files are renamed or copied together, with the same name rules as E7-S1.

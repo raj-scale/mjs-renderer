@@ -1,0 +1,340 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The grading criteria",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "r0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 190,
+      "w": 1476,
+      "h": 96,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 216,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k0",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 212,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t0",
+      "kind": "text",
+      "text": "An answer key for every chat",
+      "x": 182,
+      "y": 216,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 302,
+      "w": 1476,
+      "h": 96,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 328,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k1",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 324,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t1",
+      "kind": "text",
+      "text": "One to four, each a should or should not",
+      "x": 182,
+      "y": 328,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 414,
+      "w": 1476,
+      "h": 96,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 440,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k2",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 436,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t2",
+      "kind": "text",
+      "text": "Thumbs down: what the assistant must fix",
+      "x": 182,
+      "y": 440,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 526,
+      "w": 1476,
+      "h": 96,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 552,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k3",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 548,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t3",
+      "kind": "text",
+      "text": "Thumbs up: what it must keep right",
+      "x": 182,
+      "y": 552,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "An answer key for every chat",
+      "notes": "Every chat also gets grading criteria. They are the answer key. When the chat becomes an eval case, the bot's reply is graded against them, by a person or by an LLM judge.",
+      "elements": [],
+      "props": [
+        "r0",
+        "x0",
+        "k0",
+        "t0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "One to four, each a should or should not",
+      "notes": "There are one to four for every chat, thumbs up or down, and each starts with should or should not. A wrong criterion fails a good bot or passes a bad one.",
+      "elements": [],
+      "props": [
+        "r1",
+        "x1",
+        "k1",
+        "t1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Thumbs down: what the assistant must fix",
+      "notes": "On a thumbs-down call, the expert's comment is about the human agent. We turn it into statements about the assistant that name the policy rule, like should say Canada customers pay return shipping.",
+      "elements": [],
+      "props": [
+        "r2",
+        "x2",
+        "k2",
+        "t2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Thumbs up: what it must keep right",
+      "notes": "On a thumbs-up call, the agent got it right, so the assistant must get the same things right: what a correct answer to this customer has to say or do.",
+      "elements": [],
+      "props": [
+        "r3",
+        "x3",
+        "k3",
+        "t3"
+      ]
+    }
+  ],
+  "references": []
+}

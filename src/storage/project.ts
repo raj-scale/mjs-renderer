@@ -1,7 +1,7 @@
 import { emptyMeta, emptySvgMeta, type SourceKind } from "../model/presentation";
 import { isStyleName } from "../model/style/resolve";
 import { STYLES_FOLDER, styleFileName, styleNameOf, validateStyleName, type StyleFile } from "../model/style/library";
-import { DEFAULT_TITLE_TEMPLATES } from "../model/kit/frame";
+import { DEFAULT_TITLE_TEMPLATES, DEFAULT_WALKTHROUGH_TEMPLATES } from "../model/kit/frame";
 import { folderName, INDEX_FILE, normalizeTags, parseTagsInput, PRESENTATION_FILE, type PresentationMeta, type SearchEntry, parseProjectYaml, PROJECT_FILE, serializeProjectYaml, type ProjectMeta, parseFolder, parseIndex, parseSectionMd, pad, reconcileOrder, serializeIndex, serializeSectionMd, slugOf, sortNumbered, titleOf, validateNumber, validateTitle, nextNumber, type SectionMeta } from "../model/project";
 import { animatedSteps, emptyTemplate, extensionsOf, parseTemplate, serializeTemplate, templateAssets, templateFolderName, templateSvg, templateToMeta, TEMPLATE_FILE, TEMPLATES_FOLDER, type Template } from "../model/template";
 export const TEMPLATE_THUMBNAIL = "thumbnail.png";
@@ -113,11 +113,11 @@ export class ProjectRepository {
     if (created) await this.seedTitleTemplates();
   }
 
-  /** Every presentation starts with a title slide (Phase 73), so a new project gets the title-slide templates. Existing folders are left alone. */
+  /** Every presentation starts with a title slide (Phase 73) and may hold walkthrough slides (Phase 75), so a new project gets both templates. Existing folders are left alone. */
   async seedTitleTemplates(): Promise<void> {
     const root = (await this.templatesDir(true))!;
     const have = new Set((await subfolders(root)).map((n) => n.toLowerCase()));
-    for (const [folder, tpl] of Object.entries(DEFAULT_TITLE_TEMPLATES)) {
+    for (const [folder, tpl] of Object.entries({ ...DEFAULT_TITLE_TEMPLATES, ...DEFAULT_WALKTHROUGH_TEMPLATES })) {
       if (have.has(folder)) continue;
       await writeText(await root.getDirectoryHandle(folder, { create: true }), TEMPLATE_FILE, serializeTemplate(tpl));
     }

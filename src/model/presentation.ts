@@ -156,6 +156,8 @@ export const MetaSchema = z.object({
   transitionOut: TransitionOutSchema.optional(),
   /** How this slide comes in from the slide before it (Phase 65). `morph` glides what both slides share and fades the rest; absent (or `none`) is a plain cut. The presenter can switch every slide transition off. */
   transition: SlideTransitionSchema.optional(),
+  /** A walkthrough slide (Phase 75): the instructor leaves the slides to show something live (a notebook, a tool). The presenter screen and the slide list mark it, and it looks different from a regular slide. Written only when true. */
+  walkthrough: z.literal(true).optional(),
   /** What the packets in the depth view stand for (Phase 48). Absent means plain traffic everywhere. */
   traffic: z.record(z.string().max(120), TrafficSpecSchema).refine((t) => Object.keys(t).length <= MAX_TRAFFIC_KEYS, "Too many traffic entries.").optional(),
   /** Text and images the author put on the canvas (Phase 24). Absent means none. */

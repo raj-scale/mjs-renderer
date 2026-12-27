@@ -103,7 +103,7 @@ export class FsRepository implements LibraryRepository {
       if (!json) out.push({ name: f.name, source: diagram.kind, status: "no-metadata", message: "No groups yet.", groupCount: 0, lastModified });
       else if (jsonError) out.push({ name: f.name, source: diagram.kind, status: "unreadable", message: jsonError, groupCount: 0, lastModified });
       else if (mismatch) out.push({ name: f.name, source: diagram.kind, status: "unreadable", message: mismatch, groupCount: 0, lastModified });
-      else out.push({ name: f.name, source: diagram.kind, status: "ok", groupCount: meta!.groups.length, ...(meta!.tags?.length ? { tags: meta!.tags } : {}), lastModified });
+      else out.push({ name: f.name, source: diagram.kind, status: "ok", groupCount: meta!.groups.length, ...(meta!.tags?.length ? { tags: meta!.tags } : {}), ...(meta!.walkthrough ? { walkthrough: true as const } : {}), lastModified });
     }
     return out.sort((a, b) => b.lastModified - a.lastModified || a.name.localeCompare(b.name));
   }

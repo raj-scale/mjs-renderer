@@ -1,0 +1,553 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "From a new session to the draft",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 185,
+      "y": 437,
+      "w": 1230,
+      "h": 8,
+      "fill": "#2B3452",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "line",
+      "kind": "shape",
+      "form": "rect",
+      "x": 185,
+      "y": 437,
+      "w": 1230,
+      "h": 8,
+      "fill": "#E8A33D",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "c0",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 95,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "i0",
+      "kind": "image",
+      "asset": "gear-indigo.png",
+      "alt": "gear",
+      "x": 133,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "l0",
+      "kind": "text",
+      "text": "Set up",
+      "x": 72,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "n0",
+      "kind": "text",
+      "text": "Prompt version and model",
+      "x": 72,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 341,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i1",
+      "kind": "image",
+      "asset": "download-green.png",
+      "alt": "download",
+      "x": 379,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l1",
+      "kind": "text",
+      "text": "Try",
+      "x": 318,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n1",
+      "kind": "text",
+      "text": "A few varied calls",
+      "x": 318,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 587,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i2",
+      "kind": "image",
+      "asset": "shield-green.png",
+      "alt": "shield",
+      "x": 625,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l2",
+      "kind": "text",
+      "text": "Grade",
+      "x": 564,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n2",
+      "kind": "text",
+      "text": "Checks run for you",
+      "x": 564,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 833,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i3",
+      "kind": "image",
+      "asset": "loop-green.png",
+      "alt": "loop",
+      "x": 871,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l3",
+      "kind": "text",
+      "text": "Decide",
+      "x": 810,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n3",
+      "kind": "text",
+      "text": "Run all, or change one thing",
+      "x": 810,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1079,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i4",
+      "kind": "image",
+      "asset": "chart-green.png",
+      "alt": "chart",
+      "x": 1117,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l4",
+      "kind": "text",
+      "text": "Judge the run",
+      "x": 1056,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n4",
+      "kind": "text",
+      "text": "Summary and reasons",
+      "x": 1056,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c5",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1325,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i5",
+      "kind": "image",
+      "asset": "folder-green.png",
+      "alt": "folder",
+      "x": 1363,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l5",
+      "kind": "text",
+      "text": "Hand over",
+      "x": 1302,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n5",
+      "kind": "text",
+      "text": "Draft chats and groups",
+      "x": 1302,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 226,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Set up",
+      "notes": "You start a new session and pick a prompt version and a model. Starting sends nothing to the model.",
+      "elements": [],
+      "props": [
+        "c0",
+        "i0",
+        "l0",
+        "n0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Try",
+      "notes": "Then you try a few varied calls: a thumbs-down call, a hand-over, a two-item return, an unsure customer. Easy calls tell you little.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0,
+          "to": 0.2
+        }
+      ],
+      "props": [
+        "c1",
+        "i1",
+        "l1",
+        "n1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Grade",
+      "notes": "Each chat comes back already graded: the code checks run on it. Your part is to read the chat next to the call, for what no check covers.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.2,
+          "to": 0.4
+        }
+      ],
+      "props": [
+        "c2",
+        "i2",
+        "l2",
+        "n2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Decide",
+      "notes": "If it is good enough, run all. If not, change one thing, a new prompt version or another model, in a new session, and try again.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.4,
+          "to": 0.6
+        }
+      ],
+      "props": [
+        "c3",
+        "i3",
+        "l3",
+        "n3"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Judge the run",
+      "notes": "On the full run, read the summary and style, the close-review reasons and a couple of quick-check chats, and compare it with other sessions.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.6,
+          "to": 0.8
+        }
+      ],
+      "props": [
+        "c4",
+        "i4",
+        "l4",
+        "n4"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Hand over",
+      "notes": "The session you choose writes the draft chats and the review groups, ready for the next step: reviewing the chats.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b6-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.8,
+          "to": 1
+        }
+      ],
+      "props": [
+        "c5",
+        "i5",
+        "l5",
+        "n5"
+      ]
+    }
+  ],
+  "references": []
+}

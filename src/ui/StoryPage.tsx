@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useBlocker, useNavigate, useParams } from "react-router-dom";
-import { emptyPage, emptyScene, serializeStory, type Story, type StoryPage as Page, type StoryScene } from "../model/story";
+import { emptyPage, emptyScene, emptyWalkthrough, serializeStory, slideForPage, type Story, type StoryPage as Page, type StoryScene, type StoryWalkthrough } from "../model/story";
 import { useProject } from "../storage/projectStore";
 import { Modal } from "./Modal";
+import { ThumbZoom } from "./ThumbZoom";
 import { RichText } from "./RichText";
 import { ThemeToggle } from "./ThemeToggle";
+import { useThumbnail } from "./useThumbnail";
+import type { LibraryEntry } from "../storage/repository";
 
 const enc = encodeURIComponent;
 
@@ -14,6 +17,23 @@ function move<T>(list: T[], i: number, by: -1 | 1): T[] {
   const out = list.slice();
   [out[i], out[j]] = [out[j]!, out[i]!];
   return out;
+}
+
+/** Stands in for a slide that does not exist, so the thumbnail hook can still be called (status "error" draws nothing). */
+const NO_SLIDE = { name: "", status: "error", lastModified: 0 } as unknown as LibraryEntry;
+
+/** What a page looks like on the slide: its thumbnail, or a TBD picture while the slide has not been made. */
+function PageThumb({ section, presentation, entry }: { section: string; presentation: string; entry: LibraryEntry | null }) {
+  const url = useThumbnail(section, presentation, entry ?? NO_SLIDE);
+  if (entry && url) return <ThumbZoom url={url} name={entry.name} className="story-thumb-img" />;
+  if (entry) return <div className="story-thumb-tbd" role="img" aria-label={`Slide ${entry.name} is being drawn`}><span>…</span></div>;
+  return (
+    <svg className="story-thumb-tbd" viewBox="0 0 160 90" role="img" aria-label="Slide not created yet (TBD)">
+      <rect x="1" y="1" width="158" height="88" rx="6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 4" opacity="0.55" />
+      <text x="80" y="52" textAnchor="middle" fontSize="26" fontWeight="700" fill="currentColor" opacity="0.6" fontFamily="system-ui, sans-serif">TBD</text>
+      <text x="80" y="70" textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.5" fontFamily="system-ui, sans-serif">slide not created</text>
+    </svg>
+  );
 }
 
 /**
@@ -26,6 +46,7 @@ export function StoryPage() {
   const [story, setStory] = useState<Story | null>(null);
   const [saved, setSaved] = useState("");
   const [built, setBuilt] = useState(false);
+  const [slides, setSlides] = useState<LibraryEntry[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -40,7 +61,9 @@ export function StoryPage() {
       try {
         const s = await repo.readStory(section, name);
         const info = (await repo.listStories(section)).find((x) => x.name === name);
-        if (!dead) { setStory(s); setSaved(serializeStory(s)); setBuilt(!!info?.presentation); setError(null); }
+        let list: LibraryEntry[] = [];
+        if (info?.presentation) { try { list = (await repo.slides(section, name)).entries; } catch { /* no slides yet */ } }
+        if (!dead) { setStory(s); setSaved(serializeStory(s)); setBuilt(!!info?.presentation); setSlides(list); setError(null); }
       } catch (e) {
         if (!dead) setError(e instanceof Error ? e.message : String(e));
       }
@@ -96,6 +119,9 @@ export function StoryPage() {
   const setScene = (i: number, patch: Partial<StoryScene>) => edit((s) => ({ ...s, scenes: s.scenes.map((x, k) => (k === i ? { ...x, ...patch } : x)) }));
   const setPage = (i: number, j: number, patch: Partial<Page>) => setScene(i, { pages: story!.scenes[i]!.pages.map((p, k) => (k === j ? { ...p, ...patch } : p)) });
 
+  const setWalk = (i: number, j: number, patch: Partial<StoryWalkthrough>) => setScene(i, { walkthroughs: (story!.scenes[i]!.walkthroughs ?? []).map((w, k) => (k === j ? { ...w, ...patch } : w)) });
+  const slideNames = slides.map((e) => e.name);
+
   let body;
   if (phase === "loading" || (phase === "ready" && !story && !error)) body = <div>Loading…</div>;
   else if (phase !== "ready") body = <div className="notice">Open a project first. <Link to="/project">Go to the project screen</Link></div>;
@@ -142,9 +168,25 @@ export function StoryPage() {
           <div className="story-field">What the learner should conclude, and whether it builds on the previous scene or starts fresh
             <RichText value={sc.summary} onChange={(summary) => setScene(i, { summary })} label={`Scene ${i + 1} summary`} multiline placeholder="One or two sentences." />
           </div>
-          {sc.pages.length === 0 && <p className="hint">No pages: the AI decides how many slides this scene needs and what goes on each.</p>}
+          {sc.pages.length === 0 && !(sc.walkthroughs ?? []).length && <p className="hint">No pages: the AI decides how many slides this scene needs and what goes on each.</p>}
           {sc.pages.map((pg, j) => (
             <div key={j} className="story-page" data-testid={`page-${i + 1}-${j + 1}`} role="group" aria-label={`Page ${i + 1}.${j + 1}`}>
+              {(() => {
+                const guess = slideForPage({ ...pg, slide: undefined }, slides.map((e) => e.name));
+                const shown = slideForPage(pg, slides.map((e) => e.name));
+                return (
+                  <div className="story-thumb" data-testid={`page-thumb-${i + 1}-${j + 1}`}>
+                    <PageThumb section={section} presentation={name} entry={slides.find((e) => e.name === shown) ?? null} />
+                    {slides.length > 0 && (
+                      <select value={pg.slide ?? ""} onChange={(e) => setPage(i, j, { slide: e.target.value })} aria-label={`Slide for page ${i + 1}.${j + 1}`}>
+                        <option value="">{guess ? `Auto: ${guess}` : "No slide yet"}</option>
+                        {slides.map((e) => <option key={e.name} value={e.name}>{e.name}</option>)}
+                      </select>
+                    )}
+                  </div>
+                );
+              })()}
+              <div className="story-page-body">
               <div className="story-row">
                 <h5>Page {i + 1}.{j + 1}</h5>
                 <input value={pg.title} onChange={(e) => setPage(i, j, { title: e.target.value })} aria-label={`Page ${i + 1}.${j + 1} title`} placeholder="Short name" />
@@ -172,9 +214,73 @@ export function StoryPage() {
               <div className="story-field">Footnote (optional, one line at the bottom of the slide)
                 <RichText value={pg.footnote} onChange={(footnote) => setPage(i, j, { footnote })} label={`Page ${i + 1}.${j + 1} footnote`} placeholder="E.g., a source or a reminder" />
               </div>
+              </div>
             </div>
           ))}
+          {(sc.walkthroughs ?? []).map((w, j) => {
+            const id = `${i + 1}.${j + 1}`;
+            const walks = sc.walkthroughs ?? [];
+            const shown = slideForPage(w, slideNames);
+            const guess = slideForPage({ title: w.title }, slideNames);
+            const list = (key: "objectives" | "references", noun: string, placeholder: string) => (
+              <ol className="story-clicks">
+                {w[key].map((b, k) => (
+                  <li key={k}>
+                    <RichText value={b} onChange={(v) => setWalk(i, j, { [key]: w[key].map((x, m) => (m === k ? v : x)) })} label={`Walkthrough ${id} ${noun} ${k + 1}`} placeholder={placeholder} onEnter={() => setWalk(i, j, { [key]: [...w[key], ""] })} />
+                    <span className="story-tools">
+                      <button onClick={() => setWalk(i, j, { [key]: move(w[key], k, -1) })} disabled={k === 0} aria-label={`Move ${noun} ${k + 1} up`} title="Move up">↑</button>
+                      <button onClick={() => setWalk(i, j, { [key]: move(w[key], k, 1) })} disabled={k === w[key].length - 1} aria-label={`Move ${noun} ${k + 1} down`} title="Move down">↓</button>
+                      <button onClick={() => setWalk(i, j, { [key]: w[key].filter((_, m) => m !== k) })} aria-label={`Delete ${noun} ${k + 1}`} title="Delete">✕</button>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            );
+            return (
+              <div key={`w${j}`} className={`story-page story-walk${w.suggested ? " suggested" : ""}`} data-testid={`walkthrough-${id}`} role="group" aria-label={`Walkthrough ${id}`}>
+                <div className="story-thumb" data-testid={`walk-thumb-${id}`}>
+                  <PageThumb section={section} presentation={name} entry={slides.find((e) => e.name === shown) ?? null} />
+                  {slides.length > 0 && (
+                    <select value={w.slide ?? ""} onChange={(e) => setWalk(i, j, { slide: e.target.value })} aria-label={`Slide for walkthrough ${id}`}>
+                      <option value="">{guess ? `Auto: ${guess}` : "No slide yet"}</option>
+                      {slides.map((e) => <option key={e.name} value={e.name}>{e.name}</option>)}
+                    </select>
+                  )}
+                </div>
+                <div className="story-page-body">
+                  {w.suggested && (
+                    <div className="walk-suggest" role="status" data-testid={`walk-suggested-${id}`}>
+                      <span><b>Suggested by the AI.</b> It becomes a slide only when you accept it.</span>
+                      <button className="primary" onClick={() => setWalk(i, j, { suggested: undefined })} aria-label={`Accept walkthrough ${id}`}>Accept</button>
+                      <button onClick={() => setScene(i, { walkthroughs: walks.filter((_, k) => k !== j) })} aria-label={`Decline walkthrough ${id}`}>Decline</button>
+                    </div>
+                  )}
+                  <div className="story-row">
+                    <h5><span className="wt-badge">Walkthrough</span> {id}</h5>
+                    <input value={w.title} onChange={(e) => setWalk(i, j, { title: e.target.value })} aria-label={`Walkthrough ${id} title`} placeholder="Short name" />
+                    <span className="story-tools">
+                      <button onClick={() => setScene(i, { walkthroughs: move(walks, j, -1) })} disabled={j === 0} aria-label={`Move walkthrough ${id} up`} title="Move up">↑</button>
+                      <button onClick={() => setScene(i, { walkthroughs: move(walks, j, 1) })} disabled={j === walks.length - 1} aria-label={`Move walkthrough ${id} down`} title="Move down">↓</button>
+                      <button onClick={() => setScene(i, { walkthroughs: walks.filter((_, k) => k !== j) })} aria-label={`Delete walkthrough ${id}`} title="Delete walkthrough">✕</button>
+                    </span>
+                  </div>
+                  <div className="story-field">What this walkthrough is for
+                    <RichText value={w.description} onChange={(description) => setWalk(i, j, { description })} label={`Walkthrough ${id} description`} multiline placeholder="One or two sentences." />
+                  </div>
+                  <div className="story-field">Learning objectives (shown on the walkthrough slide)
+                    {list("objectives", "objective", "What the learner will be able to do")}
+                    <button onClick={() => setWalk(i, j, { objectives: [...w.objectives, ""] })} aria-label={`Add an objective to walkthrough ${id}`}>+ Add an objective</button>
+                  </div>
+                  <div className="story-field">References: the components shown on the screen
+                    {list("references", "reference", "A component, notebook, table or tool")}
+                    <button onClick={() => setWalk(i, j, { references: [...w.references, ""] })} aria-label={`Add a reference to walkthrough ${id}`}>+ Add a reference</button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
           <button onClick={() => setScene(i, { pages: [...sc.pages, emptyPage()] })} aria-label={`Add a page to scene ${i + 1}`}>+ Add a page</button>
+          <button onClick={() => setScene(i, { walkthroughs: [...(sc.walkthroughs ?? []), emptyWalkthrough()] })} aria-label={`Add a walkthrough to scene ${i + 1}`}>+ Add a walkthrough</button>
         </section>
       ))}
       <button onClick={() => edit((s) => ({ ...s, scenes: [...s.scenes, emptyScene()] }))} data-testid="add-scene">+ Add a scene</button>

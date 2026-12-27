@@ -1,0 +1,571 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "What to take away",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "r0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 190,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 205.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k0",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 201.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t0",
+      "kind": "text",
+      "text": "Test the channel",
+      "x": 182,
+      "y": 205.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 281,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 296.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k1",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 292.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t1",
+      "kind": "text",
+      "text": "Same person, same facts",
+      "x": 182,
+      "y": 296.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 372,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 387.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k2",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 383.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t2",
+      "kind": "text",
+      "text": "Labels travel",
+      "x": 182,
+      "y": 387.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 463,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 478.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k3",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 474.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t3",
+      "kind": "text",
+      "text": "Give the model context",
+      "x": 182,
+      "y": 478.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 554,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 569.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k4",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 565.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t4",
+      "kind": "text",
+      "text": "Every rule gets a check",
+      "x": 182,
+      "y": 569.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 645,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 660.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k5",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 656.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t5",
+      "kind": "text",
+      "text": "Read the sample",
+      "x": 182,
+      "y": 660.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 736,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 751.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k6",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 747.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t6",
+      "kind": "text",
+      "text": "Cheaper is not free",
+      "x": 182,
+      "y": 751.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Test the channel",
+      "notes": "One: test the product's channel. A chat bot must be tested on chats, because phone calls replayed as they are test the replay.",
+      "elements": [],
+      "props": [
+        "r0",
+        "x0",
+        "k0",
+        "t0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Same person, same facts",
+      "notes": "Two: change the channel, not the person, and not the facts. Same facts, same uncertainty, same tone. Only the phone talk goes.",
+      "elements": [],
+      "props": [
+        "r1",
+        "x1",
+        "k1",
+        "t1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Labels travel",
+      "notes": "Three: labels travel with the text, so the experts' work is never redone.",
+      "elements": [],
+      "props": [
+        "r2",
+        "x2",
+        "k2",
+        "t2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Give the model context",
+      "notes": "Four: give the model what the output depends on. Versions one and three failed for missing context, not because the model was weak.",
+      "elements": [],
+      "props": [
+        "r3",
+        "x3",
+        "k3",
+        "t3"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Every rule gets a check",
+      "notes": "Five: every rule gets a check. A prompt rule without a code check is a hope.",
+      "elements": [],
+      "props": [
+        "r4",
+        "x4",
+        "k4",
+        "t4"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Read the sample",
+      "notes": "Six: read the sample even when every check passes. Version four's fix came from a person reading chats that had passed.",
+      "elements": [],
+      "props": [
+        "r5",
+        "x5",
+        "k5",
+        "t5"
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Cheaper is not free",
+      "notes": "And seven: a cheaper model is not free. It cost sixteen times less but sent twice as many chats to review, so compare the model bill plus the people's time.",
+      "elements": [],
+      "props": [
+        "r6",
+        "x6",
+        "k6",
+        "t6"
+      ]
+    }
+  ],
+  "references": []
+}

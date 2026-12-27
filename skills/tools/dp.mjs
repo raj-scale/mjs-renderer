@@ -21,6 +21,8 @@
  *   new-custom-slide <presentation-dir> <name> --project <project> --spec <slide.json>   build a slide from props and steps you write
  *   kit <project>                             print the diagram kit: node kinds, tones, icons, edge types, the spec format
  *   title-init <project>                      write the title-slide templates (title-slide-dark, title-slide-light) into <project>/templates/ (the first slide of every presentation)
+ *   suggest-walkthrough <story-file> --scene <n> --title ".." --description ".." [--objective ".."]... [--reference ".."]...   add a walkthrough the instructor must accept
+ *   walkthrough-init <project>                write the walkthrough-slide templates (walkthrough-slide-dark, walkthrough-slide-light) into <project>/templates/
  *   kit-init <project>                        write the default kit into <project>/diagram-kit/ and the default diagram templates into <project>/templates/ so they can be edited
  *   suggest <project> --type icon|tone|edge-type|feature --name <n> --reason "..." [--svg f.svg] [--color #rrggbb] [--width n] [--dash 8,6] [--description "..."] [--slide name]
  *                                             file a suggestion for the kit (the AI never edits the kit); a person accepts or declines it
@@ -29,6 +31,7 @@
  *   decline <project> <id> [--note "..."]     decline it; the same suggestion is not accepted again
  *   diagram-svg --project <project> --spec <diagram.json> --out <file.svg>   draw just the flow (no title or background)
  *   add-title <presentation-dir> <slide> --title <headline> [--color #rrggbb]   give a Mermaid slide the default title (always visible, above the diagram)
+ *   new-pattern-slide <presentation-dir> <name> --project <project> --spec <pattern.json> [--template f] [--palette id]   a visual slide from a few words: hero, journey, bignumber, beforeafter, chat, checklist (picture and motion built in)
  *   new-scene-slide <presentation-dir> <name> --project <project> --spec <scene.json> [--template <folder>] [--title t] [--dry-run]   an animated scene in a template (default scene-dark: pinned white title on dark; scene-light)
  *   new-diagram-slide <presentation-dir> <name> --project <project> --spec <diagram.json> [--template <folder>] [--title t] [--palette id]   the flow placed in a template (default diagram-dark: white title on dark; diagram-light: black on light)
  *   effects <presentation-dir> <slide>         list the slide's steps, its props, and the effects each step has
@@ -47,7 +50,7 @@
  *   lint <presentation-dir> [slide]           measure each step on screen and report overlapping cards, arrows through cards, text out of its box, things past the slide edge (exit 1 when there are any)
  *
  * new-slide options (repeatable):
- *   --text   id="new text"        replace the text of a text element
+ *   --text   id="new text"        replace the text of a text element (an empty value, id=, removes the element)
  *   --image  id=<image>           put a library image (project-relative path, e.g. general-icons/gear.png) or a file in an image element
  *   --notes  step="narration"     set a step's narration (step is its id, or @N for the Nth step, counting from 1)
  *   --name   step="Step name"     rename a step
@@ -530,7 +533,7 @@ const commands = {
     if (index.slides.some((s) => s.toLowerCase() === name.toLowerCase()) || exists(path.join(pdir, `${name}.json`))) throw new Error(`A slide named "${name}" already exists here.`);
 
     const t = await loadTemplate(project, folder);
-    let meta = { ...M.emptySvgMeta(), defaultRevealMode: "animated", ...T.templateToMeta(t), template: { name: folder } };
+    let meta = { ...M.emptySvgMeta(), defaultRevealMode: "animated", ...T.templateToMeta(t), template: { name: folder }, ...(t.type === "walkthrough" ? { walkthrough: true } : {}) };
     let svg = T.templateSvg(t);
 
     for (const spec of opt.extend ?? []) {
@@ -547,11 +550,19 @@ const commands = {
 
     const props = meta.props ?? [];
     const byId = new Map(props.map((p) => [p.id, p]));
+    const empty = new Set();
     for (const s of opt.text ?? []) {
       const [id, v] = pair(s, "--text");
       const p = byId.get(id);
       if (!p || p.kind !== "text") throw new Error(`--text: "${id}" is not a text element. Text elements: ${props.filter((x) => x.kind === "text").map((x) => x.id).join(", ")}`);
       p.text = v;
+      if (v === "") empty.add(id); // an empty text removes the element (an unused learning objective, a spare reference)
+    }
+    if (empty.size) {
+      meta.props = props.filter((p) => !empty.has(p.id));
+      props.splice(0, props.length, ...meta.props);
+      const strip = (g) => { g.props = (g.props ?? []).filter((x) => !empty.has(x)); (g.groups ?? []).forEach(strip); };
+      meta.groups.forEach(strip);
     }
     const assets = new Map(); // slide asset name -> bytes
     // the template's own images come along (they live in the template folder)
@@ -952,7 +963,7 @@ const commands = {
     console.log(`wrote ${dir}/kit.json and ${Object.keys(K.DEFAULT_ICONS).length} icons`);
     const T = await model("template");
     const S = await load("model/scene/index");
-    for (const [folder, tpl] of Object.entries({ ...K.DEFAULT_DIAGRAM_TEMPLATES, ...S.DEFAULT_SCENE_TEMPLATES, ...K.DEFAULT_TITLE_TEMPLATES })) {
+    for (const [folder, tpl] of Object.entries({ ...K.DEFAULT_DIAGRAM_TEMPLATES, ...S.DEFAULT_SCENE_TEMPLATES, ...K.DEFAULT_TITLE_TEMPLATES, ...K.DEFAULT_WALKTHROUGH_TEMPLATES })) {
       const tdir = path.join(project, "templates", folder);
       if (exists(path.join(tdir, "template.yaml"))) continue;
       fs.mkdirSync(tdir, { recursive: true });
@@ -972,6 +983,36 @@ const commands = {
       fs.mkdirSync(tdir, { recursive: true });
       fs.writeFileSync(path.join(tdir, "template.yaml"), T.serializeTemplate(tpl));
       console.log(`wrote template ${folder} (the first slide of every presentation: title, one line, what the learner will learn)`);
+    }
+  },
+
+  async "suggest-walkthrough"() {
+    const { pos, opt } = options(args);
+    const [file] = pos;
+    const scene = Number(opt.scene?.[0]), title = opt.title?.[0]?.trim(), description = opt.description?.[0]?.trim();
+    if (!file || !Number.isInteger(scene) || !title || !description) throw new Error('usage: suggest-walkthrough <story-file> --scene <n> --title "..." --description "what it is for" [--objective "..."]... [--reference "..."]...');
+    if (!file.endsWith(".story.md") || !exists(file)) throw new Error(`${file} is not a story file (<name>.story.md).`);
+    const ST = await model("story");
+    const story = ST.parseStory(read(file));
+    const sc = story.scenes[scene - 1];
+    if (!sc) throw new Error(`The story has ${story.scenes.length} scene(s); there is no scene ${scene}.`);
+    if ((sc.walkthroughs ?? []).some((w) => w.title.toLowerCase() === title.toLowerCase())) throw new Error(`Scene ${scene} already has a walkthrough called "${title}".`);
+    (sc.walkthroughs ??= []).push({ title, description, objectives: opt.objective ?? [], references: opt.reference ?? [], suggested: true });
+    fs.writeFileSync(file, ST.serializeStory(story));
+    console.log(`suggested walkthrough ${scene}.${sc.walkthroughs.length} "${title}" in ${file}. It waits for the instructor to accept it in the story screen; do not build a slide for it until then.`);
+  },
+
+  async "walkthrough-init"() {
+    const [project] = options(args).pos;
+    if (!project) throw new Error("usage: walkthrough-init <project>");
+    const K = await load("model/kit/index");
+    const T = await model("template");
+    for (const [folder, tpl] of Object.entries(K.DEFAULT_WALKTHROUGH_TEMPLATES)) {
+      const tdir = path.join(project, "templates", folder);
+      if (exists(path.join(tdir, "template.yaml"))) { console.log(`template ${folder} already exists`); continue; }
+      fs.mkdirSync(tdir, { recursive: true });
+      fs.writeFileSync(path.join(tdir, "template.yaml"), T.serializeTemplate(tpl));
+      console.log(`wrote template ${folder} (a walkthrough slide: where the instructor leaves the slides to show something live)`);
     }
   },
 
@@ -1047,6 +1088,33 @@ const commands = {
     writeJson(indexFile, { ...index, slides: [...index.slides, name] });
     console.log(`created ${path.join(pdir, name)}.{svg,json} from template ${folder}: ${slide.groups.length} step(s)`);
     for (const g of slide.groups) console.log(`  step ${g.id} "${g.name}": ${g.elements.length} element(s)`);
+  },
+
+  async "new-pattern-slide"() {
+    const { pos, opt } = options(args);
+    const [pdir, name] = pos;
+    const spec = opt.spec?.[0], project = opt.project?.[0];
+    if (!pdir || !name || !spec || !project) throw new Error("usage: new-pattern-slide <presentation-dir> <name> --project <project> --spec <pattern.json> [--template <folder>] [--palette id] [--dry-run]");
+    const S = await load("model/scene/index");
+    const raw = JSON.parse(read(spec));
+    const r = S.tryBuildPattern(raw);
+    if (r.error) throw new Error(r.error);
+    const pick = await palettePick(project, opt, raw);
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dp-pattern-"));
+    const sceneSpec = JSON.stringify(r.scene);
+    let out = sceneSpec;
+    for (const ic of r.icons) {
+      const color = pick.PAL.resolveTokens({ c: `$tone.${ic.tone}` }, pick.palette).c;
+      const file = path.join(tmp, `${ic.icon}-${ic.tone}.svg`);
+      fs.writeFileSync(file, S.iconSvg(ic.icon, color));
+      out = out.split(`@icon:${ic.icon}:${ic.tone}`).join(file);
+    }
+    const sceneFile = path.join(tmp, "scene.json");
+    fs.writeFileSync(sceneFile, out);
+    const rest = [];
+    for (const k of ["template", "palette", "dry-run"]) if (opt[k]) rest.push(`--${k}`, ...(k === "dry-run" ? [] : [opt[k][0]]));
+    args.splice(0, args.length, pdir, name, "--project", project, "--spec", sceneFile, ...rest);
+    await commands["new-scene-slide"]();
   },
 
   async "new-scene-slide"() {
@@ -1163,6 +1231,7 @@ const commands = {
     const F = await model("effects");
     const PALV = await load("model/palette/index");
     const NARR = await load("model/narration");
+    const ST = await model("story");
     const problems = [], notes = [], mermaidChecks = [];
     const slideJson = (file) => {
       const base = file.replace(/\.json$/, "");
@@ -1252,6 +1321,9 @@ const commands = {
       for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".story.md"))) {
         const base = f.slice(0, -".story.md".length);
         if (!exists(path.join(dir, base, "presentation.json"))) notes.push(`${path.basename(dir)}: story ${f} has no presentation folder ${base}/ yet. Build it (story-to-slides); dp new-presentation ${dir} --story ${path.join(dir, f)} makes the folder.`);
+        const walks = ST.parseStory(read(path.join(dir, f))).scenes.flatMap((s) => s.walkthroughs ?? []);
+        const waiting = walks.filter((w) => w.suggested).length;
+        if (waiting) notes.push(`${path.basename(dir)}: story ${f} has ${waiting} walkthrough(s) suggested by the AI that the instructor has not accepted yet. They become slides only when accepted (in the story screen).`);
         const m = /^# Name\s*\n([^\n]*)/m.exec(read(path.join(dir, f)));
         if (m && m[1].trim() && m[1].trim() !== base && !m[1].includes("<")) notes.push(`${path.basename(dir)}: ${f} says "# Name ${m[1].trim()}" but its file name is ${base}. They must match.`);
       }

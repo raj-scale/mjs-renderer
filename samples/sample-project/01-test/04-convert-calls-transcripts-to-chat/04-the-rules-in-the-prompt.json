@@ -1,0 +1,571 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The rules in the prompt",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "r0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 190,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 205.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k0",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 201.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t0",
+      "kind": "text",
+      "text": "Keep every fact, add none",
+      "x": 182,
+      "y": 205.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 281,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 296.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k1",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 292.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t1",
+      "kind": "text",
+      "text": "Keep the labels true",
+      "x": 182,
+      "y": 296.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 372,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 387.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k2",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 383.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t2",
+      "kind": "text",
+      "text": "Change the channel, not the person",
+      "x": 182,
+      "y": 387.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 463,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 478.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k3",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 474.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t3",
+      "kind": "text",
+      "text": "Make sense without the agent",
+      "x": 182,
+      "y": 478.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 554,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 569.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k4",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 565.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t4",
+      "kind": "text",
+      "text": "Stop when the answer changes things",
+      "x": 182,
+      "y": 569.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 645,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 660.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k5",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 656.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t5",
+      "kind": "text",
+      "text": "Account for every turn",
+      "x": 182,
+      "y": 660.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 736,
+      "w": 1476,
+      "h": 75,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x6",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 751.5,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k6",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 747.5,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t6",
+      "kind": "text",
+      "text": "Sound like Acme's assistant",
+      "x": 182,
+      "y": 751.5,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Keep every fact, add none",
+      "notes": "The first rule: keep every fact and add none. Keep the uncertainty too. When a customer says I don't remember, that is part of the test.",
+      "elements": [],
+      "props": [
+        "r0",
+        "x0",
+        "k0",
+        "t0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Keep the labels true",
+      "notes": "Second, keep the labels true. A message takes the labels of the call turns it came from, so we never join two turns the experts labelled differently.",
+      "elements": [],
+      "props": [
+        "r1",
+        "x1",
+        "k1",
+        "t1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Change the channel, not the person",
+      "notes": "Third, change the channel, not the person. Short, casual, typos and tone all stay, because polished text would make the test easier than real traffic.",
+      "elements": [],
+      "props": [
+        "r2",
+        "x2",
+        "k2",
+        "t2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Make sense without the agent",
+      "notes": "Fourth, every message must make sense without the human agent's line, because the bot will not say what the agent said.",
+      "elements": [],
+      "props": [
+        "r3",
+        "x3",
+        "k3",
+        "t3"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Stop when the answer changes things",
+      "notes": "Fifth, when the right answer changes the conversation, the chat stops there. After a corrected reply the customer would never have asked the follow-up.",
+      "elements": [],
+      "props": [
+        "r4",
+        "x4",
+        "k4",
+        "t4"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Account for every turn",
+      "notes": "Sixth, account for every call turn: it is in a message, or removed with a reason. That is how labels travel, and how code checks nothing was lost.",
+      "elements": [],
+      "props": [
+        "r5",
+        "x5",
+        "k5",
+        "t5"
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Sound like Acme's assistant",
+      "notes": "And seventh, sound like Acme's assistant: greet by first name, never ask what the profile already shows, and never show private data.",
+      "elements": [],
+      "props": [
+        "r6",
+        "x6",
+        "k6",
+        "t6"
+      ]
+    }
+  ],
+  "references": []
+}

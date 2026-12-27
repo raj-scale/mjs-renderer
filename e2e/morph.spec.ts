@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { stubPicker } from "./helpers";
 
 // Phase 65: the Morph slide transition between two slides of a presentation.
-async function seed(page: Page, secondTransition: object | null = { effect: "morph", seconds: 1.2 }, svgs?: { a: string; b: string; base: string[] }) {
+async function seed(page: Page, secondTransition: object | null = { effect: "morph", seconds: 1.2 }, svgs?: { a: string; b: string; base: string[] }, titles?: { a: object[]; b: object[] }) {
   await page.setViewportSize({ width: 1400, height: 900 });
   await stubPicker(page);
   await page.goto("/#/project");
@@ -32,8 +32,8 @@ async function seed(page: Page, secondTransition: object | null = { effect: "mor
   }, {
     svg,
     svgs,
-    a: meta([{ id: "box", kind: "shape", form: "rect", x: 100, y: 100, w: 200, h: 100, fill: "#cc3333" }, { id: "gone", kind: "text", text: "leaving", x: 900, y: 600, fontSize: 40, color: "#ffffff" }], svgs ? { base: svgs.base } : {}),
-    b: meta([{ id: "box", kind: "shape", form: "rect", x: 1000, y: 500, w: 400, h: 200, fill: "#3366cc" }, { id: "fresh", kind: "text", text: "arriving", x: 200, y: 600, fontSize: 40, color: "#ffffff" }], { ...(secondTransition ? { transition: secondTransition } : {}), ...(svgs ? { base: svgs.base } : {}) }),
+    a: meta([...(titles?.a ?? []), { id: "box", kind: "shape", form: "rect", x: 100, y: 100, w: 200, h: 100, fill: "#cc3333" }, { id: "gone", kind: "text", text: "leaving", x: 900, y: 600, fontSize: 40, color: "#ffffff" }], svgs ? { base: svgs.base } : {}),
+    b: meta([...(titles?.b ?? []), { id: "box", kind: "shape", form: "rect", x: 1000, y: 500, w: 400, h: 200, fill: "#3366cc" }, { id: "fresh", kind: "text", text: "arriving", x: 200, y: 600, fontSize: 40, color: "#ffffff" }], { ...(secondTransition ? { transition: secondTransition } : {}), ...(svgs ? { base: svgs.base } : {}) }),
   });
 }
 
@@ -131,6 +131,48 @@ test("a diagram element inside a transformed group glides from exactly where it 
   for (const g of gap) expect(g).toBeLessThan(2); // the old and the new copy are in the same place all the way
 });
 
+// A slide's title does not glide: the old one pops out and the new one pops in, fast, while other shared things still glide.
+test("the title pops out and in instead of gliding", async ({ page }) => {
+  const title = (text: string, x: number, y: number) => ({ id: "title", kind: "text", text, x, y, fontSize: 60, color: "#ffffff" });
+  await seed(page, { effect: "morph", seconds: 1.2 }, undefined, { a: [title("Old title", 100, 400)], b: [title("New title", 800, 700)] });
+  const pres = await toSecondSlide(page);
+  await page.getByRole("button", { name: /Next/ }).first().click();
+  await page.getByRole("button", { name: /Next slide/ }).first().click();
+  await expect(pres.getByTestId("morph-overlay")).toHaveCount(1);
+  const left = () => pres.evaluate(() => Math.round(document.querySelector("[data-dp-props] > [data-prop-id=title]")?.getBoundingClientRect().left ?? -1));
+  await pres.waitForTimeout(250);
+  const mid = await left();
+  await expect(pres.getByTestId("morph-overlay")).toHaveCount(0, { timeout: 5000 });
+  const end = await left();
+  expect(Math.abs(mid - end)).toBeLessThan(3); // it never travelled: it is at its final place from the start
+});
+
+for (const [label, pa, pb] of [["same kind", false, false], ["pinned to plain", true, false], ["plain to pinned", false, true], ["both pinned", true, true]] as const) {
+  test(`the old and new title never show together (${label})`, async ({ page }) => {
+    const title = (text: string, x: number, y: number, pin: boolean) => ({ id: "title", kind: "text", text, x, y, fontSize: 60, color: "#ffffff", ...(pin ? { pin: { corner: "tl", inset: 3.9, size: 3.75 } } : {}) });
+    await seed(page, { effect: "morph", seconds: 1.2 }, undefined, { a: [title("Old title", 100, 400, pa)], b: [title("New title", 100, 400, pb)] });
+    const pres = await toSecondSlide(page);
+    await page.getByRole("button", { name: /Next/ }).first().click();
+    await page.getByRole("button", { name: /Next slide/ }).first().click();
+    await expect(pres.getByTestId("morph-overlay")).toHaveCount(1);
+    await pres.waitForFunction(() => document.getAnimations().some((x) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime)) && Number(x.effect?.getComputedTiming().endTime) > 100), null, { timeout: 5000 });
+    const worst = await pres.evaluate(() => {
+      const fin = (x: Animation) => Number.isFinite(Number(x.effect?.getComputedTiming().endTime));
+      document.getAnimations().filter(fin).forEach((x) => x.pause());
+      const seen = (el: Element | null) => { let o = 1; while (el && el !== document.body) { o *= parseFloat(getComputedStyle(el).opacity); el = el.parentElement; } return o; };
+      const find = (root: Element, text: string) => Array.from(root.querySelectorAll("text, div")).filter((e) => e.children.length === 0 && (e.textContent ?? "").trim() === text);
+      const live = document.querySelector("[data-testid=presentation]")!, old = document.querySelector("[data-testid=morph-overlay]")!;
+      let w = 0;
+      for (let f = 0; f <= 1.0001; f += 0.02) {
+        document.getAnimations().filter(fin).forEach((x) => { x.currentTime = Math.min(f, 1) * 1199; });
+        const o = Math.max(0, ...find(old, "Old title").map(seen)), n = Math.max(0, ...find(live, "New title").map(seen));
+        w = Math.max(w, Math.min(o, n));
+      }
+      return w;
+    });
+    expect(worst).toBeLessThan(0.1);
+  });
+}
 // Two slides whose same-place thing says different words (a title): the old words must be gone before the new ones show, never both at once.
 test("other words in the same place do not show over the old ones during the morph", async ({ page }) => {
   const wrap = (word: string, x: number) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect x="0" y="0" width="1600" height="900" fill="#0b1020"/><g id="diagram" transform="translate(40 60)"><g id="card"><rect x="${x}" y="0" width="300" height="120" fill="#33557a"/><text x="${x + 20}" y="60" fill="#fff" font-size="40">${word}</text></g><g id="other"><rect x="900" y="0" width="50" height="50" fill="#775533"/></g></g></svg>`;

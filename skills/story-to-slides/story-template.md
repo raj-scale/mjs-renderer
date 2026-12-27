@@ -24,3 +24,15 @@ Save this file in the section's folder as `<name>.story.md` (`dp new-story <sect
 
 **Footnote** (optional)
 <One line at the bottom of the slide.>
+
+#### Walkthrough <n>.<m>: <short name>  (optional: where you leave the slides to show something live, such as a notebook or a tool)
+**Description**
+<What this walkthrough is for, in one or two sentences.>
+
+**Objectives** (what the learner will be able to do; shown on the walkthrough slide)
+* <objective>
+* <objective>
+
+**References** (the components shown on the screen)
+* <component, notebook, table or tool>
+* <component, notebook, table or tool>

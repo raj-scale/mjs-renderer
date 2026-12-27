@@ -1,0 +1,494 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "What makes a good criterion",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "r0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 190,
+      "w": 1476,
+      "h": 90,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 213,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k0",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 209,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t0",
+      "kind": "text",
+      "text": "Specific to this chat",
+      "x": 182,
+      "y": 213,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 296,
+      "w": 1476,
+      "h": 90,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 319,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k1",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 315,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t1",
+      "kind": "text",
+      "text": "What must be true, not the wording",
+      "x": 182,
+      "y": 319,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 402,
+      "w": 1476,
+      "h": 90,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 425,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k2",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 421,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t2",
+      "kind": "text",
+      "text": "Only what the customer needs",
+      "x": 182,
+      "y": 425,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 508,
+      "w": 1476,
+      "h": 90,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 531,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k3",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 527,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t3",
+      "kind": "text",
+      "text": "Only from the sources",
+      "x": 182,
+      "y": 531,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 614,
+      "w": 1476,
+      "h": 90,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x4",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 637,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k4",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 633,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t4",
+      "kind": "text",
+      "text": "Reachable",
+      "x": 182,
+      "y": 637,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "r5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 720,
+      "w": 1476,
+      "h": 90,
+      "fill": "#111832",
+      "stroke": "#2B3452",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "dir": "left"
+      }
+    },
+    {
+      "id": "x5",
+      "kind": "shape",
+      "form": "rect",
+      "x": 98,
+      "y": 743,
+      "w": 44,
+      "h": 44,
+      "fill": "#0A0F1F",
+      "stroke": "#35D39A",
+      "radius": 10,
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "k5",
+      "kind": "text",
+      "text": "✓",
+      "x": 106,
+      "y": 739,
+      "fontSize": 46,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 28,
+      "align": "center",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.9000000000000001
+      }
+    },
+    {
+      "id": "t5",
+      "kind": "text",
+      "text": "A person checks each one",
+      "x": 182,
+      "y": 743,
+      "fontSize": 40,
+      "color": "#F4EFE2",
+      "w": 1316,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Specific to this chat",
+      "notes": "A good criterion is specific to this chat. Should be polite fits every chat, so it tests nothing.",
+      "elements": [],
+      "props": [
+        "r0",
+        "x0",
+        "k0",
+        "t0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "What must be true, not the wording",
+      "notes": "It says what must be true, not the wording or the route. Should ask for the order number would fail a correct answer that looks through the customer's orders.",
+      "elements": [],
+      "props": [
+        "r1",
+        "x1",
+        "k1",
+        "t1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Only what the customer needs",
+      "notes": "It asks only for what the customer needs. If they asked whether the rug can be returned, a short, correct answer must pass.",
+      "elements": [],
+      "props": [
+        "r2",
+        "x2",
+        "k2",
+        "t2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Only from the sources",
+      "notes": "It uses only facts from the call, the order facts or the policies. Otherwise the answer key itself is wrong.",
+      "elements": [],
+      "props": [
+        "r3",
+        "x3",
+        "k3",
+        "t3"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Reachable",
+      "notes": "It is reachable. Nothing after a hand-over, or after a turn we removed, because the bot never gets to that reply.",
+      "elements": [],
+      "props": [
+        "r4",
+        "x4",
+        "k4",
+        "t4"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "A person checks each one",
+      "notes": "Code only checks that there is at least one criterion. Whether each one is right is the reviewer's job, and it is where reviewers changed the most.",
+      "elements": [],
+      "props": [
+        "r5",
+        "x5",
+        "k5",
+        "t5"
+      ]
+    }
+  ],
+  "references": []
+}

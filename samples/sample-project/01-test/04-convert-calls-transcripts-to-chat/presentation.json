@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1,
+  "slides": [
+    "00-title",
+    "01-calls-are-not-chats",
+    "02-inside-a-golden-call",
+    "03-one-call-in-one-chat-out",
+    "04-the-rules-in-the-prompt",
+    "05-an-example-call-0004",
+    "06-the-grading-criteria",
+    "07-what-makes-a-good-criterion",
+    "08-three-things-decide",
+    "09-the-13-code-checks",
+    "10-the-seeded-20-percent-sample",
+    "11-four-versions-of-the-prompt",
+    "12-same-prompt-different-models",
+    "13-from-a-new-session-to-the-draft",
+    "14-what-comes-out",
+    "15-what-to-take-away"
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The 13 code checks",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 209.6,
+      "y": 437,
+      "w": 1180.8,
+      "h": 8,
+      "fill": "#2B3452",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "line",
+      "kind": "shape",
+      "form": "rect",
+      "x": 209.6,
+      "y": 437,
+      "w": 1180.8,
+      "h": 8,
+      "fill": "#E8A33D",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "c0",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 119.6,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "i0",
+      "kind": "image",
+      "asset": "lock-indigo.png",
+      "alt": "lock",
+      "x": 157.6,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "l0",
+      "kind": "text",
+      "text": "Nothing lost",
+      "x": 72,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "n0",
+      "kind": "text",
+      "text": "4 checks",
+      "x": 72,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 414.79999999999995,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i1",
+      "kind": "image",
+      "asset": "shield-green.png",
+      "alt": "shield",
+      "x": 452.79999999999995,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l1",
+      "kind": "text",
+      "text": "Nothing added",
+      "x": 367.19999999999993,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n1",
+      "kind": "text",
+      "text": "2 checks",
+      "x": 367.19999999999993,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 710,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i2",
+      "kind": "image",
+      "asset": "sparkle-green.png",
+      "alt": "sparkle",
+      "x": 748,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l2",
+      "kind": "text",
+      "text": "Chat-shaped",
+      "x": 662.4,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n2",
+      "kind": "text",
+      "text": "3 checks",
+      "x": 662.4,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1005.1999999999998,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i3",
+      "kind": "image",
+      "asset": "users-green.png",
+      "alt": "users",
+      "x": 1043.1999999999998,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l3",
+      "kind": "text",
+      "text": "Acme's voice",
+      "x": 957.5999999999998,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n3",
+      "kind": "text",
+      "text": "3 checks",
+      "x": 957.5999999999998,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c4",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1300.3999999999999,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i4",
+      "kind": "image",
+      "asset": "flag-green.png",
+      "alt": "flag",
+      "x": 1338.3999999999999,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l4",
+      "kind": "text",
+      "text": "Ready to grade",
+      "x": 1252.8,
+      "y": 570,
+      "fontSize": 32,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n4",
+      "kind": "text",
+      "text": "1 check",
+      "x": 1252.8,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 275.2,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Nothing lost",
+      "notes": "Thirteen checks run on every conversion, in five groups. First, nothing lost: every turn is accounted for, the facts and the labels are kept, and the item condition is no surer than the customer was.",
+      "elements": [],
+      "props": [
+        "c0",
+        "i0",
+        "l0",
+        "n0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Nothing added",
+      "notes": "Second, nothing added: no order number or amount the customer never said, and every assistant reply comes from an agent turn or is marked corrected.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0,
+          "to": 0.25
+        }
+      ],
+      "props": [
+        "c1",
+        "i1",
+        "l1",
+        "n1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Chat-shaped",
+      "notes": "Third, chat-shaped: no phone talk, the chat starts and ends with the customer, and the opening makes sense on its own.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.25,
+          "to": 0.5
+        }
+      ],
+      "props": [
+        "c2",
+        "i2",
+        "l2",
+        "n2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Acme's voice",
+      "notes": "Fourth, it sounds like Acme's assistant: it greets by name, never asks what the account shows, and never shows private data.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.5,
+          "to": 0.75
+        }
+      ],
+      "props": [
+        "c3",
+        "i3",
+        "l3",
+        "n3"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Ready to grade",
+      "notes": "And last, it must be usable for grading later: at least one should or should-not criterion.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b5-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.75,
+          "to": 1
+        }
+      ],
+      "props": [
+        "c4",
+        "i4",
+        "l4",
+        "n4"
+      ]
+    }
+  ],
+  "references": []
+}

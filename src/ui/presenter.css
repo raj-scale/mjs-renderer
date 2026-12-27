@@ -68,6 +68,8 @@
 .control .slide-cap b { font-variant-numeric: tabular-nums; margin-right: 2px; }
 .control .slide-card a:hover .slide-pic { opacity: 1; }
 .control .slide-card.current .slide-pic { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.control .slide-card.walkthrough .slide-pic { border: 2px solid #14b8a6; opacity: 0.9; }
+.control .slide-card.walkthrough .slide-cap .wt-badge { margin-right: 4px; }
 .control .slide-card.current .slide-cap { color: var(--ink); font-weight: 700; }
 .control .slide-strip.single { padding-bottom: 4px; }
 .control .slide-strip.single { display: block; }

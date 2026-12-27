@@ -52,6 +52,10 @@ function look(els: Element[]): string {
   return bits.join("|").slice(0, 4000);
 }
 
+/** A slide's title (a prop, pinned item or diagram element whose id has "title", "heading" or "headline" in it) does not glide: the old one pops out and the new one pops in, quickly. */
+const isTitle = (id: string) => /title|heading|headline/i.test(id);
+const POP = 0.15;
+
 /** The words in some parts, with white space squeezed, to tell whether the text itself changed. */
 const wordsOf = (els: Element[]) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()).join("|");
 
@@ -196,6 +200,11 @@ export async function playMorph(source: MorphSource, root: HTMLElement, seconds:
     const movers = moving.map((m) => ({ m, now: next.get(m.id)!, was: copy.get(m.id) })).filter((x) => x.now);
     // the new copy of a moved thing glides from where the old one was; if its look changed the old copy glides to the new place and fades out
     for (const { m, now, was } of movers) {
+      if (isTitle(m.id) && !(m.still && !m.changed)) {
+        if (was) finish.push(...fade(was.els, 1, 0, ms * POP).map((a) => a.finished));
+        finish.push(...fade(now.els, 0, 1, ms * POP, ms * POP).map((a) => a.finished));
+        continue;
+      }
       const toNew = (sp: Space) => matrixBetween(m.from, m.to, sp);
       // the new copy is opaque all the way: fading it in while the old one fades out would let the page show through both halfway
       if (!m.still) finish.push(...run([now], (i, sp) => { const f = frameAt(i, toNew(sp)); return [f, frameRest(i, f)]; }, ms).map((a) => a.finished));
@@ -217,10 +226,11 @@ export async function playMorph(source: MorphSource, root: HTMLElement, seconds:
     // a thing that stayed put and did not change is drawn by the new slide alone
     for (const m of plan.moves) if (m.still && !m.changed) for (const el of copy.get(m.id)?.els ?? []) (el as HTMLElement).style.visibility = "hidden";
     // what only the old slide had fades out with the rest of the old slide; what only the new slide has fades in
-    for (const id of plan.entering) finish.push(...fade(next.get(id)!.els, 0, 1, ms, ms * 0.3).map((a) => a.finished));
+    for (const id of plan.entering) finish.push(...(isTitle(id) ? fade(next.get(id)!.els, 0, 1, ms * POP, ms * POP) : fade(next.get(id)!.els, 0, 1, ms, ms * 0.3)).map((a) => a.finished));
     for (const el of old) finish.push(...fade([el], 1, 0, ms * 0.5).map((a) => a.finished));
     // pinned items and anything else in the copy that is not a diagram: fade the frozen copy's pinned layer
-    for (const id of plan.leaving) if (id.startsWith("pin:")) finish.push(...fade(copy.get(id)?.els ?? [], 1, 0, ms * 0.5).map((a) => a.finished));
+    for (const id of plan.leaving) if (isTitle(id)) finish.push(...fade(copy.get(id)?.els ?? [], 1, 0, ms * POP).map((a) => a.finished));
+    for (const id of plan.leaving) if (id.startsWith("pin:") && !isTitle(id)) finish.push(...fade(copy.get(id)?.els ?? [], 1, 0, ms * 0.5).map((a) => a.finished));
     await Promise.race([Promise.allSettled(finish), new Promise((r) => setTimeout(r, ms + 1500))]);
   } catch {
     /* the new slide is already there */

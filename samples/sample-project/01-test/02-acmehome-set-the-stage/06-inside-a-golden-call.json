@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Inside a golden call.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "A golden call",
+      "notes": "This is what one golden call holds. It is a single phone call, but with everything the experts and the build added to it.",
+      "elements": [
+        "g:n-G"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "Numbered turns",
+      "notes": "First, the numbered turns: the cleaned transcript, the customer's lines and the agent's lines, still in spoken words.",
+      "elements": [
+        "g:n-T",
+        "g:e-G-T"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Labels on each customer turn",
+      "notes": "On every customer turn there are labels: the intent, the return decision, whether the bot should hand over to a person, and which order the turn is about.",
+      "elements": [
+        "g:n-L",
+        "g:e-G-L"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Scenario and exceptions",
+      "notes": "On the whole call there is a scenario and the exceptions that make it hard: a final-sale item, a refund over a thousand dollars, an international order, freight, or an angry customer.",
+      "elements": [
+        "g:n-S",
+        "g:e-G-S"
+      ],
+      "color": "#35D39A"
+    },
+    {
+      "id": "s5",
+      "name": "Verdict and comment",
+      "notes": "The experts also give a verdict: thumbs up or thumbs down on how the human agent handled the call, with a comment explaining why.",
+      "elements": [
+        "g:n-V",
+        "g:e-G-V"
+      ],
+      "color": "#F0647A"
+    },
+    {
+      "id": "s6",
+      "name": "Expected behaviour",
+      "notes": "For a thumbs-down call, the comment becomes the expected behaviour: what the agent should have done instead.",
+      "elements": [
+        "g:n-E",
+        "g:e-G-E"
+      ],
+      "color": "#A3ADC6"
+    },
+    {
+      "id": "s7",
+      "name": "Signed labels",
+      "notes": "And every label is signed: who made it, whether it was a person or an LLM, and who reviewed it. Keep all of this in mind, because the conversion has to carry it into the chat.",
+      "elements": [
+        "g:n-N",
+        "g:e-G-N"
+      ],
+      "color": "#E8A33D"
+    }
+  ],
+  "references": []
+}

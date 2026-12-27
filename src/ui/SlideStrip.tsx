@@ -41,10 +41,10 @@ function SlideCard({ section, presentation, entry, number, isCurrent, href, onRe
   }, [isCurrent]);
   const label = entry.name.replace(/^\d+[-_ ]*/, "") || entry.name;
   return (
-    <li ref={ref} className={`slide-card${isCurrent ? " current" : ""}`} data-current={isCurrent ? "true" : undefined} aria-current={isCurrent ? "step" : undefined}>
-      <Link to={href} onClick={isCurrent ? (e) => { e.preventDefault(); onRestart(); } : undefined} title={isCurrent ? `Slide ${number}: ${label} (click to start it again)` : `Slide ${number}: ${label}`} aria-label={`Slide ${number}: ${label}${isCurrent ? " (now)" : ""}`}>
+    <li ref={ref} className={`slide-card${isCurrent ? " current" : ""}${entry.walkthrough ? " walkthrough" : ""}`} data-walkthrough={entry.walkthrough ? "true" : undefined} data-current={isCurrent ? "true" : undefined} aria-current={isCurrent ? "step" : undefined}>
+      <Link to={href} onClick={isCurrent ? (e) => { e.preventDefault(); onRestart(); } : undefined} title={isCurrent ? `Slide ${number}: ${label} (click to start it again)` : `Slide ${number}: ${label}`} aria-label={`${entry.walkthrough ? "Walkthrough. " : ""}Slide ${number}: ${label}${isCurrent ? " (now)" : ""}`}>
         <span className="slide-pic">{url ? <img src={url} alt="" draggable={false} /> : <span className="slide-blank" aria-hidden="true">{number}</span>}</span>
-        <span className="slide-cap"><b>{number}</b> {label}</span>
+        <span className="slide-cap"><b>{number}</b> {entry.walkthrough && <span className="wt-badge">Walkthrough</span>}{label}</span>
       </Link>
     </li>
   );

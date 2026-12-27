@@ -1,0 +1,383 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Four versions of the prompt",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "track",
+      "kind": "shape",
+      "form": "rect",
+      "x": 246.5,
+      "y": 437,
+      "w": 1107,
+      "h": 8,
+      "fill": "#2B3452",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "line",
+      "kind": "shape",
+      "form": "rect",
+      "x": 246.5,
+      "y": 437,
+      "w": 1107,
+      "h": 8,
+      "fill": "#E8A33D",
+      "radius": 4,
+      "alt": ""
+    },
+    {
+      "id": "c0",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 156.5,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "i0",
+      "kind": "image",
+      "asset": "book-indigo.png",
+      "alt": "book",
+      "x": 194.5,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "l0",
+      "kind": "text",
+      "text": "Version 1",
+      "x": 72,
+      "y": 570,
+      "fontSize": 38,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "n0",
+      "kind": "text",
+      "text": "Call, order facts, policies",
+      "x": 72,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "c1",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 525.5,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i1",
+      "kind": "image",
+      "asset": "flag-green.png",
+      "alt": "flag",
+      "x": 563.5,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l1",
+      "kind": "text",
+      "text": "Version 2",
+      "x": 441,
+      "y": 570,
+      "fontSize": 38,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n1",
+      "kind": "text",
+      "text": "Adds the experts' labels",
+      "x": 441,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 894.5,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i2",
+      "kind": "image",
+      "asset": "users-green.png",
+      "alt": "users",
+      "x": 932.5,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l2",
+      "kind": "text",
+      "text": "Version 3",
+      "x": 810,
+      "y": 570,
+      "fontSize": 38,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n2",
+      "kind": "text",
+      "text": "Adds the customer profile",
+      "x": 810,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    },
+    {
+      "id": "c3",
+      "kind": "shape",
+      "form": "ellipse",
+      "x": 1263.5,
+      "y": 351,
+      "w": 180,
+      "h": 180,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "alt": "",
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "i3",
+      "kind": "image",
+      "asset": "search-green.png",
+      "alt": "search",
+      "x": 1301.5,
+      "y": 389,
+      "w": 104,
+      "h": 104,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "l3",
+      "kind": "text",
+      "text": "Version 4",
+      "x": 1179,
+      "y": 570,
+      "fontSize": 38,
+      "color": "#F4EFE2",
+      "bold": true,
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n3",
+      "kind": "text",
+      "text": "A person read the sample",
+      "x": 1179,
+      "y": 640,
+      "fontSize": 28,
+      "color": "#A3ADC6",
+      "w": 349,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.8
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "Version 1",
+      "notes": "Version one gave the model the call, the customer, the order facts, the verdict and the policies.",
+      "elements": [],
+      "props": [
+        "c0",
+        "i0",
+        "l0",
+        "n0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Version 2",
+      "notes": "Version two added the experts' labels on every customer turn. Version one had asked the model to protect labels it could not even see.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0,
+          "to": 0.3333333333333333
+        }
+      ],
+      "props": [
+        "c1",
+        "i1",
+        "l1",
+        "n1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Version 3",
+      "notes": "Version three added the profile the chat assistant sees, so the replies greet the customer by name and never ask for what the account already shows.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.3333333333333333,
+          "to": 0.6666666666666666
+        }
+      ],
+      "props": [
+        "c2",
+        "i2",
+        "l2",
+        "n2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Version 4",
+      "notes": "Version four came from a person reading the quick-check sample. Every check had passed, yet chats opened with a bare order number. The fix was a prompt rule and a new check.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b4-1-fill",
+          "type": "fill",
+          "target": "line",
+          "timing": "with",
+          "delay": 0,
+          "duration": 0.8,
+          "from": 0.6666666666666666,
+          "to": 1
+        }
+      ],
+      "props": [
+        "c3",
+        "i3",
+        "l3",
+        "n3"
+      ]
+    }
+  ],
+  "references": []
+}

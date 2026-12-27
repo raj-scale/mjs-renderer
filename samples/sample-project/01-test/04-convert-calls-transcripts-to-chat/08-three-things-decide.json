@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "Three things decide where a chat goes.",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    }
+  ],
+  "template": {
+    "name": "diagram-dark"
+  },
+  "groups": [
+    {
+      "id": "s1",
+      "name": "The model reports on itself",
+      "notes": "First, the same model that writes the chat reports on itself. It sets a flag when the call cannot fully happen in a chat, and unsure, with a reason, when it could not decide.",
+      "elements": [
+        "g:n-C",
+        "g:n-S",
+        "g:e-C-S"
+      ],
+      "color": "#E8A33D"
+    },
+    {
+      "id": "s2",
+      "name": "13 code checks",
+      "notes": "Second, code runs thirteen checks on every conversion. No model is called, so no second model judges the first.",
+      "elements": [
+        "g:n-K",
+        "g:e-C-K"
+      ],
+      "color": "#7C8CFF"
+    },
+    {
+      "id": "s3",
+      "name": "Code sorts it",
+      "notes": "Third, code puts each conversion in a group, using only the checks and the model's own flags.",
+      "elements": [
+        "g:n-X",
+        "g:e-S-X",
+        "g:e-K-X"
+      ],
+      "color": "#A98BFF"
+    },
+    {
+      "id": "s4",
+      "name": "Close review",
+      "notes": "Close review: a check failed, or the model set a flag or unsure. The reasons are listed, so the reviewer knows where to look.",
+      "elements": [
+        "g:n-CR",
+        "g:e-X-CR"
+      ],
+      "color": "#35D39A"
+    },
+    {
+      "id": "s5",
+      "name": "Quick check",
+      "notes": "Quick check: a seeded twenty percent random sample of the rest. It is not chosen by quality. It is there to find what no check covers.",
+      "elements": [
+        "g:n-QC",
+        "g:e-X-QC"
+      ],
+      "color": "#F0647A"
+    },
+    {
+      "id": "s6",
+      "name": "Passed",
+      "notes": "Passed: everything else. Nobody has to read these, and the quick-check sample's change rate says how far to trust them.",
+      "elements": [
+        "g:n-PS",
+        "g:e-X-PS"
+      ],
+      "color": "#A3ADC6"
+    }
+  ],
+  "references": []
+}

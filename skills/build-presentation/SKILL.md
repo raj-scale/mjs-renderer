@@ -50,6 +50,7 @@ Run from the repository root (the folder with `package.json`). `dp` below means 
 | `dp new-section $PROJECT "Title"` | Create `NN-Title/`; prints its path. |
 | `dp new-presentation <section-dir> "Title"` | Create `NN-Title/`; prints its path. With `--story <section-dir>/<name>.story.md` the folder takes the story file's name. |
 | `dp new-story <section-dir> "Title"` | Create `NN-title.story.md` in the section from the story template. The presentation folder built from it has the same name (see `story-to-slides`). |
+| `dp new-pattern-slide <presentation-dir> <name> --project $PROJECT --spec f [--palette id]` | A picture-first slide from a few words (hero, journey, bignumber, beforeafter, chat, checklist): icons and motion built in, words capped. See `visual-patterns`. |
 | `dp new-slide <presentation-dir> <name> --project $PROJECT --template <folder> [--text id=..] [--image id=..] [--notes step=..] [--extend id=N] [--dry-run]` | A slide from a template. |
 | `dp new-mermaid-slide <presentation-dir> <name> --source f.mmd --groups g.json` | A flowchart slide. |
 | `dp mermaid-elements f.mmd` | The true keys of a flowchart's nodes, arrows and subgraphs. |
@@ -64,6 +65,8 @@ Run from the repository root (the folder with `package.json`). `dp` below means 
 | `dp palettes $PROJECT [--palette id]` | The colour palettes and the default one in full: surfaces, text, tones, roles and `$tokens`. Read it before choosing a colour; see `color-palette`. Slide commands take `--palette id`. |
 | `dp kit $PROJECT` | The diagram kit: node kinds, tones, icons, edge types and the spec format for diagram slides. |
 | `dp title-init $PROJECT` | Write the title-slide templates (`title-slide-dark`, `title-slide-light`) into the project. Every presentation starts with a slide made from one. |
+| `dp walkthrough-init $PROJECT` | Write the walkthrough-slide templates (`walkthrough-slide-dark`, `walkthrough-slide-light`) into the project. A walkthrough slide is where the presenter leaves the slides to show something live; it looks different and is marked as a walkthrough. |
+| `dp suggest-walkthrough <story-file> --scene N --title ".." --description ".." --objective ".." --reference ".."` | Add a walkthrough to a story file, marked as suggested. It becomes a slide only after the instructor accepts it in the story screen. |
 | `dp kit-init $PROJECT` | Write the default kit into the project (`diagram-kit/`) so it can be edited. |
 | `dp new-diagram-slide <presentation-dir> <name> --project $PROJECT --spec diagram.json [--template diagram-light]` | A diagram slide: the flow (cards, icons, curved connectors) drawn from a spec and the kit, placed in a template (default `diagram-dark`: white title on dark; `--template diagram-light`: black on white) with the title on top. |
 | `dp add-title <presentation-dir> <slide> --title "Headline."` | The default title frame for a slide: a serif headline, always visible, above the diagram. (`dp new-mermaid-slide` takes `--title` too.) |
@@ -116,6 +119,7 @@ Commands fail with a plain message and write nothing when something is wrong; fi
 
 ## 5. Mistakes that break or spoil a presentation
 
+- Building a slide for a walkthrough the instructor has not accepted (it is marked `**Suggested**` in the story file).
 - A presentation whose first slide is not a title slide that says what the learner will learn.
 - Writing slide JSON/YAML by hand when a command exists. Use the commands; they validate.
 - Inventing element ids, step ids or image paths. Read them from `dp template`, `dp mermaid-elements`, `dp images`.

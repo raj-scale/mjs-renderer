@@ -1,0 +1,141 @@
+# A template: a canvas and its elements. The app reads and writes it.
+"title": "Walkthrough on dark"
+"type": "walkthrough"
+"description": "A walkthrough slide, on a dark background: a coloured WALKTHROUGH band, the title, what the walkthrough is for, up to three learning objectives and a panel listing up to four components that will be shown on screen. Delete the `objective-N` and `ref-N` elements you do not need."
+"when_to_use": ["Where the instructor leaves the slides to show something live (a notebook, a tool, a console)", "Choose this one when the rest of the deck is dark"]
+"tags": ["walkthrough", "live demo", "learning objectives", "dark"]
+"canvas":
+  "width": 1600
+  "height": 900
+  "background": "#0b1020"
+elements:
+  "band":
+    "kind": "shape"
+    "form": "rect"
+    "x": 0
+    "y": 0
+    "w": 1600
+    "h": 112
+    "fill": "#2dd4bf"
+  "badge":
+    "kind": "text"
+    "x": 120
+    "y": 30
+    "text": "WALKTHROUGH"
+    "fontSize": 44
+    "color": "#062b27"
+    "w": 700
+    "bold": true
+  "title":
+    "kind": "text"
+    "x": 120
+    "y": 160
+    "text": "Walkthrough title"
+    "fontSize": 72
+    "color": "#ffffff"
+    "w": 1360
+    "bold": true
+  "description":
+    "kind": "text"
+    "x": 120
+    "y": 270
+    "text": "What this walkthrough is for"
+    "fontSize": 32
+    "color": "#9aa7c7"
+    "w": 1300
+  "objectives-heading":
+    "kind": "text"
+    "x": 120
+    "y": 440
+    "text": "What you will learn"
+    "fontSize": 30
+    "color": "#2dd4bf"
+    "w": 700
+    "bold": true
+  "objective-1":
+    "kind": "text"
+    "x": 120
+    "y": 500
+    "text": "1. First learning objective"
+    "fontSize": 30
+    "color": "#ffffff"
+    "w": 700
+  "objective-2":
+    "kind": "text"
+    "x": 120
+    "y": 580
+    "text": "2. Second learning objective"
+    "fontSize": 30
+    "color": "#ffffff"
+    "w": 700
+  "objective-3":
+    "kind": "text"
+    "x": 120
+    "y": 660
+    "text": "3. Third learning objective"
+    "fontSize": 30
+    "color": "#ffffff"
+    "w": 700
+  "panel":
+    "kind": "shape"
+    "form": "rect"
+    "x": 900
+    "y": 420
+    "w": 580
+    "h": 380
+    "fill": "#16213e"
+    "radius": 20
+  "see-heading":
+    "kind": "text"
+    "x": 940
+    "y": 450
+    "text": "You will see"
+    "fontSize": 30
+    "color": "#2dd4bf"
+    "w": 500
+    "bold": true
+  "ref-1":
+    "kind": "text"
+    "x": 940
+    "y": 510
+    "text": "First component"
+    "fontSize": 28
+    "color": "#ffffff"
+    "w": 500
+  "ref-2":
+    "kind": "text"
+    "x": 940
+    "y": 570
+    "text": "Second component"
+    "fontSize": 28
+    "color": "#ffffff"
+    "w": 500
+  "ref-3":
+    "kind": "text"
+    "x": 940
+    "y": 630
+    "text": "Third component"
+    "fontSize": 28
+    "color": "#ffffff"
+    "w": 500
+  "ref-4":
+    "kind": "text"
+    "x": 940
+    "y": 690
+    "text": "Fourth component"
+    "fontSize": 28
+    "color": "#ffffff"
+    "w": 500
+groups:
+  "walkthrough":
+    "name": "Walkthrough"
+    "notes": "Now we leave the slides and look at this live."
+    "elements": ["title", "description"]
+  "objectives":
+    "name": "What you will learn"
+    "notes": "By the end of this walkthrough you will be able to do these things."
+    "elements": ["objectives-heading", "objective-1", "objective-2", "objective-3"]
+  "see":
+    "name": "You will see"
+    "notes": "Here is what we will have open on the screen."
+    "elements": ["panel", "see-heading", "ref-1", "ref-2", "ref-3", "ref-4"]

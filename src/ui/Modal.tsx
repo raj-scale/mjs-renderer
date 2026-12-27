@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 const FOCUSABLE = 'button:not([disabled]), input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])';
 
 /** Accessible dialog: focus moves in on open and back on close, Tab stays inside, Escape closes. */
-export function Modal({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+export function Modal({ title, children, onClose, wide = false }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -31,7 +31,7 @@ export function Modal({ title, children, onClose }: { title: string; children: R
 
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div ref={box} className="modal" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+      <div ref={box} className={wide ? "modal wide" : "modal"} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
         <h2>{title}</h2>
         {children}
       </div>

@@ -1375,3 +1375,38 @@ The instructor writes a story file (`<name>.story.md`, see Phase 71 and `skills/
 - [x] 73.6 The app seeds the title-slide templates when a project is created (first save of `project.yaml`); test in `tests/storage/project.test.ts`
 - [x] 73.4 The three sample decks get a `00-title` slide
 - [x] 73.5 Docs: `DESIGN.md` section 49, `README.md`, `USER_STORIES.md` (E7-S12), `CLAUDE.md`
+- [x] 73.7 Morph: the title pops out and in quickly instead of gliding (`isTitle` in `src/ui/morph.ts`, e2e test)
+
+## Phase 74: Slide thumbnails on the story screen (request 2026-12-26)
+
+- [x] 74.1 `StoryPage.slide` (optional `**Slide**` line), `slideForPage` (named slide, else by page title); tests in `tests/story.test.ts`
+- [x] 74.2 Story screen: each page shows its slide thumbnail on the left, a dashed TBD picture when there is no slide, and a Slide menu to choose; e2e in `e2e/story.spec.ts`
+- [x] 74.3 `story-to-slides` step 12 records the slide name under each page; the three sample stories carry their `**Slide**` lines; docs (`DESIGN.md` section 48, `README.md`, `USER_STORIES.md`)
+
+## Phase 75: Walkthroughs (request 2026-12-26)
+
+A scene can have walkthroughs (title, description, objectives, references); the AI can suggest one and the instructor accepts it; a walkthrough is a slide that looks different and is marked in the presenter's slide set.
+
+- [x] 75.1 Story model: `StoryScene.walkthroughs`, `parseStory`/`serializeStory` (`**Description**`, `**Objectives**`, `**References**`, `**Suggested**`, `**Slide**`) (`tests/story.test.ts`)
+- [x] 75.2 Story screen: **+ Add a walkthrough**, lists for objectives and references, slide thumbnail and menu, **Accept**/**Decline** for a suggestion (`e2e/story.spec.ts`)
+- [x] 75.3 Templates `walkthrough-slide-dark`/`-light` (type `walkthrough`), `dp walkthrough-init`, seeded for a new project; `dp new-slide` marks the slide (`Meta.walkthrough`) and an empty `--text id=` removes an element
+- [x] 75.4 `dp suggest-walkthrough`, and a `dp validate` note for suggestions waiting (`tests/dp.test.ts`)
+- [x] 75.5 Presenter: Walkthrough badge and frame in `SlideStrip`, badge in the slide list (`LibraryEntry.walkthrough`) (`e2e/project.spec.ts`)
+- [x] 75.6 Skills: `story-to-slides` (Walkthroughs section, build only accepted ones, suggest, record the slide), `build-presentation` (commands, mistakes), `skills/README.md`; story template and samples (an accepted walkthrough in the Acme story with its slide, a suggested one in the call-center story)
+- [x] 75.7 Docs: `DESIGN.md` section 50, `README.md`, `USER_STORIES.md` (E7-S13)
+
+## Phase 76: One box for a story and its presentation (request 2026-12-26)
+
+- [x] 76.1 Section page: stories and presentations merged by name into one card with **Open story** and **Open presentation** (`SectionView`, `e2e/story.spec.ts`)
+- [x] 76.2 Project home shows the same boxes for every section instead of section cards (`ItemBox`, `sectionItems`)
+- [x] 76.3 Click a slide thumbnail (story screen, slide list) to see it large in a dialog (`ThumbZoom`, wide `Modal`); thumbnails 960 px wide and include a pinned title
+
+## Phase 77: Catchy, picture-first slides (request 2026-12-27)
+
+The AI-built slides were too text heavy. Visual patterns fix the layout, pictures and motion and cap the words on screen.
+
+- [x] 77.1 `src/model/scene/patterns.ts`: `buildPattern` (hero, journey, bignumber, beforeafter, chat, checklist) -> scene spec + icons, word limits (`tests/patterns.test.ts`)
+- [x] 77.2 `dp new-pattern-slide` (icons from the kit drawn in the palette's tone, then the scene builder)
+- [x] 77.3 Skill `visual-patterns`; `story-to-slides` step 4 makes a pattern the default; `build-presentation` command table; `skills/README.md`
+- [x] 77.4 Story 04 deck rebuilt with patterns (12 of 16 slides; the kit slides and title stay)
+- [ ] 77.5 A `dp validate` note for slides with many words on screen; app templates for patterns (so a person can pick one in the app)

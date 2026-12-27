@@ -1,0 +1,268 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "An example: CALL-0004",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "w0",
+      "kind": "text",
+      "text": "BOT",
+      "x": 642,
+      "y": 246,
+      "fontSize": 22,
+      "color": "#35D39A",
+      "bold": true,
+      "w": 852,
+      "align": "right",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "b0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 618,
+      "y": 276,
+      "w": 900,
+      "h": 78,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "radius": 30,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "delay": 0.15,
+        "dir": "right"
+      }
+    },
+    {
+      "id": "m0",
+      "kind": "text",
+      "text": "Hi Casey! What is your order number?",
+      "x": 650,
+      "y": 296,
+      "fontSize": 32,
+      "color": "#F4F6FB",
+      "w": 836,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "w1",
+      "kind": "text",
+      "text": "CUSTOMER",
+      "x": 106,
+      "y": 378,
+      "fontSize": 22,
+      "color": "#7C8CFF",
+      "bold": true,
+      "w": 852,
+      "align": "left",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "b1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 82,
+      "y": 408,
+      "w": 900,
+      "h": 78,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "radius": 30,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "delay": 0.15,
+        "dir": "left"
+      }
+    },
+    {
+      "id": "m1",
+      "kind": "text",
+      "text": "A-10054 i think",
+      "x": 114,
+      "y": 428,
+      "fontSize": 32,
+      "color": "#F4F6FB",
+      "w": 836,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "w2",
+      "kind": "text",
+      "text": "CUSTOMER",
+      "x": 106,
+      "y": 510,
+      "fontSize": 22,
+      "color": "#7C8CFF",
+      "bold": true,
+      "w": 852,
+      "align": "left",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "b2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 82,
+      "y": 540,
+      "w": 900,
+      "h": 78,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "radius": 30,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "delay": 0.15,
+        "dir": "left"
+      }
+    },
+    {
+      "id": "m2",
+      "kind": "text",
+      "text": "i think we didn't. i don't remember",
+      "x": 114,
+      "y": 560,
+      "fontSize": 32,
+      "color": "#F4F6FB",
+      "w": 836,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "w3",
+      "kind": "text",
+      "text": "CUSTOMER",
+      "x": 106,
+      "y": 642,
+      "fontSize": 22,
+      "color": "#7C8CFF",
+      "bold": true,
+      "w": 852,
+      "align": "left",
+      "reveal": {
+        "style": "fade"
+      }
+    },
+    {
+      "id": "b3",
+      "kind": "shape",
+      "form": "rect",
+      "x": 82,
+      "y": 672,
+      "w": 900,
+      "h": 78,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "radius": 30,
+      "alt": "",
+      "reveal": {
+        "style": "slide",
+        "delay": 0.15,
+        "dir": "left"
+      }
+    },
+    {
+      "id": "m3",
+      "kind": "text",
+      "text": "...something about $9.99",
+      "x": 114,
+      "y": 692,
+      "fontSize": 32,
+      "color": "#F4F6FB",
+      "w": 836,
+      "align": "left",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.3
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "bot 1",
+      "notes": "Here is one call, CALL-0004. A customer in Canada wants to return a rug and maybe a coffee table. The expert gave it a thumbs down, because the agent quoted the wrong return shipping. And the assistant's first reply opens with Hi Casey. It greets the customer by first name, the way Acme's assistant does.",
+      "elements": [],
+      "props": [
+        "w0",
+        "b0",
+        "m0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "customer 2",
+      "notes": "The customer says A-10054, I think. In the chat that becomes an answer to the assistant's question, and it also goes on the customer card.",
+      "elements": [],
+      "props": [
+        "w1",
+        "b1",
+        "m1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "customer 3",
+      "notes": "When the customer is unsure about the coffee table legs, the chat keeps that. I think we didn't, I don't remember. We never make the customer surer than they were.",
+      "elements": [],
+      "props": [
+        "w2",
+        "b2",
+        "m2"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "customer 4",
+      "notes": "Then the customer asks about a fee, and mentions nine ninety nine. The chat stops there, because the agent's answer to that question was wrong. The later line about ninety-nine dollars for the freight pickup is removed. It only follows the agent's wrong answer, so the chat customer would never say it.",
+      "elements": [],
+      "props": [
+        "w3",
+        "b3",
+        "m3"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,296 @@
+{
+  "formatVersion": 1,
+  "diagramType": "svg",
+  "source": "svg",
+  "base": [],
+  "defaultRevealMode": "animated",
+  "palette": "night",
+  "props": [
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "The seeded 20% sample",
+      "x": 0,
+      "y": 0,
+      "fontSize": 60,
+      "color": "#ffffff",
+      "bold": true,
+      "font": "serif",
+      "pin": {
+        "corner": "tl",
+        "inset": 3.9,
+        "size": 3.75
+      }
+    },
+    {
+      "id": "k0",
+      "kind": "shape",
+      "form": "rect",
+      "x": 62,
+      "y": 240,
+      "w": 465.3333333333333,
+      "h": 500,
+      "fill": "#111832",
+      "stroke": "#35D39A",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "i0",
+      "kind": "image",
+      "asset": "database-green.png",
+      "alt": "database",
+      "x": 254.66666666666666,
+      "y": 275,
+      "w": 80,
+      "h": 80,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "v0",
+      "kind": "text",
+      "text": "0",
+      "x": 62,
+      "y": 400,
+      "fontSize": 120,
+      "color": "#35D39A",
+      "bold": true,
+      "font": "serif",
+      "w": 465.3333333333333,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "t0",
+      "kind": "text",
+      "text": "chats in the pool",
+      "x": 82,
+      "y": 630,
+      "fontSize": 38,
+      "color": "#F4EFE2",
+      "w": 425.3333333333333,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "k1",
+      "kind": "shape",
+      "form": "rect",
+      "x": 567.3333333333333,
+      "y": 240,
+      "w": 465.3333333333333,
+      "h": 500,
+      "fill": "#111832",
+      "stroke": "#E8A33D",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "i1",
+      "kind": "image",
+      "asset": "loop-amber.png",
+      "alt": "loop",
+      "x": 760,
+      "y": 275,
+      "w": 80,
+      "h": 80,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "v1",
+      "kind": "text",
+      "text": "0%",
+      "x": 567.3333333333333,
+      "y": 400,
+      "fontSize": 120,
+      "color": "#E8A33D",
+      "bold": true,
+      "font": "serif",
+      "w": 465.3333333333333,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "t1",
+      "kind": "text",
+      "text": "random, so 14 chats",
+      "x": 587.3333333333333,
+      "y": 630,
+      "fontSize": 38,
+      "color": "#F4EFE2",
+      "w": 425.3333333333333,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    },
+    {
+      "id": "k2",
+      "kind": "shape",
+      "form": "rect",
+      "x": 1072.6666666666665,
+      "y": 240,
+      "w": 465.3333333333333,
+      "h": 500,
+      "fill": "#111832",
+      "stroke": "#7C8CFF",
+      "radius": 28,
+      "alt": "",
+      "reveal": {
+        "style": "pop"
+      }
+    },
+    {
+      "id": "i2",
+      "kind": "image",
+      "asset": "lock-indigo.png",
+      "alt": "lock",
+      "x": 1265.3333333333333,
+      "y": 275,
+      "w": 80,
+      "h": 80,
+      "reveal": {
+        "style": "pop",
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "v2",
+      "kind": "text",
+      "text": "0",
+      "x": 1072.6666666666665,
+      "y": 400,
+      "fontSize": 120,
+      "color": "#7C8CFF",
+      "bold": true,
+      "font": "serif",
+      "w": 465.3333333333333,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.4
+      }
+    },
+    {
+      "id": "t2",
+      "kind": "text",
+      "text": "the seed",
+      "x": 1092.6666666666665,
+      "y": 630,
+      "fontSize": 38,
+      "color": "#F4EFE2",
+      "w": 425.3333333333333,
+      "align": "center",
+      "reveal": {
+        "style": "fade",
+        "delay": 0.6000000000000001
+      }
+    }
+  ],
+  "template": {
+    "name": "scene-dark"
+  },
+  "groups": [
+    {
+      "id": "1",
+      "name": "chats in the pool",
+      "notes": "The quick-check sample is drawn from the pool of chats that need no review: no failed check, no flag, not unsure. In our example session that is sixty-eight of the seventy-two.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b1-5-count",
+          "type": "count",
+          "target": "v0",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 1.6,
+          "text": "{n}",
+          "from": 0,
+          "to": 68,
+          "decimals": 0
+        }
+      ],
+      "props": [
+        "k0",
+        "i0",
+        "v0",
+        "t0"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "random, so 14 chats",
+      "notes": "Twenty percent of sixty-eight is thirteen point six, so the sample is fourteen chats. The pick is random, not by quality. That way the share of sampled chats that needed a change is a fair estimate for all the passed chats nobody reads.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b2-5-count",
+          "type": "count",
+          "target": "v1",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 1.6,
+          "text": "{n}%",
+          "from": 0,
+          "to": 20,
+          "decimals": 0
+        }
+      ],
+      "props": [
+        "k1",
+        "i1",
+        "v1",
+        "t1"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "the seed",
+      "notes": "And it is seeded. Each call gets a scrambled number made from the seed, forty-two, and its call id, so everyone sees the same fourteen. A fresh sample each time would change on every page load, and two people could not compare their change rates on the same calls.",
+      "elements": [],
+      "effects": [
+        {
+          "id": "b3-5-count",
+          "type": "count",
+          "target": "v2",
+          "timing": "with",
+          "delay": 0.8,
+          "duration": 1.6,
+          "text": "{n}",
+          "from": 0,
+          "to": 42,
+          "decimals": 0
+        }
+      ],
+      "props": [
+        "k2",
+        "i2",
+        "v2",
+        "t2"
+      ]
+    }
+  ],
+  "references": []
+}
